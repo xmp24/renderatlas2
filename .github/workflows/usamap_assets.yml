@@ -38,3 +38,13 @@ jobs:
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm tts
           for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-tts-${{ inputs.tag }}-${{ matrix.v }} && exit 0; sleep $(( 5 + RANDOM % 10 )); done; exit 1
+  img:
+    if: inputs.what == 'img'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: usamap}
+      - run: python3 usamap/commons.py && mkdir -p o && mv img o/
+      - run: |
+          cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm img
+          for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-img-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1

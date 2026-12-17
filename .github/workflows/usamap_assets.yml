@@ -16,10 +16,8 @@ jobs:
         with: {sparse-checkout: usamap}
       - run: |
           cd usamap
-          B=https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73776
-          for t in A1 B1 C1; do curl -sSL --retry 4 -o world.topo.bathy.200408.3x21600x21600.$t.jpg "$B/world.topo.bathy.200408.3x21600x21600.$t.jpg"; done
-          ls -la; pip install -q pillow numpy; python3 nasa_crop.py
-          mkdir -p ../o && mv sat_merc.jpg sat_merc_small.jpg ../o/
+          pip install -q pillow numpy && python3 fetch_map.py
+          mkdir -p ../o && mv sat_merc.jpg sat_merc_small.jpg source.txt ../o/
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm nasa
           for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-nasa-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1

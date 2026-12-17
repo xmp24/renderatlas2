@@ -27,6 +27,7 @@ jobs:
     if: inputs.what == 'all' || inputs.what == 'tts'
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         v: [af_heart, am_michael]
     steps:
@@ -34,7 +35,7 @@ jobs:
         with: {sparse-checkout: usamap}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get install -y -qq espeak-ng >/dev/null && pip install -q kokoro soundfile
+      - run: sudo apt-get install -y -qq espeak-ng >/dev/null && pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q kokoro soundfile && (pip uninstall -y -q spacy-curated-transformers curated-transformers || true)
       - run: cd usamap && python gen_kokoro.py ${{ matrix.v }} 1.05 && mkdir -p ../o && mv vo ../o/
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm tts

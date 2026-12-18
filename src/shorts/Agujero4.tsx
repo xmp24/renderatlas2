@@ -75,7 +75,7 @@ const camCruda = (t: number): Cam => {
   const km = kmDe(t), [x, y] = enRuta(km), v = viaja(t), dentroR = suave((t - h2.t0 + 0.2) / 0.6);
   let c: Cam = {x: x + 30, y: y + 40 - 80 * v, z: 1.75 - 0.95 * v + 0.03 * Math.sin(t * 0.7), inc: 44 - 6 * v, rot: Math.sin(t * 0.5) * 5 - 3, sy: 930};
   if (t > d2.t0 - 0.3) c = {...c, z: c.z - 0.25 * suave((t - d2.t0 + 0.3) / 0.6), y: c.y - 30};
-  if (t > d3.t0 + 0.4) {const u = suave((t - d3.t0 - 0.4) / 0.6); c = {...c, x: mez(c.x, wx(-73.4), u), y: mez(c.y, wy(-42.6), u), z: mez(c.z, 1.0, u)};}
+  if (t > d3.t0 + 0.4) {const u = suave((t - d3.t0 - 0.4) / 0.6); c = {...c, x: mez(c.x, wx(-72.5), u), y: mez(c.y, wy(-37.5), u), z: mez(c.z, 1.0, u)};}
   const ini = INI(t); c = {x: mez(ini.x, c.x, dentroR), y: mez(ini.y, c.y, dentroR), z: Math.exp(mez(Math.log(ini.z), Math.log(c.z), dentroR)), inc: mez(ini.inc, c.inc, dentroR), rot: mez(ini.rot, c.rot, dentroR), sy: 930};
   const vuelta = suave5((t - e1.t0 + 0.55) / 0.7); // al final vuelve al primer plano: bucle
   if (vuelta > 0) {const f = INI(0), dip = Math.sin(Math.PI * vuelta) * 0.55; c = {x: mez(c.x, f.x, vuelta), y: mez(c.y, f.y, vuelta), z: Math.exp(mez(Math.log(c.z), Math.log(f.z), vuelta)) * (1 - dip), inc: mez(c.inc, f.inc, vuelta), rot: mez(c.rot, f.rot, vuelta), sy: 930};}
@@ -220,7 +220,7 @@ export const Vista: React.FC = () => {
             <Img src={staticFile('shorts/s4/region.jpg')} style={{position: 'absolute', left: 0, top: 0, width: MW, height: MH, maxWidth: 'none'}} />
             <svg width={MW} height={MH} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
               {Array.from({length: 60}, (_, k) => {const X = wx(-80 + rnd(k) * 7), Y = wy(-44 + rnd(k + 90) * 26), d = Math.sin(t * 2.2 + k) * 10; return <path key={'o' + k} d={`M${X + d - 30},${Y} q15,-13 30,0 t30,0`} fill="none" stroke="#bfe6ff" strokeOpacity={0.3 + 0.2 * Math.sin(t * 3 + k * 2)} strokeWidth={5} strokeLinecap="round" />;})}
-              <Ballena t={t} x={wx(-73.2)} y={wy(-22)} /><Ballena t={t + 2} x={wx(-74.6)} y={wy(-31)} /><Barco t={t} x={wx(-72.4)} y={wy(-19.5)} /><Barco t={t + 2} x={wx(-73.4)} y={wy(-27)} /><Barco t={t + 1} x={wx(-74.6)} y={wy(-36)} /><Ballena t={t + 1} x={wx(-75.6)} y={wy(-40.5)} /><Barco t={t + 3} x={wx(-75.2)} y={wy(-43.6)} />
+              <Ballena t={t} x={wx(-77.5)} y={wy(-23)} /><Ballena t={t + 2} x={wx(-78)} y={wy(-31)} /><Barco t={t} x={wx(-75.5)} y={wy(-18.5)} /><Barco t={t + 2} x={wx(-76)} y={wy(-27)} /><Barco t={t + 1} x={wx(-77)} y={wy(-36)} /><Ballena t={t + 1} x={wx(-79)} y={wy(-40.5)} /><Barco t={t + 3} x={wx(-77.5)} y={wy(-44)} />
               <polyline points={ruta} fill="none" stroke={O} strokeWidth={13} strokeOpacity={0.35} strokeDasharray="22 16" strokeLinejoin="round" strokeLinecap="round" />
               {hecho.length > 1 && <><polyline points={hecho.join(' ')} fill="none" stroke={O} strokeWidth={24} strokeLinejoin="round" strokeLinecap="round" /><polyline points={hecho.join(' ')} fill="none" stroke="#ffd84a" strokeWidth={13} strokeLinejoin="round" strokeLinecap="round" /></>}
               {CIUDADES.map(([n, lo, la]) => {const [x, y] = G(lo, la); return <g key={n}><circle cx={x} cy={y} r={9} fill="#fff" stroke={O} strokeWidth={4} /><text x={x + 14} y={y - 10} fontFamily="Rubik" fontWeight={900} fontSize={26} fill="#2b2014" stroke="#fff6df" strokeWidth={6} paintOrder="stroke">{n}</text></g>;})}

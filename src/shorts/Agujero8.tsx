@@ -66,7 +66,7 @@ const SEGS: Seg[] = [
   {a: a3.t1 - 0.06, d: 0.75, dip: 0.55, f: (d) => C(ES, 15, -35, 1.85 + d * 0.06, 46, -6 + d * 3)},
   {a: VIAJE[1].i + 0.6, d: 0, c: true, f: () => C(NZ, 0, -20, 2.1, 44, 8)},
   {a: VIAJE[1].o + 0.1, d: 0.7, f: (d) => C(NZ, -10, -24, 2.75 + d * 0.08, 42, 2 - d * 1.5)},
-  {a: W('b3', 2) - 0.1, d: 0.6, f: (d) => C([5500, MH / 2 + 60], 0, 0, 0.138 + d * 0.002, 14, 0, 900)},
+  {a: W('b3', 2) - 0.1, d: 0.6, f: (d) => C([wx(12), MH / 2 + 60], 0, 0, 0.138 + d * 0.002, 14, 0, 900)},
   {a: b3.t1 + 0.02, d: 0.6, f: (d) => C(MX, 20, -45, 1.8 + d * 0.07, 46, -4 + d * 3)},
   {a: VIAJE[2].i + 0.6, d: 0, c: true, f: () => C(AG, 0, -30, 1.45, 46, -8)},
   {a: VIAJE[2].o + 0.1, d: 0.7, f: (d) => C(AG, 0, -38, 1.75 + d * 0.06, 42, 0)},
@@ -298,7 +298,7 @@ export const Vista: React.FC = () => {
   if (t > V2.i + 0.6 && t < W('b3', 2) + 0.9) {
     const s = t - V2.o - 0.1, u = cl(s / 0.7);
     if (s > 0) poner('co', NZ[0] + 6 * suave(u), NZ[1] + 3, 42, u < 1 ? 'grito' : t < b3.t0 ? 'duda' : 'nervioso', {h: Math.sin(Math.PI * u) * 150 * (u < 1 ? 1 : 0), rot: u < 1 ? mez(180, 360, ease(u)) : undefined, z: 3, mirar: Math.sin(t * 5) * 0.8, extra: () => null});
-    REBANO.forEach(([x, y, e, d], k) => {const asusta = s > 0 ? Math.exp(-s * 2.2) : 0, X = NZ[0] + x * 0.68 * (1 + asusta * 0.35), Y = NZ[1] + y * 0.68 * (1 + asusta * 0.3), g = pr(X, Y, 0); if (g && dentro(g)) items.push({o: g.y, n: <svg key={'ov' + k} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={10} height={10}><g transform={`translate(${g.x} ${g.y - Math.abs(Math.sin(s * 9 + k)) * 40 * asusta * (s > 0 ? 1 : 0)})`}><Volcan t={t} s={g.e * 0.55 * e} k={k} /></g></svg>});});
+    REBANO.forEach(([x, y, e, d], k) => {const asusta = s > 0 ? Math.exp(-s * 2.2) : 0, X = NZ[0] + x * 1.6 * (1 + asusta * 0.35), Y = NZ[1] + y * 1.4 * (1 + asusta * 0.3), g = pr(X, Y, 0); if (g && dentro(g)) items.push({o: g.y, n: <svg key={'ov' + k} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={10} height={10}><g transform={`translate(${g.x} ${g.y - Math.abs(Math.sin(s * 9 + k)) * 40 * asusta * (s > 0 ? 1 : 0)})`}><Volcan t={t} s={g.e * 0.3 * e} k={k} /></g></svg>});});
     poner('id', NZ[0] - 104, NZ[1] - 22, 36, s > 0 && s < 1 ? 'grito' : 'risa', {mirar: 0.8, salto: s > 0 ? 0.7 : 0});
   }
   // ---- México

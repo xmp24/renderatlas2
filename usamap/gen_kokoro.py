@@ -2,7 +2,7 @@ import json, sys, soundfile as sf, numpy as np
 from kokoro import KPipeline
 voice=sys.argv[1]; speed=float(sys.argv[2])
 p=KPipeline(lang_code='a')
-d=json.load(open('script.json')); meta=[]
+import os; d=json.load(open(os.environ.get('SCRIPT','script.json'))); meta=[]
 import os; os.makedirs('vo',exist_ok=True)
 for sid,txt in d:
     audio=[]; words=[]; off=0.0

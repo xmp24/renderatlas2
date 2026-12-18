@@ -1,7 +1,8 @@
 // Nation Games: shared world pieces (crowds, stadium, jumbotron, camera, transitions, overlays)
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {INK, FlagDot} from './TeamChars';
-import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line} from './TeamCore';
+import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, CFG} from './TeamCore';
 
 // ---------------------------------------------------------------- camera
 export type Shot = {x: number; y: number; z: number};
@@ -23,7 +24,7 @@ export const camAt = (s: any, f: number, shots: Record<string, Shot>, first: str
   return {x: sh.x + dir * 22 * u / sh.z + sx, y: sh.y - 6 * u + sy, z};
 };
 export const World: React.FC<{c: Shot; w: number; h: number; children: React.ReactNode; style?: React.CSSProperties}> = ({c, w, h, children, style}) =>
-  <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `translate(${W / 2 - c.x * c.z}px, ${H / 2 - c.y * c.z}px) scale(${c.z})`, ...style}}>{children}</div>;
+  <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `translate(${W / 2 - c.x * c.z}px, ${H / 2 - c.y * c.z}px) scale(${c.z})`, filter: CFG.plate ? 'drop-shadow(0 10px 8px rgba(0,0,0,.32)) saturate(1.06)' : undefined, ...style}}>{children}</div>;
 
 // ---------------------------------------------------------------- crowd (cheap gradient-flag balls)
 const CG: Record<string, [string, string[]]> = {
@@ -78,6 +79,7 @@ export const Stadium: React.FC<{f: number; w: number; h: number; fy: number; tod
   const night = tod === 'night' || tod === 'lonely';
   const sky = tod === 'lonely' ? ['#1a2236', '#3b4a66'] : tod === 'night' ? ['#0b1030', '#243a7a'] : tod === 'up' ? ['#ff9a5a', '#ffd9a0'] : ['#3a8ee6', '#bfe6ff'];
   const standTop = fy - rows * crowdR * 1.9 - 70;
+  if (CFG.plate) return <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{board}</svg>;
   return <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
     <CrowdDefs />
     <defs>
@@ -166,6 +168,7 @@ export const Replay: React.FC<{f: number; t0: number}> = ({f, t0}) => {
 };
 // event HUD (top-left) + medal tally
 export const EventHUD: React.FC<{f: number; ev: number; label: string; score?: string; teams?: [string, string]; t0: number}> = ({f, ev, label, score, teams, t0}) => {
+  if (CFG.clean) return null;
   const k = f - t0, a = eOut(k / 14);
   const [l, r] = (score || '').split('-');
   return <div style={{position: 'absolute', left: 34, top: 30, transform: `translateX(${(1 - a) * -500}px)`, display: 'flex', flexDirection: 'column', gap: 8}}>
@@ -189,3 +192,34 @@ export const Wipe: React.FC<{f: number; at: number}> = ({f, at}) => {
     {cols.map((c, i) => { const x = lerp(-1.45, 1.45, eIO(clamp(u + (1 - i) * 0.06))) * W; return <div key={i} style={{position: 'absolute', top: -200, bottom: -200, left: x + W / 2 - 1350, width: 2700, background: c, transform: 'skewX(-18deg)', boxShadow: '0 0 40px rgba(0,0,0,.3)'}} />; })}
   </div>;
 };
+
+// ---------------------------------------------------------------- HD background plate (Google Flow art) with parallax + depth of field
+// screen-space layer: follows the scene camera at a reduced rate (parallax), always covers the frame (clamped), blurs when the camera pushes in
+export const Plate: React.FC<{set: string; c?: Shot; base?: Shot; par?: number; blur?: number; tile?: boolean; dim?: number; tint?: string; f?: number; zoom?: number; fy?: number}> = ({set, c, base, par = 0.42, blur = 0, tile, dim = 0, tint, f = 0, zoom = 1, fy = 0.5}) => {
+  const src = staticFile(`bg/${set}.jpg`);
+  const b = base || c || {x: 0, y: 0, z: 1}; const cc = c || b;
+  const zr = cc.z / b.z;
+  const s = Math.max(1.06, 1.12 * zoom * (1 + par * (zr - 1))) * (1 + 0.006 * Math.sin(f * 0.013));
+  const iw = W * s, ih = H * s;
+  let left = (W - iw) / 2 - par * (cc.x - b.x) * cc.z;
+  let top = (H - ih) * fy - par * 0.55 * (cc.y - b.y) * cc.z;
+  top = clamp(top, H - ih, 0);
+  const bl = blur + clamp((zr - 1) * 6, 0, 5);
+  const st = (l: number, flip: boolean): React.CSSProperties => ({position: 'absolute', left: l, top, width: iw + 2, height: ih, objectFit: 'cover', filter: bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : undefined, transform: flip ? 'scaleX(-1)' : undefined});
+  let imgs: React.ReactNode;
+  if (tile) {
+    const L0 = ((left % (2 * iw)) + 2 * iw) % (2 * iw) - 2 * iw;
+    imgs = [0, 1, 2, 3].map((i) => <Img key={i} src={src} style={st(L0 + i * iw, i % 2 === 1)} />);
+  } else { left = clamp(left, W - iw, 0); imgs = <Img src={src} style={st(left, false)} />; }
+  return <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}>
+    {imgs}
+    {/stadium|podium|dodge|track|pick|tug/.test(set) && Array.from({length: 26}, (_, i) => { const per = 40 + Math.floor(hash(i * 7 + 1) * 70); const ph = Math.floor(hash(i * 13 + 5) * per); const on = (f + ph) % per < 3; if (!on) return null; const cyc = Math.floor((f + ph) / per); const x = hash(i * 31 + cyc * 7) * W; const y = H * (0.18 + 0.34 * hash(i * 17 + cyc * 3)); return <div key={'fl' + i} style={{position: 'absolute', left: x - 14, top: y - 14, width: 28, height: 28, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,250,220,.5) 30%, rgba(255,255,255,0) 70%)', mixBlendMode: 'screen'}} />; })}
+    {dim > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(6,9,24,${dim})`}} />}
+    {tint && <div style={{position: 'absolute', inset: 0, background: tint, mixBlendMode: 'soft-light'}} />}
+  </div>;
+};
+// unifying grade over plate + characters (light wrap / vignette)
+export const Grade: React.FC<{warm?: number; vig?: number}> = ({warm = 0.08, vig = 0.32}) => <>
+  <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: `linear-gradient(180deg, rgba(255,214,150,${warm}) 0%, rgba(0,0,0,0) 45%, rgba(10,14,40,${warm * 0.8}) 100%)`, mixBlendMode: 'soft-light'}} />
+  <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(5,8,22,${vig}) 100%)`}} />
+</>;

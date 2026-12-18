@@ -3,7 +3,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import {TL, W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, Char, Bubble, HEROES, ACC, LEFT_BAND, amp, NAME} from './TeamCore';
-import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Jumbo} from './TeamWorld';
+import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Jumbo, Plate, Grade} from './TeamWorld';
+import {CFG} from './TeamCore';
 import {Talk, exprOf, Pos} from './TeamSports';
 
 const LINEUP: string[] = TL.lineup;
@@ -30,6 +31,7 @@ const Field: React.FC<{w: number; h: number; fy: number; tod?: string; col?: [st
   const dark = tod === 'night' || tod === 'lonely';
   const c = col || (dark ? ['#2d5a3a', '#264f33'] : ['#4caf50', '#43a047']);
   h = h + 500;
+  if (CFG.plate) return null;
   return <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
     <rect x={0} y={fy} width={w} height={h - fy} fill={c[0]} />
     {Array.from({length: Math.ceil(w / 160)}, (_, i) => i % 2 ? <path key={i} d={`M${i * 160},${fy} L${i * 160 + 160},${fy} L${i * 160 + 160 + (i * 160 + 80 - w / 2) * 0.35},${h} L${i * 160 + (i * 160 - 80 - w / 2) * 0.35},${h} Z`} fill={c[1]} /> : null)}
@@ -54,8 +56,8 @@ export const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const z = 1 + 0.08 * eIO(k / Math.max(1, s.end - s.start));
   return <AbsoluteFill style={{overflow: 'hidden', background: '#070a18'}}>
     <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, filter: 'saturate(.85)'}}>
-      <div style={{position: 'absolute', inset: 0, opacity: 0.55}}><Stadium f={f} w={W} h={H} fy={760} tod="night" excite={0.05} rows={8} seed={4} crowdR={15} /></div>
-      <svg width={W} height={H} style={{position: 'absolute'}}><rect y={760} width={W} height={H - 760} fill="#1d3a28" /><rect width={W} height={H} fill="#050814" opacity={0.45} /></svg>
+      {CFG.plate ? <Plate set="stadium_night_finale" f={f} dim={0.5} blur={2} /> : <><div style={{position: 'absolute', inset: 0, opacity: 0.55}}><Stadium f={f} w={W} h={H} fy={760} tod="night" excite={0.05} rows={8} seed={4} crowdR={15} /></div>
+      <svg width={W} height={H} style={{position: 'absolute'}}><rect y={760} width={W} height={H - 760} fill="#1d3a28" /><rect width={W} height={H} fill="#050814" opacity={0.45} /></svg></>}
     </div>
     {order.map((c, i) => {
       const t0 = tOf(c); if (f < t0) return null;
@@ -101,6 +103,7 @@ export const StadiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const sbl = sceneLines(s).filter((l) => l.o.sb && l.start <= f).pop();
   const all = ['FR', 'JP', 'DE', 'AU', 'MX', 'CA', 'IT', 'KR', 'ES', 'UK', 'BR', 'US', 'IN', 'ID'];
   return <AbsoluteFill style={{overflow: 'hidden', background: '#43a047'}}>
+    {CFG.plate && <Plate set="stadium_wide" c={cam} base={shots.wide} f={f} />}
     <World c={cam} w={2400} h={1400}>
       <Stadium f={f} w={2400} h={1400} fy={760} excite={0.8} wave={1} rows={9} seed={3} crowdR={16}
         board={<Jumbo x={1200} y={330} w={620} h={220} f={f} text={sbl ? sbl.o.sb : (s.p.title || 'NATION GAMES')} sub={sbl ? 'LIVE' : 'WORLD SPORTS DAY'} t0={sbl ? sbl.start : s.start} />} />
@@ -163,13 +166,16 @@ export const PickScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     return 'normal';
   };
   return <AbsoluteFill style={{overflow: 'hidden', background: '#43a047'}}>
+    {CFG.plate && <Plate set="team_pick_line" c={cam} base={shots.wide} f={f} />}
     <World c={cam} w={2400} h={1400}>
       <Stadium f={f} w={2400} h={1400} fy={760} excite={0.45} rows={9} seed={5} crowdR={16}
         board={<Jumbo x={1200} y={330} w={620} h={220} f={f} text="PICKING TEAMS" sub={`CROWN ${CROWN.filter((q) => q === 'UK' || (PT[q] !== undefined && f >= PT[q])).length} · SAMBA ${SAMBA.filter((q) => q === 'BR' || (PT[q] !== undefined && f >= PT[q])).length}`} t0={s.start} />} />
       <Field w={2400} h={1400} fy={760} />
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
-        <rect x={90} y={860} width={520} height={330} rx={30} fill="#1d3c8f" opacity={0.25} stroke="#1d3c8f" strokeWidth={5} strokeDasharray="20 12" />
-        <rect x={1790} y={860} width={520} height={330} rx={30} fill="#138a3d" opacity={0.25} stroke="#138a3d" strokeWidth={5} strokeDasharray="20 12" />
+        <defs><radialGradient id="tzc"><stop offset="0" stopColor="#4d7dff" stopOpacity="0.55" /><stop offset="1" stopColor="#4d7dff" stopOpacity="0" /></radialGradient>
+          <radialGradient id="tzs"><stop offset="0" stopColor="#3ddc84" stopOpacity="0.55" /><stop offset="1" stopColor="#3ddc84" stopOpacity="0" /></radialGradient></defs>
+        <ellipse cx={350} cy={1080} rx={330} ry={120} fill="url(#tzc)" /><ellipse cx={350} cy={1080} rx={300} ry={100} fill="none" stroke="#9db8ff" strokeWidth={4} opacity={0.6} />
+        <ellipse cx={2050} cy={1080} rx={330} ry={120} fill="url(#tzs)" /><ellipse cx={2050} cy={1080} rx={300} ry={100} fill="none" stroke="#a8f5c8" strokeWidth={4} opacity={0.6} />
         <text x={350} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM CROWN</text>
         <text x={2050} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM SAMBA</text>
       </svg>
@@ -198,6 +204,7 @@ export const BenchScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const lonely = tod === 'lonely';
   const base: Expr = lonely ? 'sad' : tod === 'night' ? 'calm' : 'happy';
   return <AbsoluteFill style={{overflow: 'hidden', background: '#1a2236'}}>
+    {CFG.plate && <Plate set="bench_sideline" c={cam} base={shots.wide} f={f} dim={lonely ? 0.3 : tod === 'night' ? 0.2 : 0} tint={tod === 'up' ? 'rgba(255,170,80,.55)' : lonely ? 'rgba(40,70,140,.5)' : undefined} />}
     <World c={cam} w={2400} h={1400}>
       <Stadium f={f} w={2400} h={1400} fy={760} tod={tod} excite={lonely ? 0 : tod === 'up' ? 0.5 : 0.15} rows={9} seed={8} crowdR={16} empty={lonely}
         board={<Jumbo x={1200} y={330} w={620} h={220} f={f} text={sbl ? sbl.o.sb : lonely ? 'TEAMS FULL' : tod === 'night' ? 'FINAL TOMORROW' : 'NEW TEAM?'} sub={sbl ? 'TEAM NAME' : lonely ? 'CROWN 5 · SAMBA 6' : ''} t0={sbl ? sbl.start : s.start} col={sbl ? '#ff9a3c' : '#ffb703'} />} />
@@ -230,6 +237,7 @@ export const BoardScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const rcol = ev === 2 ? '#138a3d' : '#1d3c8f';
   const wins = ev === 1 ? [0, 0] : ev === 2 ? [0, 1] : ev === 3 ? [1, 1] : [2, 1];
   return <AbsoluteFill style={{overflow: 'hidden', background: fin ? 'radial-gradient(ellipse at 50% 40%, #5a1a8a, #12062a)' : `radial-gradient(ellipse at 50% 40%, ${['#e8590c', '#0f7fc0', '#2a8a4a', '#7a1fa0'][ev - 1]}, #0b0f24)`}}>
+    {CFG.plate && <Plate set={fin ? 'dodgeball_arena' : ['relay_track', 'beach_volley', 'tug_of_war', 'dodgeball_arena'][ev - 1]} f={f} blur={7} dim={0.5} zoom={1 + 0.08 * eOut(k / 200)} tint={fin ? 'rgba(120,40,200,.5)' : undefined} />}
     <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 24}, (_, i) => { const a = i / 24 * 6.283 + k * 0.006; return <path key={i} d={`M960,500 L${960 + Math.cos(a) * 1700},${500 + Math.sin(a) * 1700} L${960 + Math.cos(a + 0.12) * 1700},${500 + Math.sin(a + 0.12) * 1700} Z`} fill="#fff" opacity={0.06} />; })}</svg>
     <HLines f={f} s={0.6} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', transform: `translateX(${(1 - eOut(k / 14)) * -1400}px)`}}>
@@ -258,9 +266,10 @@ export const LockerScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const angry = cur && cur.spk !== 'N' && /angry|furious/.test(cur.o.expr || '');
   const cam = camAt(s, f, shots, 'wide', dyn, angry ? 3 : 0);
   return <AbsoluteFill style={{overflow: 'hidden', background: '#2b3448'}}>
+    {CFG.plate && <Plate set="locker_room" c={cam} base={shots.wide} f={f} />}
     <World c={cam} w={2400} h={1400}>
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
-        <rect width={2400} height={1400} fill="#3d4a66" />
+        {!CFG.plate && <><rect width={2400} height={1400} fill="#3d4a66" />
         {Array.from({length: 14}, (_, i) => <g key={i} transform={`translate(${120 + i * 160},180)`}>
           <rect width={150} height={640} rx={8} fill={['#2f6db5', '#2a5f9e'][i % 2]} stroke={INK} strokeWidth={6} />
           {[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={40} y={40 + j * 14} width={70} height={6} rx={3} fill="#1b2f55" />)}
@@ -270,7 +279,7 @@ export const LockerScene: React.FC<{s: any; f: number}> = ({s, f}) => {
           {i === 9 && <g transform="translate(20,180)"><FlagDotSvg c="ID" /></g>}
         </g>)}
         <rect y={820} width={2400} height={580} fill="#b9c2cf" />
-        {Array.from({length: 30}, (_, i) => <line key={i} x1={i * 90} y1={820} x2={i * 90 - 300} y2={1400} stroke="#9aa4b4" strokeWidth={3} />)}
+        {Array.from({length: 30}, (_, i) => <line key={i} x1={i * 90} y1={820} x2={i * 90 - 300} y2={1400} stroke="#9aa4b4" strokeWidth={3} />)}</>}
         <rect x={300} y={1010} width={1800} height={30} rx={10} fill="#a86b3c" stroke={INK} strokeWidth={6} />
         <g transform="translate(1980,760)"><circle r={60} fill="#fff" stroke={INK} strokeWidth={6} /><line x1={0} y1={0} x2={Math.cos(f * 0.02) * 40} y2={Math.sin(f * 0.02) * 40} stroke={INK} strokeWidth={6} /><line x1={0} y1={0} x2={Math.cos(f * 0.0017) * 28} y2={Math.sin(f * 0.0017) * 28} stroke={INK} strokeWidth={8} /></g>
         <g transform="translate(220,880)"><rect x={-60} y={-40} width={120} height={80} rx={10} fill="#f4f4f4" stroke={INK} strokeWidth={5} /><text y={14} textAnchor="middle" fontFamily="Lilita" fontSize={30} fill="#c1121f">3RD</text></g>
@@ -378,9 +387,10 @@ export const PodiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const cur = curLine(s, f);
   const trioJump = cur && cur.spk === 'TRIO';
   return <AbsoluteFill style={{overflow: 'hidden', background: '#0b1030'}}>
+    {CFG.plate && <Plate set="stadium_night_finale" c={cam} base={shots.wide} f={f} blur={2} />}
     <World c={cam} w={2400} h={1400}>
       <Stadium f={f} w={2400} h={1400} fy={760} tod="night" excite={1} wave={1} rows={9} seed={13} crowdR={16}
-        board={<Jumbo x={1200} y={235} w={560} h={160} f={f} text="CHAMPIONS" sub="THE LEFTOVERS" t0={s.start} col="#ffd166" />} />
+        board={<Jumbo x={1200} y={300} w={560} h={160} f={f} text="CHAMPIONS" sub="THE LEFTOVERS" t0={s.start} col="#ffd166" />} />
       <Field w={2400} h={1400} fy={760} tod="night" />
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
         <rect x={980} y={780} width={440} height={300} fill="#ffd166" stroke={INK} strokeWidth={7} /><text x={1200} y={950} textAnchor="middle" fontFamily="Lilita" fontSize={130} fill={INK}>1</text>
@@ -410,6 +420,7 @@ export const PodiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 export const QuestionScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const k = f - s.start;
   return <AbsoluteFill style={{overflow: 'hidden', background: 'radial-gradient(ellipse at 50% 40%, #ff7a1a, #7a1f0b)'}}>
+    {CFG.plate && <Plate set="podium_trophy" f={f + 400} blur={5} dim={0.25} tint="rgba(255,120,30,.45)" zoom={1 + 0.06 * eOut(k / 180)} />}
     <SpeedLines f={f} s={0.5} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', transform: `scale(${back(k / 10)})`, fontFamily: 'Lilita', fontSize: 120, lineHeight: 1.05, color: '#fff', WebkitTextStroke: `5px ${INK}`, textShadow: `0 10px 0 ${INK}`}}>WHO'S YOUR<br /><span style={{color: '#ffd166'}}>FIRST PICK?</span></div>
     {HEROES.map((c, i) => <React.Fragment key={c}>

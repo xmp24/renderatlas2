@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame, delayRender, continueRender} from 'remotion';
 import {TL, eIO, SCENES, Narration, CTA} from './TeamCore';
-import {Wipe} from './TeamWorld';
+import {Wipe, Grade} from './TeamWorld';
 import {TrackScene, BeachScene, TugScene, DodgeScene} from './TeamSports';
 import {HookScene, TitleCard, StadiumScene, PickScene, BenchScene, BoardScene, LockerScene, CutScene, PodiumScene, QuestionScene} from './TeamScenes';
 
@@ -34,7 +34,7 @@ const Scene: React.FC<{s: any; f: number}> = ({s, f}) => {
   }
   return null;
 };
-const WIPE = new Set(['board', 'titlecard', 'question']);
+const WIPE = new Set<string>([]);  // v2: no solid wipes (QA B4) - zoom-blur crossfades everywhere
 export const TeamUSA: React.FC = () => {
   const f = useCurrentFrame();
   let i = SCENES.findIndex((s) => s.start <= f && f < s.end);
@@ -49,6 +49,7 @@ export const TeamUSA: React.FC = () => {
   return <AbsoluteFill style={{background: '#0b1030'}}>
     {xf && prev && <AbsoluteFill style={{transform: `scale(${1 + u * 0.06})`, filter: `blur(${u * 6}px)`}}><Scene s={prev} f={f} /></AbsoluteFill>}
     <AbsoluteFill style={{opacity: u, transform: xf ? `scale(${1.06 - u * 0.06})` : undefined}}><Scene s={s} f={f} /></AbsoluteFill>
+    <Grade warm={0.07} vig={0.3} />
     {s.type !== 'titlecard' && s.type !== 'question' && <Narration f={f} />}
     <CTA f={f} />
     {wipe && kk < 9 && <Wipe f={f} at={s.start} />}

@@ -4,6 +4,7 @@ import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import TLJ from './TeamTimeline.json';
 
 export const TL: any = TLJ;
+export const CFG = {clean: false, plate: true};
 export const W = 1920, H = 1080;
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const eOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
@@ -76,6 +77,7 @@ export const Char: React.FC<{a: Actor; f: number; ex?: {dy?: number; dx?: number
 // ---------------------------------------------------------------- speech bubble (comic style, word-by-word)
 const SPKCOL: Record<string, string> = {US: '#e8590c', IN: '#e8590c', ID: '#e8590c', TRIO: '#e8590c', UK: '#1d3c8f', FR: '#1d3c8f', DE: '#1d3c8f', BR: '#138a3d', AU: '#138a3d', JP: '#138a3d'};
 export const Bubble: React.FC<{l: Line; f: number; x: number; y: number; side?: boolean}> = ({l, f, x, y}) => {
+  if (CFG.clean) return null;
   if (f > l.end + 26) return null;
   const words = l.text.split(' ');
   const dur = Math.max(1, l.end - l.start);
@@ -108,6 +110,7 @@ export const Bubble: React.FC<{l: Line; f: number; x: number; y: number; side?: 
 };
 // commentator caption (sports broadcast lower third)
 export const Narration: React.FC<{f: number; bottom?: number}> = ({f, bottom = 46}) => {
+  if (CFG.clean) return null;
   const l = lineAt(f); if (!l || l.spk !== 'N' || f > l.end + 22) return null;
   const words = l.text.split(' ');
   const dur = Math.max(1, l.end - l.start);
@@ -131,6 +134,7 @@ export const Narration: React.FC<{f: number; bottom?: number}> = ({f, bottom = 4
 };
 // ---------------------------------------------------------------- CTA (like / comment)
 export const CTA: React.FC<{f: number}> = ({f}) => {
+  if (CFG.clean) return null;
   let L: Line | null = null;
   for (const l of LINES) if (l.o.cta && f >= l.start + 15 && f < l.end + 100) L = l;
   if (!L) return null;

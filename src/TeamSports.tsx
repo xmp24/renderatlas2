@@ -3,7 +3,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, Char, Bubble, HEROES, sty, amp} from './TeamCore';
-import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Replay, EventHUD, Jumbo} from './TeamWorld';
+import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Replay, EventHUD, Jumbo, Plate} from './TeamWorld';
+import {CFG} from './TeamCore';
 
 export type Pos = {x: number; y: number; r: number};
 const EMO: Record<string, Expr> = {excited: 'happy', happy: 'happy', angry: 'angry', sad: 'sad', surprised: 'shock', scared: 'scared', calm: 'calm', neutral: 'normal'};
@@ -143,10 +144,11 @@ export const TrackScene: React.FC<{s: any; f: number; src?: any}> = ({s, f: f0, 
   const camFixed = src ? cam : cam;
   const par = camFixed.x * 0.55;
   return <AbsoluteFill style={{background: '#3a8ee6', overflow: 'hidden', filter: src ? 'saturate(.55) contrast(1.1) sepia(.15)' : undefined}}>
+    {CFG.plate && <Plate set="relay_track" c={camFixed} base={shots.wide} f={f} tile par={0.35} />}
     <World c={camFixed} w={FIN + 1200} h={1300}>
       <div style={{position: 'absolute', left: par - 1400, top: -200}}><Stadium f={f} w={7200} h={760} fy={720} excite={0.6} wave={1} rows={9} seed={3} crowdR={17} /></div>
       <svg width={0} height={0}><defs><pattern id="tartan" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="#8a2f1d" /><circle cx={10} cy={9} r={1.4} fill="#e47a5f" /></pattern></defs></svg>
-      <TrackGround f={f} cx={cam.x} />
+      {!CFG.plate && <TrackGround f={f} cx={cam.x} />}
       {runners.sort((a, b) => a.lane - b.lane).map((rn) => {
         const p = pos[rn.c]; const st = sty(rn.c);
         const ph = f * (0.55 + st.sp) + st.ph * 3;
@@ -295,8 +297,9 @@ export const BeachScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   };
   const slow = (kind === 'combo' && Math.abs(rk - spikeK) < 18) || kind === 'rep';
   return <AbsoluteFill style={{overflow: 'hidden', background: '#2f9be8', filter: kind === 'rep' ? 'saturate(.6) contrast(1.1) sepia(.12)' : undefined}}>
+    {CFG.plate && <Plate set="beach_volley" c={cam} base={shots.court} f={f} />}
     <World c={cam} w={2200} h={1240}>
-      <BeachBG f={f} />
+      {!CFG.plate && <BeachBG f={f} />}
       {['AU', 'BR', 'ID', 'IN', 'US'].sort((a, b) => pos[a].y - pos[b].y).map((c) => {
         const p = pos[c]; const g = HOME[c].y; const air = g - p.y;
         return <React.Fragment key={c}>
@@ -330,7 +333,7 @@ const Huddle: React.FC<{s: any; f: number}> = ({s, f}) => {
   const pos: Record<string, Pos> = {US: {x: 1340, y: 760, r: 120}, IN: {x: 960, y: 690, r: 120}, ID: {x: 580, y: 760, r: 120}};
   const draw = (t0: number) => clamp((k - t0) / 40);
   return <AbsoluteFill style={{overflow: 'hidden', background: '#2f9be8'}}>
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${1.5 * z}) translate(-60px,-80px)`, transformOrigin: '50% 60%', filter: 'blur(5px) saturate(.9)'}}><BeachBG f={f} huddle /></div>
+    {CFG.plate ? <Plate set="beach_volley" f={f} blur={7} zoom={1.35 * z} fy={0.7} /> : <div style={{position: 'absolute', inset: 0, transform: `scale(${1.5 * z}) translate(-60px,-80px)`, transformOrigin: '50% 60%', filter: 'blur(5px) saturate(.9)'}}><BeachBG f={f} huddle /></div>}
     <div style={{position: 'absolute', left: 560, top: 70, width: 800, height: 420, borderRadius: 18, background: '#1f4d3a', border: `10px solid #8a5a2b`, boxShadow: '0 20px 40px rgba(0,0,0,.4)', transform: `rotate(-2deg) translateY(${(1 - eOut(k / 16)) * -500}px)`}}>
       <svg width={780} height={400} viewBox="0 0 780 400">
         <rect x={40} y={40} width={700} height={320} fill="none" stroke="#f4f1e6" strokeWidth={4} strokeDasharray="10 8" opacity={0.7} />
@@ -374,11 +377,12 @@ export const TugScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const inL = ls.find((l) => l.spk === 'IN' && l.o.pulse);
   const count = inL ? Math.floor(((f - inL.start) / Math.max(1, inL.end - inL.start)) * 7) : -1;
   return <AbsoluteFill style={{overflow: 'hidden', background: '#3a8ee6'}}>
+    {CFG.plate && <Plate set="tug_of_war" c={cam} base={shots.wide} f={f} />}
     <World c={cam} w={2400} h={1350}>
       <Stadium f={f} w={2400} h={800} fy={780} excite={0.5 + 0.5 * clamp(Math.abs(v))} rows={8} seed={11} crowdR={18} />
       <svg width={2400} height={1350} style={{position: 'absolute', left: 0, top: 0}}>
-        <rect y={780} width={2400} height={570} fill="#4c9b3f" />
-        {Array.from({length: 12}, (_, i) => <rect key={i} x={i * 200} y={780} width={100} height={570} fill="#56a848" />)}
+        {!CFG.plate && <><rect y={780} width={2400} height={570} fill="#4c9b3f" />
+        {Array.from({length: 12}, (_, i) => <rect key={i} x={i * 200} y={780} width={100} height={570} fill="#56a848" />)}</>}
         <ellipse cx={MUDX} cy={990} rx={240} ry={70} fill="#5a3a1c" stroke="#3e2712" strokeWidth={6} />
         <ellipse cx={MUDX - 40} cy={975} rx={150} ry={34} fill="#6b4626" />
         {Array.from({length: 6}, (_, i) => <circle key={i} cx={MUDX - 150 + i * 60} cy={990 + Math.sin(f * 0.1 + i) * 6} r={8} fill="#7a5230" opacity={0.7} />)}
@@ -407,7 +411,7 @@ export const TugScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 // ================================================================ DODGEBALL (final + cold open)
 const DHOME: Record<string, {x: number; y: number}> = {US: {x: 800, y: 980}, IN: {x: 560, y: 880}, ID: {x: 600, y: 1120}, UK: {x: 1640, y: 980}, FR: {x: 1840, y: 880}, DE: {x: 1800, y: 1120}, JP: {x: 1980, y: 1010}};
 const OUTP: Record<string, {x: number; y: number}> = {IN: {x: 200, y: 1250}, ID: {x: 340, y: 1270}, DE: {x: 2200, y: 1250}, JP: {x: 2060, y: 1270}, FR: {x: 2280, y: 1170}, UK: {x: 2140, y: 1150}};
-const GymBG: React.FC<{f: number; cold?: boolean}> = ({f, cold}) => <>
+const GymBG: React.FC<{f: number; cold?: boolean}> = ({f, cold}) => CFG.plate ? null : <>
   <Stadium f={f} w={2400} h={760} fy={740} tod="night" excite={0.7} wave={cold ? 0 : 1} rows={9} seed={21} crowdR={17} />
   <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
     <defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c98b4f" /><stop offset="1" stopColor="#e0a865" /></linearGradient>
@@ -511,6 +515,7 @@ export const DodgeScene: React.FC<{s: any; f: number; replayOf?: number}> = ({s,
   const chunks = [[0, 0, 40, 0, 60, 40, 30, 70, 0, 60], [55, 5, 100, 10, 95, 55, 60, 50], [5, 60, 50, 50, 45, 100, 0, 95], [55, 55, 100, 60, 95, 100, 50, 100], [30, 30, 60, 25, 70, 60, 35, 70]];
   const dirs = [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1.4]];
   return <AbsoluteFill style={{overflow: 'hidden', background: '#0b1030', filter: cold ? 'saturate(.8) contrast(1.08)' : inRep ? 'saturate(.55) contrast(1.1) sepia(.15)' : undefined}}>
+    {CFG.plate && <Plate set="dodgeball_arena" c={cam} base={shots.wide} f={f} dim={cold ? 0.25 : 0} />}
     <World c={cam} w={2400} h={1400}>
       <GymBG f={f} cold={cold} />
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>

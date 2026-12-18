@@ -253,7 +253,7 @@ const Tile: React.FC<{c: string; plate: string; x: number; y: number; w: number;
 export const buildCall = (s: any, f: number): Built => {
   const k = f - s.start; const ls = sceneLines(s); const {list, t0} = callersAt(s, f);
   const tiles = list.length === 1 ? [{x: 300, y: 96, w: 1200, h: 620}] : [{x: 130, y: 170, w: 690, h: 470}, {x: 840, y: 170, w: 690, h: 470}];
-  const plates = [s.p.cplate, s.p.cplate2 || (list[1] === 'CN' ? 'manila_home' : s.p.cplate)];
+  const plates = list[0] === 'MX' ? ['latin_street'] : list[0] === 'NZ' ? ['pacific'] : [s.p.cplate, s.p.cplate2 || (list[1] === 'CN' ? 'manila_home' : s.p.cplate)];
   const tone = s.p.late ? 'brightness(0.42) saturate(0.7) hue-rotate(-10deg)' : s.p.dawn ? 'brightness(0.85) sepia(0.35) saturate(1.2)' : s.p.day ? 'brightness(1.05) saturate(1.05)' : 'brightness(0.62)';
   const acts: Record<string, P> = {};
   // foreground heroes (watching the screen)

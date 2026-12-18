@@ -12,7 +12,7 @@ export const POS: Record<string, [number, number, number]> = {
 };
 const SHOTS: Record<string, {x: number; y: number; z: number}> = {
   wide: {x: 1200, y: 675, z: 0.8}, table: {x: 1180, y: 880, z: 1.5}, us: {x: 1010, y: 740, z: 1.8}, close: {x: 985, y: 735, z: 2.7},
-  two: {x: 1370, y: 760, z: 1.32}, cl: {x: 1770, y: 740, z: 1.9}, grill: {x: 2130, y: 720, z: 1.5}, gate: {x: 1710, y: 600, z: 1.5},
+  two: {x: 1370, y: 760, z: 1.32}, cl: {x: 1770, y: 740, z: 1.9}, grill: {x: 2130, y: 720, z: 1.5}, grillar: {x: 1560, y: 740, z: 1.15}, argate: {x: 1360, y: 690, z: 1.2}, gate: {x: 1710, y: 600, z: 1.5},
   sky: {x: 1150, y: 330, z: 1.35}, clock: {x: 330, y: 330, z: 2.6}, call: {x: 1335, y: 735, z: 1.4},
 };
 // ---------------------------------------------------------------- lighting moods

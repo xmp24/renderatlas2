@@ -65,13 +65,14 @@ const Doc: React.FC<{f: number; a: number; b: number; title: string; date: strin
   const blob = (side: number, c: any, seed: number) => {
     const p = pop(f, a + 10 + seed * 4, 10);
     return (
-      <div style={{position: 'absolute', [side < 0 ? 'left' : 'right']: -180 + 170 * p, top: 330 + Math.sin(f / (17 + seed * 4)) * 14, width: 360, height: 360, borderRadius: '46% 54% 50% 50%', background: c.col, border: '7px solid #111', transform: `rotate(${side * 8}deg)`}}>
+      <div style={{position: 'absolute', [side < 0 ? 'left' : 'right']: -180 + 170 * p, top: 330 + Math.sin(f / (17 + seed * 4)) * 14 - beatK(f + seed * 2, 4) * 18, width: 360, height: 360, borderRadius: '46% 54% 50% 50%', background: c.col, border: '7px solid #111', transform: `rotate(${side * 8}deg)`}}>
         <svg width={360} height={360} style={{position: 'absolute', inset: 0}}><g transform={`translate(${side < 0 ? 250 : 110},170)`}><Face f={f} size={150} mood={c.mood} appear={a + 10 + seed * 4} seed={seed + 20} look={[side < 0 ? 1 : -1, 0]} /></g></svg>
       </div>
     );
   };
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(20,60,80,.55), rgba(5,20,30,.88))'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(20,60,80,.35), rgba(5,20,30,.72))', backdropFilter: 'blur(6px)'}}>
+      <AbsoluteFill style={{transformOrigin: '50% 72%', transform: `scale(${1 + 0.28 * lin(f, a + 14, stampT - 4) - 0.2 * lin(f, stampT - 4, stampT + 6) + 0.02 * Math.sin(f / 37)}) translate(${Math.sin(f / 53) * 12}px,${Math.cos(f / 47) * 8}px)`}}>
       {blob(-1, left, 1)}{blob(1, right, 2)}
       <div style={{position: 'absolute', left: W / 2, top: H / 2, width: 640, height: 820, transform: `translate(-50%,-50%) scale(${0.5 + 0.5 * k}) rotate(${(1 - k) * -14 + sw}deg)`,
         background: 'radial-gradient(ellipse at 40% 30%, #f7ead0, #e2c991 75%, #c9a868)', border: '3px solid #8a6a3a', borderRadius: 8, boxShadow: '0 30px 60px rgba(0,0,0,.6)', padding: '60px 56px', boxSizing: 'border-box', textAlign: 'center'}}>
@@ -80,6 +81,7 @@ const Doc: React.FC<{f: number; a: number; b: number; title: string; date: strin
         {Array.from({length: 9}).map((_, i) => <div key={i} style={{height: 6, margin: '22px auto 0', width: `${70 + hash(i + title.length) * 25}%`, background: '#7a5c32', opacity: 0.45, borderRadius: 3, clipPath: `inset(0 ${100 - clamp((f - a - 8 - i * 2) / 10) * 100}% 0 0)`}} />)}
         {sign !== undefined && <svg width={420} height={90} style={{marginTop: 26}}><path d="M10,60 C40,10 60,80 90,40 S140,10 160,55 S220,70 240,30 S300,20 320,60 S380,50 410,35" fill="none" stroke="#1d1208" strokeWidth={5} strokeLinecap="round" strokeDasharray={600} strokeDashoffset={600 * (1 - lin(f, sign, sign + 24))} /></svg>}
       </div>
+      </AbsoluteFill>
       {sp > 0.001 && <div style={{position: 'absolute', left: W / 2 + 90, top: H / 2 + 190, transform: `translate(-50%,-50%) rotate(-14deg) scale(${2.4 - 1.4 * sp})`, opacity: clamp(sp * 1.4), border: `10px solid ${stampCol}`, borderRadius: 16, padding: '6px 34px', fontFamily: 'PF, Georgia, serif', fontWeight: 900, fontSize: 96, color: stampCol, letterSpacing: 6, mixBlendMode: 'multiply'}}>{stamp}</div>}
     </AbsoluteFill>
   );
@@ -102,10 +104,10 @@ const MissionNote: React.FC<{f: number; a: number; cross: number}> = ({f, a, cro
 };
 
 // ---------- escenas con personajes ----------
-type Scene = {a: number; b: number; render: (f: number) => React.ReactNode};
+type Scene = {a: number; b: number; render: (f: number) => React.ReactNode; see?: boolean};
 const scenes = (): Scene[] => {
   const L: Scene[] = [];
-  const S = (a: number, b: number, render: (f: number) => React.ReactNode) => L.push({a, b, render});
+  const S = (a: number, b: number, render: (f: number) => React.ReactNode, see = false) => L.push({a, b, render, see});
 
   // s03: Jefferson solo quería una ciudad
   S(at('s03'), end('s03'), (f) => {
@@ -137,7 +139,7 @@ const scenes = (): Scene[] => {
     </>;
   });
   // s09a: tratado secreto
-  S(at('s09'), fr('s09', 0.55), (f) => <Doc f={f} a={at('s09')} b={fr('s09', 0.55)} title="Treaty of San Ildefonso" date="October 1800" stamp="SECRET" stampCol="#b3121b" stampT={wd('s09', 'secretly')} left={{col: COL.sp, mood: 'smug'}} right={{col: COL.fr, mood: 'happy'}} />);
+  S(at('s09'), fr('s09', 0.55), (f) => <Doc f={f} a={at('s09')} b={fr('s09', 0.55)} title="Treaty of San Ildefonso" date="October 1800" stamp="SECRET" stampCol="#b3121b" stampT={wd('s09', 'secretly')} left={{col: COL.sp, mood: 'smug'}} right={{col: COL.fr, mood: 'happy'}} />, true);
   // s10: Napoleón
   S(at('s10'), end('s10'), (f) => {
     const cam = camK(f, at('s10'), end('s10'), [960, 600, 1.12], [960, 520, 1.0]);
@@ -214,7 +216,7 @@ const scenes = (): Scene[] => {
     ]} /><MissionNote f={f} a={at('s17')} cross={wd('s17', 'now')} /></>;
   });
   // s19: tratado firmado
-  S(at('s19'), end('s19'), (f) => <Doc f={f} a={at('s19')} b={end('s19')} title="Louisiana Purchase Treaty" date="April 30, 1803" stamp="SIGNED" stampCol="#1f7a34" stampT={wd('s19', 'napoleon') - 6} sign={at('s19', 0.8)} left={{col: COL.fr, mood: f > wd('s19', 'money') ? 'happy' : 'smug'}} right={{col: COL.us, mood: f > wd('s19', 'west') ? 'happy' : 'normal'}} />);
+  S(at('s19'), end('s19'), (f) => <Doc f={f} a={at('s19')} b={end('s19')} title="Louisiana Purchase Treaty" date="April 30, 1803" stamp="SIGNED" stampCol="#1f7a34" stampT={wd('s19', 'napoleon') - 6} sign={at('s19', 0.8)} left={{col: COL.fr, mood: f > wd('s19', 'money') ? 'happy' : 'smug'}} right={{col: COL.us, mood: f > wd('s19', 'west') ? 'happy' : 'normal'}} />, true);
   // s20: ¿es constitucional?
   S(at('s20'), end('s20'), (f) => {
     const cam = camK(f, at('s20'), end('s20'), [960, 560, 1.0], [880, 500, 1.2]);
@@ -259,7 +261,7 @@ export const Video: React.FC = () => {
   SCN = SCN || scenes();
   const act = SCN.filter((s) => f >= s.a && f <= s.b + 10);
   // ¿la capa del mapa está tapada del todo? (ahorra render)
-  const covered = act.some((s) => f >= s.a + 10 && f <= s.b - 9);
+  const covered = act.some((s) => !s.see && f >= s.a + 10 && f <= s.b - 9);
   return (
     <AbsoluteFill style={{background: '#0c2c45'}}>
       <style>{FONTS}</style>

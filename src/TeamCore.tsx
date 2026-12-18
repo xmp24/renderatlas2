@@ -4,7 +4,7 @@ import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import TLJ from './TeamTimeline.json';
 
 export const TL: any = TLJ;
-export const CFG = {clean: false, plate: true};
+export const CFG = {clean: false, plate: true, noamb: false};
 export const W = 1920, H = 1080;
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const eOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
@@ -85,8 +85,8 @@ export const Bubble: React.FC<{l: Line; f: number; x: number; y: number; side?: 
   const k = f - l.start, out = clamp((l.end + 26 - f) / 10);
   const pop = back(k / 9) * out;
   const chars = l.text.length;
-  const bw = Math.min(660, Math.max(260, chars * 17.5 + 56));
-  const nLines = Math.ceil((chars * 17.5) / (bw - 56));
+  const bw = Math.min(660, Math.max(260, chars * 19.5 + 56));
+  const nLines = Math.ceil((chars * 19.5) / (bw - 56));
   const bh = nLines * 42 + 34;
   let left = clamp(x - bw / 2, 30, W - 30 - bw);
   let bottom = y - 26; // bubble bottom edge (screen y)
@@ -102,7 +102,7 @@ export const Bubble: React.FC<{l: Line; f: number; x: number; y: number; side?: 
     </div>
     <div style={{background: '#fffdf8', border: `5px solid ${INK}`, borderRadius: 30, padding: '14px 24px 16px', boxShadow: '0 10px 0 rgba(20,12,40,.28)', minHeight: bh - 30}}>
       <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 34, lineHeight: '42px', color: INK}}>
-        {words.map((w, i) => <span key={i} style={{opacity: i < nW ? 1 : 0}}>{w} </span>)}
+        {words.map((w, i) => <span key={i} style={{opacity: i < nW ? 1 : 0.32}}>{w} </span>)}
       </div>
     </div>
     {tailDown && <svg style={{position: 'absolute', left: tailX - 26, top: bh - 7, overflow: 'visible'}} width={52} height={40}><path d="M4,0 L26,34 L46,0" fill="#fffdf8" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><rect x={8} y={-6} width={36} height={8} fill="#fffdf8" /></svg>}
@@ -126,7 +126,7 @@ export const Narration: React.FC<{f: number; bottom?: number}> = ({f, bottom = 4
       </div>
       <div style={{background: 'linear-gradient(180deg, rgba(14,20,44,.95), rgba(8,12,30,.97))', borderTop: '3px solid #ffb703', padding: '12px 30px 14px'}}>
         <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 35, lineHeight: 1.2, color: '#fff', textAlign: 'center', transform: 'skewX(8deg)'}}>
-          {words.map((w, i) => <span key={i} style={{opacity: i < nW ? 1 : 0}}>{w} </span>)}
+          {words.map((w, i) => <span key={i} style={{opacity: i < nW ? 1 : 0.32}}>{w} </span>)}
         </div>
       </div>
     </div>

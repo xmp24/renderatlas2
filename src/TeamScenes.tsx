@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import {TL, W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, Char, Bubble, HEROES, ACC, LEFT_BAND, amp, NAME} from './TeamCore';
-import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Jumbo, Plate, Grade} from './TeamWorld';
+import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Jumbo, Plate, Grade, HUDBoard} from './TeamWorld';
 import {CFG} from './TeamCore';
 import {Talk, exprOf, Pos} from './TeamSports';
 
@@ -115,6 +115,7 @@ export const StadiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
       })}
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>{Array.from({length: 7}, (_, i) => { const u = ((k * 0.004 + i / 7) % 1); return <g key={i} transform={`translate(${300 + i * 300},${200 - u * 240})`} opacity={1 - u}><circle r={8} fill="#ffd166" /></g>; })}</svg>
     </World>
+    {CFG.plate && <HUDBoard bh={220}><Jumbo x={1200} y={330} w={620} h={220} f={f} text={sbl ? sbl.o.sb : (s.p.title || 'NATION GAMES')} sub={sbl ? 'LIVE' : 'WORLD SPORTS DAY'} t0={sbl ? sbl.start : s.start} /></HUDBoard>}
     <Flash f={f} t0={s.start + 2} d={10} />
   </AbsoluteFill>;
 };
@@ -176,14 +177,15 @@ export const PickScene: React.FC<{s: any; f: number}> = ({s, f}) => {
           <radialGradient id="tzs"><stop offset="0" stopColor="#3ddc84" stopOpacity="0.55" /><stop offset="1" stopColor="#3ddc84" stopOpacity="0" /></radialGradient></defs>
         <ellipse cx={350} cy={1080} rx={330} ry={120} fill="url(#tzc)" /><ellipse cx={350} cy={1080} rx={300} ry={100} fill="none" stroke="#9db8ff" strokeWidth={4} opacity={0.6} />
         <ellipse cx={2050} cy={1080} rx={330} ry={120} fill="url(#tzs)" /><ellipse cx={2050} cy={1080} rx={300} ry={100} fill="none" stroke="#a8f5c8" strokeWidth={4} opacity={0.6} />
-        <text x={350} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM CROWN</text>
-        <text x={2050} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM SAMBA</text>
+        {(() => { const q = toScreen({x: 350, y: 1240}, cam); return q.x - 175 * cam.z > 12 && q.x + 175 * cam.z < W - 12 && q.y < H - 8; })() && <text x={350} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM CROWN</text>}
+        {(() => { const q = toScreen({x: 2050, y: 1240}, cam); return q.x - 175 * cam.z > 12 && q.x + 175 * cam.z < W - 12 && q.y < H - 8; })() && <text x={2050} y={1240} textAnchor="middle" fontFamily="Lilita" fontSize={52} fill="#fff" stroke={INK} strokeWidth={4} paintOrder="stroke">TEAM SAMBA</text>}
       </svg>
       {all.sort((a, b) => pos[a].y - pos[b].y).map((c, i) => {
         const p = pos[c]; const sh = rej === c ? Math.sin(f * 1.3) * 4 : 0;
         return <Char key={c} a={{c, x: p.x + sh, y: p.y, r: p.r, e: exprOf(s, f, c, baseE(c)), look: cur && pos[cur.spk] ? clamp((pos[cur.spk].x - p.x) / 300, -1, 1) : 0}} f={f + i * 7} ex={{acc: HEROES.includes(c) ? [] : ACC[c]}} />;
       })}
     </World>
+    {CFG.plate && <HUDBoard bh={220}><Jumbo x={1200} y={330} w={620} h={220} f={f} text="PICKING TEAMS" sub={`CROWN ${CROWN.filter((q) => q === 'UK' || (PT[q] !== undefined && f >= PT[q])).length} · SAMBA ${SAMBA.filter((q) => q === 'BR' || (PT[q] !== undefined && f >= PT[q])).length}`} t0={s.start} /></HUDBoard>}
     {rej && cur && (() => { const q = toScreen({x: pos[rej].x, y: pos[rej].y - pos[rej].r * 1.9}, cam); return <Stamp f={f} t0={cur.start + 20} x={q.x} y={clamp(q.y, 120, H - 100)} text="REJECTED" size={46} />; })()}
     {Object.entries(PT).map(([c, t]) => f >= t && f < t + 40 ? (() => { const q = toScreen({x: pos[c].x, y: pos[c].y - 90}, cam); return <div key={c} style={{position: 'absolute', left: q.x, top: q.y - (f - t) * 2, transform: `translate(-50%,-50%) scale(${back((f - t) / 10)})`, opacity: clamp((t + 40 - f) / 10), fontFamily: 'Lilita', fontSize: 44, color: '#ffd166', WebkitTextStroke: `3px ${INK}`}}>PICKED!</div>; })() : null)}
     <Talk s={s} f={f} cam={cam} act={pos} />
@@ -222,6 +224,7 @@ export const BenchScene: React.FC<{s: any; f: number}> = ({s, f}) => {
         return <Char key={c} a={{c, x: p.x, y: p.y, r: p.r, e: exprOf(s, f, c, joined && !lonely ? 'happy' : base), look: c === 'US' ? 0.7 : c === 'ID' ? -0.7 : Math.sin(f * 0.03), lookY: lonely ? 0.5 : 0}} f={f + i * 13} ex={{dy: -jump, acc: joined || !lonely ? [LEFT_BAND] : [], still: lonely && amp(c, f) < 0.05 && !jump}} />;
       })}
     </World>
+    {CFG.plate && <HUDBoard bh={220}><Jumbo x={1200} y={330} w={620} h={220} f={f} text={sbl ? sbl.o.sb : lonely ? 'TEAMS FULL' : tod === 'night' ? 'FINAL TOMORROW' : 'NEW TEAM?'} sub={sbl ? 'TEAM NAME' : lonely ? 'CROWN 5 · SAMBA 6' : ''} t0={sbl ? sbl.start : s.start} col={sbl ? '#ff9a3c' : '#ffb703'} /></HUDBoard>}
     {lonely && <Rain f={f} />}
     {lonely && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 70%, rgba(0,0,0,0) 35%, rgba(5,8,20,.55) 100%)'}} />}
     {Object.entries(joinT).map(([c, t]) => f >= t && f < t + 50 ? <React.Fragment key={c}><Flash f={f} t0={t} d={10} col="#ff9a3c" /><Word f={f} t0={t} text={`+ ${NAME[c].toUpperCase()}`} y={200} size={80} col="#ff9a3c" out={t + 50} /></React.Fragment> : null)}
@@ -381,7 +384,7 @@ export const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 // ================================================================ PODIUM
 export const PodiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const k = f - s.start;
-  const pos: Record<string, Pos> = {US: {x: 1060, y: 676, r: 100}, IN: {x: 1200, y: 664, r: 100}, ID: {x: 1340, y: 678, r: 100}, UK: {x: 840, y: 860, r: 80}, FR: {x: 700, y: 940, r: 60}, BR: {x: 1560, y: 900, r: 78}, AU: {x: 1700, y: 960, r: 58}};
+  const pos: Record<string, Pos> = {US: {x: 1030, y: 684, r: 90}, IN: {x: 1200, y: 672, r: 92}, ID: {x: 1370, y: 686, r: 90}, UK: {x: 840, y: 860, r: 80}, FR: {x: 700, y: 940, r: 60}, BR: {x: 1560, y: 900, r: 78}, AU: {x: 1700, y: 960, r: 58}};
   const shots: Record<string, Shot> = {wide: {x: 1200, y: 700, z: 1.0}, trophy: {x: 1200, y: 560, z: 1.45}, uk: {x: 950, y: 780, z: 1.5}, three: {x: 1200, y: 640, z: 1.35}};
   const cam = camAt(s, f, shots, 'wide');
   const cur = curLine(s, f);
@@ -411,6 +414,7 @@ export const PodiumScene: React.FC<{s: any; f: number}> = ({s, f}) => {
         return <Char key={c} a={{c, x: p.x, y: p.y, r: p.r, e: exprOf(s, f, c, hero ? 'laugh' : c === 'UK' ? 'sad' : 'normal'), look: hero ? (i - 1) * 0.5 : (p.x < 1200 ? 1 : -1), lookY: hero ? -0.5 : -0.2}} f={f + i * 11} ex={{dy: -jump, acc: hero ? [LEFT_BAND] : c === 'UK' ? ['crown'] : ACC[c], mud: c === 'UK' ? 0.6 : 0}} />;
       })}
     </World>
+    {CFG.plate && <HUDBoard bh={160} cy={300}><Jumbo x={1200} y={300} w={560} h={160} f={f} text="CHAMPIONS" sub="THE LEFTOVERS" t0={s.start} col="#ffd166" /></HUDBoard>}
     <Confetti f={f} t0={s.start} n={160} />
     <Talk s={s} f={f} cam={cam} act={pos} />
   </AbsoluteFill>;

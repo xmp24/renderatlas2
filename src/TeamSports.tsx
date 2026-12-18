@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Ball, Expr, FlagDot, INK} from './TeamChars';
 import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, Char, Bubble, HEROES, sty, amp} from './TeamCore';
-import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Replay, EventHUD, Jumbo, Plate} from './TeamWorld';
+import {Shot, toScreen, camAt, World, curLine, sceneLines, Stadium, Crowd, CrowdDefs, SpeedLines, HLines, Confetti, Flash, Replay, EventHUD, Jumbo, Plate, HUDBoard} from './TeamWorld';
 import {CFG} from './TeamCore';
 
 export type Pos = {x: number; y: number; r: number};
@@ -135,8 +135,9 @@ export const TrackScene: React.FC<{s: any; f: number; src?: any}> = ({s, f: f0, 
     if (name === 'finish') return {x: FIN - 100 + 0.3 * clamp(f - tE, 0, 200), y: 720, z: 0.95};
     return null;
   };
-  const camB = camAt(src ? s : S0, src ? f0 : f, shots, src ? 'swap' : 'wide', dyn, 0);
-  const cam = src ? {...shots.swap, z: 1.5 + 0.15 * clamp((f0 - s.start) / 300)} : camB;
+  const camB0 = camAt(src ? s : S0, src ? f0 : f, shots, src ? 'swap' : 'wide', dyn, 0);
+  const cam0 = src ? {...shots.swap, z: 1.5 + 0.15 * clamp((f0 - s.start) / 300)} : camB0;
+  const cam = CFG.plate ? {...cam0, y: cam0.y - 240 / Math.max(0.62, cam0.z) * 0.62} : cam0;
   const speed = runners.some((r) => r.run > 0.8) ? 1 : 0;
   const batonDrop = f >= tF && f < tA;
   const bdk = f - tF;
@@ -494,12 +495,13 @@ export const DodgeScene: React.FC<{s: any; f: number; replayOf?: number}> = ({s,
     }
     if (lF3) { const t0 = at(lF3, 0.15); HEROES.forEach((c, i) => throwBall({x: pos[c].x + 60, y: pos[c].y - 30}, {x: DHOME.UK.x, y: DHOME.UK.y - 10 + (i - 1) * 30}, t0 + i * 4, outs.UK, 140 - i * 40)); }
   }
-  const shots: Record<string, Shot> = {wide: {x: 1200, y: 900, z: 0.82}, right: {x: 1800, y: 960, z: 1.35}, idd: {x: 820, y: 1040, z: 1.3}, bowl: {x: 900, y: 950, z: 1.15}, bowl2: {x: 1500, y: 980, z: 0.95}, out: {x: 420, y: 1120, z: 1.25}, usd: {x: 1100, y: 960, z: 1.2}, three: {x: 760, y: 980, z: 1.3}, final: {x: 1250, y: 960, z: 0.98}, spk: {x: 1200, y: 960, z: 1}};
+  const shots: Record<string, Shot> = {wide: {x: 1200, y: 900, z: 0.82}, right: {x: 1800, y: 960, z: 1.35}, idd: {x: 820, y: 1040, z: 1.3}, bowl: {x: 900, y: 950, z: 1.15}, bowl2: {x: 1500, y: 980, z: 0.95}, out: {x: 420, y: 1120, z: 1.25}, usd: {x: 1100, y: 960, z: 1.2}, three: {x: 700, y: 990, z: 1.3}, two: {x: 690, y: 940, z: 1.45}, two2: {x: 590, y: 1010, z: 1.45}, board: {x: 1200, y: 920, z: 0.9}, final: {x: 1250, y: 960, z: 0.98}, spk: {x: 1200, y: 960, z: 1}};
   const ev = (t: number | undefined) => t !== undefined && f > t && f < t + 26;
   const hitShake = ['DE', 'JP', 'IN', 'ID', 'FR', 'UK'].some((c) => ev(outs[c]));
-  const cam = cold ? {x: lerp(1100, 1000, clamp((f0 - s.start) / (s.end - s.start))), y: 950, z: lerp(1.15, 1.5, eIO(clamp((f0 - s.start) / (s.end - s.start))))} : camAt(s, f0, shots, 'wide', undefined, hitShake ? 7 : 0);
+  const cam0 = cold ? {x: lerp(1100, 1000, clamp((f0 - s.start) / (s.end - s.start))), y: 950, z: lerp(1.15, 1.5, eIO(clamp((f0 - s.start) / (s.end - s.start))))} : camAt(s, f0, shots, 'wide', undefined, hitShake ? 7 : 0);
+  const cam = CFG.plate ? {...cam0, y: cam0.y - 230} : cam0;
   // clock
-  const clockS = cold ? 10 : (() => { const a = s.start, b = outs.FR ?? s.end; if (f < b) return Math.round(lerp(90, 10, clamp((f - a) / Math.max(1, b - a)))); return Math.max(1, Math.round(lerp(10, 3, clamp((f - b) / Math.max(1, (lWin?.start ?? s.end) - b))))); })();
+  const clockS = cold ? 10 : s.p.pre ? 90 : (() => { const a = s.start, b = outs.FR ?? s.end; if (f < b) return Math.round(lerp(90, 10, clamp((f - a) / Math.max(1, b - a)))); return Math.max(1, Math.round(lerp(10, 3, clamp((f - b) / Math.max(1, (lWin?.start ?? s.end) - b))))); })();
   const exprD = (c: string): Expr => {
     const to = outs[c];
     if (to !== undefined && f > to && f < to + 40) return 'dead';
@@ -508,6 +510,7 @@ export const DodgeScene: React.FC<{s: any; f: number; replayOf?: number}> = ({s,
     if (lWin && f > lWin.start) return HEROES.includes(c) ? 'laugh' : 'sad';
     if (c === 'ID' && split > 0.1) return 'laugh';
     if (c === 'US' && lCatchN && f > lCatch!.start && f < at(lCatchN, 0.6)) return f > outs.FR - 12 ? 'proud' : 'furious';
+    if (s.p.pre) return HEROES.includes(c) ? 'happy' : 'smug';
     return HEROES.includes(c) ? 'angry' : 'smug';
   };
   const slowCatch = lCatchN && Math.abs(f - (outs.FR - 12)) < 30;
@@ -518,9 +521,9 @@ export const DodgeScene: React.FC<{s: any; f: number; replayOf?: number}> = ({s,
     {CFG.plate && <Plate set="dodgeball_arena" c={cam} base={shots.wide} f={f} dim={cold ? 0.25 : 0} />}
     <World c={cam} w={2400} h={1400}>
       <GymBG f={f} cold={cold} />
-      <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
-        <Jumbo x={1200} y={300} w={560} h={200} f={f} text={`0:${String(clockS).padStart(2, '0')}`} sub={cold ? 'THE FINAL' : 'LEFTOVERS vs CROWN'} col={clockS <= 10 ? '#ff5a5f' : '#ffb703'} />
-      </svg>
+      {!CFG.plate && <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
+        <Jumbo x={1200} y={300} w={560} h={200} f={f} text={`${Math.floor(clockS / 60)}:${String(clockS % 60).padStart(2, '0')}`} sub={cold ? 'THE FINAL' : 'LEFTOVERS vs CROWN'} col={clockS <= 10 ? '#ff5a5f' : '#ffb703'} />
+      </svg>}
       {Object.keys(DHOME).filter((c) => !(c === 'ID' && split > 0.02)).sort((a, b) => pos[a].y - pos[b].y).map((c) => {
         const p = pos[c]; const hitR = outs[c] !== undefined && f > outs[c] && f < outs[c] + 30;
         return <Char key={c} a={{c, x: p.x, y: p.y, r: p.r, e: exprOf(s, f0, c, exprD(c)), look: HEROES.includes(c) ? 1 : -1}} f={f} ex={{rot: hitR ? (f - outs[c]) * 24 : 0, gray: outs[c] !== undefined && f > outs[c] + 40 && !(HEROES.includes(c) && f > backIn) ? 0.6 : 0}} />;
@@ -537,6 +540,7 @@ export const DodgeScene: React.FC<{s: any; f: number; replayOf?: number}> = ({s,
         {Object.entries(outs).map(([c, t]) => <Shock key={c} x={DHOME[c].x} y={DHOME[c].y} k={f - t} col="#ffd166" />)}
       </svg>
     </World>
+    {CFG.plate && <HUDBoard bh={200} cy={300}><Jumbo x={1200} y={300} w={560} h={200} f={f} text={`${Math.floor(clockS / 60)}:${String(clockS % 60).padStart(2, '0')}`} sub={cold ? 'THE FINAL' : 'LEFTOVERS vs CROWN'} col={clockS <= 10 ? '#ff5a5f' : '#ffb703'} /></HUDBoard>}
     {(slowCatch || split > 0.2 || cold) && <SpeedLines f={f} s={cold ? 0.5 : 0.8} />}
     {cold && <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%)'}} />}
     {cold && f0 > s.end - 40 && <div style={{position: 'absolute', inset: 0, background: `repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0 3px, rgba(0,0,0,0) 3px 9px)`, transform: `translateY(${(f0 * 23) % 40}px)`}}><div style={{position: 'absolute', left: 60, top: 60, fontFamily: 'Lilita', fontSize: 60, color: '#fff'}}>◀◀ REWIND</div></div>}

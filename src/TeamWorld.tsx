@@ -3,6 +3,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {INK, FlagDot} from './TeamChars';
 import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, Line, CFG} from './TeamCore';
+import {Ambient} from './TeamAmbient';
 
 // ---------------------------------------------------------------- camera
 export type Shot = {x: number; y: number; z: number};
@@ -79,7 +80,7 @@ export const Stadium: React.FC<{f: number; w: number; h: number; fy: number; tod
   const night = tod === 'night' || tod === 'lonely';
   const sky = tod === 'lonely' ? ['#1a2236', '#3b4a66'] : tod === 'night' ? ['#0b1030', '#243a7a'] : tod === 'up' ? ['#ff9a5a', '#ffd9a0'] : ['#3a8ee6', '#bfe6ff'];
   const standTop = fy - rows * crowdR * 1.9 - 70;
-  if (CFG.plate) return <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{board}</svg>;
+  if (CFG.plate) return null;
   return <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
     <CrowdDefs />
     <defs>
@@ -156,8 +157,7 @@ export const Flash: React.FC<{f: number; t0: number; d?: number; col?: string}> 
 export const Replay: React.FC<{f: number; t0: number}> = ({f, t0}) => {
   const k = f - t0;
   return <div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 80, background: '#05070f'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 80, background: '#05070f'}} />
+    <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,30,0,.45) 100%)', boxShadow: 'inset 0 0 0 10px rgba(255,183,3,.55)'}} />
     <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, rgba(0,0,0,0) 2px 5px)'}} />
     <div style={{position: 'absolute', left: 60, top: 104, display: 'flex', alignItems: 'center', gap: 14, transform: `translateX(${(1 - eOut(k / 12)) * -300}px)`}}>
       <svg width={54} height={54} viewBox="0 0 24 24" style={{transform: `rotate(${-k * 4}deg)`}}><path d="M12 4V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="#ffb703" /></svg>
@@ -205,15 +205,19 @@ export const Plate: React.FC<{set: string; c?: Shot; base?: Shot; par?: number; 
   let top = (H - ih) * fy - par * 0.55 * (cc.y - b.y) * cc.z;
   top = clamp(top, H - ih, 0);
   const bl = blur + clamp((zr - 1) * 6, 0, 5);
-  const st = (l: number, flip: boolean): React.CSSProperties => ({position: 'absolute', left: l, top, width: iw + 2, height: ih, objectFit: 'cover', filter: bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : undefined, transform: flip ? 'scaleX(-1)' : undefined});
+  const filt = bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : undefined;
+  const sc = iw / 2560;
+  const tileAt = (l: number, flip: boolean, key: number) => <div key={key} style={{position: 'absolute', left: l, top, width: iw + 2, height: ih, overflow: 'hidden', filter: filt, transform: flip ? 'scaleX(-1)' : undefined}}>
+    <Img src={src} style={{position: 'absolute', left: 0, top: 0, width: iw + 2, height: ih}} />
+    {!CFG.noamb && <Ambient set={set} f={f} sc={sc} src={src} />}
+  </div>;
   let imgs: React.ReactNode;
   if (tile) {
     const L0 = ((left % (2 * iw)) + 2 * iw) % (2 * iw) - 2 * iw;
-    imgs = [0, 1, 2, 3].map((i) => <Img key={i} src={src} style={st(L0 + i * iw, i % 2 === 1)} />);
-  } else { left = clamp(left, W - iw, 0); imgs = <Img src={src} style={st(left, false)} />; }
+    imgs = [0, 1, 2, 3].filter((i) => L0 + i * iw < W && L0 + (i + 1) * iw > 0).map((i) => tileAt(L0 + i * iw, i % 2 === 1, i));
+  } else { left = clamp(left, W - iw, 0); imgs = tileAt(left, false, 0); }
   return <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}>
     {imgs}
-    {/stadium|podium|dodge|track|pick|tug/.test(set) && Array.from({length: 26}, (_, i) => { const per = 40 + Math.floor(hash(i * 7 + 1) * 70); const ph = Math.floor(hash(i * 13 + 5) * per); const on = (f + ph) % per < 3; if (!on) return null; const cyc = Math.floor((f + ph) / per); const x = hash(i * 31 + cyc * 7) * W; const y = H * (0.18 + 0.34 * hash(i * 17 + cyc * 3)); return <div key={'fl' + i} style={{position: 'absolute', left: x - 14, top: y - 14, width: 28, height: 28, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,250,220,.5) 30%, rgba(255,255,255,0) 70%)', mixBlendMode: 'screen'}} />; })}
     {dim > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(6,9,24,${dim})`}} />}
     {tint && <div style={{position: 'absolute', inset: 0, background: tint, mixBlendMode: 'soft-light'}} />}
   </div>;
@@ -223,3 +227,9 @@ export const Grade: React.FC<{warm?: number; vig?: number}> = ({warm = 0.08, vig
   <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: `linear-gradient(180deg, rgba(255,214,150,${warm}) 0%, rgba(0,0,0,0) 45%, rgba(10,14,40,${warm * 0.8}) 100%)`, mixBlendMode: 'soft-light'}} />
   <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(5,8,22,${vig}) 100%)`}} />
 </>;
+
+// in plate mode the stadium screen becomes a broadcast board pinned inside the top safe area (never cut by the frame)
+export const HUDBoard: React.FC<{children: React.ReactNode; bh?: number; cy?: number}> = ({children, bh = 220, cy = 330}) => <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
+  <defs><clipPath id="hudclip"><rect x={0} y={0} width={2400} height={cy + bh / 2 + 15} /></clipPath></defs>
+  <g transform={`translate(${W / 2},${70 + bh * 0.31}) scale(0.62) translate(-1200,${-cy})`} clipPath="url(#hudclip)">{children}</g>
+</svg>;

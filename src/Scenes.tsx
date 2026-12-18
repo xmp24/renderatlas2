@@ -4,6 +4,7 @@ import {Stage, Actor, flagWave, FLAGS} from './Stage';
 import {MapLayer} from './MapLayer';
 import {at, fr, end, wd, lin, pop, Face, txt, Pill, DateCard, COL, W, H, hash, FONTS, Swipe, clamp, SC} from './lib';
 import G from './geo.json';
+import {Confetti, PhotoCard, CurveArrow as CArrow, Stamp as StampFx, FlagDefs} from './Fx';
 
 // ---------- reparto (nuevo para este vídeo) ----------
 const JEF = {outfit: 'colonial', top: '#5a3b26', vest: '#b8342e', hat: 'hair', hair: '#c4683f', hairStyle: 'queue', shoes: '#2b1f1c'};
@@ -84,6 +85,22 @@ const Doc: React.FC<{f: number; a: number; b: number; title: string; date: strin
   );
 };
 
+// nota de la misión: tachón rojo + círculo verde dibujados a mano
+const MissionNote: React.FC<{f: number; a: number; cross: number}> = ({f, a, cross}) => {
+  const k = pop(f, a + 2, 11);
+  const c1 = lin(f, cross, cross + 10), c2 = lin(f, cross + 10, cross + 26);
+  return (
+    <div style={{position: 'absolute', left: 120, top: 120, width: 620, height: 420, transform: `scale(${k}) rotate(${-5 + Math.sin(f / 30)}deg)`, transformOrigin: '0 0',
+      background: 'radial-gradient(ellipse at 40% 30%, #f7ead0, #e2c991 75%, #c9a868)', boxShadow: '0 24px 50px rgba(0,0,0,.55)', borderRadius: 6, padding: '34px 40px', boxSizing: 'border-box'}}>
+      <div style={{fontFamily: 'Fell, Georgia, serif', fontSize: 44, color: '#4a3218', fontStyle: 'italic'}}>Mission:</div>
+      <div style={{position: 'relative', fontFamily: 'Fell, Georgia, serif', fontSize: 64, color: '#2a1a0c', marginTop: 10}}>Buy New Orleans
+        <svg style={{position: 'absolute', left: -10, top: 22, overflow: 'visible'}} width={520} height={40}><path d="M0,22 C120,8 300,34 510,14" fill="none" stroke="#c41b22" strokeWidth={9} strokeLinecap="round" strokeDasharray={540} strokeDashoffset={540 * (1 - c1)} /></svg></div>
+      <div style={{position: 'relative', fontFamily: 'PF, Georgia, serif', fontWeight: 900, fontSize: 58, color: '#1f7a34', marginTop: 34, opacity: lin(f, cross + 8, cross + 14)}}>ALL OF LOUISIANA?!
+        <svg style={{position: 'absolute', left: -30, top: -26, overflow: 'visible'}} width={620} height={120}><path d="M300,6 C560,0 600,96 300,104 C40,108 -10,20 280,10" fill="none" stroke="#25a244" strokeWidth={8} strokeLinecap="round" strokeDasharray={1500} strokeDashoffset={1500 * (1 - c2)} /></svg></div>
+    </div>
+  );
+};
+
 // ---------- escenas con personajes ----------
 type Scene = {a: number; b: number; render: (f: number) => React.ReactNode};
 const scenes = (): Scene[] => {
@@ -95,8 +112,9 @@ const scenes = (): Scene[] => {
     const cam = camK(f, at('s03'), end('s03'), [960, 560, 1.0], [900, 520, 1.16]);
     const up = wd('s03', 'one');
     return <>
-      <Stage f={f} set="study" fore="studyDesk" cam={cam} actors={[{o: JEF, x: 860, y: 1010, s: 1.0, opts: idle(f, 1, {expr: f < wd('s03', 'never') ? 'smirk' : f < up ? 'think' : 'grin', L: 'hip', R: arm(f, up - 4, 'chin', 'holdUp'), propR: f > up ? 'paper' : null})}]} />
+      <Stage f={f} set="study" photo="ph/bg_study.jpg" cam={cam} actors={[{o: JEF, x: 860, y: 1010, s: 1.0, opts: idle(f, 1, {expr: f < wd('s03', 'never') ? 'smirk' : f < up ? 'think' : 'grin', L: 'hip', R: arm(f, up - 4, 'chin', 'holdUp'), propR: f > up ? 'paper' : null})}]} />
       <NameTag f={f} t={at('s03', 0.3)} out={end('s03') - 6} x={scr(cam, 860, 1010)[0]} y={scr(cam, 860, 1010)[1] + 10} name="Thomas Jefferson" />
+      <PhotoCard f={f} t={at('s03')} out={wd('s03', 'never') - 2} src="ph/card_jefferson.jpg" caption="Thomas Jefferson" w={520} h={640} rot={-5} />
       <Bubble f={f} t={up} out={end('s03') - 4} x={scr(cam, 980, 300)[0]} y={scr(cam, 980, 300)[1]}><PinIcon /><span>New Orleans</span></Bubble>
     </>;
   });
@@ -112,7 +130,7 @@ const scenes = (): Scene[] => {
       g.beginPath(); g.moveTo(bx - 120, y - 520); g.lineTo(bx - 210 - Math.sin(ff / 12) * 30, y + 160); g.lineWidth = 12; g.strokeStyle = '#2e211d'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#a8743f'; g.stroke();
     };
     return <>
-      <Stage f={f} set="river" cam={cam} extra={boat} actors={[{o: FARM, x: bx - 130, y: 900 + Math.sin(f / 9) * 6, s: 0.62, opts: idle(f, 7, {expr: 'grin', L: 'staff', R: 'staff'}), flip: false}]} />
+      <Stage f={f} set="river" photo="ph/bg_river.jpg" cam={cam} extra={boat} actors={[{o: FARM, x: bx - 130, y: 900 + Math.sin(f / 9) * 6, s: 0.62, opts: idle(f, 7, {expr: 'grin', L: 'staff', R: 'staff'}), flip: false}]} />
       <Pill f={f} t={wd('s06', 'kentucky')} x={420} y={180} bg="#fff">Kentucky</Pill>
       <Pill f={f} t={wd('s06', 'tennessee')} x={960} y={130} bg="#fff">Tennessee</Pill>
       <Pill f={f} t={wd('s06', 'ohio')} x={1500} y={180} bg="#fff">Ohio</Pill>
@@ -125,7 +143,8 @@ const scenes = (): Scene[] => {
     const cam = camK(f, at('s10'), end('s10'), [960, 600, 1.12], [960, 520, 1.0]);
     const pt = wd('s10', 'dreamed');
     return <>
-      <Stage f={f} set="palace" cam={cam} actors={[{o: NAP, x: 960, y: 1020, s: 1.02, opts: idle(f, 3, {expr: f < pt ? 'smirk' : 'smugsmile', L: 'hip', R: arm(f, pt, 'hip', 'point'), weight: 1.05})}]} />
+      <Stage f={f} set="palace" photo="ph/bg_palace.jpg" cam={cam} actors={[{o: NAP, x: 960, y: 1020, s: 1.02, opts: idle(f, 3, {expr: f < pt ? 'smirk' : 'smugsmile', L: 'hip', R: arm(f, pt, 'hip', 'point'), weight: 1.05})}]} />
+      <PhotoCard f={f} t={at('s10')} out={wd('s10', 'dreamed') - 4} src="ph/card_napoleon.jpg" caption="Napoleon Bonaparte" w={500} h={680} rot={4} from={-1} />
       <NameTag f={f} t={wd('s10', 'napoleon')} out={end('s10') - 6} x={scr(cam, 960, 1020)[0]} y={scr(cam, 960, 1020)[1] + 6} name="Napoleon Bonaparte" />
     </>;
   });
@@ -134,7 +153,7 @@ const scenes = (): Scene[] => {
     const cam = camK(f, at('s12'), fr('s12', 0.52), [980, 560, 1.0], [1020, 540, 1.1]);
     const tb = wd('s12', 'buy');
     return <>
-      <Stage f={f} set="study" cam={cam} actors={[
+      <Stage f={f} set="study" photo="ph/bg_study.jpg" cam={cam} actors={[
         {o: JEF, x: 690, y: 1010, s: 0.96, opts: idle(f, 1, {expr: 'stern', L: 'hip', R: arm(f, wd('s12', 'sent'), 'hang', 'point'), talk: talk(f, tb - 4, tb + 30)})},
         {o: MON, x: 1270, y: 1020, s: 0.96, flip: true, opts: idle(f, 4, {expr: f < tb ? 'neutral' : 'grin', L: arm(f, tb + 6, 'hang', 'hold'), propL: f > tb + 6 ? 'briefcase' : null, R: 'hang'})},
       ]} />
@@ -155,7 +174,7 @@ const scenes = (): Scene[] => {
       for (let i = 0; i < 60; i++) { const x = (hash(i) * 2000 + Math.sin(ff / 4 + i) * 30), y = 300 + hash(i + 7) * 500 + Math.cos(ff / 5 + i * 2) * 20; g.fillStyle = '#1a1a1a'; g.beginPath(); g.ellipse(x, y, 4, 2.5, 0, 0, 7); g.fill(); }
     };
     return <>
-      <Stage f={f} set="camp" cam={cam} actors={actors} extra={fall} tint="rgba(90,160,40,.10)" />
+      <Stage f={f} set="camp" photo="ph/bg_haiti.jpg" cam={cam} actors={actors} extra={fall} tint="rgba(90,160,40,.10)" />
       <Pill f={f} t={wd('s14', 'yellow')} x={960} y={150} bg="#f6e05a">YELLOW FEVER</Pill>
     </>;
   });
@@ -165,7 +184,7 @@ const scenes = (): Scene[] => {
     const ang = wd('s15', 'war'), mon = wd('s15', 'money');
     const shake = f > ang && f < ang + 12 ? Math.sin(f * 3) * 6 : 0;
     return <>
-      <Stage f={f} set="palace" cam={{...cam, x: cam.x + shake}} actors={[{o: NAP, x: 960, y: 1020, s: 1.02, opts: idle(f, 3, {expr: f < ang ? 'stern' : 'angry', L: arm(f, ang, 'hip', 'up'), R: arm(f, ang + 3, 'hip', 'up'), squash: f > ang ? Math.abs(Math.sin(f / 4)) * -0.03 : 0})}]} />
+      <Stage f={f} set="palace" photo="ph/bg_palace.jpg" cam={{...cam, x: cam.x + shake}} actors={[{o: NAP, x: 960, y: 1020, s: 1.02, opts: idle(f, 3, {expr: f < ang ? 'stern' : 'angry', L: arm(f, ang, 'hip', 'up'), R: arm(f, ang + 3, 'hip', 'up'), squash: f > ang ? Math.abs(Math.sin(f / 4)) * -0.03 : 0})}]} />
       <Bubble f={f} t={ang} out={end('s15') - 4} x={scr(cam, 1180, 280)[0]} y={scr(cam, 1180, 280)[1]}><span style={{color: '#b3121b'}}>WAR</span><span>vs</span><span style={{color: '#b3121b'}}>BRITAIN</span></Bubble>
       <Pill f={f} t={mon} x={960} y={920} bg="#7dff8a" size={64}>$ $ $</Pill>
     </>;
@@ -175,10 +194,12 @@ const scenes = (): Scene[] => {
     const cam = camK(f, at('s16'), end('s16'), [960, 560, 1.0], [1000, 540, 1.1]);
     const q = wd('s16', 'what');
     return <>
-      <Stage f={f} set="salon" fore="salonTable" cam={cam} actors={[
+      <Stage f={f} set="salon" photo="ph/bg_salon.jpg" cam={cam} actors={[
         {o: TAL, x: 590, y: 1030, s: 0.95, opts: idle(f, 11, {expr: f < q ? 'smirk' : 'sly', L: 'hip', R: arm(f, q - 3, 'hang', 'point'), talk: talk(f, q, q + 40)})},
         {o: LIV, x: 1330, y: 1030, s: 0.95, flip: true, opts: idle(f, 12, {expr: f < q + 20 ? 'neutral' : 'shock', L: 'hang', R: arm(f, q + 22, 'hang', 'mouth')})},
       ]} />
+      <PhotoCard f={f} t={wd('s16', 'talleyrand') - 4} out={wd('s16', 'robert') - 2} src="ph/card_talleyrand.jpg" caption="Talleyrand" x={560} w={420} h={560} rot={-6} from={-1} />
+      <PhotoCard f={f} t={wd('s16', 'robert') - 2} out={wd('s16', 'what') - 4} src="ph/card_livingston.jpg" caption="Robert Livingston" x={1360} w={420} h={560} rot={5} />
       <NameTag f={f} t={wd('s16', 'talleyrand')} out={q - 2} x={scr(cam, 590, 1030)[0]} y={scr(cam, 590, 1030)[1] + 6} name="Talleyrand" />
       <NameTag f={f} t={wd('s16', 'robert')} out={q - 2} x={scr(cam, 1330, 1030)[0]} y={scr(cam, 1330, 1030)[1] + 6} name="Robert Livingston" />
       <Bubble f={f} t={q} out={end('s16') + 10} x={scr(cam, 760, 300)[0]} y={scr(cam, 760, 300)[1]}><span>ALL of</span><LouisianaIcon s={0.7} /><span style={{color: '#2f8a3a'}}>$ ?</span></Bubble>
@@ -187,10 +208,10 @@ const scenes = (): Scene[] => {
   // s17a: Livingston en shock
   S(at('s17'), fr('s17', 0.45), (f) => {
     const cam = camK(f, at('s17'), fr('s17', 0.45), [1250, 520, 1.25], [1300, 470, 1.7]);
-    return <Stage f={f} set="salon" fore="salonTable" cam={cam} actors={[
+    return <><Stage f={f} set="salon" photo="ph/bg_salon.jpg" cam={cam} actors={[
       {o: TAL, x: 590, y: 1030, s: 0.95, opts: idle(f, 11, {expr: 'smugsmile', L: 'hip', R: 'hip'})},
       {o: LIV, x: 1330, y: 1030, s: 0.95, flip: true, opts: idle(f, 12, {expr: 'shock', L: 'up', R: 'up', squash: Math.sin(f / 3) * 0.02})},
-    ]} />;
+    ]} /><MissionNote f={f} a={at('s17')} cross={wd('s17', 'now')} /></>;
   });
   // s19: tratado firmado
   S(at('s19'), end('s19'), (f) => <Doc f={f} a={at('s19')} b={end('s19')} title="Louisiana Purchase Treaty" date="April 30, 1803" stamp="SIGNED" stampCol="#1f7a34" stampT={wd('s19', 'napoleon') - 6} sign={at('s19', 0.8)} left={{col: COL.fr, mood: f > wd('s19', 'money') ? 'happy' : 'smug'}} right={{col: COL.us, mood: f > wd('s19', 'west') ? 'happy' : 'normal'}} />);
@@ -199,7 +220,7 @@ const scenes = (): Scene[] => {
     const cam = camK(f, at('s20'), end('s20'), [960, 560, 1.0], [880, 500, 1.2]);
     const good = wd('s20', 'too');
     return <>
-      <Stage f={f} set="study" fore="studyDesk" cam={cam} actors={[{o: JEF, x: 860, y: 1010, s: 1.0, opts: idle(f, 1, {expr: f < wd('s20', 'constitution') ? 'think' : f < good ? 'nervous' : 'grin', L: f < good ? 'hip' : arm(f, good, 'hip', 'thumb'), R: arm(f, wd('s20', 'constitution'), 'hang', 'holdUp'), propR: f > wd('s20', 'constitution') ? 'scroll' : null})}]} />
+      <Stage f={f} set="study" photo="ph/bg_study.jpg" cam={cam} actors={[{o: JEF, x: 860, y: 1010, s: 1.0, opts: idle(f, 1, {expr: f < wd('s20', 'constitution') ? 'think' : f < good ? 'nervous' : 'grin', L: f < good ? 'hip' : arm(f, good, 'hip', 'thumb'), R: arm(f, wd('s20', 'constitution'), 'hang', 'holdUp'), propR: f > wd('s20', 'constitution') ? 'scroll' : null})}]} />
       <Bubble f={f} t={wd('s20', 'constitution') + 4} out={good - 2} x={scr(cam, 1000, 300)[0]} y={scr(cam, 1000, 300)[1]}><span style={{fontFamily: 'Fell, Georgia, serif', fontWeight: 400}}>Constitution</span><span style={{color: '#b3121b', fontSize: 80}}>?</span></Bubble>
       <Bubble f={f} t={good} out={end('s20') + 8} x={scr(cam, 1000, 300)[0]} y={scr(cam, 1000, 300)[1]}><span style={{color: '#2f8a3a', fontSize: 70}}>✓</span><LouisianaIcon s={0.6} col={COL.us} /></Bubble>
     </>;
@@ -222,8 +243,10 @@ const scenes = (): Scene[] => {
       return {o, x, y, s: 0.64, flip: x > 960, opts: idle(f, seed, {expr: f > ct ? (i % 3 ? 'beam' : 'laugh') : 'neutral', L: f > ct ? (Math.sin(f / (4 + hash(i) * 3)) > 0 ? 'up' : 'wave') : 'hang', R: f > ct && i % 2 ? 'wave' : 'hang', squash: f > ct ? Math.abs(Math.sin(f / (3 + hash(i) * 2))) * -0.04 : 0})};
     });
     return <>
-      <Stage f={f} set="square" cam={cam} extra={pole} actors={actors} />
+      <Stage f={f} set="square" photo="ph/bg_square.jpg" cam={cam} extra={pole} actors={actors} />
       <Pill f={f} t={at('s21', 0.3)} x={960} y={120} bg="#7dff8a" out={wd('s21', 'december') - 4}>Senate: APPROVED ✓</Pill>
+      <PhotoCard f={f} t={wd('s21', 'december') - 4} out={wd('s21', 'french') - 2} src="ph/card_flag.jpg" caption="New Orleans, December 1803" w={560} h={700} rot={-3} />
+      <Confetti f={f} t={wd('s21', 'went') + 12} />
       <DateCard f={f} t={wd('s21', 'december')} out={end('s21') - 2} big="Dec 20, 1803" small="NEW ORLEANS" />
     </>;
   });

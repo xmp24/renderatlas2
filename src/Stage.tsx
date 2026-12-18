@@ -1,6 +1,7 @@
 import React, {useLayoutEffect, useRef} from 'react';
 // @ts-ignore
 import {rick} from './chars/rickall.js';
+import {Img, staticFile} from 'remotion';
 import {W, H, hash} from './lib';
 
 type Ctx = CanvasRenderingContext2D;
@@ -155,7 +156,7 @@ export {flagWave};
 
 // ---------- escenario + reparto ----------
 export type Actor = {o: any; x: number; y: number; s: number; opts?: any; flip?: boolean; z?: number};
-export const Stage: React.FC<{f: number; set: string; fore?: string; cam: {x: number; y: number; z: number}; actors: Actor[]; extra?: (g: Ctx, f: number) => void; tint?: string}> = ({f, set, fore, cam, actors, extra, tint}) => {
+export const Stage: React.FC<{f: number; set: string; photo?: string; fore?: string; cam: {x: number; y: number; z: number}; actors: Actor[]; extra?: (g: Ctx, f: number) => void; tint?: string}> = ({f, set, photo, fore, cam, actors, extra, tint}) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = ref.current!; const g = c.getContext('2d')!;
@@ -163,7 +164,7 @@ export const Stage: React.FC<{f: number; set: string; fore?: string; cam: {x: nu
     // fondo con paralaje (se mueve menos que el primer término)
     const bz = 1 + (cam.z - 1) * 0.6;
     g.save(); g.translate(W / 2, H / 2); g.scale(bz, bz); g.translate(-W / 2 - (cam.x - W / 2) * 0.6, -H / 2 - (cam.y - H / 2) * 0.6);
-    SETS[set](g, f); g.restore();
+    if (!photo) SETS[set](g, f); g.restore();
     g.save(); g.translate(W / 2, H / 2); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y);
     if (extra) extra(g, f);
     [...actors].sort((a, b) => (a.z ?? a.y) - (b.z ?? b.y)).forEach((a) => {
@@ -179,5 +180,13 @@ export const Stage: React.FC<{f: number; set: string; fore?: string; cam: {x: nu
     g.globalCompositeOperation = 'screen'; g.fillStyle = rg(g, W / 2, H * 0.4, 50, 900, [[0, 'rgba(255,240,220,.10)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
     g.fillStyle = rg(g, W / 2, H / 2, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.42)']]); g.fillRect(0, 0, W, H);
   });
-  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: W, height: H}} />;
+  const bz = 1 + (cam.z - 1) * 0.55;
+  return <>
+    {photo && <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
+      <Img src={staticFile(photo)} style={{position: 'absolute', left: -240, top: -135, width: 2400, height: 1350, transformOrigin: '50% 50%',
+        transform: `scale(${bz * 1.02}) translate(${-(cam.x - W / 2) * 0.35}px,${-(cam.y - H / 2) * 0.35}px)`, filter: 'blur(3px) saturate(1.12) brightness(0.9) contrast(1.05)'}} />
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%)'}} />
+    </div>}
+    <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: W, height: H}} />
+  </>;
 };

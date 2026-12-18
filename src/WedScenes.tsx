@@ -1,0 +1,351 @@
+// "Nobody Came to India's Wedding... Except ONE Country" - scenes, HUDs, FX (Nation Games style, 2D illustrated plates)
+import React from 'react';
+import {Img, staticFile} from 'remotion';
+import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, SCENES, Line, Char, Bubble, NAME, amp, Typed} from './WedCore';
+import {INK, Expr, FlagDot, Ball, Elephant, Emoji} from './WedChars';
+import {TL} from './WedCore';
+
+const GUESTS: string[] = TL.guests;
+const EMO: Record<string, Expr> = {excited: 'happy', happy: 'happy', sad: 'sad', calm: 'normal', scared: 'scared', angry: 'angry', proud: 'proud', neutral: 'normal', laugh: 'laugh'};
+type Cam = {x: number; y: number; z: number};
+const sceneLines = (s: any) => LINES.filter((l) => l.start >= s.start && l.start < s.end);
+const curLine = (s: any, f: number): Line | null => { let r: Line | null = null; for (const l of sceneLines(s)) if (l.start <= f) r = l; return r; };
+const prevLine = (s: any, l: Line | null): Line | null => { if (!l) return null; const ls = sceneLines(s); const i = ls.indexOf(l); return i > 0 ? ls[i - 1] : null; };
+const sceneOpt = (s: any, f: number, key: string) => { let v: any; let at = -1; for (const l of sceneLines(s)) if (l.start <= f && l.o[key] !== undefined) { v = l.o[key]; at = l.start; } return {v, at}; };
+const lastSceneParam = (f: number, key: string) => { let v: any; for (const s of SCENES) if (s.start <= f && s.p[key] !== undefined) v = s.p[key]; return v; };
+const lastAny = (f: number, key: string) => { let v: any; let at = -1; for (const l of LINES) if (l.start <= f && l.o[key] !== undefined) { v = l.o[key]; at = l.start; } return {v, at}; };
+
+// ---------------------------------------------------------------- actors: position + motion for a scene
+type A = {c: string; x: number; y: number; r: number; enter: string};
+const ENTER = 34;
+const arrivalSlots: [number, number, number][] = [
+  [300, 770, 52], [470, 745, 50], [640, 735, 50], [1280, 735, 50], [1450, 745, 50], [1620, 770, 52],
+  [200, 900, 62], [410, 925, 62], [620, 940, 60], [1300, 940, 60], [1510, 925, 62], [1720, 900, 62]];
+const castOf = (s: any, f: number): A[] => {
+  const base: A[] = (s.p.cast || []).map((c: any[]) => ({c: c[0], x: c[1], y: Math.min(c[2], 840) - 30, r: c[3], enter: c[4] || 'none'}));
+  if (s.type === 'arrive' || s.type === 'finale' || s.type === 'mandap') {
+    const arrived: string[] = [];
+    for (const l of LINES) if (l.o.arrive && l.start <= f && (s.type !== 'arrive' || l.start >= s.start)) arrived.push(l.o.arrive);
+    const all = s.type === 'arrive' ? arrived : GUESTS;
+    all.forEach((g) => { const k = GUESTS.indexOf(g); const sl = arrivalSlots[k];
+      if (s.type === 'mandap') base.push({c: g, x: 140 + k * 150, y: 985 + (k % 2) * 25, r: 46, enter: 'none'});
+      else base.push({c: g, x: sl[0], y: sl[1], r: sl[2], enter: s.type === 'arrive' ? 'arrive' : 'none'}); });
+  }
+  return base;
+};
+const arriveAt = (s: any, c: string) => { for (const l of sceneLines(s)) if (l.o.arrive === c) return l.start; return s.start; };
+const posOf = (s: any, a: A, f: number): {x: number; y: number; rot: number; sx: number; sy: number; vis: boolean} => {
+  let x = a.x, y = a.y, rot = 0, sx = 1, sy = 1;
+  const k = f - s.start;
+  const walkIn = (k0: number, dur: number, fromL: boolean) => { const u = clamp(k0 / dur); const e = eIO(u); x = lerp(fromL ? -180 : W + 180, a.x, e); const moving = u > 0 && u < 1; y = a.y - (moving ? Math.abs(Math.sin(k0 * 0.32)) * 9 : 0); rot = moving ? Math.sin(k0 * 0.32) * 5 : 0; };
+  if (a.enter === 'drop' || a.enter === 'slide') walkIn(k, 70, a.x < W / 2);
+  else if (a.enter === 'pop') { const u = eOut(clamp((k - 6) / 22)); sx = sy = Math.max(0.001, u); }
+  else if (a.enter === 'skid') { const u = eOut(clamp(k / 50)); x = lerp(W + 250, a.x, u); rot = (1 - u) * -540; }
+  else if (a.enter === 'arrive') { const t0 = arriveAt(s, a.c); const kk = f - t0; if (kk < 0) return {x, y, rot, sx, sy, vis: false}; walkIn(kk, 46, a.x < W / 2); }
+  // Nepal rolling (roll scenes)
+  if (a.c === 'NP' && s.type === 'roll') {
+    const r1 = sceneOpt(s, f, 'roll');
+    if (s.p.border) {
+      const ku = clamp(k / 50); x = lerp(-150, 330, eOut(ku)); rot = (1 - eOut(ku)) * -540;
+      if (r1.v === 2) { const kk = f - r1.at - 50; if (kk > 0) { const u = clamp(kk / 120); x = lerp(330, W + 260, eIO(u)); rot = u * 900; y = a.y - Math.abs(Math.sin(u * Math.PI * 4)) * 50; } }
+    } else if (r1.v === 1) {
+      const kk = f - r1.at; const u1 = clamp(kk / 150);
+      if (kk < 150) { x = lerp(1450, -260, u1); y = lerp(560, 980, u1) - Math.abs(Math.sin(u1 * Math.PI * 5)) * 40; rot = -u1 * 1600; }
+      else { const u2 = eOut(clamp((kk - 150) / 70)); x = lerp(W + 240, 980, u2); y = 900 - Math.abs(Math.sin(u2 * Math.PI * 3)) * 80 * (1 - u2); rot = (1 - u2) * -900; }
+    }
+  }
+  return {x, y, rot, sx, sy, vis: true};
+};
+// line action on the speaker
+const actFx = (l: Line | null, c: string, f: number) => {
+  let dy = 0, dx = 0, rot = 0, sx = 1, sy = 1;
+  if (!l) return {dy, dx, rot, sx, sy};
+  const k = f - l.start;
+  const dancing = l.o.dance === c || (l.o.act === 'dance' && l.spk === c);
+  if (l.spk === c || dancing) {
+    const act = dancing ? 'dance' : l.o.act;
+    if (act === 'jump') { // one grounded hop: anticipation squash -> stretch -> land
+      if (k >= 0 && k < 8) { const q = Math.sin((k / 8) * Math.PI); sy = 1 - 0.12 * q; sx = 1 + 0.1 * q; }
+      else if (k >= 8 && k < 36) { const q = (k - 8) / 28; dy = -Math.sin(q * Math.PI) * 70; sy = 1 + 0.06 * Math.cos(q * Math.PI); sx = 2 - sy; }
+      else if (k >= 36 && k < 46) { const q = Math.sin(((k - 36) / 10) * Math.PI); sy = 1 - 0.1 * q; sx = 1 + 0.08 * q; }
+    }
+    if (act === 'bounce' && k < 50) { rot += Math.sin(k * 0.25) * 4 * (1 - k / 50); }
+    if (act === 'spin') { rot += 360 * eIO(clamp((k - 4) / 40)); }
+    if (act === 'shake' && k < 50) { dx += Math.sin(k * 1.6) * 5 * (1 - k / 50); }
+    if (act === 'dance' && f < l.end + 60) { dy -= Math.abs(Math.sin(k * 0.2)) * 26; rot += Math.sin(k * 0.1) * 14; dx += Math.sin(k * 0.05) * 60; }
+  }
+  return {dy, dx, rot, sx, sy};
+};
+const exprOf = (s: any, c: string, f: number): Expr => {
+  let e: Expr = (c === 'NP' ? 'happy' : (s.p.mood || 'happy')) as Expr;
+  for (const l of sceneLines(s)) {
+    if (l.start > f) break;
+    if (l.o.ex && l.o.ex[c]) e = l.o.ex[c];
+    if (l.spk === c && f < l.end + 40) e = (l.o.e || EMO[(l as any).emo] || e) as Expr;
+    else if (l.spk === c && l.o.e) e = l.o.e;
+  }
+  if (s.type === 'arrive' || s.type === 'finale') { if (c !== 'IN' || f > (sceneLines(s).slice(-1)[0]?.start || 0)) e = e === 'sad' ? 'happy' : e; }
+  return e;
+};
+
+// ---------------------------------------------------------------- camera
+const BGX = 1.08;
+const camShot = (s: any, l: Line | null, actors: {a: A; p: any}[]): Cam => {
+  const name = l ? (l.o.cam || 'spk') : 'wide';
+  const find = (c: string) => actors.find((q) => q.a.c === c);
+  const rest = (q: any) => ({x: q.a.x, y: q.a.y});
+  if (name.startsWith('two:')) { const [a, b] = name.slice(4).split(',').map(find); if (a && b) { const pa = rest(a), pb = rest(b); return {x: lerp(W / 2, (pa.x + pb.x) / 2, 0.6), y: lerp(H / 2, (pa.y + pb.y) / 2 - 170, 0.5), z: 1.08}; } }
+  const q = name === 'spk' && l ? find(l.spk) : find(name);
+  if (q) { const p = s.type === 'baraat' ? q.p : rest(q); return {x: lerp(W / 2, p.x, 0.45), y: lerp(H / 2, p.y - 190, 0.45), z: 1.12}; }
+  return {x: W / 2, y: H / 2, z: 1};
+};
+const clampCam = (c: Cam): Cam => {
+  const hw = W / 2 / c.z, hh = H / 2 / c.z, mx = (W * (BGX - 1)) / 2, my = (H * (BGX - 1)) / 2;
+  return {x: clamp(c.x, -mx + hw, W + mx - hw), y: clamp(c.y, -my + hh, H + my - hh), z: c.z};
+};
+const CAMD = 84; // slow, eased camera moves; continuous across lines (no snapping)
+const camAt = (s: any, f: number, actors: {a: A; p: any}[]): Cam => {
+  if (s.type === 'calls' || s.type === 'rsvp' || s.type === 'question') return {x: W / 2 + Math.sin(f * 0.004) * 16, y: H / 2, z: 1.02 + 0.012 * Math.sin(f * 0.005)};
+  let cur: Cam = {x: W / 2, y: H / 2, z: 1};
+  for (const l of sceneLines(s)) {
+    if (l.start > f) break;
+    const tgt = camShot(s, l, actors);
+    const nx = sceneLines(s).find((q) => q.start > l.start);
+    const tEnd = Math.min(f, nx ? nx.start : f);
+    const u = eIO(clamp((tEnd - l.start) / CAMD));
+    cur = {x: lerp(cur.x, tgt.x, u), y: lerp(cur.y, tgt.y, u), z: lerp(cur.z, tgt.z, u)};
+  }
+  const drift = 1 + 0.025 * clamp((f - s.start) / 900);
+  return clampCam({x: cur.x, y: cur.y, z: cur.z * drift});
+};
+const toScreen = (p: {x: number; y: number}, c: Cam) => ({x: (p.x - c.x) * c.z + W / 2, y: (p.y - c.y) * c.z + H / 2});
+
+// ---------------------------------------------------------------- FX
+const Rain: React.FC<{f: number; n: number; op?: number}> = ({f, n, op = 0.55}) => <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+  {Array.from({length: n}, (_, i) => { const v = 26 + hash(i) * 16; const x = (hash(i * 7) * (W + 300) + f * 5) % (W + 300) - 150; const y = ((hash(i * 11) * (H + 200) + f * v) % (H + 200)) - 100; return <line key={i} x1={x} y1={y} x2={x - 7} y2={y + 34} stroke="#cfe3ff" strokeWidth={2 + hash(i * 3) * 1.5} opacity={op * (0.5 + hash(i * 5) * 0.5)} strokeLinecap="round" />; })}
+  {Array.from({length: 18}, (_, i) => { const ph = (f + i * 37) % 40; const x = hash(i * 13) * W, y = 820 + hash(i * 17) * 240; return <ellipse key={'s' + i} cx={x} cy={y} rx={4 + ph * 0.9} ry={(4 + ph * 0.9) * 0.3} fill="none" stroke="#dbe9ff" strokeWidth={2} opacity={(1 - ph / 40) * op} />; })}
+</svg>;
+const Snow: React.FC<{f: number; n: number}> = ({f, n}) => <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+  {Array.from({length: n}, (_, i) => { const r = 2 + hash(i * 3) * 5; const v = 1 + hash(i) * 1.6; const x = ((hash(i * 7) * (W + 200) + f * 0.8 * v + Math.sin(f * 0.03 + i) * 18) % (W + 200)) - 100; const y = ((hash(i * 11) * (H + 60) + f * v * 1.4) % (H + 60)) - 30; return <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity={0.6 + hash(i * 5) * 0.4} />; })}
+</svg>;
+const Petals: React.FC<{f: number; n: number}> = ({f, n}) => <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+  {Array.from({length: n}, (_, i) => { const v = 1.2 + hash(i) * 1.5; const x = ((hash(i * 7) * (W + 200) + Math.sin(f * 0.02 + i) * 60 + f * 0.5) % (W + 200)) - 100; const y = ((hash(i * 11) * (H + 80) + f * v) % (H + 80)) - 40; return <ellipse key={i} cx={x} cy={y} rx={9} ry={5} fill={i % 3 ? '#ff9f1c' : '#e63946'} stroke={INK} strokeWidth={1.2} transform={`rotate(${f * 3 + i * 40} ${x} ${y})`} />; })}
+</svg>;
+const Confetti: React.FC<{f: number; t0: number; n?: number}> = ({f, t0, n = 120}) => { const k = f - t0; if (k < 0 || k > 200) return null; return <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+  {Array.from({length: n}, (_, i) => { const vx = (hash(i) - 0.5) * 26, vy = -18 - hash(i * 3) * 18; const x = W / 2 + vx * k; const y = H * 0.55 + vy * k + 0.5 * 0.55 * k * k; return <rect key={i} x={x} y={y} width={12} height={7} fill={['#ff9f1c', '#e63946', '#ffd166', '#2a9d8f', '#fff', '#138808'][i % 6]} transform={`rotate(${k * 9 + i * 30} ${x} ${y})`} opacity={clamp((200 - k) / 40)} />; })}
+</svg>; };
+const Firework: React.FC<{f: number; t0: number; x: number; y: number; col: string; n?: number}> = ({f, t0, x, y, col, n = 22}) => { const k = f - t0; if (k < 0 || k > 80) return null;
+  if (k < 22) { const u = k / 22; return <circle cx={x} cy={lerp(H, y, eOut(u))} r={5} fill="#fff8d0" />; }
+  const kk = k - 22; const R = eOut(kk / 40) * 170; const o = clamp((58 - kk) / 30);
+  return <g>{Array.from({length: n}, (_, i) => { const a = (i / n) * Math.PI * 2; const px = x + Math.cos(a) * R, py = y + Math.sin(a) * R + kk * kk * 0.02; return <g key={i}><line x1={x + Math.cos(a) * R * 0.6} y1={y + Math.sin(a) * R * 0.6 + kk * kk * 0.015} x2={px} y2={py} stroke={col} strokeWidth={4} strokeLinecap="round" opacity={o} /><circle cx={px} cy={py} r={4} fill="#fff" opacity={o} /></g>; })}</g>; };
+const Fireworks: React.FC<{f: number; every?: number}> = ({f, every = 34}) => { const base = Math.floor(f / every); const cols = ['#ffd166', '#ff5d8f', '#4cc9f0', '#80ed99', '#ff9f1c', '#c77dff'];
+  return <svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}}>{[0, 1, 2].map((d) => { const j = base - d; const t0 = j * every; return <Firework key={j} f={f} t0={t0} x={200 + hash(j * 7) * (W - 400)} y={120 + hash(j * 13) * 260} col={cols[Math.abs(j) % cols.length]} />; })}</svg>; };
+const Lights: React.FC<{f: number; dim?: boolean; off?: number}> = ({f, dim, off = 0}) => <svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: (dim ? 0.35 : 0.85) * (1 - off)}}>
+  <defs><radialGradient id="spot"><stop offset="0" stopColor="#fff" stopOpacity="0.7" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+  {[['#ff5d8f', 0], ['#4cc9f0', 2], ['#ffd166', 4], ['#c77dff', 1]].map(([c, ph], i) => { const a = Math.sin(f * 0.025 + (ph as number)) * 0.5; const x0 = 300 + i * 440; return <path key={i} d={`M${x0},-20 L${x0 + Math.sin(a) * 900 - 160},${H} L${x0 + Math.sin(a) * 900 + 160},${H} Z`} fill={c as string} opacity={0.16} />; })}
+  {Array.from({length: 26}, (_, i) => { const x = hash(i * 7) * W, y = 760 + hash(i * 9) * 300; const on = (Math.floor(f / 12) + i) % 3 === 0; return <circle key={i} cx={x} cy={y} r={46} fill={['#ff5d8f', '#4cc9f0', '#ffd166'][i % 3]} opacity={on ? 0.22 : 0.06} />; })}
+</svg>;
+const Letters: React.FC<{f: number; t0: number}> = ({f, t0}) => { const k = f - t0; if (k < 0 || k > 260) return null;
+  return <div style={{position: 'absolute', inset: 0}}>{GUESTS.map((g, i) => { const kk = k - i * 9; if (kk < 0) return null; const u = clamp(kk / 90); const ang = (i / 12) * Math.PI * 2; const x = W / 2 + Math.cos(ang) * eOut(u) * 1100, y = 520 + Math.sin(ang) * eOut(u) * 650 - Math.sin(u * Math.PI) * 120; return <div key={g} style={{position: 'absolute', left: x - 60, top: y - 40, transform: `rotate(${u * 540 + i * 20}deg) scale(${0.6 + u * 0.6})`, opacity: clamp((1 - u) * 3)}}>
+    <svg width={120} height={80} viewBox="0 0 120 80"><rect x={3} y={3} width={114} height={74} rx={8} fill="#ffd166" stroke={INK} strokeWidth={5} /><path d="M3,6 L60,46 L117,6" fill="none" stroke={INK} strokeWidth={5} /><circle cx={60} cy={46} r={12} fill="#c8102e" stroke={INK} strokeWidth={3} /></svg>
+    <div style={{position: 'absolute', right: -8, bottom: -8}}><FlagDot c={g} s={34} /></div></div>; })}</div>; };
+const Flash: React.FC<{f: number; t0: number; d?: number; col?: string}> = ({f, t0, d = 12, col = '#fff'}) => { const k = f - t0; if (k < 0 || k > d) return null; return <div style={{position: 'absolute', inset: 0, background: col, opacity: 1 - k / d}} />; };
+const Burst: React.FC<{f: number; t0: number; text: string; x: number; y: number; col?: string}> = ({f, t0, text, x, y, col = '#ffd166'}) => { const k = f - t0; if (k < 0 || k > 70) return null; const p = back(k / 12) * clamp((70 - k) / 12);
+  return <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${p}) rotate(-8deg)`}}>
+    <svg width={460} height={240} viewBox="-230 -120 460 240" style={{position: 'absolute', left: -230 + 0, top: -120}}><path d={Array.from({length: 24}, (_, i) => { const a = (i / 24) * Math.PI * 2, rr = i % 2 ? 150 : 205; return `${i ? 'L' : 'M'}${Math.cos(a) * rr},${Math.sin(a) * rr * 0.5}`; }).join('') + 'Z'} fill={col} stroke={INK} strokeWidth={6} /></svg>
+    <div style={{position: 'relative', fontFamily: 'Lilita', fontSize: 64, color: '#fff', WebkitTextStroke: `3px ${INK}`, textShadow: `0 6px 0 ${INK}`, whiteSpace: 'nowrap', transform: 'translate(-50%,-50%)', left: 0, top: 0}}>{text}</div>
+  </div>; };
+
+// ---------------------------------------------------------------- HUDs
+const DOT: Record<string, string[]> = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'], '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'], '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'], '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'], '/': ['00001', '00010', '00010', '00100', '01000', '01000', '10000']};
+const DotText: React.FC<{t: string; d: number; col: string}> = ({t, d, col}) => <svg width={t.length * 6 * d} height={7 * d}>{Array.from(t).map((ch, ci) => (DOT[ch] || DOT['0']).map((row, ry) => Array.from(row).map((b, rx) => <circle key={`${ci}-${ry}-${rx}`} cx={ci * 6 * d + rx * d + d / 2} cy={ry * d + d / 2} r={d * 0.4} fill={b === '1' ? col : 'rgba(255,255,255,.06)'} style={{filter: b === '1' ? `drop-shadow(0 0 ${d * 0.6}px ${col})` : undefined}} />)))}</svg>;
+const rsvpAt = (f: number) => { const r = lastAny(f, 'rsvp'); return {n: r.v === undefined ? 0 : r.v, at: r.at}; };
+const RSVPBoard: React.FC<{f: number}> = ({f}) => {
+  const {n, at} = rsvpAt(f); const k = f - at; const prev = at >= 0 ? rsvpAt(at - 1).n : 0; const up = n >= prev;
+  const col = n === 0 && at > 0 ? '#ff3b3b' : up ? '#53ff7a' : '#ff9f1c';
+  const flash = k >= 0 && k < 24 && at >= 0 ? (Math.floor(k / 4) % 2 ? 1 : 0.4) : 1;
+  return <div style={{position: 'absolute', right: 28, top: 24, width: 360, padding: '10px 16px 12px', borderRadius: 14, background: 'linear-gradient(180deg,#151a2e,#0a0d1a)', border: `5px solid ${INK}`, boxShadow: '0 8px 0 rgba(0,0,0,.35), inset 0 0 0 3px #39415e'}}>
+    <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: 'Lilita', fontSize: 17, letterSpacing: 2, color: '#ffd166'}}><span>WEDDING · RSVP</span><span style={{color: '#8892b0'}}>12 INVITED</span></div>
+    <div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 6}}>
+      <div style={{fontFamily: 'Lilita', fontSize: 30, color: col, lineHeight: 1, textShadow: `0 0 10px ${col}`}}>{n === 0 && at > 0 ? 'NOBODY' : 'COMING'}</div>
+      <div style={{marginLeft: 'auto', opacity: flash}}><DotText t={`${String(n).padStart(2, '0')}/12`} d={6.5} col={col} /></div>
+    </div>
+  </div>;
+};
+const Chalk: React.FC<{f: number}> = ({f}) => {
+  const day = lastSceneParam(f, 'day') || '7 DAYS TO GO';
+  return <div style={{position: 'absolute', left: 24, top: 20}}>
+    <div style={{display: 'inline-block', padding: '3px 10px', background: '#1d3c8f', border: `3px solid ${INK}`, borderRadius: 6, fontFamily: 'Lilita', fontSize: 15, letterSpacing: 1.5, color: '#fff'}}>STORY MADE UP · FACTS REAL</div>
+    <div style={{marginTop: 6, width: 300, padding: '10px 16px', borderRadius: 10, background: '#2f4a3a', border: '8px solid #8a5a2b', boxShadow: '0 8px 0 rgba(0,0,0,.3)'}}>
+      <div style={{fontFamily: 'Fredoka', fontWeight: 600, fontSize: 17, color: 'rgba(255,255,255,.7)', letterSpacing: 1}}>INDIA ♥ MANGO</div>
+      <div style={{fontFamily: 'Lilita', fontSize: 34, color: '#f6f1e3', letterSpacing: 1, textShadow: '0 0 2px rgba(255,255,255,.5)'}}>{day}</div>
+    </div>
+  </div>;
+};
+const CHECK: [string, string, string][] = [['elephant', 'ELEPHANT', 'elephant'], ['mehndi', 'MEHNDI NIGHT', 'hibiscus'], ['sangeet', 'SANGEET + DJ', 'headphone'], ['buffet', 'BUFFET', 'curry-rice'], ['mandap', 'MANDAP', 'bouquet']];
+const guestState = (g: string, f: number) => { let st = 'none'; for (const l of LINES) { if (l.start > f) break; if (l.spk !== g) continue; if (l.o.arrive) st = 'here'; else if (l.o.call) st = 'no'; else if (l.o.rsvp !== undefined) st = 'yes'; } return st; };
+const Notebook: React.FC<{f: number}> = ({f}) => {
+  const callsStart = SCENES.find((s) => s.type === 'calls')?.start ?? 1e9;
+  const done = new Set<string>(); for (const s of SCENES) if (s.start <= f && s.p.check) { if (s.p.check === 'all') CHECK.forEach((c) => done.add(c[0])); else done.add(s.p.check); }
+  const guests = f >= callsStart;
+  return <div style={{position: 'absolute', left: 24, bottom: 26, width: 270, padding: '10px 14px 12px 34px', borderRadius: 8, background: 'repeating-linear-gradient(180deg,#fffdf4 0 27px,#c9dcf0 27px 29px)', border: `4px solid ${INK}`, boxShadow: '0 8px 0 rgba(0,0,0,.3)', transform: 'rotate(-2deg)'}}>
+    <div style={{position: 'absolute', left: 14, top: 0, bottom: 0, width: 3, background: '#e5383b'}} />
+    <div style={{fontFamily: 'Lilita', fontSize: 22, color: '#c8102e', letterSpacing: 1}}>{guests ? 'GUEST LIST' : 'WEDDING LIST'}</div>
+    {!guests ? CHECK.map(([k, lab, ic]) => <div key={k} style={{display: 'flex', alignItems: 'center', gap: 8, height: 29, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 19, color: INK}}>
+      <Emoji n={ic} s={22} /><span style={{flex: 1}}>{lab}</span>
+      <span style={{fontSize: 24, color: '#138808', transform: `scale(${done.has(k) ? 1 : 0})`, transition: 'none'}}>✔</span></div>)
+    : <div style={{display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginTop: 4}}>{GUESTS.map((g) => { const st = guestState(g, f); return <div key={g} style={{position: 'relative', width: 44, height: 44}}>
+        <div style={{opacity: st === 'no' ? 0.45 : 1, filter: st === 'no' ? 'grayscale(.8)' : undefined}}><FlagDot c={g} s={40} /></div>
+        {st === 'no' && <div style={{position: 'absolute', left: 4, top: -6, fontFamily: 'Lilita', fontSize: 40, color: '#e5383b', WebkitTextStroke: `2px ${INK}`}}>✖</div>}
+        {st === 'here' && <div style={{position: 'absolute', right: -6, bottom: -6, fontSize: 22, color: '#138808', fontFamily: 'Lilita', WebkitTextStroke: `1.5px ${INK}`}}>✔</div>}
+      </div>; })}</div>}
+  </div>;
+};
+const FactCard: React.FC<{f: number}> = ({f}) => {
+  let L: Line | null = null; for (const l of LINES) if (l.o.fact && f >= l.start && f < l.end + 30) L = l; if (!L) return null;
+  const k = f - L.start, out = clamp((L.end + 30 - f) / 12); const p = (0.9 + 0.1 * back(clamp(k / 16))) * out;
+  
+  return <div style={{position: 'absolute', left: W / 2 - 560, top: 150, width: 1120, transform: `translateY(${(1 - eOut(k / 14)) * -80}px) scale(${Math.max(0.01, p)})`, transformOrigin: '50% 0', opacity: out}}>
+    <div style={{display: 'flex', gap: 22, alignItems: 'center', padding: '20px 30px 24px', borderRadius: 26, background: '#fffdf6', border: `6px solid ${INK}`, boxShadow: '0 12px 0 rgba(20,12,40,.35)'}}>
+      <div style={{flex: '0 0 auto', width: 120, height: 120, borderRadius: 60, background: 'radial-gradient(#fff6d6,#ffd166)', border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin(f * 0.08) * 8}deg)`}}><Emoji n={L.o.fact[1]} s={78} /></div>
+      <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 35, lineHeight: 1.22, color: INK}}><Typed text={L.text} p={clamp(k / ((L.end - L.start) * 0.85))} /></div>
+    </div>
+    <div style={{position: 'absolute', left: 40, top: -30, padding: '6px 20px', borderRadius: 14, background: '#138808', border: `5px solid ${INK}`, fontFamily: 'Lilita', fontSize: 30, color: '#fff', letterSpacing: 1.5, transform: `rotate(-4deg) scale(${back(clamp((k - 6) / 12))})`}}>✔ REAL FACT</div>
+  </div>;
+};
+export const HUD: React.FC<{f: number; s: any}> = ({f, s}) => s.type === 'question' ? null : <>
+  <Chalk f={f} /><RSVPBoard f={f} /><Notebook f={f} /><FactCard f={f} />
+</>;
+
+// ---------------------------------------------------------------- video-call phone
+const CALLBG: Record<string, [string, string, string[]]> = {
+  UK: ['#8ea3b8', '#5d6f84', ['umbrella-with-rain-drops', 'airplane', 'hourglass-done']], JP: ['#e9eef5', '#b8c7d9', ['bullet-train', 'stopwatch']],
+  BR: ['#58c4f5', '#ffd166', ['beach-with-umbrella', 'drum', 'palm-tree']], US: ['#ffb347', '#e76f51', ['hamburger', 'french-fries', 'automobile']],
+  DE: ['#d8dde6', '#aab4c3', ['page-facing-up', 'clipboard', 'spiral-calendar']], FR: ['#a8c5ff', '#6b8fd6', ['no-entry', 'airplane', 'cheese-wedge']],
+  AU: ['#f4a261', '#e76f51', ['spider', 'spider-web']], IT: ['#ffe8cc', '#f4a261', ['spaghetti', 'shallow-pan-of-food']],
+  CN: ['#ffcdb2', '#e5989b', ['package', 'fireworks']], MX: ['#b5e48c', '#76c893', ['trumpet', 'stop-sign']],
+  CA: ['#cfe8ff', '#90b4d8', ['moose', 'snowflake']], NG: ['#ffd6a5', '#ff9f1c', ['party-popper', 'confetti-ball', 'balloon']]};
+const PH = {x: 1120, y: 150, w: 520, h: 800};
+const Phone: React.FC<{s: any; f: number}> = ({s, f}) => {
+  let L: Line | null = null; for (const l of sceneLines(s)) if (l.o.call && l.start <= f) L = l;
+  const ended = L && f > L.end + 10;
+  const c = L ? L.o.call : null;
+  const k = L ? f - L.start : 0;
+  const slide = L ? eOut(clamp(k / 14)) : 0;
+  const [b1, b2, props] = c ? CALLBG[c] : ['#334', '#223', []];
+  const e: Expr = L ? (EMO[(L as any).emo] || 'sad') : 'normal';
+  const stamp = L ? f - (L.end - 18) : -1;
+  return <div style={{position: 'absolute', left: PH.x, top: PH.y + (1 - eOut(clamp((f - s.start) / 24))) * 900, width: PH.w, height: PH.h, borderRadius: 60, background: '#16161e', border: `7px solid ${INK}`, boxShadow: '0 18px 0 rgba(0,0,0,.35)', transform: `rotate(${2 + Math.sin(f * 0.02) * 1.2}deg)`}}>
+    <div style={{position: 'absolute', left: 18, top: 18, right: 18, bottom: 18, borderRadius: 44, overflow: 'hidden', background: `linear-gradient(180deg, ${b1}, ${b2})`}}>
+      {c && <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - slide) * 480}px)`}}>
+        {(props as string[]).map((p, i) => <div key={p} style={{position: 'absolute', left: [26, 290, 300][i], top: [90, 110, 560][i], transform: `rotate(${Math.sin(f * 0.05 + i) * 10}deg) scale(${1 + 0.05 * Math.sin(f * 0.1 + i)})`}}><Emoji n={p} s={[150, 130, 110][i]} /></div>)}
+        {c === 'UK' && <Rain f={f} n={40} op={0.5} />}
+        {c === 'CA' && <svg width={480} height={760} style={{position: 'absolute', inset: 0}}>{Array.from({length: 30}, (_, i) => <circle key={i} cx={(hash(i * 7) * 480 + f * 0.6) % 480} cy={(hash(i * 3) * 760 + f * 2) % 760} r={3 + hash(i) * 3} fill="#fff" />)}</svg>}
+        <div style={{position: 'absolute', left: 242 - 2.2 * 125, top: 470 - 2.2 * 125}}><Ball c={c} r={125} e={ended ? 'sad' : e} t={f} look={-1} sy={1 + amp(c, f) * 0.1} sx={1 - amp(c, f) * 0.06} rot={Math.sin(f * 0.1) * 4} acc={[]} /></div>
+      </div>}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, padding: '22px 24px 12px', background: 'linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0))', display: 'flex', alignItems: 'center', gap: 10}}>
+        {c && <FlagDot c={c} s={36} />}<div style={{fontFamily: 'Lilita', fontSize: 30, color: '#fff'}}>{c ? NAME[c] : ''}</div>
+        <div style={{marginLeft: 'auto', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 22, color: ended ? '#ff6b6b' : '#7dff9a'}}>{ended ? 'CALL ENDED' : `● 0:${String(Math.floor(k / 60) % 60).padStart(2, '0')}`}</div>
+      </div>
+      {stamp > 0 && <div style={{position: 'absolute', left: 40, top: 270, padding: '10px 26px', border: '8px solid #e5383b', borderRadius: 16, fontFamily: 'Lilita', fontSize: 58, color: '#e5383b', background: 'rgba(255,255,255,.75)', transform: `rotate(-14deg) scale(${lerp(2.4, 1, eOut(clamp(stamp / 8)))})`, opacity: clamp(stamp / 4)}}>CAN'T COME</div>}
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 30, display: 'flex', justifyContent: 'center', gap: 60}}>
+        <div style={{width: 84, height: 84, borderRadius: 42, background: '#e5383b', border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><svg width={44} height={44} viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-2v-2.5c-2.5-1-5-1-7.5 0V15.5l-3 2Z" fill="#fff" /></svg></div>
+      </div>
+    </div>
+  </div>;
+};
+// RSVP tiles grid (yes montage)
+const Tiles: React.FC<{s: any; f: number}> = ({s, f}) => {
+  return <div style={{position: 'absolute', left: 880, top: 220, width: 980}}>{GUESTS.map((g, i) => {
+    const l = sceneLines(s).find((q) => q.spk === g); if (!l || f < l.start) return null;
+    const k = f - l.start; const p = back(clamp(k / 12)); const talking = f < l.end; const col = i % 4, row = Math.floor(i / 4);
+    return <div key={g} style={{position: 'absolute', left: col * 240, top: row * 220, width: 220, height: 200, borderRadius: 22, background: talking ? '#fff6d6' : '#fffdf6', border: `5px solid ${INK}`, boxShadow: '0 8px 0 rgba(0,0,0,.3)', transform: `scale(${p * (talking ? 1.08 : 1)}) rotate(${(hash(i) - 0.5) * 8}deg)`, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 105 - 2.2 * 60, top: 88 - 2.2 * 60}}><Ball c={g} r={60} e={talking ? 'laugh' : 'happy'} t={f + i * 13} sy={1 + amp(g, f) * 0.12} sx={1 - amp(g, f) * 0.07} rot={talking ? Math.sin(f * 0.3) * 6 : 0} acc={[]} /></div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 8, textAlign: 'center', fontFamily: 'Lilita', fontSize: 22, color: INK}}>{NAME[g]}</div>
+      <div style={{position: 'absolute', right: 8, top: 8, padding: '2px 10px', borderRadius: 10, background: '#138808', border: `3px solid ${INK}`, fontFamily: 'Lilita', fontSize: 20, color: '#fff', transform: `scale(${back(clamp((k - 14) / 10))}) rotate(8deg)`}}>✔ YES</div>
+    </div>; })}</div>;
+};
+
+// ---------------------------------------------------------------- generic stage scene
+export const Stage: React.FC<{s: any; f: number}> = ({s, f}) => {
+  const cast = castOf(s, f);
+  const l = curLine(s, f);
+  const k = f - s.start;
+  const raj = (() => { if (s.type === 'baraat') { const u = clamp(k / Math.max(1, s.end - s.start)); return {x: lerp(-300, 1000, eIO(clamp(u * 1.25))), y: 640, w: 560, walk: u < 0.8 ? 1 : 0.2, dance: 0}; } if (s.type === 'finale') return {x: 1520, y: 560, w: 330, walk: 0, dance: 1}; return null; })();
+  const actors = cast.map((a) => ({a, p: posOf(s, a, f)})).filter((q) => q.p.vis);
+  if (s.type === 'baraat' && raj) for (const q of actors) if (q.a.c === 'IN') { q.p.x = raj.x - 0.11 * raj.w; q.p.y = raj.y - 0.33 * raj.w - q.a.r * 0.75; }
+  const cam = camAt(s, f, actors);
+  const lo = sceneOpt(s, f, 'lightsoff'), ln = sceneOpt(s, f, 'lightson');
+  const off = lo.v ? clamp((f - lo.at) / 200) * 0.85 : 0;
+  const onU = ln.v === undefined && s.p.lightson ? clamp(k / 60) : 1;
+  const darkness = (s.p.dim || 0) + off * 0.5 + (s.p.lightson ? (1 - onU) * 0.4 : 0);
+  const shakeT = [sceneOpt(s, f, 'trumpet'), sceneOpt(s, f, 'bass')].filter((q) => q.v).map((q) => f - q.at).filter((q) => q >= 0 && q < 60);
+  const shake = shakeT.length ? (1 - shakeT[0] / 60) * 10 : 0;
+  const cx = cam.x + Math.sin(f * 1.9) * shake, cy = cam.y + Math.cos(f * 2.3) * shake * 0.7;
+  const tf = `translate(${W / 2 - cx * cam.z}px, ${H / 2 - cy * cam.z}px) scale(${cam.z})`;
+  const fx = s.p.fx;
+  const elephantScene = s.type === 'baraat' || s.type === 'finale';
+  // baraat: Raja walks across with India on top
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a1030'}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: tf}}>
+      <Img src={staticFile(`bg/${s.p.bg}.jpg`)} style={{position: 'absolute', left: -W * (BGX - 1) / 2, top: -H * (BGX - 1) / 2, width: W * BGX, height: H * BGX}} />
+      {darkness > 0 && <div style={{position: 'absolute', left: -200, top: -200, width: W + 400, height: H + 400, background: `rgba(8,10,30,${clamp(darkness)})`}} />}
+      {fx === 'lights' && <Lights f={f} off={off} />}
+      {fx === 'lightsdim' && <Lights f={f} dim off={off} />}
+      {raj && <div style={{position: 'absolute', left: raj.x - raj.w * 0.75, top: raj.y - raj.w * 0.6 - (raj.walk ? Math.abs(Math.sin(f * 0.16)) * 8 : 0)}}><Elephant w={raj.w} t={f} walk={raj.walk} dance={raj.dance} trunkUp={raj.dance ? 1 : 0} /></div>}
+      {actors.sort((p, q) => p.p.y - q.p.y).map(({a, p}) => {
+        let x = p.x, y = p.y;
+        if (s.type === 'baraat' && a.c === 'IN' && raj) { x = raj.x - 0.11 * raj.w; y = raj.y - 0.33 * raj.w - a.r * 0.75 - (raj.walk ? Math.abs(Math.sin(f * 0.16)) * 8 : 0); }
+        const af = actFx(l, a.c, f);
+        const spk = l ? actors.find((q) => q.a.c === l.spk) : null;
+        const look = spk && spk.a.c !== a.c ? Math.sign(spk.p.x - x) : (a.c === 'IN' && s.type === 'calls' ? 1 : 0);
+        const e = exprOf(s, a.c, f);
+        const wet = (fx === 'rain' || fx === 'drizzle') ? 0.5 : 0;
+        return <Char key={a.c} a={{c: a.c, x, y, r: a.r, e, look}} f={f} ex={{dy: af.dy, dx: af.dx, rot: p.rot + af.rot, sx: p.sx * af.sx, sy: p.sy * af.sy, wet, acc: s.type === 'mandap' && a.c === 'IN' ? ['flower'] : undefined}} />;
+      })}
+      {s.p.garlands && <div style={{position: 'absolute', left: 1060, top: 700}}>{Array.from({length: 12}, (_, i) => <svg key={i} width={70} height={70} style={{position: 'absolute', left: (i % 4) * 34, top: Math.floor(i / 4) * 30 - (i % 2) * 6}} viewBox="-35 -35 70 70">{Array.from({length: 14}, (_, j) => { const a = (j / 14) * Math.PI * 2; return <circle key={j} cx={Math.cos(a) * 24} cy={Math.sin(a) * 18} r={7} fill={j % 2 ? '#ff9f1c' : '#ffbf1f'} stroke={INK} strokeWidth={1.5} />; })}</svg>)}</div>}
+    </div>
+    {/* screen-space fx */}
+    {fx === 'rain' && <Rain f={f} n={sceneOpt(s, f, 'gift').v ? 140 : 220} />}
+    {fx === 'drizzle' && <Rain f={f} n={90} op={0.35} />}
+    {fx === 'snow' && <Snow f={f} n={90} />}
+    {fx === 'petals' && <Petals f={f} n={40} />}
+    {fx === 'fireworks' && <Fireworks f={f} />}
+    {s.type === 'arrive' && sceneOpt(s, f, 'fw').v && <Fireworks f={f} every={26} />}
+    {s.p.fx === 'letters' && (() => { const q = sceneOpt(s, f, 'letters'); return q.v ? <Letters f={f} t0={q.at + 20} /> : null; })()}
+    {s.p.thunder && <Flash f={f} t0={s.start + 8} d={16} />}
+    {sceneLines(s).filter((q) => q.o.arrive).map((q) => <Confetti key={q.id} f={f} t0={q.start + 22} n={40} />)}
+    {(() => { const q = sceneOpt(s, f, 'trumpet'); return q.v ? <Burst f={f} t0={q.at + 10} text="PAAAWOOO!" x={1350} y={300} /> : null; })()}
+    {(() => { const q = sceneOpt(s, f, 'bass'); return q.v ? <Burst f={f} t0={q.at + 50} text="BOOM BOOM!" x={1250} y={330} col="#c77dff" /> : null; })()}
+    {(() => { const q = sceneOpt(s, f, 'gift'); if (!q.v) return null; const kk = f - q.at; return <div style={{position: 'absolute', left: 0, top: 0}}>{Array.from({length: 16}, (_, i) => { const u = clamp((kk - 30 - i * 4) / 40); if (u <= 0) return null; const sc = toScreen({x: 1120 + (hash(i) - 0.5) * 300, y: 900}, cam); return <div key={i} style={{position: 'absolute', left: sc.x - 30, top: lerp(-80, sc.y - 30 - (i % 4) * 26, eOut(u)), transform: `rotate(${(1 - u) * 400}deg)`}}><Emoji n="dumpling" s={60} /></div>; })}{kk < 60 && <div style={{position: 'absolute', left: toScreen({x: 1120, y: 760}, cam).x - 60, top: toScreen({x: 1120, y: 760}, cam).y - 60, transform: `scale(${back(clamp(kk / 14))})`}}><Emoji n="wrapped-gift" s={120} /></div>}</div>; })()}
+    {s.type === 'calls' && <Phone s={s} f={f} />}
+    {s.type === 'rsvp' && <Tiles s={s} f={f} />}
+    {/* bubbles */}
+    {l && l.spk !== 'N' && (() => {
+      if (s.type === 'calls' && l.o.call) return <Bubble l={l} f={f} x={PH.x + PH.w / 2} y={PH.y + 40} />;
+      if (s.type === 'rsvp' && l.spk !== 'IN') { const i = GUESTS.indexOf(l.spk); return <Bubble l={l} f={f} x={880 + (i % 4) * 240 + 110} y={220 + Math.floor(i / 4) * 220 + 10} />; }
+      const q = actors.find((z) => z.a.c === l.spk); if (!q) return null;
+      let px = q.p.x, py = q.p.y; if (s.type === 'baraat' && raj && l.spk === 'IN') { px = raj.x - 0.11 * raj.w; py = raj.y - 0.33 * raj.w - q.a.r * 0.75; }
+      const sc = toScreen({x: px, y: py - q.a.r * 1.15}, cam);
+      return <Bubble l={l} f={f} x={sc.x} y={sc.y} />;
+    })()}
+  </div>;
+};
+
+// ---------------------------------------------------------------- closing question (~3 s)
+export const Question: React.FC<{s: any; f: number}> = ({s, f}) => {
+  const k = f - s.start; const p = back(clamp(k / 14));
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+    <Img src={staticFile(`bg/${s.p.bg}.jpg`)} style={{position: 'absolute', left: -60, top: -40, width: W + 120, height: H + 80, filter: 'blur(6px) brightness(.6)', transform: `scale(${1 + k * 0.0006})`}} />
+    <Fireworks f={f} every={22} />
+    {GUESTS.concat(['NP', 'IN']).map((g, i) => { const a = (i / 14) * Math.PI * 2 + k * 0.01; return <div key={g} style={{position: 'absolute', left: W / 2 + Math.cos(a) * 760 - 45, top: H / 2 + Math.sin(a) * 400 - 45, transform: `scale(${back(clamp((k - i * 2) / 12))})`}}><Ball c={g} r={42} e="happy" t={f + i * 9} acc={[]} /></div>; })}
+    <div style={{position: 'absolute', left: W / 2 - 720, top: 330, width: 1440, transform: `scale(${p}) rotate(${-2 + Math.sin(f * 0.08) * 1}deg)`, padding: '34px 50px', borderRadius: 40, background: '#fffdf6', border: `8px solid ${INK}`, boxShadow: '0 16px 0 rgba(0,0,0,.4)', textAlign: 'center'}}>
+      <div style={{fontFamily: 'Lilita', fontSize: 84, lineHeight: 1.08, color: INK}}>WHICH COUNTRY WOULD COME TO <span style={{color: '#e8590c'}}>YOUR</span> WEDDING FIRST?</div>
+      <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 34, color: '#c8102e', marginTop: 10}}>TELL ME IN THE COMMENTS!</div>
+    </div>
+  </div>;
+};

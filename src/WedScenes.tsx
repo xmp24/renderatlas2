@@ -3,7 +3,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {W, H, clamp, eOut, eIO, back, lerp, hash, LINES, SCENES, Line, Char, Bubble, NAME, amp, Typed} from './WedCore';
 import {INK, Expr, FlagDot, Ball, Elephant, Emoji} from './WedChars';
-import {TL} from './WedCore';
+import {TL, CFG} from './WedCore';
 
 const GUESTS: string[] = TL.guests;
 const EMO: Record<string, Expr> = {excited: 'happy', happy: 'happy', sad: 'sad', calm: 'normal', scared: 'scared', angry: 'angry', proud: 'proud', neutral: 'normal', laugh: 'laugh'};
@@ -217,7 +217,7 @@ const FactCard: React.FC<{f: number}> = ({f}) => {
     <div style={{position: 'absolute', left: 40, top: -30, padding: '6px 20px', borderRadius: 14, background: '#138808', border: `5px solid ${INK}`, fontFamily: 'Lilita', fontSize: 30, color: '#fff', letterSpacing: 1.5, transform: `rotate(-4deg) scale(${back(clamp((k - 6) / 12))})`}}>✔ REAL FACT</div>
   </div>;
 };
-export const HUD: React.FC<{f: number; s: any}> = ({f, s}) => s.type === 'question' ? null : <>
+export const HUD: React.FC<{f: number; s: any}> = ({f, s}) => (s.type === 'question' || CFG.clean) ? null : <>
   <Chalk f={f} /><RSVPBoard f={f} /><Notebook f={f} /><FactCard f={f} />
 </>;
 

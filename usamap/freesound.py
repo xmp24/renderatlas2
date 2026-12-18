@@ -8,7 +8,8 @@ for qi,q in enumerate(Q):
     u='https://freesound.org/search/?'+urllib.parse.urlencode({'q':q,'f':'license:"Creative Commons 0"','s':'Downloads desc'})
     try: h=get(u).decode('utf8','ignore')
     except Exception as e: print('FAIL',q,e); continue
-    mp3=re.findall(r'(https://cdn\.freesound\.org/previews/\d+/(\d+)_\d+-hq\.mp3)',h)
+    mp3=[(u.replace('-lq.','-hq.'),sid) for u,sid in re.findall(r'(https://cdn\.freesound\.org/previews/\d+/(\d+)_\d+-[lh]q\.mp3)',h)]
+    if qi==0: open('sfx/_page0.html','w').write(h[:200000])
     seen=[]
     for url,sid in mp3:
         if sid in seen: continue
@@ -22,3 +23,13 @@ for qi,q in enumerate(Q):
         meta.append(dict(file=fn,q=q,id=sid,name=name,user=m.group(1) if m else ''))
     print(q,len(seen)); time.sleep(0.5)
 json.dump(meta,open('sfx/meta.json','w'),indent=0); print('total',len(meta))
+
+# packs CC0 de OpenGameArt
+import zipfile, io
+for u in ['https://opengameart.org/sites/default/files/100-CC0-SFX.zip','https://opengameart.org/sites/default/files/100-CC0-SFX-2.zip','https://opengameart.org/sites/default/files/kenney_interfacesounds.zip','https://opengameart.org/sites/default/files/kenney_impactsounds.zip','https://opengameart.org/sites/default/files/kenney_uiaudio.zip','https://opengameart.org/sites/default/files/kenney_rpgaudio.zip']:
+    try:
+        z=zipfile.ZipFile(io.BytesIO(get(u))); d='sfx/oga_'+u.split('/')[-1][:-4]; os.makedirs(d,exist_ok=True)
+        for n in z.namelist():
+            if n.lower().endswith(('.ogg','.wav','.mp3')): open(d+'/'+os.path.basename(n),'wb').write(z.read(n))
+        print('OK',u,len(os.listdir(d)))
+    except Exception as e: print('FAIL',u,e)

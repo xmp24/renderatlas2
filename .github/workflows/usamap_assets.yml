@@ -53,13 +53,17 @@ jobs:
   sfx:
     if: inputs.what == 'sfx'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: usamap}
-      - run: timeout 660 python3 -u usamap/freesound.py; mkdir -p o && mv sfx o/
+      - env: {SH: '${{ matrix.sh }}', NS: '6'}
+        run: timeout 600 python3 -u usamap/freesound.py || true; mkdir -p o && mv sfx o/
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm sfx
-          for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-sfx-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1
+          for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-sfx-${{ inputs.tag }}-${{ matrix.sh }} && exit 0; sleep $(( 5 + RANDOM % 10 )); done; exit 1
   cartesia:
     if: inputs.what == 'cartesia'
     runs-on: ubuntu-latest

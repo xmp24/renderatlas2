@@ -1,6 +1,7 @@
 import React from 'react';
 import {interpolate, Easing, staticFile, spring} from 'remotion';
 import TL from './timeline.json';
+import BT from './beats.json';
 
 export const FPS = 30;
 export const W = 1920, H = 1080;
@@ -8,15 +9,21 @@ export const SC: Record<string, {id: string; start: number; dur: number; words: 
 (TL as any).scenes.forEach((s: any) => (SC[s.id] = s));
 export const TOTAL: number = (TL as any).total;
 export const ORDER: string[] = (TL as any).scenes.map((s: any) => s.id);
-// frame absoluto: inicio de escena + segundos (o fracción si frac=true)
-export const at = (id: string, sec = 0) => SC[id].start + Math.round(sec * FPS);
+// ---------- pulso musical ----------
+export const BEATS: number[] = (BT as any).beats, DOWN: number[] = (BT as any).down;
+export const snap = (f: number, tol = 7) => { let best = f, d = tol + 1; for (const b of BEATS) { const e = Math.abs(b - f); if (e < d) { d = e; best = b; } if (b > f + tol) break; } return d <= tol ? best : f; };
+const lastOf = (arr: number[], f: number) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= f) { r = m; lo = m + 1; } else hi = m - 1; } return r < 0 ? -999 : arr[r]; };
+export const beatK = (f: number, dec = 4) => Math.exp(-(f - lastOf(BEATS, f)) / dec);
+export const downK = (f: number, dec = 6) => Math.exp(-(f - lastOf(DOWN, f)) / dec);
+// frame absoluto: inicio de escena + segundos (ajustado al beat si sec>0)
+export const at = (id: string, sec = 0) => sec > 0 ? snap(SC[id].start + Math.round(sec * FPS)) : SC[id].start;
 export const fr = (id: string, k: number) => SC[id].start + Math.round(SC[id].dur * k);
 export const end = (id: string) => SC[id].start + SC[id].dur;
 // frame de la n-ésima palabra que empieza por w (para sincronizar con la voz)
 export const wd = (id: string, w: string, n = 0) => {
   const lw = w.toLowerCase();
   const hits = SC[id].words.filter(([x]) => x.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(lw));
-  return hits.length ? hits[Math.min(n, hits.length - 1)][1] : SC[id].start + 10;
+  return snap(hits.length ? hits[Math.min(n, hits.length - 1)][1] : SC[id].start + 10);
 };
 
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));

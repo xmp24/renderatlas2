@@ -2,7 +2,7 @@ import React, {useLayoutEffect, useRef} from 'react';
 // @ts-ignore
 import {rick} from './chars/rickall.js';
 import {Img, staticFile} from 'remotion';
-import {W, H, hash} from './lib';
+import {W, H, hash, beatK, downK} from './lib';
 
 type Ctx = CanvasRenderingContext2D;
 const rr = (g: Ctx, x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
@@ -158,6 +158,7 @@ export {flagWave};
 export type Actor = {o: any; x: number; y: number; s: number; opts?: any; flip?: boolean; z?: number};
 export const Stage: React.FC<{f: number; set: string; photo?: string; fore?: string; cam: {x: number; y: number; z: number}; actors: Actor[]; extra?: (g: Ctx, f: number) => void; tint?: string}> = ({f, set, photo, fore, cam, actors, extra, tint}) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  cam = {...cam, z: cam.z * (1 + 0.004 * downK(f, 7))};
   useLayoutEffect(() => {
     const c = ref.current!; const g = c.getContext('2d')!;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);

@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Img, staticFile, Easing} from 'remotion';
 import G from './geo.json';
-import {at, fr, end, wd, lin, pop, win, txt, Pill, COL, W, H, hash, clamp, SC} from './lib';
+import {at, fr, end, wd, lin, pop, win, txt, Pill, COL, W, H, hash, clamp, SC, beatK, downK} from './lib';
 import {FlagDefs, CountryChar, BigArrow, CurveArrow, Stamp, RevealTitle, YearRuler, Fireworks, Sparkles, Smoke, CoinRain, Mood, PhotoCard} from './Fx';
 
 const g: any = G;
@@ -60,21 +60,21 @@ let KEYS: K[] | null = null, PN: number[] | null = null;
 export const camAt = (f: number) => {
   KEYS = KEYS || keys(); PN = PN || PUNCH();
   const k = KEYS;
+  // Catmull-Rom: la cámara pasa por todas las claves sin pararse nunca
   let x = k[0][1], y = k[0][2], z = k[0][3];
-  if (f > k[0][0]) {
-    const l = k[k.length - 1]; x = l[1]; y = l[2]; z = l[3];
-    for (let i = 0; i < k.length - 1; i++) {
-      const a = k[i], b = k[i + 1];
-      if (f <= b[0]) {
-        const e = Easing.bezier(0.55, 0, 0.2, 1)((f - a[0]) / Math.max(1, b[0] - a[0]));
-        x = a[1] + (b[1] - a[1]) * e; y = a[2] + (b[2] - a[2]) * e; z = Math.exp(Math.log(a[3]) + (Math.log(b[3]) - Math.log(a[3])) * e); break;
-      }
-    }
+  if (f >= k[k.length - 1][0]) { const l = k[k.length - 1]; x = l[1]; y = l[2]; z = l[3]; }
+  else if (f > k[0][0]) {
+    let i = 0; while (i < k.length - 2 && f > k[i + 1][0]) i++;
+    const p0 = k[Math.max(0, i - 1)], p1 = k[i], p2 = k[i + 1], p3 = k[Math.min(k.length - 1, i + 2)];
+    const t = (f - p1[0]) / Math.max(1, p2[0] - p1[0]);
+    const cr = (a: number, b: number, c: number, d: number) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+    x = cr(p0[1], p1[1], p2[1], p3[1]); y = cr(p0[2], p1[2], p2[2], p3[2]);
+    z = Math.exp(cr(Math.log(p0[3]), Math.log(p1[3]), Math.log(p2[3]), Math.log(p3[3])));
   }
-  z *= 1 + 0.02 * Math.sin(f / 61) + 0.012 * Math.sin(f / 23);
-  x += (28 * Math.sin(f / 47) + 14 * Math.sin(f / 19)) / z;
-  y += (20 * Math.cos(f / 53) + 10 * Math.sin(f / 29)) / z;
-  for (const c of PN) if (f >= c - 3 && f < c + 30) z *= 1 + 0.075 * (f < c ? (f - c + 3) / 3 : Math.exp(-(f - c) / 7));
+  // empuje lento constante + pulso en cada beat y compás
+  // acercamiento lento y constante (sin temblores) + pulso sutil en el primer tiempo del compás
+  z *= 1 + 0.0035 * downK(f, 7);
+  for (const c of PN) if (f >= c - 4 && f < c + 36) z *= 1 + 0.05 * (f < c ? (f - c + 4) / 4 : Math.exp(-(f - c) / 9));
   return {x, y, z};
 };
 export const toScr = (p: number[], cam: {x: number; y: number; z: number}) => [(p[0] - cam.x) * cam.z + W / 2, (p[1] - cam.y) * cam.z + H / 2];
@@ -174,6 +174,10 @@ export const MapLayer: React.FC<{f: number}> = ({f}) => {
   const z = cam.z;
   const tx = W / 2 - cam.x * z, ty = H / 2 - cam.y * z;
   const pk = parchK(f);
+  // desenfoque de movimiento según la velocidad de cámara (px de pantalla por fotograma)
+  const c0 = camAt(Math.max(0, f - 1));
+  const vel = Math.hypot((cam.x - c0.x) * z, (cam.y - c0.y) * z) + Math.abs(Math.log(cam.z / c0.z)) * 1400;
+  const mblur = Math.min(7, Math.max(0, (vel - 12) / 9));
 
   const tRewind = at('s04'), tSpain = at('s05', 0.3), tBr = wd('s05', 'british'), tFr = fr('s09', 0.55), tBuy = at('s22', 0.2);
   const hook = f < tRewind;
@@ -196,9 +200,11 @@ export const MapLayer: React.FC<{f: number}> = ({f}) => {
 
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#0c2c45'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: g.W, height: g.H, transformOrigin: '0 0', transform: `translate(${tx}px,${ty}px) scale(${z})`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: g.W, height: g.H, transformOrigin: '0 0', transform: `translate(${tx}px,${ty}px) scale(${z})`, filter: mblur > 0.4 ? `blur(${mblur / z}px)` : undefined}}>
         {pk < 1 && <Img src={staticFile('sat.jpg')} style={{position: 'absolute', width: g.W, height: g.H}} />}
         {pk > 0 && <Img src={staticFile('parch.jpg')} style={{position: 'absolute', width: g.W, height: g.H, opacity: pk}} />}
+        {pk < 1 && <div style={{position: 'absolute', left: -1500 + f * 1.6, top: -400 + f * 0.35, width: g.W + 3000, height: g.H + 800, backgroundImage: `url(${staticFile('clouds.png')})`, backgroundSize: '3000px 1800px', opacity: 0.5 * (1 - pk), mixBlendMode: 'screen'}} />}
+        {pk < 1 && <div style={{position: 'absolute', left: -1500 + f * 1.6 + 60, top: -400 + f * 0.35 + 90, width: g.W + 3000, height: g.H + 800, backgroundImage: `url(${staticFile('clouds.png')})`, backgroundSize: '3000px 1800px', opacity: 0.18 * (1 - pk), filter: 'brightness(0)'}} />}
         <svg width={g.W} height={g.H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <FlagDefs f={f} />
           <defs><pattern id="hatch" width={40} height={40} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={14} height={40} fill="#fff" opacity={0.18} /></pattern></defs>
@@ -272,7 +278,7 @@ export const MapLayer: React.FC<{f: number}> = ({f}) => {
           <Label f={f} p={[1800, 2420]} z={z} t={at('s02', 0.2)} out={end('s02') - 4} text="LOUISIANA" sub="828,000 sq mi" size={96} />
           <Label f={f} p={[C.us[0] + 40, C.us[1] + 260]} z={z} t={at('s04', 0.8)} out={end('s04')} text="UNITED STATES" size={58} sub="1783" />
           <Label f={f} p={[2660, 2460]} z={z} t={wd('s04', 'mississippi')} out={end('s04')} text="MISSISSIPPI" size={44} sub="RIVER" color="#ffe08a" />
-          <Label f={f} p={[2380, 1480]} z={z} t={tBr + 6} out={end('s05')} text="BRITISH CANADA" size={90} />
+          <Label f={f} p={[2150, 1330]} z={z} t={tBr + 6} out={end('s05')} text="BRITISH CANADA" size={90} />
           <Label f={f} p={[1760, 2440]} z={z} t={wd('s05', 'louisiana')} out={end('s05')} text="LOUISIANA" sub="SPAIN" size={100} />
           <Label f={f} p={P.neworleans} z={z} t={at('s07', 0.8)} out={end('s07')} text="NEW ORLEANS" size={44} dy={66} />
           <Label f={f} p={P.neworleans} z={z} t={at('s11', 0.6)} out={end('s11')} text="NEW ORLEANS" size={38} dy={62} sub="1802" />

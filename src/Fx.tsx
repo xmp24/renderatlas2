@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile, Easing} from 'remotion';
-import {lin, pop, hash, clamp, COL, W, H, FPS} from './lib';
+import {lin, pop, hash, clamp, COL, W, H, FPS, beatK, downK} from './lib';
 
 // ===================== BANDERAS (patrones SVG estirados al territorio) =====================
 export const FlagDefs: React.FC<{f: number}> = ({f}) => {
@@ -67,7 +67,7 @@ export const CountryChar: React.FC<{f: number; size: number; mood?: Mood; appear
   const s = size / 100;
   const per = 70 + Math.floor(hash(seed) * 60), ph = (f + Math.floor(hash(seed + 3) * per)) % per;
   const blink = ph < 4 ? Math.abs(ph - 2) / 2 : 1;
-  const bob = Math.sin(f / (8 + hash(seed) * 6) + seed) * 3;
+  const bob = Math.sin(f / (8 + hash(seed) * 6) + seed) * 3 - beatK(f + Math.floor(hash(seed) * 3), 3 + hash(seed) * 2) * (6 + hash(seed + 1) * 5);
   const wob = Math.sin(f / (11 + hash(seed) * 5) + seed) * 0.025;
   const lx = look[0] * 7 + Math.sin(f / 23 + seed) * 1.5, ly = look[1] * 6 + Math.cos(f / 31 + seed) * 1.2;
   const eyeR = mood === 'shock' ? 22 : 18, eyeY = -6;
@@ -110,7 +110,7 @@ export const CountryChar: React.FC<{f: number; size: number; mood?: Mood; appear
     return null;
   };
   return (
-    <g transform={`translate(0,${bob}) scale(${s * p * (1 + wob)},${s * p * (1 - wob)})`}>
+    <g transform={`translate(0,${bob}) scale(${s * p * (1 + wob + downK(f) * 0.03)},${s * p * (1 - wob - downK(f) * 0.03)})`}>
       {!noArms && <>{arm(-1, L, propL)}{arm(1, R, propR)}</>}
       {[-1, 1].map((sd) => (
         <g key={sd}>

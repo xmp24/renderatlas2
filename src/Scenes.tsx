@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, Easing} from 'remotion';
 import {Stage, Actor, flagWave, FLAGS} from './Stage';
 import {MapLayer} from './MapLayer';
-import {at, fr, end, wd, lin, pop, Face, txt, Pill, DateCard, COL, W, H, hash, FONTS, Swipe, clamp, SC} from './lib';
+import {at, fr, end, wd, lin, pop, Face, txt, Pill, DateCard, COL, W, H, hash, FONTS, Swipe, clamp, SC, beatK} from './lib';
 import G from './geo.json';
 import {Confetti, PhotoCard, CurveArrow as CArrow, Stamp as StampFx, FlagDefs} from './Fx';
 
@@ -28,7 +28,7 @@ const CROWD = [
 const idle = (f: number, seed: number, extra: any = {}) => {
   const sp = 14 + hash(seed) * 10, ph = hash(seed + 1) * 6;
   const per = 80 + Math.floor(hash(seed + 2) * 70), b = (f + Math.floor(hash(seed + 3) * per)) % per;
-  return {squash: Math.sin(f / sp + ph) * 0.014, headTilt: Math.sin(f / (sp * 1.7) + ph) * 2.5, blink: b < 4, look: Math.sin(f / (sp * 2.3) + ph) * 0.3, ...extra};
+  return {squash: Math.sin(f / sp + ph) * 0.014 + beatK(f + Math.floor(hash(seed) * 4), 3 + hash(seed) * 3) * (0.018 + hash(seed + 5) * 0.012), headTilt: Math.sin(f / (sp * 1.7) + ph) * 2.5, blink: b < 4, look: Math.sin(f / (sp * 2.3) + ph) * 0.3, ...extra};
 };
 const arm = (f: number, t: number, a: string, b: string, d = 7) => (f < t ? a : f > t + d ? b : {a, b, t: Easing.out(Easing.back(1.4))((f - t) / d)});
 const talk = (f: number, a: number, b: number) => (f > a && f < b ? (Math.sin(f * 0.85) > 0 ? 0.8 : 0.3) : 0);

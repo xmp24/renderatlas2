@@ -1,0 +1,136 @@
+{
+ "titulo": "SI CAVAS UN AGUJERO, ¿DÓNDE SALES?",
+ "_fuentes": "Antípodas calculadas con polígonos reales (data/paises_mapa.json): Santiago -> 33.45N 109.33E (China, cerca de Xi'an); Madrid -> 40.42S 176.30E (Nueva Zelanda); Salta -> 24.8N 114.6E (China); México 100 % al mar; EE. UU. ~100 % al mar. Tierra con mar al otro lado: ~85 % (Wikipedia Antipodes: 15 % de la tierra tiene tierra enfrente; Cambridge 1961: cinco sextos). Diámetro medio de la Tierra 12.742 km.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "pe",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Si hago un agujero, salgo en Camboya!",
+   "voz": "[shouting, excited, Peruvian accent] ¡Si hago un agujero, salgo en Camboya!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "h2",
+   "quien": "ec",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "¿En Camboya? ¿Y eso dónde queda?",
+   "voz": "[laughing, confused, Ecuadorian accent] ¿En Camboya? ¿Y eso dónde queda?",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "a1",
+   "quien": "pe",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "¡Quema, quema, quemaaa!",
+   "voz": "[screaming, burning, Peruvian accent] ¡Quema, quema, quemaaa!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "a2",
+   "quien": "pe",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "¡Se los dije, causa! ¡Camboya!",
+   "voz": "[triumphant, shouting, Peruvian accent] ¡Se los dije, causa! ¡Camboya!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "a3",
+   "quien": "kh",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "¡Bienvenido a Camboya, amigo!",
+   "voz": "[friendly, cheerful, Cambodian accent] ¡Bienvenido a Camboya, amigo!",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "b1",
+   "quien": "co",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "¡Quítate, parce! ¡Me toca!",
+   "voz": "[excited, pushing, Colombian accent] ¡Quítate, parce! ¡Me toca!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "b2",
+   "quien": "co",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Uy… ¿y estos volcanes?",
+   "voz": "[confused, surprised, Colombian accent] Uy... ¿y estos volcanes?",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "b3",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Indonesia. Justo al otro lado de Cali.",
+   "voz": "[energetic narrator, Latin American accent] Indonesia. Justo al otro lado de Cali.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "c1",
+   "quien": "ar",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "¡Córranse, che! ¡Voy yo!",
+   "voz": "[shouting, confident, Argentinian accent] ¡Córranse, che! ¡Voy yo!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "c2",
+   "quien": "ar",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "¿Agua? ¡Puro mar, che!",
+   "voz": "[shocked, panicking, Argentinian accent] ¿Agua? ¡Puro mar, che!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "c3",
+   "quien": "uy",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Bienvenido al club, bo.",
+   "voz": "[relaxed, amused, Uruguayan accent] Bienvenido al club, bo.",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "d1",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Buenos Aires sale en el mar, junto a China.",
+   "voz": "[energetic narrator, Latin American accent] Buenos Aires sale en el mar, junto a China.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "e1",
+   "quien": "pe",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "¿Y tú? ¿Dónde sales?",
+   "voz": "[excited, curious, Peruvian accent] ¿Y tú? ¿Dónde sales?",
+   "estab": 0.5,
+   "voz_de": "pe"
+  }
+ ]
+}

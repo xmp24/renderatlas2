@@ -1,0 +1,136 @@
+{
+ "titulo": "SI CAVAS UN AGUJERO, ¿DÓNDE SALES?",
+ "_fuentes": "Antípodas calculadas con polígonos reales (data/paises_mapa.json): Santiago -> 33.45N 109.33E (China, cerca de Xi'an); Madrid -> 40.42S 176.30E (Nueva Zelanda); Salta -> 24.8N 114.6E (China); México 100 % al mar; EE. UU. ~100 % al mar. Tierra con mar al otro lado: ~85 % (Wikipedia Antipodes: 15 % de la tierra tiene tierra enfrente; Cambridge 1961: cinco sextos). Diámetro medio de la Tierra 12.742 km.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "ar",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Si hago un agujero, salgo en China, che!",
+   "voz": "[shouting, excited, Argentinian accent] ¡Si hago un agujero, salgo en China, che!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "h2",
+   "quien": "cl",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "¿En China? ¡Ya, po, mentira!",
+   "voz": "[laughing, mocking, Chilean accent] ¿En China? ¡Ya, po, mentira!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "a1",
+   "quien": "ar",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "¡Quema, quema, quemaaa!",
+   "voz": "[screaming, burning, Argentinian accent] ¡Quema, quema, quemaaa!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "a2",
+   "quien": "ar",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "¡Viste, che! ¡China!",
+   "voz": "[triumphant, shouting, Argentinian accent] ¡Viste, che! ¡China!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "a3",
+   "quien": "cl",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "¡Llegué primero, po!",
+   "voz": "[smug, Chilean accent] ¡Llegué primero, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "b1",
+   "quien": "es",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "¡Aparta, tío! ¡Rumbo a la playa!",
+   "voz": "[excited, pushing, Spain accent] ¡Aparta, tío! ¡Rumbo a la playa!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "b2",
+   "quien": "es",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Eh… ¿y tantas ovejas?",
+   "voz": "[confused, surprised, Spain accent] Eh... ¿y tantas ovejas?",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "b3",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Nueva Zelanda. Justo al otro lado de Madrid.",
+   "voz": "[energetic narrator, Latin American accent] Nueva Zelanda. Justo al otro lado de Madrid.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "c1",
+   "quien": "co",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "¡Quítense, parce! ¡Voy yo!",
+   "voz": "[shouting, confident, Colombian accent] ¡Quítense, parce! ¡Voy yo!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c2",
+   "quien": "co",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "¡Puro mar! ¡Puro maaar!",
+   "voz": "[shocked, panicking, Colombian accent] ¡Puro mar! ¡Puro maaar!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c3",
+   "quien": "ve",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Bienvenido al club, pana.",
+   "voz": "[relaxed, amused, Venezuelan accent] Bienvenido al club, pana.",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "d1",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Bogotá sale en el mar, cerca de Indonesia.",
+   "voz": "[energetic narrator, Latin American accent] Bogotá sale en el mar, cerca de Indonesia.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "e1",
+   "quien": "ar",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "¿Y tú? ¿Dónde sales?",
+   "voz": "[excited, curious, Argentinian accent] ¿Y tú? ¿Dónde sales?",
+   "estab": 0.5,
+   "voz_de": "ar"
+  }
+ ]
+}

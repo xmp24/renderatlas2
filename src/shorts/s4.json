@@ -1,0 +1,156 @@
+{
+ "titulo": "¿CUÁNTOS DÍAS PARA CRUZAR INDIA ANDANDO?",
+ "_fuentes": "NH44 Srinagar-Kanyakumari 3.745 km (la autopista más larga de India). Ritmo como el vídeo de México: 40 km al día (unas 8 h a 5 km/h). 3.745/40 = 93,6 -> 94 días. Rusia: más de 9.000 km por carretera de oeste a este -> más de 200 días.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "cl",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Cruzo Chile andando en una semana, po!",
+   "voz": "[confident, excited, Chilean accent] ¡Cruzo Chile andando en una semana, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "h2",
+   "quien": "pe",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "¿Una semana? ¡Ni de broma, causa!",
+   "voz": "[laughing, mocking, Peruvian accent] ¿Una semana? ¡Ni de broma, causa!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "a1",
+   "quien": "cl",
+   "cara": "nervioso",
+   "antes": 0.55,
+   "texto": "Día siete… ¿ya casi llego?",
+   "voz": "[tired, hopeful, Chilean accent] Día siete... ¿ya casi llego?",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "a2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "Llevas el ocho por ciento.",
+   "voz": "[energetic narrator, Latin American accent] Llevas el ocho por ciento.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "a3",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 0.75,
+   "texto": "¡Mira, la Mano del Desierto!",
+   "voz": "[amazed, excited, Chilean accent] ¡Mira, la Mano del Desierto!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "b1",
+   "quien": "ar",
+   "cara": "chulo",
+   "antes": 0.12,
+   "texto": "¿Te llevo en auto, che?",
+   "voz": "[friendly, tempting, Argentinian accent] ¿Te llevo en auto, che?",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "b2",
+   "quien": "cl",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "No, es andando. ¡Sin trampas, po!",
+   "voz": "[proud, firm, Chilean accent] No, es andando. ¡Sin trampas, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "c1",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 0.75,
+   "texto": "Día cincuenta y uno. ¡Santiago!",
+   "voz": "[excited, out of breath, Chilean accent] Día cincuenta y uno. ¡Santiago!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "c2",
+   "quien": "cl",
+   "cara": "triste",
+   "antes": 0.6,
+   "texto": "Día setenta… ¡mis pies!",
+   "voz": "[exhausted, whining, Chilean accent] Día setenta... ¡mis pies!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "d1",
+   "quien": "cl",
+   "cara": "risa",
+   "antes": 0.65,
+   "texto": "¡Ochenta y cuatro días! ¡Llegué!",
+   "voz": "[triumphant, shouting, Chilean accent] ¡Ochenta y cuatro días! ¡Llegué!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "d2",
+   "quien": "pe",
+   "cara": "duda",
+   "antes": 0.12,
+   "texto": "¿Y la vuelta? ¿También andando?",
+   "voz": "[teasing, laughing, Peruvian accent] ¿Y la vuelta? ¿También andando?",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "d3",
+   "quien": "cl",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "¡En avión, po!",
+   "voz": "[smug, Chilean accent] ¡En avión, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "e0",
+   "quien": "pe",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "¿Y Rusia?",
+   "voz": "[curious, Peruvian accent] ¿Y Rusia?",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "e0b",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "Más de doscientos días.",
+   "voz": "[energetic narrator, Latin American accent] Más de doscientos días.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "e1",
+   "quien": "mx",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "¿Y yo, güey? ¿Cuánto tardo?",
+   "voz": "[excited, curious, Mexican accent] ¿Y yo, güey? ¿Cuánto tardo?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "titulo": "¿CUÁNTOS PAÍSES CABEN EN PERÚ?",
+ "_fuentes": "km² por comprobar en una fuente oficial: pe 1285216, ec 256370, es 505990, cu 109884, uy 176215, ni 130373, pt 92212. Suma 98.90 %",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "¡Que no quepo! ¡Que no quepo, ñaño!",
+   "voz": "[screaming, panicking, falling, Ecuadorian accent] ¡Que no quepo! ¡Que no quepo, ñaño!",
+   "estab": 0.0,
+   "voz_de": "ec"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Ah… pues sí quepo. ¡Chévere!",
+   "voz": "[surprised, then relieved, Ecuadorian accent] Ah... pues sí quepo. ¡Chévere!",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "¡Ecuador, entero! ¿Quién más, causa?",
+   "voz": "[laughing, excited, Peruvian accent] ¡Ecuador, entero! ¿Quién más, causa?",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "¡Hala, que voy yo!",
+   "voz": "[very excited, shouting, Spain accent] ¡Hala, que voy yo!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "¡Ay! ¡Mis pies, en el Pacífico!",
+   "voz": "[panicking, Spain accent] ¡Ay! ¡Mis pies, en el Pacífico!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Ahí te voy, asere!",
+   "voz": "[shouting, excited, Cuban accent] ¡Ahí te voy, asere!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "¡Oye! ¡Quita ese caimán, ñaño!",
+   "voz": "[angry, shouting, Ecuadorian accent] ¡Oye! ¡Quita ese caimán, ñaño!",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "¡Orden, bo! ¡Todos en trocitos!",
+   "voz": "[shouting, firm, Uruguayan accent] ¡Orden, bo! ¡Todos en trocitos!",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "¿¡En qué!?",
+   "voz": "[shocked, panicking, Cuban accent] ¿¡En qué!?",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "¡Van cuatro! ¿Y ese hueco?",
+   "voz": "[excited, amused, Peruvian accent] ¡Van cuatro! ¿Y ese hueco?",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Permiso, permiso, ¡ideay!",
+   "voz": "[calm, polite, Nicaraguan accent] Permiso, permiso, ¡ideay!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "¡Olá! ¡Cabo yo, pá!",
+   "voz": "[cheerful, excited, Portuguese accent] ¡Olá! ¡Cabo yo, pá!",
+   "estab": 0.5,
+   "voz_de": "fr"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "¡Seis países! ¡Y ni así me lleno!",
+   "voz": "[laughing, proud, excited, Peruvian accent] ¡Seis países! ¡Y ni así me lleno!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "¿Y el Vaticano?",
+   "voz": "[curious, Spain accent] ¿Y el Vaticano?",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "De esos, ¡más de dos millones y medio!",
+   "voz": "[smug, then excited, Peruvian accent] De esos, ¡más de dos millones y medio!",
+   "estab": 0.5,
+   "voz_de": "pe"
+  },
+  {
+   "id": "e1",
+   "quien": "br",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "¿Y en mí? ¿Cuántos caben?",
+   "voz": "[excited, cheerful, Brazilian accent] ¿Y en mí? ¿Cuántos caben?",
+   "estab": 0.5,
+   "voz_de": "br"
+  }
+ ]
+}

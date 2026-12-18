@@ -1,0 +1,20 @@
+{
+  "name": "shorts-paises",
+  "private": true,
+  "scripts": {
+    "comprobar": "python3 herramientas/kit.py comprobar"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/luckiest-guy": "5.2.8",
+    "@fontsource/rubik": "5.2.8",
+    "@remotion/cli": "4.0.539",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

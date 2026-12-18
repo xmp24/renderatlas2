@@ -1,0 +1,136 @@
+{
+ "titulo": "SI CAVAS UN AGUJERO, ¿DÓNDE SALES?",
+ "_fuentes": "Antípodas calculadas con polígonos reales (data/paises_mapa.json): Santiago -> 33.45N 109.33E (China, cerca de Xi'an); Madrid -> 40.42S 176.30E (Nueva Zelanda); Salta -> 24.8N 114.6E (China); México 100 % al mar; EE. UU. ~100 % al mar. Tierra con mar al otro lado: ~85 % (Wikipedia Antipodes: 15 % de la tierra tiene tierra enfrente; Cambridge 1961: cinco sextos). Diámetro medio de la Tierra 12.742 km.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "cl",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Si hago un agujero, salgo en China, po!",
+   "voz": "[shouting, excited, Chilean accent] ¡Si hago un agujero, salgo en China, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "h2",
+   "quien": "ar",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "¿En China? ¡Ni loco, che!",
+   "voz": "[laughing, mocking, Argentinian accent] ¿En China? ¡Ni loco, che!",
+   "estab": 0.5,
+   "voz_de": "ar"
+  },
+  {
+   "id": "a1",
+   "quien": "cl",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "¡Quema, quema, quemaaa!",
+   "voz": "[screaming, burning, Chilean accent] ¡Quema, quema, quemaaa!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "a2",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "¡Les dije, po! ¡China!",
+   "voz": "[triumphant, shouting, Chilean accent] ¡Les dije, po! ¡China!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "a3",
+   "quien": "cn",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "¡Ni hao! ¿Un tecito?",
+   "voz": "[friendly, cheerful, Chinese accent] ¡Ni hao! ¿Un tecito?",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "b1",
+   "quien": "ec",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "¡A un lado, ñaño! ¡Me toca!",
+   "voz": "[excited, pushing, Ecuadorian accent] ¡A un lado, ñaño! ¡Me toca!",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "b2",
+   "quien": "ec",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Oye… ¿y estos volcanes?",
+   "voz": "[confused, surprised, Ecuadorian accent] Oye... ¿y estos volcanes?",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "b3",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Indonesia. Justo al otro lado de Quito.",
+   "voz": "[energetic narrator, Latin American accent] Indonesia. Justo al otro lado de Quito.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "c1",
+   "quien": "mx",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "¡Quítense, güey! ¡Ahora México!",
+   "voz": "[shouting, confident, Mexican accent] ¡Quítense, güey! ¡Ahora México!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "c2",
+   "quien": "mx",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "¿Qué? ¡Puro mar, güey!",
+   "voz": "[shocked, panicking, Mexican accent] ¿Qué? ¡Puro mar, güey!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "c3",
+   "quien": "co",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Bienvenido al club, parce.",
+   "voz": "[relaxed, amused, Colombian accent] Bienvenido al club, parce.",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "d1",
+   "quien": "nadie",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Casi todo México sale en el océano Índico.",
+   "voz": "[energetic narrator, Latin American accent] Casi todo México sale en el océano Índico.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "e1",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "¿Y tú? ¿Dónde sales?",
+   "voz": "[excited, curious, Chilean accent] ¿Y tú? ¿Dónde sales?",
+   "estab": 0.5,
+   "voz_de": "cl"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "titulo": "¿CUÁNTOS PAÍSES CABEN EN MÉXICO?",
+ "_fuentes": "km² por comprobar en una fuente oficial: mx 1964375, es 505990, it 302073, cu 109884, cl 756102, uy 176215, gt 108889. Suma 99.73 %",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "¡Ay, que no quepo! ¡Que no quepo!",
+   "voz": "[screaming, panicking, falling, Spain accent] ¡Ay, que no quepo! ¡Que no quepo!",
+   "estab": 0.0,
+   "voz_de": "es"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Anda… pues sí quepo, tío.",
+   "voz": "[surprised, then relieved, Spain accent] Anda... pues sí quepo, tío.",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "¡España, entera! ¿Quién más, güey?",
+   "voz": "[laughing, excited, Mexican accent] ¡España, entera! ¿Quién más, güey?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "¡Yo, yo, mamma mia!",
+   "voz": "[very excited, shouting, Italian accent] ¡Yo, yo, mamma mia!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "¡Ay! ¡Mi bota, en el Caribe!",
+   "voz": "[panicking, Italian accent] ¡Ay! ¡Mi bota, en el Caribe!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Ahí voy yo, asere!",
+   "voz": "[shouting, excited, Cuban accent] ¡Ahí voy yo, asere!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "¡Eh! ¡Quita ese caimán, tío!",
+   "voz": "[angry, shouting, Spain accent] ¡Eh! ¡Quita ese caimán, tío!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "¡Orden, po! ¡Todos en trocitos!",
+   "voz": "[shouting, firm, Chilean accent] ¡Orden, po! ¡Todos en trocitos!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "¿¡En qué!?",
+   "voz": "[shocked, panicking, Cuban accent] ¿¡En qué!?",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "¡Van cuatro! ¿Y ese hueco?",
+   "voz": "[excited, amused, Mexican accent] ¡Van cuatro! ¿Y ese hueco?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Permiso, permiso, bo…",
+   "voz": "[calm, polite, Uruguayan accent] Permiso, permiso, bo...",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "¡Voy yo, vos! ¡Qué chilero!",
+   "voz": "[cheerful, excited, Guatemalan accent] ¡Voy yo, vos! ¡Qué chilero!",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "¡Seis países! ¡Quedé llenito!",
+   "voz": "[laughing, proud, excited, Mexican accent] ¡Seis países! ¡Quedé llenito!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "¿Y el Vaticano?",
+   "voz": "[curious, Italian accent] ¿Y el Vaticano?",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "De esos, ¡cuatro millones!",
+   "voz": "[smug, then excited, Mexican accent] De esos, ¡cuatro millones!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "e1",
+   "quien": "ar",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "¿Y en mí, che? ¿Cuántos caben?",
+   "voz": "[excited, cheerful, Argentinian accent] ¿Y en mí, che? ¿Cuántos caben?",
+   "estab": 0.5,
+   "voz_de": "ar"
+  }
+ ]
+}

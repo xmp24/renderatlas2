@@ -48,3 +48,13 @@ jobs:
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm img
           for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-img-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1
+  sfx:
+    if: inputs.what == 'sfx'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: usamap}
+      - run: python3 usamap/freesound.py && mkdir -p o && mv sfx o/
+      - run: |
+          cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm sfx
+          for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-sfx-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1

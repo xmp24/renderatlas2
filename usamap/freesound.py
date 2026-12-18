@@ -1,0 +1,24 @@
+# Descarga previews HQ de Freesound con licencia CC0 (sin atribución, uso comercial libre)
+import re, os, json, urllib.request, urllib.parse, html, time
+Q=[l.strip() for l in open('usamap/sfx_q.txt') if l.strip()]
+UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) usamap'}
+os.makedirs('sfx',exist_ok=True); meta=[]
+def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
+for qi,q in enumerate(Q):
+    u='https://freesound.org/search/?'+urllib.parse.urlencode({'q':q,'f':'license:"Creative Commons 0"','s':'Downloads desc'})
+    try: h=get(u).decode('utf8','ignore')
+    except Exception as e: print('FAIL',q,e); continue
+    mp3=re.findall(r'(https://cdn\.freesound\.org/previews/\d+/(\d+)_\d+-hq\.mp3)',h)
+    seen=[]
+    for url,sid in mp3:
+        if sid in seen: continue
+        seen.append(sid)
+        if len(seen)>6: break
+        m=re.search(r'href="/people/([^/]+)/sounds/'+sid+r'/"[^>]*>([^<]{1,90})<',h)
+        name=html.unescape(m.group(2)).strip() if m else sid
+        fn=f"sfx/{qi:02d}_{re.sub('[^a-z0-9]+','-',q.lower())}_{len(seen)}.mp3"
+        try: open(fn,'wb').write(get(url))
+        except Exception as e: print('dl fail',url); continue
+        meta.append(dict(file=fn,q=q,id=sid,name=name,user=m.group(1) if m else ''))
+    print(q,len(seen)); time.sleep(0.5)
+json.dump(meta,open('sfx/meta.json','w'),indent=0); print('total',len(meta))

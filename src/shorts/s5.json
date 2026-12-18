@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN CALIFORNIA?",
+ "_fuentes": "Census total area: California 423,967 km² (163,696 sq mi). Portugal 92,212; Greece 131,957; Ireland 70,273; Netherlands 41,850; Switzerland 41,285; Belgium 30,688. Sum 408,265 = 96.3 %. Vatican 0.49 km² -> 865,000. kit mapa: Portugal fits 100 %, Greece 72 %.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Socorro! I won't fit! I won't fit!",
+   "voz": "Socorro! I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "pt"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.4,
+   "texto": "Oh… I fit. Obrigado!",
+   "voz": "Oh... I fit. Obrigado!",
+   "estab": 0.5,
+   "voz_de": "pt"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Portugal, dude! Who's next?",
+   "voz": "All of Portugal, dude! Who's next?",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me! Me! Opa!",
+   "voz": "Me! Me! Opa!",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "My islands! They're surfing!",
+   "voz": "My islands! They're surfing!",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Sláinte! Here I come!",
+   "voz": "Sláinte! Here I come!",
+   "estab": 0.5,
+   "voz_de": "ie"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Watch the elbows!",
+   "voz": "Hey! Watch the elbows!",
+   "estab": 0.5,
+   "voz_de": "pt"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Order! Everyone in pieces, now!",
+   "voz": "Order! Everyone in pieces, now!",
+   "estab": 0.5,
+   "voz_de": "nl"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Pieces?! Ah, no!",
+   "voz": "Pieces?! Ah, no!",
+   "estab": 0.5,
+   "voz_de": "ie"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.1,
+   "texto": "That's four, bro! And that gap?",
+   "voz": "That's four, bro! And that gap?",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Pardon, pardon… neutral, coming through.",
+   "voz": "Pardon, pardon... neutral, coming through.",
+   "estab": 0.5,
+   "voz_de": "ch"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Me too! With fries!",
+   "voz": "Me too! With fries!",
+   "estab": 0.5,
+   "voz_de": "be"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.35,
+   "texto": "Six countries! Still not full!",
+   "voz": "Six countries! Still not full!",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And how many Vaticans?",
+   "voz": "And how many Vaticans?",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Eight hundred sixty-five thousand!",
+   "voz": "Eight hundred sixty-five thousand!",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "e1",
+   "quien": "mx",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "And me? How many fit?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  }
+ ]
+}

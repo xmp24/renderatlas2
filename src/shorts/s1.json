@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN TEXAS?",
+ "_fuentes": "Census total area: Texas 695,662 km² (268,596 sq mi). Germany 357,588; Greece 131,957; Portugal 92,212; Netherlands 41,850; Switzerland 41,285; Jamaica 10,991 (Wikipedia). Sum 675,883 = 97.2 %. Vatican 0.49 km² -> 695,662/0.49 = 1.42 million. kit mapa: Germany fits 100 %, Greece 59 %.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Nein! I won't fit! I won't fit!",
+   "voz": "Nein! I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "de"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.4,
+   "texto": "Oh… I fit. Easily.",
+   "voz": "Oh... I fit. Easily.",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Germany, y'all! Who's next?",
+   "voz": "All of Germany, y'all! Who's next?",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me, me! Opa!",
+   "voz": "Me, me! Opa!",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "My islands, in the water!",
+   "voz": "My islands, in the water!",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Make way, here I come!",
+   "voz": "Make way, here I come!",
+   "estab": 0.5,
+   "voz_de": "pt"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Watch my Bavaria!",
+   "voz": "Hey! Watch my Bavaria!",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Order! Everyone in pieces!",
+   "voz": "Order! Everyone in pieces!",
+   "estab": 0.5,
+   "voz_de": "nl"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "In what?!",
+   "voz": "In what?!",
+   "estab": 0.5,
+   "voz_de": "pt"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.1,
+   "texto": "That's four, partner! And that gap?",
+   "voz": "That's four, partner! And that gap?",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Excuse me, excuse me…",
+   "voz": "Excuse me, excuse me...",
+   "estab": 0.5,
+   "voz_de": "ch"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "My turn, mon! Squeeze in!",
+   "voz": "My turn, mon! Squeeze in!",
+   "estab": 0.5,
+   "voz_de": "jm"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.35,
+   "texto": "Six countries! Still not full!",
+   "voz": "Six countries! Still not full!",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And how many Vaticans?",
+   "voz": "And how many Vaticans?",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "One point four million, y'all!",
+   "voz": "One point four million, y'all!",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "e1",
+   "quien": "us",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "And me? How many fit?",
+   "estab": 0.5,
+   "voz_de": "us"
+  }
+ ]
+}

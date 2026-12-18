@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN ALASKA?",
+ "_fuentes": "Census total area: Alaska 1,723,337 km² (665,384 sq mi). France 551,695; Japan 377,975; Spain 505,990; Uruguay 176,215; Ireland 70,273; Belgium 30,688. Sum 1,712,836 = 99.4 %. Texas 695,662 -> Alaska = 2.48 Texases. kit mapa: France fits 100 %, Japan 68 %.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Non! I won't fit! I won't fit!",
+   "voz": "Non! I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "fr"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.4,
+   "texto": "Oh là là! I fit!",
+   "voz": "Oh là là! I fit!",
+   "estab": 0.5,
+   "voz_de": "fr"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of France! Who's next?",
+   "voz": "All of France! Who's next?",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me! Hai, hai!",
+   "voz": "Me! Hai, hai!",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "My islands, in the cold water!",
+   "voz": "My islands, in the cold water!",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Olé! Here I come!",
+   "voz": "Olé! Here I come!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Mind my Eiffel Tower!",
+   "voz": "Hey! Mind my Eiffel Tower!",
+   "estab": 0.5,
+   "voz_de": "fr"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Enough! Everyone in pieces, bo!",
+   "voz": "Enough! Everyone in pieces, bo!",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Pieces?!",
+   "voz": "Pieces?!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.1,
+   "texto": "That's four! And that big gap?",
+   "voz": "That's four! And that big gap?",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Sorry, sorry, coming through…",
+   "voz": "Sorry, sorry, coming through...",
+   "estab": 0.5,
+   "voz_de": "ie"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Me too! With waffles!",
+   "voz": "Me too! With waffles!",
+   "estab": 0.5,
+   "voz_de": "be"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.35,
+   "texto": "Six countries! Almost full!",
+   "voz": "Six countries! Almost full!",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And how many Texases?",
+   "voz": "And how many Texases?",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Two and a half Texases!",
+   "voz": "Two and a half Texases!",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "e1",
+   "quien": "ru",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "And me? How many fit?",
+   "estab": 0.5,
+   "voz_de": "ru"
+  }
+ ]
+}

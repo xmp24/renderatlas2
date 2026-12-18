@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY STATES FIT IN ALASKA?",
+ "_fuentes": "Census total area: Alaska 1,723,337 km²; Texas 695,662; California 423,967; Florida 170,312; Montana 380,831; Delaware 6,446; Rhode Island 4,001. Sum 1,681,219 = 97.6 %. Alaska/Rhode Island = 430.7 -> 431. kit mapa: Texas fits 100 %, California 70 %.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Whoa! I won't fit! I won't fit!",
+   "voz": "Whoa! I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "tx"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.4,
+   "texto": "Well, shoot… I fit, partner.",
+   "voz": "Well, shoot... I fit, partner.",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Texas! Who's next?",
+   "voz": "All of Texas! Who's next?",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me, dude! California!",
+   "voz": "Me, dude! California!",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Dude! My beaches, in the water!",
+   "voz": "Dude! My beaches, in the water!",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Florida Man, coming through!",
+   "voz": "Florida Man, coming through!",
+   "estab": 0.5,
+   "voz_de": "fl"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Move that panhandle!",
+   "voz": "Hey! Move that panhandle!",
+   "estab": 0.5,
+   "voz_de": "tx"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Enough! Enough! Everybody in pieces!",
+   "voz": "Enough! Enough! Everybody in pieces!",
+   "estab": 0.5,
+   "voz_de": "mt"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "In what?!",
+   "voz": "In what?!",
+   "estab": 0.5,
+   "voz_de": "fl"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.1,
+   "texto": "That's four states! And that gap?",
+   "voz": "That's four states! And that gap?",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Delaware… nobody notices me…",
+   "voz": "Delaware... nobody notices me...",
+   "estab": 0.5,
+   "voz_de": "dl"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Tiny Rhode Island! Me too!",
+   "voz": "Tiny Rhode Island! Me too!",
+   "estab": 0.5,
+   "voz_de": "ri"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.35,
+   "texto": "Six states! Still not full!",
+   "voz": "Six states! Still not full!",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "How many Rhode Islands, though?",
+   "voz": "How many Rhode Islands, though?",
+   "estab": 0.5,
+   "voz_de": "cf"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Four hundred thirty-one!",
+   "voz": "Four hundred thirty-one!",
+   "estab": 0.5,
+   "voz_de": "ak"
+  },
+  {
+   "id": "e1",
+   "quien": "ca",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many states fit?",
+   "voz": "And me? How many states fit?",
+   "estab": 0.5,
+   "voz_de": "ca"
+  }
+ ]
+}

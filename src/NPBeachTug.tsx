@@ -155,12 +155,12 @@ const TacticBoard: React.FC<{f: number; k: number}> = ({f, k}) => {
 const ROPE_Y = 800;
 const LEFTX: [string, number][] = [['US', 820], ['IN', 690], ['ID', 560]];
 const CROWNX: [string, number][] = [['UK', 1100], ['DE', 1220], ['FR', 1340], ['NL', 1540], ['CN', 1660], ['TH', 1780]];
-const SHOT: Record<string, number> = {CN: EVT.shot1, NL: EVT.shot2};
+const SHOT: Record<string, number> = {NL: EVT.shot1, CN: EVT.shot2, TH: EVT.shot3};
 // rope offset (px, + = towards Team Crown)
 export const tugDX = (f: number) => {
   const cnt = byId('IN_11e1032ab1'), N2 = byId('N_537535cab8'), FRh = byId('FR_d15a4eabf0'), USp = byId('US_13c51c88fe');
-  const k: [number, number][] = [[EVT.start, 0], [EVT.pull, 0], [EVT.pull + 60, 70], [byId('US_0cce7132fd').end, 120], [EVT.slide, 125], [EVT.shot1, 130], [EVT.shot2 + 40, 110],
-    [cnt.start + 120, 110], [cnt.end, 40], [N2.end, -40], [FRh.end, -90], [USp.end, -150], [EVT.winpull, -170], [EVT.winpull + 40, -330]];
+  const k: [number, number][] = [[EVT.start, 0], [EVT.pull, 0], [EVT.pull + 60, 70], [byId('US_0cce7132fd').end, 120], [EVT.slide, 125], [EVT.shot1, 130], [EVT.shot2, 95], [EVT.shot3 + 30, 40],
+    [cnt.start + 120, 40], [cnt.end, 10], [N2.end, -40], [FRh.end, -90], [USp.end, -150], [EVT.winpull, -170], [EVT.winpull + 40, -330]];
   let v = k[0][1];
   for (let i = 1; i < k.length; i++) { if (f < k[i][0]) { const u = (f - k[i - 1][0]) / Math.max(1, k[i][0] - k[i - 1][0]); v = lerp(k[i - 1][1], k[i][1], eIO(u)); break; } v = k[i][1]; }
   // rhythmic pulls on India's count
@@ -190,7 +190,7 @@ export const buildTug = (s: any, f: number): Built => {
     const ex: any = {acc: ['teamband'], rot: -14 * strain - (f > cnt.start + 120 ? Math.max(0, Math.sin((f - cnt.start) * 0.21)) * 10 : 0)};
     let e: Expr = dx > 60 ? 'scared' : dx < -60 ? 'furious' : 'angry';
     if (c === 'US' && f >= EVT.slide && f < EVT.draw) { e = 'scared'; ex.mud = 0.5; ex.rot = -30; }
-    if (c === 'US' && f >= EVT.draw) { ex.mud = 0.5; e = f < EVT.shot2 + 60 ? 'smug' : e; }
+    if (c === 'US' && f >= EVT.draw) { ex.mud = 0.5; e = f < EVT.shot3 + 60 ? 'smug' : e; }
     if (f >= EVT.winpull + 40) { e = 'laugh'; const j = jump(((f - EVT.winpull - 60) % 70) / 50, 0, 0, 0, 0, 90); if (f > EVT.winpull + 60) { ex.dy = j.y; ex.sx = j.sx; ex.sy = j.sy; ex.rot = 0; } }
     acts[c] = {x, y: y - r * 0.9, r};
     items.push({y, el: <Char key={c} a={{c, x, y: y - r * 0.9, r, e: speakingExpr(c, f, e), look: 1}} f={f} ex={ex} />});
@@ -198,7 +198,7 @@ export const buildTug = (s: any, f: number): Built => {
     if (Math.abs(dx) > 40 && f % 24 < 12) items.push({y: y + 1, el: <Puff key={'d' + c} x={x - 40} y={y + 50} k={(f % 24) * 2.5} n={3} s={0.4} col="#8b5a2b" />});
   }
   for (const [c, x00] of CROWNX) {
-    const x0 = c === 'TH' && f >= EVT.shot2 + 40 + 60 ? 1450 : x00;
+    const x0 = x00;
     let x = x0 + dx, y = ROPE_Y + 30; const r = 66;
     const ex: any = {rot: 14 * strain};
     let e: Expr = dx > 60 ? 'smug' : dx < -60 ? 'shock' : 'angry';
@@ -212,7 +212,6 @@ export const buildTug = (s: any, f: number): Built => {
     }
     if (fall) { const j = jump(fk / 46, x0 + dx, y, 960 + (x0 - 1120) * 0.35, 900, 170, 240); x = j.x; y = j.y + 30 * clamp(fk / 46); ex.rot = j.rot; ex.mud = clamp((fk - 40) / 8); e = fk > 46 ? 'dead' : 'shock'; }
     // after the pop-gun gag Thailand shuffles up to close the gap
-    if (c === 'TH' && f >= EVT.shot2 + 40 && !fall) { const tr = travel('TH', f, EVT.shot2 + 40, x00 + dx, y, 1450 + dx, y, 0.8); x = tr.x; ex.dy = -tr.lift; ex.sx = tr.sx; ex.sy = tr.sy; if (tr.done) x = 1450 + dx; }
     acts[c] = {x, y: y - r * 0.9, r};
     items.push({y, el: <Char key={c} a={{c, x, y: y - r * 0.9, r, e: speakingExpr(c, f, e), look: -1}} f={f} ex={ex} />});
   }
@@ -231,13 +230,13 @@ export const buildTug = (s: any, f: number): Built => {
   const tw = f - EVT.reveal - 20; if (tw > 0 && tw < 260) { const tx = lerp(-150, 520, tw / 260), ty = 905 - Math.abs(Math.sin(tw * 0.1)) * 50; items.push({y: 905, el: <svg key="tw" style={{position: 'absolute', left: tx - 50, top: ty - 50, overflow: 'visible'}} width={100} height={100}><g transform={`rotate(${tw * 6} 50 50)`}>{Array.from({length: 8}, (_, i) => <ellipse key={i} cx={50} cy={50} rx={44 - i * 3} ry={26 + i * 2} fill="none" stroke={i % 2 ? '#8a5a2b' : '#b07d46'} strokeWidth={4} transform={`rotate(${i * 40} 50 50)`} />)}</g></svg>}); }
   // gun gag
   const usx = LEFTX[0][1] + dx;
-  if (f >= EVT.draw && f < EVT.shot2 + 70) {
-    const k = f - EVT.draw; const rec = Math.max(0, ...[EVT.shot1, EVT.shot2].map((t) => (f >= t && f < t + 10 ? 1 - (f - t) / 10 : 0)));
+  if (f >= EVT.draw && f < EVT.shot3 + 70) {
+    const k = f - EVT.draw; const rec = Math.max(0, ...[EVT.shot1, EVT.shot2, EVT.shot3].map((t) => (f >= t && f < t + 10 ? 1 - (f - t) / 10 : 0)));
     items.push({y: 5000, el: <Gun key="gun" x={usx + 40} y={ROPE_Y - 30} k={k} rec={rec} />});
     for (const [c, t] of Object.entries(SHOT)) {
       const kk = f - t;
       if (kk >= -12 && kk < 0) { const u = (kk + 12) / 12; const tx = (CROWNX.find((q) => q[0] === c)![1] + dx); items.push({y: 5001, el: <svg key={'cork' + c} style={{position: 'absolute', left: lerp(usx + 220, tx, u) - 14, top: lerp(ROPE_Y - 20, ROPE_Y - 70, u) - Math.sin(u * Math.PI) * 60 - 10, overflow: 'visible'}} width={28} height={20}><rect width={28} height={20} rx={6} fill="#d4a373" stroke={INK} strokeWidth={3} /></svg>}); }
-      if (kk >= -14 && kk < 30) screen.push(<Burst key={'pop' + c} x={c === 'CN' ? 1250 : 1050} y={330} k={kk + 14} text="POP!" col="#ffd166" size={86} life={40} rot={c === 'CN' ? -10 : 8} />);
+      if (kk >= -14 && kk < 30) screen.push(<Burst key={'pop' + c} x={c === 'NL' ? 1000 : c === 'CN' ? 1260 : 1520} y={330} k={kk + 14} text="POP!" col="#ffd166" size={86} life={40} rot={c === 'CN' ? -10 : 8} />);
       if (kk >= 0 && kk < 4) screen.push(<div key={'fl' + c} style={{position: 'absolute', inset: 0, background: '#fff', opacity: 0.4 * (1 - kk / 4)}} />);
     }
   }
@@ -248,7 +247,7 @@ export const buildTug = (s: any, f: number): Built => {
   const mudFx = fall && fk > 40 && fk < 120 ? <svg key="mud" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1} height={1}>{Array.from({length: 22}, (_, i) => { const u = (fk - 40) / 80; const a = Math.PI * (0.1 + hash(i) * 0.8); const d = eOut(u) * (200 + hash(i + 3) * 260); return <ellipse key={i} cx={1060 + Math.cos(a) * d * (i % 2 ? 1 : -1)} cy={880 - Math.sin(a) * d + u * u * 300} rx={16} ry={11} fill="#6b4423" stroke={INK} strokeWidth={2} opacity={1 - u} />; })}</svg> : null;
   if (mudFx) items.push({y: 6000, el: mudFx});
   // camera: tight 3v3 -> sudden (eased) zoom-out reveal -> stable wide; small push for the gun gag
-  const cam = camKeys(f, [[s.start, {x: 950, y: 700, z: 1.9}], [EVT.reveal, {x: 960, y: 620, z: 1.0}, 52], [byId('US_t1').start + 30, {x: 1110, y: 690, z: 1.13}, 110], [EVT.draw - 10, {x: 1100, y: 660, z: 1.12}, 70], [EVT.shot2 + 50, {x: 1000, y: 640, z: 1.06}, 80],
+  const cam = camKeys(f, [[s.start, {x: 950, y: 700, z: 1.9}], [EVT.reveal, {x: 960, y: 620, z: 1.0}, 52], [byId('US_t1').start + 30, {x: 1110, y: 690, z: 1.13}, 110], [EVT.draw - 10, {x: 1100, y: 660, z: 1.12}, 70], [EVT.shot3 + 50, {x: 1000, y: 640, z: 1.06}, 80],
     [EVT.winpull, {x: 1000, y: 700, z: 1.2}, 70], [EVT.mud + 120, {x: 960, y: 640, z: 1.05}, 90]]);
   const shake = f >= EVT.reveal && f < EVT.reveal + 14 ? 5 * (1 - (f - EVT.reveal) / 14) : fall && fk > 40 && fk < 62 ? 7 : 0;
   return {cam, plate: 'tug_of_war_mud_field', acts, world: <>{items.sort((a, b) => a.y - b.y).map((i) => i.el)}</>, screen: <>{screen}</>, shake};

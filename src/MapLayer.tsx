@@ -84,13 +84,13 @@ const parchK = (f: number) => {
   return w.reduce((m, [a, b]) => Math.max(m, f < a || f > b ? 0 : Math.min(1, (f - a) / 12, (b - f) / 12)), 0);
 };
 
-const usePath = (d: string) => useMemo(() => {
+export const usePath = (d: string) => useMemo(() => {
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', d);
   const L = el.getTotalLength(); return {d, L, pt: (k: number) => { const p = el.getPointAtLength(clamp(k) * L); return [p.x, p.y]; }};
 }, [d]);
-const longest = (s: string) => s.split('M').filter(Boolean).map((x) => 'M' + x).sort((a, b) => b.length - a.length)[0];
+export const longest = (s: string) => s.split('M').filter(Boolean).map((x) => 'M' + x).sort((a, b) => b.length - a.length)[0];
 
-const Terr: React.FC<{d: string; col: string; light: string; o: number; flood?: number; fc?: number[]; z: number; flag?: string; flagMix?: number; lift?: number; glow?: number; hatch?: boolean; inner?: string}> = ({d, col, light, o, flood = 1, fc = [0, 0], z, flag, flagMix = 0, lift = 0, glow = 0, hatch, inner}) => {
+export const Terr: React.FC<{d: string; col: string; light: string; o: number; flood?: number; fc?: number[]; z: number; flag?: string; flagMix?: number; lift?: number; glow?: number; hatch?: boolean; inner?: string}> = ({d, col, light, o, flood = 1, fc = [0, 0], z, flag, flagMix = 0, lift = 0, glow = 0, hatch, inner}) => {
   if (o <= 0.001) return null;
   const id = useMemo(() => 'c' + Math.floor(hash(d.length + col.length) * 1e9), [d, col]);
   const L = lift * 26 / z;
@@ -114,9 +114,9 @@ const Terr: React.FC<{d: string; col: string; light: string; o: number; flood?: 
     </g>
   );
 };
-const At: React.FC<{p: number[]; z: number; children: any; s?: number}> = ({p, z, children, s = 1}) => <g transform={`translate(${p[0]},${p[1]}) scale(${s / z})`}>{children}</g>;
+export const At: React.FC<{p: number[]; z: number; children: any; s?: number}> = ({p, z, children, s = 1}) => <g transform={`translate(${p[0]},${p[1]}) scale(${s / z})`}>{children}</g>;
 
-const Label: React.FC<{f: number; p: number[]; z: number; t: number; out?: number; text: string; size?: number; sub?: string; dy?: number; color?: string}> = ({f, p, z, t, out = 1e9, text, size = 34, sub, dy = 0, color = '#fff'}) => {
+export const Label: React.FC<{f: number; p: number[]; z: number; t: number; out?: number; text: string; size?: number; sub?: string; dy?: number; color?: string}> = ({f, p, z, t, out = 1e9, text, size = 34, sub, dy = 0, color = '#fff'}) => {
   if (f < t || f > out + 8) return null;
   const o = f > out ? lin(f, out, out + 8, 1, 0) : 1;
   const st = {fontFamily: 'PF, Georgia, serif', fontWeight: 900, paintOrder: 'stroke', stroke: '#111', strokeLinejoin: 'round'} as any;
@@ -135,7 +135,7 @@ const Label: React.FC<{f: number; p: number[]; z: number; t: number; out?: numbe
     </At>
   );
 };
-const Pin: React.FC<{f: number; p: number[]; z: number; t: number; out?: number; col?: string}> = ({f, p, z, t, out = 1e9, col = '#e02424'}) => {
+export const Pin: React.FC<{f: number; p: number[]; z: number; t: number; out?: number; col?: string}> = ({f, p, z, t, out = 1e9, col = '#e02424'}) => {
   const k = pop(f, t, 8) * (f > out ? lin(f, out, out + 8, 1, 0) : 1);
   if (k <= 0.001) return null;
   const ring = ((f - t) % 36) / 36;
@@ -146,10 +146,10 @@ const Pin: React.FC<{f: number; p: number[]; z: number; t: number; out?: number;
     </At>
   );
 };
-const Barrel: React.FC<{s?: number}> = ({s = 1}) => (
+export const Barrel: React.FC<{s?: number}> = ({s = 1}) => (
   <g transform={`scale(${s})`}><rect x={-14} y={-17} width={28} height={34} rx={10} fill="#9a6232" stroke="#2a1608" strokeWidth={4} /><path d="M-13,-7 H13 M-13,7 H13" stroke="#2a1608" strokeWidth={3.5} /></g>
 );
-const Ship: React.FC<{flag: 'us' | 'fr'; s?: number; f: number; dir?: number}> = ({flag, s = 1, f, dir = 1}) => (
+export const Ship: React.FC<{flag: 'us' | 'fr'; s?: number; f: number; dir?: number}> = ({flag, s = 1, f, dir = 1}) => (
   <g transform={`scale(${s * dir},${s}) rotate(${Math.sin(f / 7) * 4})`}>
     {[0, 1, 2].map((i) => <path key={i} d={`M${-50 - i * 26},${30 + i * 6} L${-90 - i * 30},${24 + i * 14}`} stroke="#fff" strokeWidth={4} opacity={0.6 - i * 0.18} strokeLinecap="round" />)}
     <path d="M-50,8 L50,8 L36,30 L-38,30 Z" fill="#6b3d1f" stroke="#1a0d05" strokeWidth={4.5} strokeLinejoin="round" />
@@ -159,7 +159,7 @@ const Ship: React.FC<{flag: 'us' | 'fr'; s?: number; f: number; dir?: number}> =
     <rect x={-4} y={-82} width={30} height={18} fill={`url(#${flag === 'us' ? 'fl-us' : 'fl-fr'})`} stroke="#111" strokeWidth={2.5} />
   </g>
 );
-const Soldier: React.FC<{f: number; seed: number; fall: number; col?: string}> = ({f, seed, fall, col = '#2b3f8f'}) => (
+export const Soldier: React.FC<{f: number; seed: number; fall: number; col?: string}> = ({f, seed, fall, col = '#2b3f8f'}) => (
   <g transform={`rotate(${fall * 85}) translate(0,${Math.abs(Math.sin(f / 3 + seed)) * -4 * (1 - fall)})`}>
     <rect x={-9} y={-4} width={18} height={26} rx={6} fill={col} stroke="#111" strokeWidth={3} />
     <circle cy={-14} r={11} fill="#f8f6f2" stroke="#111" strokeWidth={3} />

@@ -156,17 +156,17 @@ export {flagWave};
 
 // ---------- escenario + reparto ----------
 export type Actor = {o: any; x: number; y: number; s: number; opts?: any; flip?: boolean; z?: number};
-export const Stage: React.FC<{f: number; set: string; photo?: string; fore?: string; cam: {x: number; y: number; z: number}; actors: Actor[]; extra?: (g: Ctx, f: number) => void; tint?: string}> = ({f, set, photo, fore, cam, actors, extra, tint}) => {
+export const Stage: React.FC<{vw?: number; vh?: number; f: number; set: string; photo?: string; fore?: string; cam: {x: number; y: number; z: number}; actors: Actor[]; extra?: (g: Ctx, f: number) => void; tint?: string}> = ({vw = W, vh = H, f, set, photo, fore, cam, actors, extra, tint}) => {
   const ref = useRef<HTMLCanvasElement>(null);
   cam = {...cam, z: cam.z * (1 + 0.004 * downK(f, 7))};
   useLayoutEffect(() => {
     const c = ref.current!; const g = c.getContext('2d')!;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, vw, vh);
     // fondo con paralaje (se mueve menos que el primer término)
     const bz = 1 + (cam.z - 1) * 0.6;
     g.save(); g.translate(W / 2, H / 2); g.scale(bz, bz); g.translate(-W / 2 - (cam.x - W / 2) * 0.6, -H / 2 - (cam.y - H / 2) * 0.6);
     if (!photo) SETS[set](g, f); g.restore();
-    g.save(); g.translate(W / 2, H / 2); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y);
+    g.save(); g.translate(vw / 2, vh / 2); g.scale(cam.z, cam.z); g.translate(-cam.x, -cam.y);
     if (extra) extra(g, f);
     [...actors].sort((a, b) => (a.z ?? a.y) - (b.z ?? b.y)).forEach((a) => {
       // sombra en el suelo
@@ -176,18 +176,18 @@ export const Stage: React.FC<{f: number; set: string; photo?: string; fore?: str
     });
     if (fore) SETS[fore](g, f);
     g.restore();
-    if (tint) { g.fillStyle = tint; g.fillRect(0, 0, W, H); }
+    if (tint) { g.fillStyle = tint; g.fillRect(0, 0, vw, vh); }
     // brillo suave de cara (regla del kit: screen ~0.4) + viñeta
-    g.globalCompositeOperation = 'screen'; g.fillStyle = rg(g, W / 2, H * 0.4, 50, 900, [[0, 'rgba(255,240,220,.10)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-    g.fillStyle = rg(g, W / 2, H / 2, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.42)']]); g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'screen'; g.fillStyle = rg(g, vw / 2, vh * 0.4, 50, 900, [[0, 'rgba(255,240,220,.10)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, vw, vh); g.globalCompositeOperation = 'source-over';
+    g.fillStyle = rg(g, vw / 2, vh / 2, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.42)']]); g.fillRect(0, 0, vw, vh);
   });
   const bz = 1 + (cam.z - 1) * 0.55;
   return <>
     {photo && <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
-      <Img src={staticFile(photo)} style={{position: 'absolute', left: -240, top: -135, width: 2400, height: 1350, transformOrigin: '50% 50%',
-        transform: `scale(${bz * 1.02}) translate(${-(cam.x - W / 2) * 0.35}px,${-(cam.y - H / 2) * 0.35}px)`, filter: 'blur(3px) saturate(1.12) brightness(0.9) contrast(1.05)'}} />
+      <Img src={staticFile(photo)} style={{position: 'absolute', left: vw > vh ? -240 : -(vh * 16 / 9 * 1.05 - vw) / 2, top: vw > vh ? -135 : -vh * 0.025, width: vw > vh ? 2400 : vh * 16 / 9 * 1.05, height: vw > vh ? 1350 : vh * 1.05, transformOrigin: '50% 50%',
+        transform: `scale(${bz * 1.02}) translate(${-(cam.x - vw / 2) * 0.35}px,${-(cam.y - vh / 2) * 0.35}px)`, filter: 'blur(3px) saturate(1.12) brightness(0.9) contrast(1.05)'}} />
       <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%)'}} />
     </div>}
-    <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: W, height: H}} />
+    <canvas ref={ref} width={vw} height={vh} style={{position: 'absolute', inset: 0, width: vw, height: vh}} />
   </>;
 };

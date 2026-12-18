@@ -10,7 +10,8 @@ export const SC: Record<string, {id: string; start: number; dur: number; words: 
 export const TOTAL: number = (TL as any).total;
 export const ORDER: string[] = (TL as any).scenes.map((s: any) => s.id);
 // ---------- pulso musical ----------
-export const BEATS: number[] = (BT as any).beats, DOWN: number[] = (BT as any).down;
+export let BEATS: number[] = (BT as any).beats, DOWN: number[] = (BT as any).down;
+export const setBeats = (b: number[], d: number[]) => { BEATS = b; DOWN = d; };
 export const snap = (f: number, tol = 7) => { let best = f, d = tol + 1; for (const b of BEATS) { const e = Math.abs(b - f); if (e < d) { d = e; best = b; } if (b > f + tol) break; } return d <= tol ? best : f; };
 const lastOf = (arr: number[], f: number) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= f) { r = m; lo = m + 1; } else hi = m - 1; } return r < 0 ? -999 : arr[r]; };
 export const beatK = (f: number, dec = 4) => Math.exp(-(f - lastOf(BEATS, f)) / dec);
@@ -39,6 +40,9 @@ export const FONTS = `
 @font-face{font-family:PF;src:url(${staticFile('fonts/pf900.woff2')}) format('woff2');font-weight:900}
 @font-face{font-family:PF;src:url(${staticFile('fonts/pf700.woff2')}) format('woff2');font-weight:700}
 @font-face{font-family:Fell;src:url(${staticFile('fonts/fell.woff2')}) format('woff2')}
+@font-face{font-family:Mont;src:url(${staticFile('fonts/mont900.woff2')}) format('woff2');font-weight:900}
+@font-face{font-family:Mont;src:url(${staticFile('fonts/mont800.woff2')}) format('woff2');font-weight:800}
+@font-face{font-family:Anton;src:url(${staticFile('fonts/anton.woff2')}) format('woff2')}
 @font-face{font-family:Fell;src:url(${staticFile('fonts/fellit.woff2')}) format('woff2');font-style:italic}`;
 
 export const COL = {

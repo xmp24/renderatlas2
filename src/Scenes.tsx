@@ -4,6 +4,8 @@ import {Stage, Actor, flagWave, FLAGS} from './Stage';
 import {MapLayer} from './MapLayer';
 import {at, fr, end, wd, lin, pop, Face, txt, Pill, DateCard, COL, W, H, hash, FONTS, Swipe, clamp, SC, beatK} from './lib';
 import G from './geo.json';
+import BTL from './beats.json';
+import {setBeats} from './lib';
 import {Confetti, PhotoCard, CurveArrow as CArrow, Stamp as StampFx, FlagDefs} from './Fx';
 
 // ---------- reparto (nuevo para este vídeo) ----------
@@ -258,6 +260,7 @@ const scenes = (): Scene[] => {
 let SCN: Scene[] | null = null;
 export const Video: React.FC = () => {
   const f = useCurrentFrame();
+  setBeats((BTL as any).beats, (BTL as any).down);
   SCN = SCN || scenes();
   const act = SCN.filter((s) => f >= s.a && f <= s.b + 10);
   // ¿la capa del mapa está tapada del todo? (ahorra render)

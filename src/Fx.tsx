@@ -245,21 +245,21 @@ export const Smoke: React.FC<{f: number; a: number; b: number; x: number; y: num
     return <div key={i} style={{position: 'absolute', left: px - rr, top: py - rr, width: rr * 2, height: rr * 2, borderRadius: '50%', background: `radial-gradient(circle, rgba(${col},.55), rgba(${col},0) 70%)`, opacity: Math.sin(k * Math.PI)}} />;
   })}</>;
 };
-export const Confetti: React.FC<{f: number; t: number; n?: number}> = ({f, t, n = 70}) => {
+export const Confetti: React.FC<{f: number; t: number; n?: number; w?: number; h?: number}> = ({f, t, n = 70, w = W, h = H}) => {
   const k = (f - t) / 90;
   if (k < 0 || k > 1.2) return null;
   return <>{Array.from({length: n}).map((_, i) => {
-    const x0 = hash(i) * W, y = -40 + (f - t) * (5 + hash(i + 1) * 6) - 0, x = x0 + Math.sin((f - t) / 9 + i) * 40;
+    const x0 = hash(i) * w, y = -40 + (f - t) * (5 + hash(i + 1) * 6) - 0, x = x0 + Math.sin((f - t) / 9 + i) * 40;
     const c = ['#c4122f', '#fff', '#1f3c88', '#ffd34d'][i % 4];
-    return y < H + 40 ? <div key={i} style={{position: 'absolute', left: x, top: y, width: 14, height: 8, background: c, transform: `rotate(${(f - t) * (6 + hash(i) * 8) + i * 40}deg) scaleY(${Math.cos((f - t) / 4 + i)})`, opacity: 1 - Math.max(0, k - 0.9) * 4}} /> : null;
+    return y < h + 40 ? <div key={i} style={{position: 'absolute', left: x, top: y, width: 14, height: 8, background: c, transform: `rotate(${(f - t) * (6 + hash(i) * 8) + i * 40}deg) scaleY(${Math.cos((f - t) / 4 + i)})`, opacity: 1 - Math.max(0, k - 0.9) * 4}} /> : null;
   })}</>;
 };
-export const CoinRain: React.FC<{f: number; a: number; b: number; n?: number}> = ({f, a, b, n = 26}) => {
+export const CoinRain: React.FC<{f: number; a: number; b: number; n?: number; w?: number}> = ({f, a, b, n = 26, w = W}) => {
   if (f < a || f > b + 40) return null;
   return <>{Array.from({length: n}).map((_, i) => {
     const t0 = a + hash(i) * (b - a), age = f - t0;
     if (age < 0 || age > 50) return null;
-    const x = 200 + hash(i + 3) * (W - 400), y = -60 + age * age * 0.45;
+    const x = 100 + hash(i + 3) * (w - 200), y = -60 + age * age * 0.45;
     return <div key={i} style={{position: 'absolute', left: x, top: y, width: 46, height: 46, borderRadius: 23, background: 'radial-gradient(circle at 35% 35%, #fff2a8, #f2c230 45%, #b8860b)', border: '4px solid #6a4a00', transform: `scaleX(${Math.cos(age / 3 + i)})`, fontFamily: 'PF, Georgia, serif', fontWeight: 900, fontSize: 26, color: '#6a4a00', textAlign: 'center', lineHeight: '40px'}}>$</div>;
   })}</>;
 };

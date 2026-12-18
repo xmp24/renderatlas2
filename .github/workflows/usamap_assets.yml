@@ -5,6 +5,8 @@ on:
     inputs:
       tag: {required: true}
       what: {default: 'all'}
+      voice: {default: ''}
+      speed: {default: ''}
 permissions:
   contents: write
 jobs:
@@ -58,3 +60,16 @@ jobs:
       - run: |
           cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm sfx
           for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-sfx-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1
+  cartesia:
+    if: inputs.what == 'cartesia'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: usamap}
+      - env:
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          SPEED: ${{ inputs.speed }}
+        run: python3 usamap/cartesia_tts.py ${{ inputs.voice == '' && 'samples' || 'full' }} ${{ inputs.voice }} && mkdir -p o && mv vo o/
+      - run: |
+          cd o && git init -q -b o && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm vo
+          for t in 1 2 3 4 5; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o:refs/heads/usa-cart-${{ inputs.tag }} && exit 0; sleep 10; done; exit 1

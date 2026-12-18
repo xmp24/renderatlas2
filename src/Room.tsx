@@ -29,7 +29,7 @@ const moodAt = (s: any, f: number): Mood => {
 };
 const parseClock = (s: string) => { const m = s.match(/(\d+):(\d+) (AM|PM)/)!; let h = +m[1] % 12; if (m[3] === 'PM') h += 12; return h * 60 + +m[2]; };
 export const fmtClock = (mins: number) => { const h = Math.floor(mins / 60) % 24; const m = Math.floor(mins % 60); let hh = h % 12; if (hh === 0) hh = 12; return `${hh}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
-const mins = (s: string) => { const v = parseClock(s); return v < 12 * 60 && s.includes('AM') ? v + 24 * 60 : v; };
+const mins = (s: string) => parseClock(s);
 export const clockAt = (f: number) => {
   let prev: any = null, cur: any = null;
   for (const s of SCENES) if (s.p.clock && s.start <= f) { if (cur && cur.p.clock !== s.p.clock) prev = cur; cur = s; }

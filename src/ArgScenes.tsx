@@ -164,7 +164,7 @@ export const BoardScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 24}, (_, i) => { const a = i / 24 * 6.283 + k * 0.006; return <path key={i} d={`M960,500 L${960 + Math.cos(a) * 1700},${500 + Math.sin(a) * 1700} L${960 + Math.cos(a + 0.12) * 1700},${500 + Math.sin(a + 0.12) * 1700} Z`} fill="#fff" opacity={0.06} />; })}</svg>
     <HLines f={f} s={0.6} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', transform: `translateX(${(1 - eOut(k / 14)) * -1400}px)`}}>
-      <div style={{display: 'inline-block', padding: '8px 40px', background: '#ffb703', transform: 'skewX(-10deg)', fontFamily: 'Lilita', fontSize: 64, color: INK, letterSpacing: 4}}>{fin ? 'DEPORTE 6 · LA FINAL' : `DEPORTE ${ev} / 6`}</div>
+      <div style={{display: 'inline-block', padding: '8px 40px', background: '#ffb703', transform: 'skewX(-10deg)', fontFamily: 'Lilita', fontSize: 64, color: INK, letterSpacing: 4}}>{fin ? 'DEPORTE 8 · LA FINAL' : `DEPORTE ${ev} / 8`}</div>
     </div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 185, textAlign: 'center', transform: `scale(${back((k - 8) / 14)})`, fontFamily: 'Lilita', fontSize: fin ? 190 : 160, color: '#fff', WebkitTextStroke: `6px ${INK}`, textShadow: `0 12px 0 ${INK}`}}>{s.p.label}</div>
     <div style={{position: 'absolute', left: W / 2 - 90, top: 430, transform: `scale(${back((k - 18) / 12)}) translateY(${-Math.abs(Math.sin(k * 0.12)) * 30}px) rotate(${k * (fin ? 3 : 1.5)}deg)`}}><EmoDiv n={SPORT_ICON[s.p.label] || 'trophy'} s={180} /></div>
@@ -453,7 +453,7 @@ export const MontageScene: React.FC<{s: any; f: number}> = ({s, f}) => {
       <Char a={{c, x: 560, y: 720, r: 170, e: exprOf(s, f, c, 'smug'), look: 1}} f={f} ex={{acc: [...(ACC[c] || []), 'crown']}} />
       <Char a={{c: 'AR', x: 1500, y: 760 + (f >= tNo ? 30 : 0), r: 140, e: f >= tNo ? 'cry' : 'happy', look: -1, lookY: f >= tNo ? 0.5 : -0.2}} f={f + 5} ex={{dy: f < tNo ? -Math.abs(Math.sin(f * 0.25)) * 50 : 0, gray: f >= tNo ? 0.3 : 0}} />
       {f >= tNo && <Stamp f={f} t0={tNo} x={1500} y={480} text="NO" size={110} />}
-      <div style={{position: 'absolute', right: 60, top: 70, fontFamily: 'Lilita', fontSize: 54, color: '#fff', opacity: 0.85}}>RECHAZO N.º {i + 5}</div>
+      <div style={{position: 'absolute', right: 60, top: 70, fontFamily: 'Lilita', fontSize: 54, color: '#fff', opacity: 0.85}}>DEPORTE {i + 5} / 8</div>
     </div>
     <Talk s={s} f={f} cam={{x: W / 2, y: H / 2, z: 1}} act={{[c]: {x: 560, y: 760, r: 170}}} />
   </AbsoluteFill>;
@@ -475,7 +475,7 @@ export const BenchScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   return <AbsoluteFill style={{overflow: 'hidden', background: '#1a2236'}}>
     <World c={cam} w={2400} h={1400}>
       <Stadium f={f} w={2400} h={1400} fy={760} tod={tod} excite={lonely ? 0 : 0.5} rows={9} seed={8} crowdR={16} empty={lonely}
-        board={<Jumbo x={1200} y={330} w={640} h={220} f={f} text={sbl ? sbl.o.sb : lonely ? 'EQUIPOS COMPLETOS' : 'FÚTBOL: PRÓXIMAMENTE'} sub={sbl ? '¡NOTICIA!' : lonely ? 'ARGENTINA: 0 EQUIPOS' : 'DEPORTE 6'} t0={sbl ? sbl.start : s.start} col={sbl ? '#74ACDF' : '#ffb703'} />} />
+        board={<Jumbo x={1200} y={330} w={640} h={220} f={f} text={sbl ? sbl.o.sb : lonely ? 'EQUIPOS COMPLETOS' : 'FÚTBOL: PRÓXIMAMENTE'} sub={sbl ? '¡NOTICIA!' : lonely ? 'ARGENTINA: 0 EQUIPOS' : 'DEPORTE 8'} t0={sbl ? sbl.start : s.start} col={sbl ? '#74ACDF' : '#ffb703'} />} />
       <Field w={2400} h={1400} fy={760} tod={tod === 'up' ? 'day' : tod} />
       <svg width={2400} height={1400} style={{position: 'absolute', left: 0, top: 0}}>
         <rect x={760} y={1040} width={880} height={34} rx={10} fill="#a86b3c" stroke={INK} strokeWidth={6} />

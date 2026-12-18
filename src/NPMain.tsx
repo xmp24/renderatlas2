@@ -1,8 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame, delayRender, continueRender} from 'remotion';
-import {camClamp, TL, SCENES, LINES, W, H, clamp, eIO, lineAt, byId, lastOpt, World, Bubble, Narration, LedBoard, Chalk, Notepad, StoryTag, toScreen, FlagDot, NAME, INK, eOut, back} from './NPCore';
-import {Built, buildField, buildBoard, buildTrack, buildLocker, pickedCount, racePos} from './NPScenesA';
-import {buildBeach, buildTug, buildDodge, buildPodium, buildQuestion, FactCard, CTA, dodgeAlive, tugValue} from './NPScenesB';
+import {camClamp, TL, SCENES, LINES, W, H, clamp, eIO, lineAt, byId, lastOpt, World, Bubble, Narration, LedBoard, Chalk, Notepad, StoryTag, toScreen, FlagDot, NAME, INK, eOut, back, RevealText, voiceProgress} from './NPCore';
+import {Built, buildField, buildBoard, buildLocker, pickedCount} from './NPScenesA';
+import {buildTrack, RELAY} from './NPTrack';
+import {buildBeach, buildTug, tugValue} from './NPBeachTug';
+import {buildDodge, dodgeAlive} from './NPDodge';
+import {buildPodium, buildQuestion, FactCard, CTA} from './NPScenesB';
 
 const fh = delayRender('np-fonts');
 Promise.all([
@@ -27,19 +30,18 @@ const build = (s: any, f: number): Built => {
 };
 // speaker bubble off-screen fallback (flag + name tag)
 const OffBubble: React.FC<{f: number; spk: string; l: any}> = ({f, spk, l}) => {
-  if (f > l.end + 20) return null;
-  const words = l.text.toUpperCase().split(' '); const dur = Math.max(1, l.end - l.start);
-  const nW = Math.ceil(clamp((f - l.start) / (dur * 0.86)) * words.length); const k = f - l.start;
-  return <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center', opacity: clamp((l.end + 20 - f) / 8)}}>
-    <div style={{display: 'flex', alignItems: 'center', gap: 16, maxWidth: 1100, padding: '14px 26px', background: '#fff', border: `5px solid ${INK}`, borderRadius: 22, boxShadow: '0 8px 0 rgba(0,0,0,.25)', transform: `scale(${back(k / 8)})`}}>
-      <FlagDot c={spk} s={64} />
-      <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 38, color: INK}}>{words.map((w: string, i: number) => <span key={i} style={{opacity: i < nW ? 1 : 0}}>{w} </span>)}</div>
+  if (f > l.end + 22) return null;
+  const k = f - l.start; const out = clamp((l.end + 22 - f) / 10);
+  return <div style={{position: 'absolute', left: 0, right: 0, top: 196, display: 'flex', justifyContent: 'center', opacity: out}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 18, maxWidth: 1060, padding: '14px 30px 14px 18px', background: '#fff', border: `5px solid ${INK}`, borderRadius: 26, boxShadow: '0 7px 0 rgba(0,0,0,.25)', transform: `scale(${0.6 + 0.4 * back(clamp(k / 9))})`}}>
+      <FlagDot c={spk} s={62} />
+      <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 36, lineHeight: 1.18, color: INK}}><RevealText text={l.text.toUpperCase()} p={voiceProgress(l, f)} /></div>
     </div>
   </div>;
 };
 const SceneView: React.FC<{s: any; f: number}> = ({s, f}) => {
   const b = build(s, f);
-  b.cam = camClamp(b.cam);
+  if (!(b as any).noClamp) b.cam = camClamp(b.cam);
   const l = lineAt(f, s);
   let bub: React.ReactNode = null;
   if (l && !b.noBubble && l.spk !== 'N' && f <= l.end + 22) {
@@ -56,7 +58,7 @@ const SceneView: React.FC<{s: any; f: number}> = ({s, f}) => {
 };
 // ---------------------------------------------------------------- HUD state
 const evIndex = (f: number) => { let ev = 0; for (const s of SCENES) if (s.type === 'board' && s.start <= f) ev = s.p.ev; return ev; };
-const RESULT: [string, 'lost' | 'won'][] = [['N_0d5c27f385', 'lost'], ['N_196f7725bd', 'won'], ['N_bb8091e7cf', 'won'], ['N_820240d17f', 'won']];
+const RESULT: [string, 'lost' | 'won'][] = [['N_r5', 'lost'], ['N_196f7725bd', 'won'], ['N_bb8091e7cf', 'won'], ['N_820240d17f', 'won']];
 const Hud: React.FC<{s: any; f: number}> = ({s, f}) => {
   if (s.type === 'question') return null;
   const ev = evIndex(f);
@@ -69,8 +71,9 @@ const Hud: React.FC<{s: any; f: number}> = ({s, f}) => {
     const n = pickedCount(f); const last = Math.max(...LINES.filter((l) => l.o.pick || l.o.picks).map((l) => l.start).filter((t) => t <= f), -999);
     led = f >= byId('N_64901243ab').start + 30 ? <LedBoard f={f} top="NEW TEAM" lines={[]} value="LEFTOVERS" flash={byId('N_64901243ab').start + 30} col="#ff8a00" /> : <LedBoard f={f} top="TEAM PICK" lines={['TEAMS', 'PICKED']} value={`${String(n).padStart(2, '0')}/18`} flash={last} />;
   } else if (s.type === 'track' || (s.type === 'locker')) {
-    const G = byId('N_6783ce27f8').start, FIN = byId('N_0d5c27f385').start;
-    const tt = clamp((Math.min(f, FIN + 150) - G) / 60, 0, 99);
+    const G = RELAY.G, FIN = RELAY.reveal;
+    const ft = (x: number) => x < RELAY.PS ? x : RELAY.PS + (x - RELAY.PS) * RELAY.SLOW;
+    const tt = clamp((ft(Math.min(f, RELAY.FC)) - G) / 60, 0, 99);
     led = s.type === 'locker' || f >= FIN + 30 ? <LedBoard f={f} top="RELAY RESULT" lines={['LEFT-', 'OVERS']} value="3RD" /> : <LedBoard f={f} top="RELAY SPRINT" lines={['TIME']} value={f < G ? '0:00.0' : `0:${String(Math.floor(tt)).padStart(2, '0')}.${Math.floor((tt % 1) * 10)}`} col="#ffd166" />;
   } else if (s.type === 'beach' || (s.type === 'board' && ev === 2)) {
     const sc = (lastOpt(f, 'sc').v || '0-0') as string; const at = lastOpt(f, 'sc').at;
@@ -93,7 +96,7 @@ const Hud: React.FC<{s: any; f: number}> = ({s, f}) => {
     {s.type !== 'board' && <Notepad f={f} state={state} stampAt={stampAt} leftovers={formed} />}
   </>;
 };
-const XF = 16;
+const XF = 24;
 const plateKey = (s: any) => s.type === 'field' ? (s.p.phase === 'alone' ? 'empty' : 'field') : s.type;
 export const NPMain: React.FC = () => {
   const f = useCurrentFrame();

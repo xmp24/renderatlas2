@@ -16,28 +16,28 @@ const B: React.FC<{c: string; x: number; y: number; r: number; e: any; acc?: str
 export const ThxThumb: React.FC<{v: number}> = ({v}) => {
   const sc = SCENES.find((s) => s.type === 'room' && s.p.tod === (v === 3 ? 'lonely' : 'eve') && !s.p.cold) || SCENES[3];
   return <AbsoluteFill style={{overflow: 'hidden', background: '#2a1206'}}>
-    <AbsoluteFill style={{transform: 'scale(1.15)', filter: 'blur(5px) saturate(1.2) brightness(.85)'}}><Room s={sc} f={sc.start + 30} /></AbsoluteFill>
+    <AbsoluteFill style={{transform: 'scale(1.15)', filter: 'blur(5px) saturate(1.2) brightness(.85)'}}><Room s={sc} f={sc.start + 160} /></AbsoluteFill>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 75% 60%, rgba(255,180,90,.25), rgba(20,6,0,.55) 75%)'}} />
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(20,6,0,.55) 0%, rgba(20,6,0,0) 55%)'}} />
     {v === 1 && <>
       <div style={{position: 'absolute', left: 60, top: 40}}><T3 size={128}>NOBODY CAME TO</T3></div>
-      <div style={{position: 'absolute', left: 70, top: 190}}><T3 size={170} grad rot={-4}>THANKSGIVING?!</T3></div>
-      <B c="US" x={1450} y={690} r={330} e="cry" acc={['pilgrimhat']} rot={-6} look={-0.4} />
-      <div style={{position: 'absolute', left: 210, top: 640, fontSize: 210, transform: 'rotate(-8deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>🦃</div>
-      <B c="NL" x={720} y={860} r={110} e="happy" acc={['tulip']} rot={8} look={1} />
+      <div style={{position: 'absolute', left: 60, top: 185}}><T3 size={150} grad rot={-4}>THANKSGIVING?!</T3></div>
+      <B c="US" x={1520} y={760} r={330} e="cry" acc={['pilgrimhat']} rot={-6} look={-0.4} />
+      <div style={{position: 'absolute', left: 210, top: 640, fontSize: 260, transform: 'rotate(-8deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>🦃</div>
+      <B c="NL" x={760} y={850} r={140} e="happy" acc={['tulip']} rot={8} look={1} />
     </>}
     {v === 2 && <>
       <div style={{position: 'absolute', left: 60, top: 40}}><T3 size={140}>NOBODY CAME...</T3></div>
       <div style={{position: 'absolute', left: 80, top: 210}}><T3 size={190} grad rot={-4}>EXCEPT ONE</T3></div>
-      <B c="US" x={1480} y={700} r={320} e="cry" acc={['pilgrimhat']} rot={-4} look={-0.6} />
+      <B c="US" x={1500} y={740} r={330} e="cry" acc={['pilgrimhat']} rot={-4} look={-0.6} />
       <B c="NL" x={560} y={800} r={190} e="happy" acc={['hood', 'drops']} rot={6} look={1} />
       <div style={{position: 'absolute', left: 760, top: 610, fontSize: 200, transform: 'rotate(14deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>💐</div>
     </>}
     {v === 3 && <>
       <div style={{position: 'absolute', left: 60, top: 50}}><T3 size={150}>195 INVITED</T3></div>
       <div style={{position: 'absolute', left: 70, top: 240}}><T3 size={200} grad rot={-4}>0 CAME?!</T3></div>
-      <B c="US" x={1440} y={680} r={340} e="cry" acc={['pilgrimhat']} rot={-8} look={-0.3} />
-      <div style={{position: 'absolute', left: 170, top: 640, fontSize: 230, transform: 'rotate(-6deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>🦃</div>
+      <B c="US" x={1480} y={740} r={350} e="cry" acc={['pilgrimhat']} rot={-8} look={-0.3} />
+      <div style={{position: 'absolute', left: 170, top: 640, fontSize: 280, transform: 'rotate(-6deg)', filter: 'drop-shadow(0 10px 10px rgba(0,0,0,.5))'}}>🦃</div>
     </>}
   </AbsoluteFill>;
 };

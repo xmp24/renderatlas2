@@ -41,9 +41,11 @@ export const Kaiju: React.FC<{f: number; x: number; y: number; sc: number; s: an
       {/* mouth */}
       <path d={`M-120,20 Q0,${20 + 160 * mouth} 120,20 Q0,${20 + 40 * mouth} -120,20 Z`} fill="#3a0d4f" stroke={INK} strokeWidth={8} />
       {Array.from({length: 6}, (_, i) => { const tx = -95 + i * 38; return <path key={i} d={`M${tx},${24 + 6 * mouth} l14,${30 + 20 * mouth} l14,${-30 - 20 * mouth}Z`} fill="#fff" stroke={INK} strokeWidth={4} />; })}
-      {/* water line: sea band hides the base, white crest */}
-      <path d={`M-360,318 ${Array.from({length: 12}, (_, i) => `Q${-330 + i * 60},${300 + Math.sin(f * 0.15 + i) * 10} ${-300 + i * 60},318`).join(' ')} L360,440 L-360,440 Z`} fill="#2f7fb5" opacity={0.92} />
-      <path d={`M-360,318 ${Array.from({length: 12}, (_, i) => `Q${-330 + i * 60},${300 + Math.sin(f * 0.15 + i) * 10} ${-300 + i * 60},318`).join(' ')}`} fill="none" stroke="#e8f6ff" strokeWidth={9} strokeLinecap="round" />
+      {/* water line: wide sea band fading at the sides (no hard edges), white crest */}
+      <defs><linearGradient id="kw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#2f7fb5" stopOpacity="0" /><stop offset="0.3" stopColor="#2f7fb5" stopOpacity="0.85" /><stop offset="0.7" stopColor="#2f7fb5" stopOpacity="0.85" /><stop offset="1" stopColor="#2f7fb5" stopOpacity="0" /></linearGradient>
+        <linearGradient id="kc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#e8f6ff" stopOpacity="0" /><stop offset="0.3" stopColor="#e8f6ff" stopOpacity="1" /><stop offset="0.7" stopColor="#e8f6ff" stopOpacity="1" /><stop offset="1" stopColor="#e8f6ff" stopOpacity="0" /></linearGradient></defs>
+      <path d={`M-700,318 ${Array.from({length: 23}, (_, i) => `Q${-670 + i * 60},${300 + Math.sin(f * 0.15 + i) * 10} ${-640 + i * 60},318`).join(' ')} L700,440 L-700,440 Z`} fill="url(#kw)" />
+      <path d={`M-700,318 ${Array.from({length: 23}, (_, i) => `Q${-670 + i * 60},${300 + Math.sin(f * 0.15 + i) * 10} ${-640 + i * 60},318`).join(' ')}`} fill="none" stroke="url(#kc)" strokeWidth={9} strokeLinecap="round" />
     </svg>
     {roaring && <div style={{position: 'absolute', left: 350, top: 120, transform: `translate(-50%,-50%) scale(${back(clamp((rk - 8) / 12))}) rotate(-6deg)`, fontFamily: 'Lilita', fontSize: 120, color: '#ff4d6d', WebkitTextStroke: `5px ${INK}`, textShadow: `0 8px 0 ${INK}`, whiteSpace: 'nowrap'}}>ROOOAR!</div>}
   </div>;

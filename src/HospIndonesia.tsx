@@ -191,20 +191,20 @@ const BigCard: React.FC<{f: number}> = ({f}) => {
       <div style={{position: 'absolute', left: 18, top: 18, padding: '6px 16px', borderRadius: 12, background: INK, color: '#fff', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 20, letterSpacing: 1.5}}>✆ VIDEOLLAMADA</div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: 'Lilita', fontSize: 46, color: INK}}>{NAME[w.c]}</div>
       <div style={{position: 'absolute', left: 30, right: 30, top: 232, textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 28, lineHeight: 1.15, color: '#c1121f'}}>{MSG[w.c]}</div>
-      <div style={{position: 'absolute', left: 230 - 110 * 2.2, top: 440 - 110 * 2.2 + Math.sin(f * st.sp + st.ph) * st.amp * 0.5}}>
-        <div style={{width: 110 * 4.4, height: 110 * 4.4}}><Ball c={w.c} r={110} e={A > 0.05 ? 'happy' : 'normal'} t={f} look={-0.8} sx={1 - A * 0.05} sy={1 + A * 0.08} rot={Math.sin(f * st.sp * 0.7 + st.ph) * st.tilt + A * 5 * Math.sin(f * 0.4)} acc={ACC[w.c] || []} blinkSeed={4} /></div>
+      <div style={{position: 'absolute', left: 230 - 92 * 2.2, top: 478 - 92 * 2.2 + Math.sin(f * st.sp + st.ph) * st.amp * 0.4}}>
+        <div style={{width: 92 * 4.4, height: 92 * 4.4}}><Ball c={w.c} r={92} e={A > 0.05 ? 'happy' : 'normal'} t={f} look={-0.8} sx={1 - A * 0.05} sy={1 + A * 0.08} rot={Math.sin(f * st.sp * 0.7 + st.ph) * st.tilt + A * 5 * Math.sin(f * 0.4)} acc={ACC[w.c] || []} blinkSeed={4} /></div>
       </div>
     </div>
   </div>;
 };
 
-const Counter: React.FC<{f: number; show: number}> = ({f, show}) => {
+const Counter: React.FC<{f: number; show: number; top?: boolean}> = ({f, show, top}) => {
   const n = nCards(f), v = nVisited(f);
   if (show <= 0 || n === 0) return null;
   const lastA = ARRIVALS[n - 1].a + 40; const bump = 1 + 0.18 * Math.max(0, Math.sin(clamp((f - lastA) / 16) * Math.PI));
   const vA = v === 13 && crowdScene ? crowdScene.start + 70 : lastVA(f); const vb = v ? 1 + 0.3 * Math.max(0, Math.sin(clamp((f - vA) / 18) * Math.PI)) : 1;
   const first = ARRIVALS[0].a + 40; const pop = back((f - first) / 18) * show;
-  return <div style={{position: 'absolute', right: 34, bottom: 30, width: 330, transform: `scale(${pop}) rotate(-2deg)`, transformOrigin: 'bottom right'}}>
+  return <div style={{position: 'absolute', right: 34, ...(top ? {top: 125} : {bottom: 30}), width: 330, transform: `scale(${pop}) rotate(-2deg)`, transformOrigin: top ? 'top right' : 'bottom right'}}>
     <div style={{background: '#fffdf4', border: `5px solid ${INK}`, borderRadius: 14, padding: '12px 18px 10px', boxShadow: '0 10px 0 rgba(27,20,48,.5)', backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 38px, rgba(80,120,200,.18) 38px 40px)'}}>
       <div style={{fontFamily: 'Lilita', fontSize: 27, color: '#c1121f', textAlign: 'center'}}>¿QUIÉN VINO A MI CUMPLE?</div>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 28, color: INK, marginTop: 4}}><span>✆ Cancelaron</span><span style={{fontFamily: 'Lilita', fontSize: 40, transform: `scale(${bump})`}}>{n}</span></div>
@@ -329,7 +329,8 @@ const crowdEnter = (c: string, k: number, tx: number, ty: number) => {
   return {x, y, rot, vis: k >= d0};
 };
 // ---- v2: Spain's blocking (where she stands + what she is doing) per patio scene
-const isLonely = (s: any) => s.p.tod === 'night' && !(s.p.cast || []).length;
+const LONELY_FROM = (SCENES.find((s) => s.p.music === 'lonely') || {start: 1e9}).start;
+const isLonely = (s: any) => s.p.tod === 'night' && !(s.p.cast || []).length && s.start >= LONELY_FROM;
 const actOf = (s: any): string => {
   const p = s.p;
   if (p.crowd || (p.cast || []).length) return 'still';
@@ -338,7 +339,7 @@ const actOf = (s: any): string => {
   if (isLonely(s)) return 'lonely';
   return 'phone';
 };
-const WAY: Record<string, number[]> = {prep: [900, 1120, 760, 1000], plates: [1050, 1260, 1450, 1180], pan: [900, 760, 1010], spoon: [600, 700, 560], knife: [1120, 1000, 1180], oil: [900, 1080, 780], siesta: [900], cake: [900, 1040, 820], phone: [900, 760, 1000, 840], lonely: [900, 1150, 1340, 1020, 760], still: [900]};
+const WAY: Record<string, number[]> = {prep: [900, 1120, 760, 1000], plates: [1050, 1260, 1450, 1180], pan: [900, 760, 1010], spoon: [760, 880, 700], knife: [1120, 1000, 1180], oil: [900, 1080, 780], siesta: [900], cake: [900, 1040, 820], phone: [900, 760, 1000, 840], lonely: [900, 1150, 1340, 1020, 760], still: [900]};
 const SEG = 300, MOVE = 54;
 const spainAt = (s: any, f: number) => {
   const act = actOf(s); const wp = WAY[act] || [900];
@@ -348,10 +349,10 @@ const spainAt = (s: any, f: number) => {
   const u = clamp((ph - (SEG - MOVE * slow)) / (MOVE * slow));
   const x = lerp(a, b, eIO(u)); const walking = u > 0 && u < 1 && a !== b;
   const hopY = walking ? -Math.abs(Math.sin(u * Math.PI * (act === 'lonely' ? 3 : 4))) * (act === 'lonely' ? 16 : 34) : 0;
-  return {x, hopY, act, walking, face: b >= a ? 1 : -1};
+  return {x, hopY, act, walking, face: b >= a ? 1 : -1, w: walking ? Math.sin(u * Math.PI) : 0};
 };
 // small props held by Spain (drawn relative to her position)
-const Prop: React.FC<{act: string; x: number; y: number; f: number; k: number; face: number}> = (pp) => { const side = pp.face >= 0 ? 1 : -1; const hx = pp.x + side * 205, hy = pp.y - 10; const el = PropIn({...pp, hx, hy, side}); return el ? <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: 'scale(1.3)', transformOrigin: `${hx}px ${hy}px`}}>{el}</div> : null; };
+const Prop: React.FC<{act: string; x: number; y: number; f: number; k: number; face: number}> = (pp) => { const side = pp.act === 'phone' ? -1 : 1; const hx = pp.x + side * (pp.act === 'spoon' ? 160 : pp.act === 'knife' ? 240 : 205), hy = pp.y - 10; const el = PropIn({...pp, hx, hy, side}); return el ? <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: 'scale(1.3)', transformOrigin: `${hx}px ${hy}px`}}>{el}</div> : null; };
 const PropIn = ({act, f, k, hx, hy, side}: {act: string; x: number; y: number; f: number; k: number; face: number; hx: number; hy: number; side: number}): any => {
   if (act === 'pan') { const c = (k % 200), up = c < 44 ? Math.sin((c / 44) * Math.PI) : 0; return <svg style={{position: 'absolute', left: hx - 120, top: hy - 260}} width={240} height={300}>
     <g transform={`translate(120,240) rotate(${-8 + up * 14})`}><path d={`M${-side * 70},6 L${-side * 160},26`} stroke="#3b2f24" strokeWidth={14} strokeLinecap="round" /><ellipse rx={78} ry={22} fill="#2d2d2d" stroke={INK} strokeWidth={5} /></g>
@@ -366,8 +367,8 @@ const PropIn = ({act, f, k, hx, hy, side}: {act: string; x: number; y: number; f
     {pour && Array.from({length: 6}, (_, i) => <circle key={i} cx={120 + side * (60 + i * 3)} cy={130 + i * 26 + ((f * 4) % 26)} r={6} fill="#d8c235" stroke={INK} strokeWidth={1.5} />)}</svg>; }
   if (act === 'phone') { const ring = (f % 150) < 30; return <svg style={{position: 'absolute', left: hx - 50, top: hy - 150}} width={100} height={170}><g transform={`translate(50,90) rotate(${ring ? Math.sin(f * 2.4) * 12 : side * 10})`}><rect x={-30} y={-60} width={60} height={110} rx={12} fill="#1b1430" stroke={INK} strokeWidth={4} /><rect x={-22} y={-48} width={44} height={78} rx={6} fill={ring ? '#7ef0b0' : '#6fa8dc'} /></g>{ring && [0, 1].map((i) => <path key={i} d={`M${82 + i * 8},${40 - i * 6} q14,30 0,60`} stroke="#ffd166" strokeWidth={4} fill="none" />)}</svg>; }
   if (act === 'cake') return <svg style={{position: 'absolute', left: hx - 110, top: hy - 170}} width={220} height={200}><g transform="translate(110,150)"><rect x={-80} y={-60} width={160} height={60} rx={10} fill="#f7d1e0" stroke={INK} strokeWidth={5} /><rect x={-80} y={-60} width={160} height={16} fill="#fff" stroke={INK} strokeWidth={3} /><ellipse cy={4} rx={98} ry={14} fill="#fff" stroke={INK} strokeWidth={4} />{[-50, -25, 0, 25, 50].map((cx, i) => <g key={i}><rect x={cx - 4} y={-90} width={8} height={30} fill={i % 2 ? '#F1BF00' : '#AA151B'} /><path d={`M${cx},-92 q-6,-8 0,${-14 - Math.sin(f * 0.5 + i) * 3} q6,8 0,${14 + Math.sin(f * 0.5 + i) * 3} Z`} fill="#ffb347" /></g>)}</g></svg>;
-  if (act === 'plates') { const n = Math.min(6, Math.floor(k / 70)); return <svg style={{position: 'absolute', left: hx - 80, top: hy - 120}} width={160} height={140}>{Array.from({length: 3}, (_, i) => <ellipse key={i} cx={80} cy={100 - i * 12 - (n % 2) * 4} rx={60} ry={14} fill="#fff" stroke={INK} strokeWidth={4} />)}</svg>; }
-  if (act === 'prep') { const c = k % 240; const fl = c < 120 ? 1 : 0; return <svg style={{position: 'absolute', left: hx - 70, top: hy - 260}} width={140} height={300}><path d={`M70,300 q${Math.sin(f * 0.1) * 10},-80 0,-160`} stroke="#555" strokeWidth={2.5} fill="none" /><g transform={`translate(70,${110 + Math.sin(f * 0.07) * 8}) scale(${0.85 + fl * 0.15})`}><ellipse rx={44} ry={56} fill={(Math.floor(k / 240) % 2) ? '#F1BF00' : '#AA151B'} stroke={INK} strokeWidth={4} /><ellipse cx={-14} cy={-20} rx={9} ry={14} fill="#fff" opacity={0.5} /></g></svg>; }
+  if (act === 'plates') { return <svg style={{position: 'absolute', left: hx - 80, top: hy - 120}} width={160} height={140}>{Array.from({length: 3}, (_, i) => <ellipse key={i} cx={80} cy={100 - i * 12} rx={60} ry={14} fill="#fff" stroke={INK} strokeWidth={4} />)}</svg>; }
+  if (act === 'prep') { const c = k % 240; const fl = c < 120 ? 1 : 0; return <svg style={{position: 'absolute', left: hx - 70, top: hy - 260}} width={140} height={300}><path d={`M70,300 q${Math.sin(f * 0.1) * 10},-80 0,-160`} stroke="#555" strokeWidth={2.5} fill="none" /><g transform={`translate(70,${110 + Math.sin(f * 0.07) * 8}) scale(${0.85 + fl * 0.15})`}><ellipse rx={44} ry={56} fill="#AA151B" stroke={INK} strokeWidth={4} /><ellipse cx={-14} cy={-20} rx={9} ry={14} fill="#fff" opacity={0.5} /></g></svg>; }
   return null;
 };
 const Zzz: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => <svg style={{position: 'absolute', left: x + 40, top: y - 330}} width={260} height={260}>{[0, 1, 2].map((i) => { const ph = ((f + i * 40) % 120) / 120; return <text key={i} x={40 + ph * 120 + i * 10} y={230 - ph * 200} fontFamily="Lilita" fontSize={60 + ph * 50} fill="#cfd3ff" stroke={INK} strokeWidth={3} paintOrder="stroke" opacity={1 - ph}>Z</text>; })}</svg>;
@@ -377,11 +378,11 @@ const INSERTS: Ins[] = (() => {
   const out: Ins[] = []; let firstSiesta = SCENES.find((s) => s.p.check === 4); const lim = firstSiesta ? firstSiesta.start : 0;
   let n = 0;
   for (const s of SCENES) {
-    if (s.type !== 'patio' || s.p.crowd || s.p.final) continue;
+    if (s.type !== 'patio' || s.p.crowd || s.p.final || s.p.tod === 'day') continue;
     const d = s.end - s.start; if (d < 9.5 * 60) continue;
     for (let t = s.start + 270; t + 156 < s.end - 50; t += 540) {
       let ty = 'react';
-      if (s.p.tod === 'day' && s.start < lim) ty = 'kitchen';
+      if (s.p.tod === 'day' && s.start < lim) continue;
       else if (isLonely(s)) ty = n % 2 ? 'react' : 'chairs';
       else if ((s.p.cast || []).length) ty = 'react2';
       out.push({a: t, b: t + 156, t: ty}); n++;
@@ -448,8 +449,8 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
     </AbsoluteFill>
     {lonely > 0 && <AbsoluteFill style={{background: 'rgba(10,14,40,.28)'}} />}
     {/* Spain, the birthday host */}
-    <Char a={{c: HOST, x: spX, y: spY + (asleep ? 30 : 0), r: 125, e: eAR, look: sp.walking ? sp.face * 1.1 : look}} f={f} ex={{acc: crowd || night ? ['flower', 'partyhat'] : ['flower'], rot: asleep ? -14 : sp.walking ? sp.face * 6 : 0, still: asleep}} />
-    {!crowd && !cast.length && !asleep && <Prop act={act} x={spX} y={spY} f={f} k={k} face={sp.face} />}
+    {!(ins && ins.t === 'chairs') && <Char a={{c: HOST, x: spX, y: spY + (asleep ? 30 : 0), r: 125, e: eAR, look: lerp(look, sp.face * 1.1, sp.w)}} f={f} ex={{acc: crowd || night ? ['flower', 'partyhat'] : ['flower'], rot: asleep ? -14 : sp.face * 6 * sp.w, still: asleep}} />}
+    {!crowd && !cast.length && !asleep && !(ins && ins.t === 'chairs') && <Prop act={act} x={spX} y={spY} f={f} k={k} face={sp.face} />}
     {asleep && <Zzz f={f} x={spX} y={spY} />}
     {/* the visitor (Andorra mid-story, Philippines at the end) */}
     {cast.length > 0 && (() => {
@@ -480,9 +481,9 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   return <AbsoluteFill style={{overflow: 'hidden', transform: `translateX(${shakeX}px)`, background: '#1b1430'}}>
     {ins && ins.t === 'kitchen' ? <KitchenInsert f={f} k={insK} e={eAR === 'calm' ? 'happy' : eAR} /> : world}
     {showHud && <ClockHud f={f} night={night} />}
-    <Checklist f={f} show={crowd || ins ? 0 : 1} />
+    <Checklist f={f} show={crowd ? 0 : 1} />
     <BigCard f={f} />
-    <Counter f={f} show={ins ? 0 : 1} />
+    <Counter f={f} show={1} top={crowd} />
   </AbsoluteFill>;
 };
 
@@ -627,9 +628,10 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const T = (x: number, y: number, t: string, sz: number, col: string = INK2, a: any = 'middle') => <text x={x} y={y} textAnchor={a} fontFamily="Lilita" fontSize={sz} fill={col}>{t}</text>;
   const card = (w: number, h: number, ch: any, fill = '#fffaf0') => <><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={fill} stroke={INK2} strokeWidth={6} />{ch}</>;
   const dir = s.i % 2 ? 1 : -1;
-  let plate = {ox: 50, oy: 50};
+  let plate = {ox: 50, oy: 50}; let zs = [1.03, 1.11];
+  if (img === 'fiesta') { plate = {ox: 78, oy: 14}; zs = [1.24, 1.34]; }
   if (img === 'fiesta') {
-    amb = <><Jets f={f} k={k} y={170} every={300} /><Clouds f={f} n={4} y0={30} y1={110} sp={0.5} /></>;
+    amb = <><Jets f={f} k={k} y={300} every={300} /><Clouds f={f} n={4} y0={30} y1={110} sp={0.5} /></>;
     body = <>{ov(<Pop k={k} t0={60} x={1430} y={430}>{card(560, 230, <>{T(0, -20, '12 DE OCTUBRE', 70, '#AA151B')}{T(0, 60, 'FIESTA NACIONAL', 50)}</>)}</Pop>)}<Peek c="ES" f={f} k={k} x={300} e="laugh" /></>;
   } else if (img === 'tortilla') {
     amb = <><SteamPuffs f={f} x={720} y={600} k={1} s={1} /><Motes f={f} n={18} col="#fff2c0" y0={150} y1={800} /></>;
@@ -657,7 +659,7 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   } else if (img === 'turistas') {
     const bar = (x: number, v: number, c: string, lab: string, col: string) => { const h = 360 * v * eOut((k - 20) / 60); return <g><rect x={x - 100} y={960 - h} width={200} height={h} rx={14} fill={col} stroke={INK2} strokeWidth={6} opacity={0.95} /><g transform={`translate(${x - 55},${880 - h - 150})`}><Flag c={c} w={110} h={74} /></g><rect x={x - 55} y={880 - h - 150} width={110} height={74} fill="none" stroke={INK2} strokeWidth={4} />{T(x, 945 - h - 15, lab, 60, '#fff')}</g>; };
     amb = <><Clouds f={f} n={3} y0={30} y1={120} sp={0.5} /><Birds f={f} period={300} y={220} /></>;
-    body = <>{ov(<>{bar(820, 1, 'FR', '100 M', '#4f7cc9')}{bar(1100, 0.94, 'ES', '94 M', '#e8a33a')}<Pop k={k} t0={80} x={960} y={300}>{card(420, 130, T(0, 20, 'N.º 1 vs N.º 2', 54, '#c1121f'))}</Pop></>)}<Peek c="FR" f={f} k={k} x={300} e="smug" /></>;
+    body = <>{ov(<><rect x={640} y={430} width={640} height={560} rx={24} fill="rgba(20,16,36,.62)" />{bar(820, 1, 'FR', '100 M', '#4f7cc9')}{bar(1100, 0.94, 'ES', '94 M', '#e8a33a')}<Pop k={k} t0={80} x={960} y={300}>{card(420, 130, T(0, 20, 'N.º 1 vs N.º 2', 54, '#c1121f'))}</Pop></>)}<Peek c="FR" f={f} k={k} x={300} e="smug" /></>;
   } else if (img === 'arroz') {
     amb = <><Sparkle f={f} x0={0} x1={1920} y0={620} y1={1050} n={24} /><Birds f={f} period={260} y={150} /><Clouds f={f} n={3} y0={30} y1={110} sp={0.4} /></>;
     body = <>{ov(<><Pop k={k} t0={50} x={1180} y={320}><g><g transform="translate(-120,-80)"><Flag c="IT" w={240} h={160} /></g><rect x={-120} y={-80} width={240} height={160} fill="none" stroke={INK2} strokeWidth={5} /><g transform="translate(0,140)"><rect x={-110} y={-50} width={220} height={74} rx={14} fill="#fffaf0" stroke={INK2} strokeWidth={4} />{T(0, 8, 'N.º 1', 60, '#2a9d8f')}</g></g></Pop>
@@ -701,7 +703,7 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     body = <>{ov(<>{W2.map(([es, tl], i) => <Pop key={i} k={k} t0={10 + i * 14} x={900} y={290 + i * 135}><g><rect x={-620} y={-52} width={500} height={104} rx={18} fill="#fff3b0" stroke={INK2} strokeWidth={5} />{T(-370, 22, es, 58, '#AA151B')}<path d="M-100,0 L100,0 M72,-24 L100,0 L72,24" stroke="#fff" strokeWidth={12} fill="none" strokeLinecap="round" /><path d="M-100,0 L100,0 M72,-24 L100,0 L72,24" stroke={INK2} strokeWidth={6} fill="none" strokeLinecap="round" /><rect x={120} y={-52} width={500} height={104} rx={18} fill="#d6e6ff" stroke={INK2} strokeWidth={5} />{T(370, 22, tl, 58, '#0038A8')}</g></Pop>)}</>)}<Peek c="PH" f={f} k={k} x={1790} e="laugh" /></>;
   } else if (img === 'baler') {
     amb = <><Birds f={f} period={300} y={200} /><Motes f={f} n={18} col="#fff2b0" y0={300} y1={1000} /></>;
-    body = <><Big x={420} y={380} k={k} t0={40} size={150} color="#AA151B"><Num k={k} t0={40} to={337} dur={60} /></Big><Big x={420} y={520} k={k} t0={60} size={64} color="#fff">DÍAS</Big><Big x={1380} y={860} k={k} t0={90} size={50} color="#0038A8">30 JUNIO: DÍA DE LA AMISTAD</Big></>;
+    body = <><Big x={420} y={380} k={k} t0={40} size={150} color="#AA151B"><Num k={k} t0={40} to={337} dur={60} /></Big><Big x={420} y={520} k={k} t0={60} size={64} color="#fff">DÍAS</Big><Big x={1380} y={860} k={k} t0={90} size={50} color="#ffd166">30 JUNIO: DÍA DE LA AMISTAD</Big></>;
   } else if (img === 'redes') {
     amb = <><Motes f={f} n={30} col="#9fd3ff" y0={0} y1={1080} sz={5} up={0.8} /></>;
     body = <>{ov(<>
@@ -711,7 +713,7 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   }
   const src = img === 'palabras' ? 'bg/palabras.jpg' : img === 'baler' ? 'bg/baler.jpg' : img === 'redes' ? 'bg/redes.jpg' : `bg/${img}.jpg`;
   return <AbsoluteFill style={{background: '#1b1430', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `scale(${lerp(1.03, 1.11, eIO(k / Math.max(1, d)))}) translateX(${dir * lerp(-24, 24, eIO(k / Math.max(1, d)))}px)`, transformOrigin: `${plate.ox}% ${plate.oy}%`}}>
+    <AbsoluteFill style={{transform: `scale(${lerp(zs[0], zs[1], eIO(k / Math.max(1, d)))}) translateX(${dir * lerp(-24, 24, eIO(k / Math.max(1, d)))}px)`, transformOrigin: `${plate.ox}% ${plate.oy}%`}}>
       <Img src={staticFile(src)} style={{width: W, height: H}} />
       {amb}
     </AbsoluteFill>
@@ -757,7 +759,48 @@ const QuestionScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   </AbsoluteFill>;
 };
 
+
+// ---------------------------------------------------------------- v3: cold-open hook (empty party, slam text, "12 HORAS ANTES")
+const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
+  const k = f - s.start, d = s.end - s.start, le = s.p.lineEnd as number;
+  const L = LINES.find((l) => l.o.hook);
+  const talking = L && f >= L.start && f < L.end;
+  const z = clamp((k - le) / 9);                       // sharp punch-in on the empty chairs after her line
+  const zoom = eOut(z);
+  const ox = 1330, oy = 560;
+  const sc = lerp(1.04 + 0.04 * clamp(k / Math.max(1, le)), 1.75, zoom);
+  const shake = k > le && k < le + 24 ? Math.sin(k * 2.3) * 14 * (1 - (k - le) / 24) : 0;
+  const t2 = d - 66;                                    // "12 HORAS ANTES" bumper
+  const bump = clamp((k - t2) / 8);
+  const slam = (t0: number) => k < t0 ? 0 : back((k - t0) / 12);
+  const hopY = talking ? -Math.abs(Math.sin((k - (L ? L.start - s.start : 0)) * 0.11)) * 36 : 0;
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#0b0a18'}}>
+    <AbsoluteFill style={{transform: `translate(${shake}px,0) translate(${(960 - ox) * zoom}px, ${(540 - oy) * zoom}px) scale(${sc})`, transformOrigin: `${ox}px ${oy}px`, filter: k > le ? 'saturate(0.55) brightness(0.8)' : undefined}}>
+      <Img src={staticFile('bg/es_night.jpg')} style={{position: 'absolute', width: W, height: H}} />
+      <Stars f={f} n={40} h={230} />
+      <Fire f={f} x={252} y={600} k={0.5} />
+      <Candles f={f} on={1} />
+      <Motes f={f} n={22} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />
+      <Char a={{c: HOST, x: 780, y: 860 + hopY, r: 125, e: k > le ? 'shock' : 'laugh', look: 0.9}} f={f} ex={{acc: ['flower', 'partyhat']}} />
+      <Balloons f={f} k={999} />
+    </AbsoluteFill>
+    {k > le && <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 30%, rgba(5,5,20,${0.55 * z}) 100%)`}} />}
+    {k > le - 2 && k < le + 6 && <AbsoluteFill style={{background: `rgba(255,255,255,${0.7 * (1 - (k - le + 2) / 8)})`}} />}
+    {k > le && <>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', transform: `scale(${slam(le + 8)}) rotate(-3deg)`, fontFamily: 'Lilita', fontSize: 150, color: '#ffffff', WebkitTextStroke: '6px #1b1430', textShadow: '0 10px 0 #1b1430'}}>20 SILLAS</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 500, display: 'flex', justifyContent: 'center', transform: `scale(${slam(le + 38)}) rotate(4deg)`}}>
+        <div style={{padding: '6px 40px', border: '10px solid #e63946', borderRadius: 22, fontFamily: 'Lilita', fontSize: 140, color: '#e63946', background: 'rgba(255,255,255,.92)', boxShadow: '0 14px 0 rgba(0,0,0,.35)'}}>0 INVITADOS</div>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', opacity: clamp((k - le - 70) / 12), transform: `translateY(${(1 - eOut((k - le - 70) / 14)) * 30}px)`, fontFamily: 'Lilita', fontSize: 70, color: '#ffd166', WebkitTextStroke: '3px #1b1430'}}>¿QUÉ LE PASÓ A ESPAÑA?</div>
+    </>}
+    {bump > 0 && <AbsoluteFill style={{background: '#15112b', opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10}}>
+      <svg width={180} height={180} viewBox="-90 -90 180 180" style={{transform: `scale(${back((k - t2) / 12)})`}}><circle r={80} fill="#fffaf0" stroke="#ffd166" strokeWidth={10} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-70} x2={0} y2={-58} stroke="#1b1430" strokeWidth={5} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-40} stroke="#1b1430" strokeWidth={9} strokeLinecap="round" transform={`rotate(${-(k - t2) * 14})`} /><line x1={0} y1={0} x2={0} y2={-62} stroke="#e63946" strokeWidth={5} strokeLinecap="round" transform={`rotate(${-(k - t2) * 40})`} /><circle r={7} fill="#1b1430" /></svg>
+      <div style={{fontFamily: 'Lilita', fontSize: 96, color: '#ffd166', letterSpacing: 3, transform: `scale(${back((k - t2 - 4) / 12)})`}}>12 HORAS ANTES...</div>
+    </AbsoluteFill>}
+  </AbsoluteFill>;
+};
 const Scene: React.FC<{s: any; f: number}> = ({s, f}) => {
+  if (s.type === 'hook') return <HookScene s={s} f={f} />;
   if (s.type === 'patio') return <Patio s={s} f={f} />;
   if (s.type === 'andes') return <Andes s={s} f={f} />;
   if (s.type === 'flash') return <Flash s={s} f={f} />;
@@ -781,6 +824,6 @@ export const AsadoAR: React.FC = () => {
     {xf && prev && <AbsoluteFill style={{transform: `scale(${1 + u * 0.06})`, filter: `blur(${u * 6}px)`}}><Scene s={prev} f={f} /></AbsoluteFill>}
     <AbsoluteFill style={{opacity: u, transform: xf ? `scale(${1.06 - u * 0.06})` : undefined}}><Scene s={s} f={f} /></AbsoluteFill>
     {s.type !== 'question' && <Subtitle f={f} />}
-    <CTA f={f} />
+    {s.type !== 'cut' && <CTA f={f} />}
   </AbsoluteFill>;
 };

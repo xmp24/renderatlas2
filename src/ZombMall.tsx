@@ -64,7 +64,7 @@ const zoneOf = (c: string, f: number) => { let z = 'atrium'; for (const s of ZSC
 
 // ---------------------------------------------------------------- countryball actor (zombify tint + arms)
 type Act = {c: string; x: number; y: number; r: number; e: Expr; look?: number; face?: number; acc?: string[]; still?: boolean; run?: number; z?: number; dy?: number; rot?: number};
-const CB: React.FC<{a: Act; f: number}> = ({a, f}) => {
+export const CB: React.FC<{a: Act; f: number}> = ({a, f}) => {
   const st = STY[a.c] || STY.UK; const z = a.z || 0; const zsh = z > 0.5;
   const A = zsh ? 0 : amp(a.c, f);
   const sp = zsh ? 0.05 + (a.c.charCodeAt(0) % 5) * 0.008 : st.sp;
@@ -91,7 +91,7 @@ const CB: React.FC<{a: Act; f: number}> = ({a, f}) => {
   </div>;
 };
 // generic zombie ball (no flag): green, patches, stitches, mismatched eyes, arms forward
-const ZB: React.FC<{x: number; y: number; r: number; f: number; seed: number; face: number}> = ({x, y, r, f, seed, face}) => {
+export const ZB: React.FC<{x: number; y: number; r: number; f: number; seed: number; face: number}> = ({x, y, r, f, seed, face}) => {
   const sp = 0.04 + hash(seed) * 0.05, ph = hash(seed + 7) * 6;
   const bob = Math.abs(Math.sin(f * sp + ph)) * 7, rot = Math.sin(f * sp * 0.5 + ph) * 10 + face * 6;
   const col = ['#86b35a', '#7aa860', '#93ba6a', '#6f9f5b'][seed % 4];

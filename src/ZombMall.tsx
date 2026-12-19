@@ -444,22 +444,23 @@ const MapScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const DEST: Record<string, [string, number]> = {JP: ['elec', t1 + 10], US: ['sport', t1 + 100], DE: ['hardware', t1 + 200], FR: ['gourmet', t1 + 300], UK: ['food', t2], IT: ['food', t2 + 25], CA: ['food', t2 + 50], AU: ['food', t2 + 75], ES: ['food', t2 + 100]};
   const S = 3.9, ox = 180, oy = 205;
   const ctr = (z: string): [number, number] => { const [x, y, w, h] = ZRECT[z]; return [ox + (x + w / 2) * S, oy + (y + h / 2) * S]; };
-  const zs = lerp(1.08, 1.0, eOut(k / 60));
+  const zs = lerp(1.12, 1.0, eIO(k / Math.max(1, s.end - s.start))); const pan = Math.sin(k * 0.01) * 30;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #1d2b3a, #0a0f18)', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `scale(${zs})`}}>
+    <AbsoluteFill style={{transform: `translateX(${pan}px) scale(${zs})`}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        <path d={`M${ox + 200 * S - 40},${oy + 214 * S + 30} l40,-46 l40,46 Z`} fill="#ff3b3b" opacity={0.5 + 0.5 * Math.sin(f * 0.2)} />
         {Array.from({length: 40}, (_, i) => <line key={i} x1={i * 50} y1={0} x2={i * 50} y2={H} stroke="#ffffff" strokeOpacity={0.03} />)}
         {Object.entries(ZRECT).map(([z, [x, y, w, h, lab]]) => <g key={z}>
           <rect x={ox + x * S} y={oy + y * S} width={w * S} height={h * S} rx={22} fill="rgba(255,255,255,.06)" stroke="#9fb3c8" strokeWidth={4} />
           <text x={ox + x * S + 18} y={oy + y * S + 44} fontFamily="Lilita" fontSize={36} fill="#cfe0f0">{lab}</text>
         </g>)}
         <text x={ox + (ZRECT.roof[0] + ZRECT.roof[2]) * S - 70} y={oy + 130} fontFamily="Lilita" fontSize={60} fill="#ffd166">H</text>
-        {Array.from({length: 12}, (_, i) => { const u = clamp((k - i * 14) / 420); const [ax, ay] = ctr('atrium'); return <circle key={i} cx={lerp(ox + 200 * S + (i - 6) * 20, ax + (i - 6) * 34, u)} cy={lerp(oy + 152 * S, ay + 90 + (i % 3) * 26, u)} r={16} fill="#86b35a" stroke={INK} strokeWidth={3} opacity={clamp(k / 30)} />; })}
+        {Array.from({length: 12}, (_, i) => { const u = clamp((k - i * 10) / 300); const [ax, ay] = ctr('atrium'); return <circle key={i} cx={lerp(ox + 200 * S + (i - 6) * 20, ax + (i - 6) * 34, u)} cy={lerp(oy + 152 * S, ay + 90 + (i % 3) * 26, u) + Math.sin(f * 0.12 + i) * 5} r={16} fill="#86b35a" stroke={INK} strokeWidth={3} opacity={clamp(k / 30)} />; })}
       </svg>
       {ALL9.map((c, i) => {
         const [ax, ay] = ctr('atrium'); const [z, t] = DEST[c]; const [dx, dy] = ctr(z);
         const u = eIO((f - t) / 55); const jx = ((i % 5) - 2) * 70, jy = Math.floor(i / 5) * 70 - 40;
-        const x = lerp(ax + jx, dx + (z === 'food' ? (i - 6) * 70 : 0), u), y = lerp(ay + jy, dy + 30, u) - Math.abs(Math.sin(f * 0.3 + i)) * (u > 0 && u < 1 ? 16 : 2);
+        const x = lerp(ax + jx, dx + (z === 'food' ? (i - 6) * 70 : 0), u) + (u < 1 ? Math.sin(f * 0.5 + i * 2) * 6 : 0), y = lerp(ay + jy, dy + 30, u) - Math.abs(Math.sin(f * (0.18 + (i % 4) * 0.05) + i)) * (u > 0 && u < 1 ? 18 : 10);
         return <div key={c} style={{position: 'absolute', left: x - 36, top: y - 36, transform: `scale(${back((k - i * 4) / 14)})`}}><FlagDot c={c} s={72} /></div>;
       })}
     </AbsoluteFill>

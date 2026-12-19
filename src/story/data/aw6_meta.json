@@ -1,0 +1,139 @@
+{
+"id": "aw6",
+"music": "tension",
+"moff": 36,
+"narr": null,
+"voices": {
+"nl": "nl",
+"us": "us"
+},
+"ev": [
+{
+"k": "boom",
+"a": 0.1,
+"text": "DRIP!",
+"m": 0,
+"xy": [
+540,
+700
+],
+"col": "#7fd3ff"
+},
+{
+"k": "sfx",
+"a": 0.1,
+"name": "downlifter",
+"g": 0.35
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+12.3,
+45.44
+],
+"a": "5",
+"text": "VENICE",
+"b": "5e+0.4",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 1,
+"p": [
+-80.2,
+25.8
+],
+"a": "6",
+"text": "MIAMI",
+"b": "7e",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 2,
+"p": [
+121.5,
+31.2
+],
+"a": "9w2",
+"text": "SHANGHAI",
+"b": "9e+0.4",
+"col": "#e8333a"
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "Antarctica just melted. All of it.",
+"gap": 0
+},
+{
+"who": "N",
+"text": "Oceans rise 58 metres.",
+"gap": 0.06
+},
+{
+"who": "nl",
+"text": "Hello? Where did I go?",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The Netherlands: mostly underwater. Most of Denmark too.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Venice and the Po Valley? Gone.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Florida almost disappears.",
+"gap": 0.06
+},
+{
+"who": "us",
+"text": "Not my beaches!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The sea pushes deep into the Amazon.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Bangladesh and Shanghai, underwater.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "And Antarctica itself? Without ice, it splits into islands.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Would your city survive?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "What if ANTARCTICA melted? The new world map \ud83e\uddca\ud83c\udf0a #shorts",
+"alt": [
+"Florida almost disappears \ud83d\ude31 #shorts",
+"Bye bye Netherlands \ud83c\uddf3\ud83c\uddf1\ud83c\udf0a #shorts"
+],
+"desc": "If the whole Antarctic ice sheet melted, sea levels would rise by roughly 58 metres. \ud83e\uddca\ud83c\udf0a\n\nLow places like the Netherlands, most of Denmark, Venice and the Po Valley, most of Florida, Bangladesh and the Shanghai area would be largely underwater, and the sea would push deep up the Amazon. Under its ice, West Antarctica is mostly below sea level, so the continent would look like islands.\nFlooded areas are simplified/approximate. Hypothetical (it would take thousands of years).\nSource: Frontiers for Young Minds (2022), \"sea levels would rise by roughly 58 m\".\n\nWould your city survive? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#whatif",
+"#antarctica",
+"#climate",
+"#countryballs"
+],
+"kw": "what if antarctica melted, sea level rise 58 m, new world map, flooded countries, geography shorts, countryballs, atlas of war"
+},
+"file": "06_antarctica_melted_new_world_map"
+}

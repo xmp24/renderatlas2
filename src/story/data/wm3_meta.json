@@ -1,0 +1,194 @@
+{
+"id": "wm3",
+"music": "chase",
+"moff": 24,
+"narr": null,
+"voices": {
+"mn": "mn",
+"pl": "pl"
+},
+"ev": [
+{
+"k": "pin",
+"m": 0,
+"p": [
+59.0,
+42.5
+],
+"a": "5w5",
+"text": "KHWARAZM",
+"b": "6",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+30.52,
+50.45
+],
+"a": "6w1",
+"text": "KYIV",
+"b": "7",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+16.3,
+51.2
+],
+"a": "7w4",
+"text": "LEGNICA",
+"b": "8e",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+20.9,
+47.95
+],
+"a": "7w5",
+"text": "MOHI",
+"b": "8e",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+44.4,
+33.3
+],
+"a": "9w1",
+"text": "BAGHDAD",
+"b": "10",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+114,
+26
+],
+"a": "10w3",
+"text": "SONG CHINA",
+"b": "11",
+"col": "#e8333a"
+},
+{
+"k": "card",
+"a": "11",
+"b": "11e",
+"big": "24,000,000 KM\u00b2",
+"top": "LARGEST LAND EMPIRE",
+"y": 760,
+"fs": 100
+},
+{
+"k": "sfx",
+"a": "4",
+"name": "whoosh",
+"g": 0.35
+},
+{
+"k": "boom",
+"a": "6w1",
+"text": "CHARGE!",
+"p": [
+30.52,
+50.45
+],
+"m": 0
+},
+{
+"k": "sfx",
+"a": "6w1",
+"name": "impact_hit",
+"g": 0.4
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "1206: one man unites the Mongol tribes.",
+"gap": 0
+},
+{
+"who": "mn",
+"text": "Hold my horse.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "He takes the name Genghis Khan.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Horse archers. Every rider with several spare horses.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "1219: the huge Khwarazm Empire falls in about two years.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "1240: Kyiv falls.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "1241: they reach Poland and Hungary.",
+"gap": 0.06
+},
+{
+"who": "pl",
+"text": "Wait, where did they come from?!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "1258: Baghdad.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "1279: all of China.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "About 24 million square kilometres: the largest connected land empire ever.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Who could have stopped them?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "The MONGOLS: the fastest conquest ever \ud83d\udc0e\ud83d\uddfa\ufe0f #shorts",
+"alt": [
+"From Mongolia to Poland on horseback \ud83d\udc0e #shorts",
+"The largest land empire in history \ud83d\ude33 #shorts"
+],
+"desc": "How the Mongols built the largest contiguous land empire in history. \ud83d\udc0e\n\n\u2022 1206: Tem\u00fcjin unites the Mongol tribes and becomes Genghis Khan\n\u2022 1219\u20131221: the Khwarazmian Empire falls\n\u2022 1240: Kyiv falls\n\u2022 1241: battles of Legnica (Poland) and Mohi (Hungary)\n\u2022 1258: Baghdad\n\u2022 1279: the Song dynasty falls; all of China under Kublai Khan\n\u2022 Peak: about 24 million km\u00b2 (Guinness World Records: largest contiguous empire)\nBorders are simplified/approximate.\n\nWho could have stopped them? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#mongols",
+"#genghiskhan",
+"#maps"
+],
+"kw": "mongol empire map, genghis khan conquests, largest empire, mongol invasion, history shorts, map animation, countryballs, the war map"
+},
+"file": "03_mongols_fastest_conquest_ever"
+}

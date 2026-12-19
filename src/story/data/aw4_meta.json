@@ -1,0 +1,189 @@
+{
+"id": "aw4",
+"music": "voyage",
+"moff": 60,
+"narr": null,
+"voices": {
+"gb": "gb",
+"id": "id"
+},
+"ev": [
+{
+"k": "pin",
+"m": 0,
+"p": [
+1.0,
+50.3
+],
+"a": "2w3",
+"text": "LAND BRIDGE!",
+"b": "3e",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+3.5,
+54.8
+],
+"a": "4",
+"text": "DOGGERLAND",
+"b": "4e+0.3",
+"col": "#8a6a2a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+51.5,
+26.8
+],
+"a": "5",
+"text": "GULF: DRY",
+"b": "5e+0.4",
+"col": "#8a6a2a"
+},
+{
+"k": "pin",
+"m": 1,
+"p": [
+108,
+3
+],
+"a": "6",
+"text": "SUNDALAND",
+"b": "7e",
+"col": "#8a6a2a"
+},
+{
+"k": "pin",
+"m": 1,
+"p": [
+79.8,
+9.4
+],
+"a": "8",
+"text": "LAND!",
+"b": "8e+0.3",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 1,
+"p": [
+140,
+-10
+],
+"a": "9",
+"text": "SAHUL",
+"b": "9e+0.3",
+"col": "#8a6a2a"
+},
+{
+"k": "pin",
+"m": 2,
+"p": [
+-170,
+66
+],
+"a": "10w5",
+"text": "BERINGIA",
+"b": "11e",
+"col": "#8a6a2a"
+},
+{
+"k": "card",
+"a": "11",
+"b": "11e",
+"big": "-120 M",
+"top": "20,000 YEARS AGO",
+"y": 760
+},
+{
+"k": "sfx",
+"a": "1",
+"name": "downlifter",
+"g": 0.35
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "Drain 100 metres from every ocean.",
+"gap": 0
+},
+{
+"who": "N",
+"text": "Britain? Joined to France by land.",
+"gap": 0.06
+},
+{
+"who": "gb",
+"text": "Brilliant! No more ferries!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Half the North Sea becomes dry land.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The Persian Gulf almost dries up.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Indonesia's biggest islands join Asia.",
+"gap": 0.06
+},
+{
+"who": "id",
+"text": "Wait, I'm attached now?",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Sri Lanka walks to India.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Australia grabs New Guinea and Tasmania.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "And Russia and Alaska? Connected again.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Same thing happened in the last ice age.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Where would you walk first?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "What if the oceans dropped 100 METRES? Who gains land? \ud83c\udf0a\u2b07\ufe0f #shorts",
+"alt": [
+"You could WALK from London to Paris \ud83c\uddec\ud83c\udde7\ud83c\uddeb\ud83c\uddf7 #shorts",
+"Russia and Alaska connected again \ud83c\uddf7\ud83c\uddfa\ud83c\uddfa\ud83c\uddf8 #shorts"
+],
+"desc": "Drain 100 metres from every ocean and the shallow seas turn into land! \ud83c\udf0a\u2b07\ufe0f\n\n\u2022 Britain joins France (the Channel and the southern North Sea, \"Doggerland\")\n\u2022 The Persian Gulf (max depth ~90 m) almost dries up\n\u2022 Sumatra, Java and Borneo join mainland Asia (\"Sundaland\")\n\u2022 Sri Lanka joins India\n\u2022 Australia joins New Guinea and Tasmania (\"Sahul\")\n\u2022 Russia and Alaska connect (\"Beringia\")\nIn the last ice age (~20,000 years ago) sea level was about 120 m lower.\nNew-land shapes are simplified/approximate. Hypothetical.\n\nWhere would you walk first? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#whatif",
+"#geography",
+"#iceage",
+"#countryballs"
+],
+"kw": "what if oceans dropped, sea level drop, doggerland, sundaland, beringia, ice age map, land bridge, geography shorts, countryballs, atlas of war"
+},
+"file": "04_oceans_drop_100m_who_gains_land"
+}

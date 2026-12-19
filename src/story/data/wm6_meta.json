@@ -1,0 +1,506 @@
+{
+"id": "wm6",
+"music": "epic",
+"moff": 60,
+"narr": null,
+"voices": {
+"cr": "ar",
+"ro": "it"
+},
+"ev": [
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+-0.98,
+37.6
+],
+[
+-0.828,
+38.068
+],
+[
+-0.675,
+38.535
+],
+[
+-0.522,
+39.002
+],
+[
+-0.37,
+39.47
+],
+[
+0.02,
+39.913
+],
+[
+0.41,
+40.357
+],
+[
+0.8,
+40.8
+],
+[
+1.233,
+41.0
+],
+[
+1.667,
+41.2
+],
+[
+2.1,
+41.4
+],
+[
+2.5,
+41.925
+],
+[
+2.9,
+42.45
+]
+],
+"a": "1w5",
+"b": "3e",
+"col": "#ffd23f",
+"head": {
+"icon": "elephant",
+"size": 90
+},
+"dash": false,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+2.9,
+42.45
+],
+[
+3.362,
+42.825
+],
+[
+3.825,
+43.2
+],
+[
+4.287,
+43.575
+],
+[
+4.75,
+43.95
+]
+],
+"a": "4",
+"b": "4e",
+"col": "#ffd23f",
+"head": {
+"icon": "elephant",
+"size": 90
+},
+"dash": false,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+4.75,
+43.95
+],
+[
+5.067,
+44.367
+],
+[
+5.383,
+44.783
+],
+[
+5.7,
+45.2
+],
+[
+6.1,
+45.217
+],
+[
+6.5,
+45.233
+],
+[
+6.9,
+45.25
+]
+],
+"a": "5",
+"b": "5e",
+"col": "#ffd23f",
+"head": {
+"icon": "elephant",
+"size": 90
+},
+"dash": false,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+6.9,
+45.25
+],
+[
+7.68,
+45.07
+]
+],
+"a": "7",
+"b": "7e",
+"col": "#ffd23f",
+"dash": false,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+7.68,
+45.07
+],
+[
+8.16,
+45.065
+],
+[
+8.64,
+45.06
+],
+[
+9.12,
+45.055
+],
+[
+9.6,
+45.05
+],
+[
+10.017,
+44.737
+],
+[
+10.433,
+44.423
+],
+[
+10.85,
+44.11
+],
+[
+11.267,
+43.797
+],
+[
+11.683,
+43.483
+],
+[
+12.1,
+43.17
+]
+],
+"a": "9",
+"b": "9e",
+"col": "#ffd23f",
+"dash": false,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+12.1,
+43.17
+],
+[
+12.575,
+42.928
+],
+[
+13.05,
+42.685
+],
+[
+13.525,
+42.443
+],
+[
+14.0,
+42.2
+],
+[
+14.426,
+42.02
+],
+[
+14.852,
+41.84
+],
+[
+15.278,
+41.66
+],
+[
+15.704,
+41.48
+],
+[
+16.13,
+41.3
+]
+],
+"a": "10",
+"b": "10e",
+"col": "#ffd23f",
+"dash": false,
+"w": 10
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-0.98,
+37.6
+],
+"a": 0.2,
+"text": "CARTAGENA",
+"b": "3",
+"col": "#5b2a86"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+2.9,
+42.45
+],
+"a": "3",
+"text": "PYRENEES",
+"b": "4",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+4.75,
+43.95
+],
+"a": "4w2",
+"text": "RH\u00d4NE",
+"b": "5",
+"col": "#2a7de1"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+6.9,
+45.25
+],
+"a": "5w3",
+"text": "ALPS",
+"b": "7",
+"col": "#2a7de1"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+9.6,
+45.05
+],
+"a": "9",
+"text": "TREBIA",
+"b": "10",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+12.1,
+43.17
+],
+"a": "9w3",
+"text": "TRASIMENE",
+"b": "10",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+16.13,
+41.3
+],
+"a": "10w2",
+"text": "CANNAE",
+"b": "END",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+12.5,
+41.9
+],
+"a": "11w4",
+"text": "ROME",
+"b": "END",
+"col": "#e8333a"
+},
+{
+"k": "boom",
+"a": "9w1",
+"text": "WIN!",
+"p": [
+9.6,
+45.05
+],
+"m": 0
+},
+{
+"k": "boom",
+"a": "9w4",
+"text": "WIN!",
+"p": [
+12.1,
+43.17
+],
+"m": 0
+},
+{
+"k": "boom",
+"a": "10w2",
+"text": "CANNAE!",
+"p": [
+16.13,
+41.3
+],
+"m": 0,
+"size": 110
+},
+{
+"k": "sfx",
+"a": "9w1",
+"name": "impact_hit",
+"g": 0.35
+},
+{
+"k": "sfx",
+"a": "9w4",
+"name": "impact_hit",
+"g": 0.35
+},
+{
+"k": "sfx",
+"a": "10w2",
+"name": "boom_small",
+"g": 0.45
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "218 BC: Hannibal leaves Spain with 37 elephants.",
+"gap": 0
+},
+{
+"who": "cr",
+"text": "Rome won't see this coming.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Over the Pyrenees.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Across the Rh\u00f4ne, elephants on rafts!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Then the Alps. In autumn. About 16 days in the snow.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Elephants and snow: not a great combo.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "He storms down into Italy. Rome panics.",
+"gap": 0.06
+},
+{
+"who": "ro",
+"text": "He did what?!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Trebia: victory. Lake Trasimene: victory.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "216 BC, Cannae: one of the greatest victories in history.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "But he never takes Rome itself.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Would you cross the Alps with elephants?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "Hannibal crosses the Alps with ELEPHANTS \ud83d\udc18\ud83c\udfd4\ufe0f #shorts",
+"alt": [
+"37 elephants vs the Alps \ud83d\udc18\u2744\ufe0f #shorts",
+"The general who terrified Rome \u2694\ufe0f #shorts"
+],
+"desc": "218 BC: Carthage's general Hannibal marches from Spain to Italy\u2026 over the Alps, with elephants. \ud83d\udc18\ud83c\udfd4\ufe0f\n\n\u2022 Leaves Carthago Nova (Cartagena, Spain) with 37 elephants\n\u2022 Crosses the Pyrenees and the Rh\u00f4ne (elephants on rafts)\n\u2022 Crosses the Alps in autumn: about 16 days, according to Livy\n\u2022 218 BC Trebia \u00b7 217 BC Lake Trasimene \u00b7 216 BC Cannae\n\u2022 He never captured Rome itself\nThe exact Alpine pass is still debated; route and distances are approximate.\nSource: HISTORY.com.\n\nWould you cross the Alps with elephants? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#hannibal",
+"#rome",
+"#maps"
+],
+"kw": "hannibal crosses the alps, hannibal elephants, second punic war, cannae, carthage vs rome, history shorts, map animation, countryballs, the war map"
+},
+"file": "06_hannibal_crosses_the_alps_with_elephants"
+}

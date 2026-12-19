@@ -1,0 +1,499 @@
+{
+"id": "wm1",
+"music": "march",
+"moff": 36,
+"narr": "el",
+"voices": {},
+"ev": [
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+23.9,
+54.9
+],
+[
+24.36,
+54.83
+],
+[
+24.82,
+54.76
+],
+[
+25.28,
+54.69
+],
+[
+25.69,
+54.732
+],
+[
+26.1,
+54.773
+],
+[
+26.51,
+54.815
+],
+[
+26.92,
+54.857
+],
+[
+27.33,
+54.898
+],
+[
+27.74,
+54.94
+],
+[
+28.15,
+54.982
+],
+[
+28.56,
+55.023
+],
+[
+28.97,
+55.065
+],
+[
+29.38,
+55.107
+],
+[
+29.79,
+55.148
+],
+[
+30.2,
+55.19
+],
+[
+30.662,
+55.087
+],
+[
+31.125,
+54.985
+],
+[
+31.587,
+54.883
+],
+[
+32.05,
+54.78
+]
+],
+"a": "1w4",
+"b": "3e",
+"col": "#2a4fa8",
+"dash": false,
+"w": 12
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+32.05,
+54.78
+],
+[
+32.469,
+54.862
+],
+[
+32.888,
+54.944
+],
+[
+33.307,
+55.027
+],
+[
+33.726,
+55.109
+],
+[
+34.144,
+55.191
+],
+[
+34.563,
+55.273
+],
+[
+34.982,
+55.356
+],
+[
+35.401,
+55.438
+],
+[
+35.82,
+55.52
+]
+],
+"a": "4",
+"b": "4e",
+"col": "#2a4fa8",
+"dash": false,
+"w": 12
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+35.82,
+55.52
+],
+[
+36.27,
+55.578
+],
+[
+36.72,
+55.635
+],
+[
+37.17,
+55.693
+],
+[
+37.62,
+55.75
+]
+],
+"a": "5",
+"b": "5e",
+"col": "#2a4fa8",
+"dash": false,
+"w": 12
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+37.62,
+55.75
+],
+[
+37.045,
+55.38
+],
+[
+36.47,
+55.01
+],
+[
+36.068,
+54.989
+],
+[
+35.666,
+54.968
+],
+[
+35.265,
+54.947
+],
+[
+34.863,
+54.926
+],
+[
+34.461,
+54.905
+],
+[
+34.059,
+54.885
+],
+[
+33.657,
+54.864
+],
+[
+33.255,
+54.843
+],
+[
+32.854,
+54.822
+],
+[
+32.452,
+54.801
+],
+[
+32.05,
+54.78
+],
+[
+31.606,
+54.711
+],
+[
+31.162,
+54.642
+],
+[
+30.719,
+54.574
+],
+[
+30.275,
+54.505
+],
+[
+29.831,
+54.436
+],
+[
+29.387,
+54.367
+],
+[
+28.944,
+54.299
+],
+[
+28.5,
+54.23
+]
+],
+"a": "8",
+"b": "9e",
+"col": "#ffffff",
+"dash": true,
+"w": 10
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+28.5,
+54.23
+],
+[
+28.098,
+54.287
+],
+[
+27.695,
+54.345
+],
+[
+27.293,
+54.402
+],
+[
+26.89,
+54.46
+],
+[
+26.488,
+54.517
+],
+[
+26.085,
+54.575
+],
+[
+25.683,
+54.633
+],
+[
+25.28,
+54.69
+],
+[
+24.82,
+54.76
+],
+[
+24.36,
+54.83
+],
+[
+23.9,
+54.9
+]
+],
+"a": "10",
+"b": "10e",
+"col": "#ffffff",
+"dash": true,
+"w": 10
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+23.9,
+54.9
+],
+"a": 0.3,
+"text": "NIEMEN",
+"b": "2e",
+"col": "#2a4fa8"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+37.62,
+55.75
+],
+"a": "2",
+"text": "MOSCOW",
+"b": "9",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+35.82,
+55.52
+],
+"a": "4w1",
+"text": "BORODINO",
+"b": "5",
+"col": "#2a4fa8"
+},
+{
+"k": "boom",
+"a": "4w3",
+"text": "BOOM!",
+"p": [
+35.82,
+55.52
+],
+"m": 0,
+"col": "#ffd23f"
+},
+{
+"k": "sfx",
+"a": "4w3",
+"name": "cannon",
+"g": 0.45
+},
+{
+"k": "sfx",
+"a": "6",
+"name": "explosion_far",
+"g": 0.35
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+28.5,
+54.23
+],
+"a": "9w3",
+"text": "BEREZINA",
+"b": "10",
+"col": "#2a7de1"
+},
+{
+"k": "card",
+"a": "10w8",
+"b": "10e+0.4",
+"big": "~100,000",
+"top": "MADE IT OUT",
+"y": 760
+},
+{
+"k": "sfx",
+"a": "8w6",
+"name": "wind",
+"g": 0.0
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "June 1812. Napoleon crosses the Niemen with about half a million men.",
+"gap": 0
+},
+{
+"who": "N",
+"text": "Target: Moscow.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The Russians retreat and burn everything behind them.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "September: Borodino. A massive, brutal battle.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "A week later, Napoleon enters Moscow.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "And Moscow is on fire.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Nobody comes to surrender.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "In October, he turns back. Winter arrives.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "At the Berezina river, the army barely escapes.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Of roughly half a million, only about 100,000 make it out.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "What was his biggest mistake?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "Napoleon's march on Moscow in 30 seconds \ud83c\uddeb\ud83c\uddf7\u2744\ufe0f #shorts",
+"alt": [
+"Napoleon took Moscow\u2026 and lost everything \ud83d\udd25 #shorts",
+"Half a million men went in. Then winter came \u2744\ufe0f #shorts"
+],
+"desc": "1812: Napoleon's Grande Arm\u00e9e invades Russia. \ud83c\uddeb\ud83c\uddf7\u2744\ufe0f\ud83c\uddf7\ud83c\uddfa\n\n\u2022 24 June 1812: an estimated 450,000\u2013650,000 soldiers cross the Niemen\n\u2022 The Russians retreat and burn what they leave behind\n\u2022 7 September: Battle of Borodino, about 75 miles from Moscow\n\u2022 14 September: the French enter Moscow, and the city burns\n\u2022 19 October: Napoleon leaves Moscow; winter sets in\n\u2022 Late November: the crossing of the Berezina\n\u2022 An estimated 100,000 make it out\nCounter values are rounded estimates; route simplified.\nSources: HISTORY.com.\n\nWhat was his biggest mistake? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#napoleon",
+"#maps",
+"#countryballs"
+],
+"kw": "napoleon russia 1812, napoleon moscow, grande armee, borodino, berezina, history shorts, map animation, countryballs, the war map"
+},
+"file": "01_napoleon_march_on_moscow_30s"
+}

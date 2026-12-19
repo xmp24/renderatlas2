@@ -1,0 +1,213 @@
+{
+"id": "aw2",
+"music": "spy",
+"moff": 48,
+"narr": "el",
+"voices": {},
+"ev": [
+{
+"k": "boom",
+"a": 0.05,
+"text": "STOP!",
+"m": 0,
+"xy": [
+540,
+700
+]
+},
+{
+"k": "flash",
+"a": 0.05,
+"col": "#fff"
+},
+{
+"k": "shake",
+"a": 0.05,
+"d": 0.8,
+"amp": 22
+},
+{
+"k": "sfx",
+"a": 0.05,
+"name": "boom_small",
+"g": 0.5
+},
+{
+"k": "ring",
+"m": 0,
+"c": [
+10,
+0
+],
+"a": "3",
+"b": "3e",
+"r1": 900,
+"r0": 0,
+"n": 1,
+"col": "#ffd23f"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-25,
+0.5
+],
+"a": "3w2",
+"text": "EQUATOR",
+"b": "4e",
+"col": "#e8333a"
+},
+{
+"k": "card",
+"a": "3w8",
+"b": "4e",
+"big": "1,670 KM/H",
+"top": "YOUR SPEED",
+"y": 760
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-3.7,
+40.4
+],
+"a": "5",
+"text": "MADRID",
+"b": "5e+0.3",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-0.1,
+51.5
+],
+"a": "6",
+"text": "LONDON",
+"b": "6e+0.3",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+10,
+80
+],
+"a": "7",
+"text": "NORTH POLE",
+"b": "8",
+"col": "#2a7de1"
+},
+{
+"k": "boom",
+"a": "10w4",
+"text": "AGAIN?!",
+"m": 0,
+"xy": [
+540,
+720
+]
+},
+{
+"k": "shake",
+"a": "10w4",
+"d": 0.6,
+"amp": 18
+},
+{
+"k": "sfx",
+"a": "10w4",
+"name": "impact_hit",
+"g": 0.45
+},
+{
+"k": "sfx",
+"a": "3w3",
+"name": "whoosh",
+"g": 0.3
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "Earth stops spinning. For just one second.",
+"gap": 0
+},
+{
+"who": "N",
+"text": "But you don't stop.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "At the Equator, you keep flying east at 1,670 kilometres per hour.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Faster than a jet.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "In Madrid, about 1,270.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "In London, around 1,000.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "At the North Pole? Zero.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The oceans keep moving too, slamming into coastlines.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The air keeps going: winds stronger than any hurricane.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Then Earth spins again, and everything gets thrown twice.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Safest place on Earth? The poles.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Where would you hide?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "What if Earth stopped spinning for just 1 SECOND? \ud83c\udf0d\ud83d\ude31 #shorts",
+"alt": [
+"Earth stops for one second\u2026 you DON'T \ud83d\udc80 #shorts",
+"The safest place if Earth stops spinning \ud83d\udc27 #shorts"
+],
+"desc": "Earth stops spinning for just one second\u2026 but you keep moving! \ud83c\udf0d\ud83d\udca8\n\nThe ground at the Equator moves at about 1,670 km/h (40,075 km \u00f7 ~24 h). Madrid: ~1,270 km/h. London: ~1,000 km/h. The poles: ~0.\nIf the planet suddenly stopped, everything not attached (people, oceans, air) would keep going at that speed. Purely hypothetical, simplified for fun.\nSources: Space.com, \"What would happen if Earth stopped spinning?\"\n\nWhere would you hide? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#whatif",
+"#earth",
+"#science",
+"#countryballs"
+],
+"kw": "what if earth stopped spinning, earth rotation speed, 1670 km/h, what if, science shorts, geography, countryballs, atlas of war"
+},
+"file": "02_earth_stops_spinning_1_second"
+}

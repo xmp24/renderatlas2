@@ -1,0 +1,212 @@
+{
+"id": "wm2",
+"music": "epic",
+"moff": 24,
+"narr": null,
+"voices": {
+"ro": "it",
+"cr": "ar"
+},
+"ev": [
+{
+"k": "pin",
+"m": 0,
+"p": [
+12.5,
+41.9
+],
+"a": 0.2,
+"text": "ROME",
+"b": "3",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+10.3,
+36.85
+],
+"a": "4",
+"text": "CARTHAGE",
+"b": "6w3",
+"col": "#5b2a86"
+},
+{
+"k": "boom",
+"a": "6w3",
+"text": "CRASH!",
+"p": [
+10.3,
+36.85
+],
+"m": 0
+},
+{
+"k": "sfx",
+"a": "4w2",
+"name": "impact_hit",
+"g": 0.4
+},
+{
+"k": "sfx",
+"a": "6w3",
+"name": "boom_small",
+"g": 0.45
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+2.5,
+46.5
+],
+"a": "7w2",
+"text": "GAUL",
+"b": "8",
+"col": "#e8333a"
+},
+{
+"k": "card",
+"a": "8",
+"b": "8e",
+"big": "EMPIRE",
+"top": "27 BC",
+"y": 760,
+"bc": "#ffd23f"
+},
+{
+"k": "card",
+"a": "10",
+"b": "10e",
+"big": "5,000,000 KM\u00b2",
+"top": "117 AD",
+"y": 760
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-1.5,
+52.5
+],
+"a": "10w5",
+"text": "BRITAIN",
+"b": "11",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+44.5,
+33.0
+],
+"a": "10w7",
+"text": "MESOPOTAMIA",
+"b": "11",
+"col": "#e8333a"
+},
+{
+"k": "boom",
+"a": "11w2",
+"text": "CRACK!",
+"m": 0,
+"xy": [
+540,
+720
+]
+},
+{
+"k": "shake",
+"a": "11w2",
+"d": 0.6,
+"amp": 16
+},
+{
+"k": "sfx",
+"a": "11w2",
+"name": "impact_hit",
+"g": 0.45
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "753 BC: Rome is one tiny city.",
+"gap": 0
+},
+{
+"who": "ro",
+"text": "Small? Not for long.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "By 264 BC, it rules most of Italy.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Then it fights Carthage. Three wars.",
+"gap": 0.06
+},
+{
+"who": "cr",
+"text": "You and your roads!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "146 BC: Carthage falls. Spain and Greece join.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Julius Caesar takes Gaul.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "27 BC: Rome becomes an empire.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "117 AD: its biggest ever.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Five million square kilometres, from Britain to Mesopotamia.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "476 AD: the West falls.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "What could have saved Rome?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "How ROME grew, century by century \ud83c\udfdb\ufe0f\ud83d\uddfa\ufe0f #shorts",
+"alt": [
+"From one city to 5 million km\u00b2 \ud83c\udfdb\ufe0f #shorts",
+"Rome vs Carthage\u2026 and then everyone \ud83d\ude33 #shorts"
+],
+"desc": "How Rome went from one small city to a giant empire. \ud83c\udfdb\ufe0f\n\n\u2022 753 BC: legendary founding of Rome\n\u2022 264 BC: Rome controls most of Italy; the Punic Wars with Carthage begin\n\u2022 146 BC: Carthage is destroyed; Hispania, Macedonia/Greece and Africa are Roman\n\u2022 58\u201350 BC: Julius Caesar conquers Gaul\n\u2022 27 BC: Augustus, the Roman Empire begins\n\u2022 117 AD: greatest extent under Trajan, about 5 million km\u00b2 (estimates ~5\u20135.5 million)\n\u2022 476 AD: the Western Roman Empire falls\nBorders are simplified/approximate.\n\nWhat could have saved Rome? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#rome",
+"#romanempire",
+"#maps"
+],
+"kw": "roman empire map, how rome grew, roman empire expansion, trajan 117 ad, punic wars, history shorts, map animation, countryballs, the war map"
+},
+"file": "02_how_rome_grew_century_by_century"
+}

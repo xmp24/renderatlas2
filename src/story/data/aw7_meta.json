@@ -1,0 +1,270 @@
+{
+"id": "aw7",
+"music": "tension",
+"moff": 72,
+"narr": null,
+"voices": {
+"pt": "pt",
+"es": "es"
+},
+"ev": [
+{
+"k": "boom",
+"a": "1w2",
+"text": "KABOOM!",
+"p": [
+-40,
+30
+],
+"m": 0
+},
+{
+"k": "flash",
+"a": "1w2",
+"col": "#fff"
+},
+{
+"k": "shake",
+"a": "1w2",
+"d": 0.9,
+"amp": 24
+},
+{
+"k": "sfx",
+"a": "1w2",
+"name": "boom_big",
+"g": 0.55
+},
+{
+"k": "ring",
+"m": 0,
+"c": [
+-40,
+30
+],
+"a": "1w2",
+"b": "11e",
+"r1": 4100,
+"r0": 0,
+"n": 1,
+"col": "#ffffff",
+"w": 9,
+"keep": true,
+"fill": "#ffffff"
+},
+{
+"k": "ring",
+"m": 0,
+"c": [
+-40,
+30
+],
+"a": "2",
+"b": "2e+0.8",
+"r1": 1200,
+"r0": 0,
+"n": 3,
+"col": "#7fd3ff",
+"w": 6
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-28.0,
+38.6
+],
+"a": "3w3",
+"text": "AZORES",
+"b": "5",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-16.9,
+32.7
+],
+"a": "5",
+"text": "MADEIRA",
+"b": "6",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-23.6,
+15.1
+],
+"a": "6w4",
+"text": "CAPE VERDE",
+"b": "7",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-64.75,
+32.3
+],
+"a": "6w6",
+"text": "BERMUDA",
+"b": "7",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-15.6,
+28.3
+],
+"a": "6w8",
+"text": "CANARIES",
+"b": "8",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-61.8,
+17.1
+],
+"a": "8w4",
+"text": "CARIBBEAN",
+"b": "9e",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-9.2,
+38.7
+],
+"a": "9",
+"text": "LISBON",
+"b": "10",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-74,
+40.6
+],
+"a": "10w2",
+"text": "NEW YORK",
+"b": "11",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-9.5,
+53.0
+],
+"a": "10w5",
+"text": "IRELAND",
+"b": "11",
+"col": "#e8333a"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-35.2,
+-5.8
+],
+"a": "11",
+"text": "BRAZIL",
+"b": "END",
+"col": "#e8333a"
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "A meteor hits the middle of the Atlantic!",
+"gap": 0
+},
+{
+"who": "N",
+"text": "The tsunami races out at jet speed.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Two hours: the Azores get hit first.",
+"gap": 0.06
+},
+{
+"who": "pt",
+"text": "Again? Seriously?",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Three hours: Madeira.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Three and a half: Cape Verde, Bermuda, the Canaries.",
+"gap": 0.06
+},
+{
+"who": "es",
+"text": "My beaches!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "About four hours: the Caribbean and Morocco.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Lisbon too.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Five hours: New York and Ireland.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Brazil? Almost six.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Where would you run?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "A meteor hits the middle of the Atlantic\u2026 who gets the tsunami FIRST? \u2604\ufe0f\ud83c\udf0a #shorts",
+"alt": [
+"Portugal gets hit first?! \ud83c\uddf5\ud83c\uddf9 #shorts",
+"Atlantic tsunami: arrival times by country \u2604\ufe0f #shorts"
+],
+"desc": "Hypothetical: a meteor hits the middle of the Atlantic (30\u00b0N, 40\u00b0W). Who gets the wave first? \u2604\ufe0f\ud83c\udf0a\n\nTsunamis cross deep ocean at roughly airliner speed (~700 km/h). Approximate arrival times from straight-line distance:\n\ud83c\uddf5\ud83c\uddf9 Azores ~2 h \u00b7 Madeira ~3 h \u00b7 \ud83c\udde8\ud83c\uddfb Cape Verde, \ud83c\udde7\ud83c\uddf2 Bermuda, \ud83c\uddea\ud83c\uddf8 Canary Islands ~3.5 h \u00b7 Caribbean, \ud83c\uddf2\ud83c\udde6 Morocco, Lisbon ~4 h \u00b7 New York, \ud83c\uddee\ud83c\uddea Ireland ~5 h \u00b7 \ud83c\udde7\ud83c\uddf7 Brazil ~5.7 h.\nReal waves bend around islands and slow down near coasts, so these are rough, simplified estimates. No meteor size or wave height is claimed.\n\nWhere would you run? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#whatif",
+"#tsunami",
+"#geography",
+"#countryballs"
+],
+"kw": "meteor atlantic ocean, tsunami arrival time, what if meteor hit, atlantic tsunami, azores, geography shorts, countryballs, atlas of war"
+},
+"file": "07_meteor_atlantic_who_gets_tsunami_first"
+}

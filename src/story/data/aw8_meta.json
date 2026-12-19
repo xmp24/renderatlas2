@@ -1,0 +1,124 @@
+{
+"id": "aw8",
+"music": "saga",
+"moff": 20,
+"narr": null,
+"voices": {
+"eg": "eg",
+"dz": "dz"
+},
+"ev": [
+{
+"k": "pin",
+"m": 0,
+"p": [
+18.5,
+18.6
+],
+"a": "5w2",
+"text": "MEGA-CHAD",
+"b": "6",
+"col": "#2a7de1"
+},
+{
+"k": "card",
+"a": "7",
+"b": "7e+0.3",
+"big": "9,000,000 KM\u00b2",
+"top": "NEW GREEN LAND",
+"y": 760
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-1,
+31.0
+],
+"a": "8",
+"text": "11 COUNTRIES",
+"b": "9",
+"col": "#2e6b22"
+},
+{
+"k": "sfx",
+"a": "1",
+"name": "riser_2s",
+"g": 0.25
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "The Sahara just turned green again!",
+"gap": 0
+},
+{
+"who": "N",
+"text": "It has happened before.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "About 11,000 years ago, this was savanna, rivers and lakes.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Giraffes. Elephants. Ostriches.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Lake Chad was bigger than the Caspian Sea.",
+"gap": 0.06
+},
+{
+"who": "eg",
+"text": "Finally, a garden next to my pyramids!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Over nine million square kilometres of green.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Eleven countries share it.",
+"gap": 0.06
+},
+{
+"who": "dz",
+"text": "Algeria, the biggest forest in Africa? I like it.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "It dried up about 6,000 years ago, when the rains moved south.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Would you move there?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "What if the SAHARA turned green again? \ud83c\udf34\ud83e\udd92 #shorts",
+"alt": [
+"The Sahara used to be GREEN \ud83e\udd2f #shorts",
+"Lake Chad was bigger than the Caspian Sea \ud83d\ude33 #shorts"
+],
+"desc": "The Sahara turns green again\u2026 and it has happened before! \ud83c\udf34\ud83e\udd92\n\nDuring the African Humid Period, roughly 11,000 to 5,500 years ago, the Sahara had rivers, lakes and grasslands. Rock art shows giraffes, elephants, ostriches and cattle. Lake Chad (\"Mega-Chad\") was bigger than today's Caspian Sea. Around 6,000 years ago the summer rains faded and it dried out.\nThe Sahara covers over 9 million km\u00b2 across 11 countries (Algeria, Chad, Egypt, Libya, Mali, Mauritania, Morocco, Niger, Western Sahara, Sudan, Tunisia). Shapes are approximate; the green future is hypothetical.\nSource: Smithsonian Magazine.\n\nWould you move there? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#whatif",
+"#sahara",
+"#africa",
+"#countryballs"
+],
+"kw": "green sahara, african humid period, lake mega chad, what if sahara was green, sahara history, geography shorts, countryballs, atlas of war"
+},
+"file": "08_sahara_turned_green_again"
+}

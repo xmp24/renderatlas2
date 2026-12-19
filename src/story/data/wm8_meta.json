@@ -1,0 +1,212 @@
+{
+"id": "wm8",
+"music": "chase",
+"moff": 36,
+"narr": null,
+"voices": {
+"hn": "es",
+"sv": "mx"
+},
+"ev": [
+{
+"k": "pin",
+"m": 0,
+"p": [
+-87.21,
+14.07
+],
+"a": "3",
+"text": "TEGUCIGALPA",
+"b": "4e",
+"col": "#0073cf"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-89.19,
+13.69
+],
+"a": "5",
+"text": "SAN SALVADOR",
+"b": "6e",
+"col": "#0f47af"
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-99.13,
+19.43
+],
+"a": "7w2",
+"text": "MEXICO CITY",
+"b": "8",
+"col": "#006847"
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+-89.0,
+13.9
+],
+[
+-88.2,
+14.2
+],
+[
+-87.6,
+14.4
+]
+],
+"a": "8",
+"b": "8e",
+"col": "#e8333a",
+"head": {
+"icon": "crossed-swords",
+"size": 80,
+"noflip": true
+},
+"dash": false,
+"w": 10
+},
+{
+"k": "boom",
+"a": "8w2",
+"text": "WAR!",
+"p": [
+-88.3,
+14.2
+],
+"m": 0
+},
+{
+"k": "sfx",
+"a": "8w2",
+"name": "siren",
+"g": 0.15
+},
+{
+"k": "shake",
+"a": "8w2",
+"d": 0.5,
+"amp": 12
+},
+{
+"k": "card",
+"a": "9w5",
+"b": "9e+0.4",
+"big": "100 HOURS",
+"top": "JULY 14-18",
+"y": 760
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+-88.0,
+15.5
+],
+"a": "10w5",
+"text": "MIGRANTS",
+"b": "11",
+"col": "#555"
+},
+{
+"k": "card",
+"a": "11",
+"b": "11e",
+"big": "CEASEFIRE",
+"top": "JULY 18",
+"y": 760,
+"bc": "#8fe06a"
+},
+{
+"k": "sfx",
+"a": "11",
+"name": "stinger_win",
+"g": 0.25
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "1969: a World Cup qualifier helps start a war.",
+"gap": 0
+},
+{
+"who": "N",
+"text": "Honduras versus El Salvador.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "June 8, Tegucigalpa: Honduras wins 1-0.",
+"gap": 0.06
+},
+{
+"who": "hn",
+"text": "One-nil, baby!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "June 15, San Salvador: El Salvador wins 3-0.",
+"gap": 0.06
+},
+{
+"who": "sv",
+"text": "Three-nil!",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Playoff in Mexico City: El Salvador wins 3-2.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "July 14: El Salvador invades.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The fighting lasts about 100 hours.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "The real causes? Land and migrants, not football.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "July 18: a ceasefire, brokered by the OAS.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Craziest war story you know?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "The Football War: 100 hours that started after a World Cup qualifier \u26bd #shorts",
+"alt": [
+"A football match\u2026 then a war?! \u26bd\ud83d\ude33 #shorts",
+"Honduras vs El Salvador, 1969 \ud83c\udded\ud83c\uddf3\ud83c\uddf8\ud83c\uddfb #shorts"
+],
+"desc": "1969: the \"Football War\" (or \"100 Hour War\") between Honduras and El Salvador. \u26bd\n\n\u2022 8 June, Tegucigalpa: Honduras 1\u20130 El Salvador\n\u2022 15 June, San Salvador: El Salvador 3\u20130 Honduras\n\u2022 Playoff in Mexico City: El Salvador 3\u20132 (El Salvador went on to the 1970 World Cup)\n\u2022 14\u201318 July 1969: about 100 hours of fighting\n\u2022 Real causes: land pressure, Salvadoran migrants in Honduras and a 1962 agrarian reform\n\u2022 Ceasefire on 18 July, brokered by the Organisation of American States\nSource: The National Archives (UK) blog.\n\nCraziest war story you know? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#football",
+"#footballwar",
+"#maps"
+],
+"kw": "football war 1969, soccer war, honduras el salvador, 100 hour war, world cup qualifier war, history shorts, map animation, countryballs, the war map"
+},
+"file": "08_the_football_war_100_hours"
+}

@@ -1,0 +1,282 @@
+{
+"id": "wm10",
+"music": "saga",
+"moff": 60,
+"narr": null,
+"voices": {
+"su": "ru"
+},
+"ev": [
+{
+"k": "ring",
+"m": 0,
+"c": [
+30.32,
+59.94
+],
+"a": 0.1,
+"b": "1e",
+"r1": 22,
+"r0": 60,
+"n": 1,
+"col": "#e8333a",
+"w": 10,
+"keep": true
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+30.32,
+59.94
+],
+"a": 0.2,
+"text": "LENINGRAD",
+"b": "END",
+"col": "#cc0000"
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+29.85,
+59.84
+],
+[
+30.15,
+59.74
+],
+[
+30.6,
+59.7
+],
+[
+30.95,
+59.8
+],
+[
+31.03,
+59.93
+]
+],
+"a": "3",
+"b": "3w4",
+"col": "#e8333a",
+"dash": true,
+"w": 9
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+29.45,
+60.18
+],
+[
+29.95,
+60.3
+],
+[
+30.45,
+60.4
+],
+[
+30.95,
+60.55
+]
+],
+"a": "3w4",
+"b": "3e",
+"col": "#e8333a",
+"dash": true,
+"w": 9
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+31.4,
+60.55
+],
+"a": "4w4",
+"text": "LAKE LADOGA",
+"b": "7",
+"col": "#2a7de1"
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+31.05,
+60.12
+],
+[
+31.5,
+60.12
+],
+[
+32.02,
+60.0
+]
+],
+"a": "5",
+"b": "6e",
+"col": "#ffffff",
+"head": {
+"icon": "delivery-truck",
+"size": 80
+},
+"dash": true,
+"w": 9
+},
+{
+"k": "card",
+"a": "6w2",
+"b": "6e+0.4",
+"big": "ROAD OF LIFE",
+"y": 760,
+"bc": "#ffffff"
+},
+{
+"k": "card",
+"a": "7w3",
+"b": "7e+0.3",
+"big": "125 G",
+"top": "PER DAY",
+"y": 760
+},
+{
+"k": "route",
+"m": 0,
+"pts": [
+[
+31.03,
+59.95
+],
+[
+31.2,
+59.85
+]
+],
+"a": "8",
+"b": "8e",
+"col": "#ffd23f",
+"dash": false,
+"w": 12
+},
+{
+"k": "pin",
+"m": 0,
+"p": [
+31.03,
+59.94
+],
+"a": "8w3",
+"text": "CORRIDOR",
+"b": "9",
+"col": "#e8333a"
+},
+{
+"k": "boom",
+"a": "9w5",
+"text": "LIFTED!",
+"p": [
+30.32,
+59.94
+],
+"m": 0,
+"col": "#8fe06a"
+},
+{
+"k": "sfx",
+"a": "9w5",
+"name": "stinger_win",
+"g": 0.3
+},
+{
+"k": "card",
+"a": "10",
+"b": "10e",
+"big": "872 DAYS",
+"y": 760,
+"bc": "#ffd23f"
+}
+],
+"lines": [
+{
+"who": "N",
+"text": "September 8, 1941: Leningrad is surrounded.",
+"gap": 0
+},
+{
+"who": "su",
+"text": "We will not give up.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Germans to the south. Finns to the north.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Only one way out: Lake Ladoga.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "In winter, trucks drive across the frozen lake.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "They call it the Road of Life.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Bread ration: just 125 grams a day.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "January 1943: a narrow land corridor opens.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "January 1944: the siege is lifted.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "872 days. One of the longest sieges in history.",
+"gap": 0.06
+},
+{
+"who": "N",
+"text": "Had you heard of the Road of Life?",
+"gap": 0.06
+}
+],
+"textos": {
+"title": "The siege of Leningrad: 872 days \u2744\ufe0f\ud83d\ude9a #shorts",
+"alt": [
+"The Road of Life across a frozen lake \u2744\ufe0f #shorts",
+"872 days surrounded \ud83d\ude33 #shorts"
+],
+"desc": "8 September 1941 \u2013 27 January 1944: the siege of Leningrad. \u2744\ufe0f\n\n\u2022 German forces to the south, Finnish forces to the north\n\u2022 The only link: Lake Ladoga. Barges in autumn, trucks and sleds over the ice in winter: the \"Road of Life\"\n\u2022 Lowest bread ration: 125 g per day\n\u2022 January 1943: a narrow land corridor is opened\n\u2022 27 January 1944: the blockade is lifted\n872 days, one of the longest and most destructive sieges in history. Front lines simplified.\nSource: HISTORY.com.\n\nHad you heard of the Road of Life? \ud83d\udc47",
+"tags": [
+"#shorts",
+"#history",
+"#ww2",
+"#leningrad",
+"#maps"
+],
+"kw": "siege of leningrad, 872 days, road of life lake ladoga, ww2 history shorts, map animation, countryballs, the war map"
+},
+"file": "10_siege_of_leningrad_872_days"
+}

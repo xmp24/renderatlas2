@@ -108,7 +108,7 @@ function castState(sc: Scene, f: number): CS[] {
   });
   if (room === 'bath' && sw) { const sp2 = latest(sl, f, 'spider'); if (sp2 && sp2.v === 2) { const w = walk('AU', f, 1720, [[sp2.fr + 20, 1560]]); out.push({c: 'AU', x: w.x, y: 815, vis: true, moving: w.moving, dir: w.dir, r: BR * P.AU.r, hold: 'spider'}); } }
   if (p.act === 'inspect') { // Switzerland, the landlord, walks in and out
-    const el = sl.find((l) => (l.o.enter || []).includes('CH')); const ex = sl.find((l) => (l.o.exit || []).includes('CH'));
+    const insl = LINES.filter((l) => SCENES[l.sc].p.act === 'inspect'); const el = insl.find((l) => (l.o.enter || []).includes('CH')); const ex = insl.find((l) => (l.o.exit || []).includes('CH'));
     if (el && f >= el.start) { const mv: [number, number][] = [[el.start + 10, 1740]]; if (ex) mv.push([ex.start + 20, 2200]); const w = walk('CH', f, 2150, mv); if (w.x < 2120) out.push({c: 'CH', x: w.x, y: 700, vis: true, moving: w.moving, dir: w.dir, r: BR * 1.15}); }
   }
   return out;

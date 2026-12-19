@@ -230,9 +230,57 @@ const Bunting: React.FC<{f: number; k: number}> = ({f, k}) => {
   </svg>;
 };
 
+// ---------------------------------------------------------------- v2: ambient motion layers
+const CloudShape: React.FC<{s: number; op: number; col?: string}> = ({s, op, col = '#ffffff'}) => <g transform={`scale(${s})`} opacity={op}>
+  <ellipse cx={0} cy={0} rx={110} ry={34} fill={col} stroke={INK} strokeWidth={3} /><ellipse cx={-40} cy={-22} rx={52} ry={34} fill={col} stroke={INK} strokeWidth={3} /><ellipse cx={30} cy={-30} rx={60} ry={40} fill={col} stroke={INK} strokeWidth={3} /><ellipse cx={0} cy={4} rx={106} ry={28} fill={col} />
+</g>;
+const Clouds: React.FC<{f: number; n?: number; y0?: number; y1?: number; sp?: number; op?: number; col?: string; seed?: number}> = ({f, n = 4, y0 = 30, y1 = 150, sp = 0.35, op = 0.92, col, seed = 0}) => <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+  {Array.from({length: n}, (_, i) => { const j = i + seed * 17; const v = sp * (0.6 + hash(j * 3) * 0.8); const x = ((hash(j) * 2500 + f * v) % 2500) - 280; const y = y0 + hash(j * 5) * (y1 - y0); return <g key={i} transform={`translate(${x},${y})`}><CloudShape s={0.45 + hash(j * 7) * 0.4} op={op} col={col} /></g>; })}
+</svg>;
+const Birds: React.FC<{f: number; period?: number; y?: number; seed?: number; col?: string}> = ({f, period = 400, y = 200, seed = 0, col = '#2b2238'}) => {
+  const cyc = Math.floor((f + seed * 97) / period), ph = ((f + seed * 97) % period) / period;
+  const dir = hash(cyc + seed) > 0.5 ? 1 : -1; const yy = y + hash(cyc * 3 + seed) * 120 - 60;
+  const x0 = dir > 0 ? -150 : W + 150; const x = x0 + dir * ph * (W + 300);
+  return <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+    {[0, 1, 2, 3, 4].map((i) => { const fl = Math.sin(f * 0.5 + i * 1.7); const bx = x - dir * (i % 3) * 38 - dir * i * 10, by = yy + (i % 2) * 22 - i * 6 + Math.sin(f * 0.08 + i) * 6; return <path key={i} d={`M${bx - 14},${by} Q${bx - 7},${by - 10 * fl} ${bx},${by} Q${bx + 7},${by - 10 * fl} ${bx + 14},${by}`} stroke={col} strokeWidth={3.5} fill="none" strokeLinecap="round" />; })}
+  </svg>;
+};
+const Stars: React.FC<{f: number; n?: number; h?: number}> = ({f, n = 46, h = 300}) => <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+  {Array.from({length: n}, (_, i) => <circle key={i} cx={hash(i * 13 + 5) * W} cy={hash(i * 29 + 1) * h} r={1.2 + hash(i) * 2.2} fill="#fff6d0" opacity={0.25 + 0.75 * Math.abs(Math.sin(f * (0.02 + hash(i * 3) * 0.05) + i))} />)}
+</svg>;
+const Motes: React.FC<{f: number; n?: number; col?: string; y0?: number; y1?: number; sz?: number; up?: number}> = ({f, n = 26, col = '#fff2b0', y0 = 0, y1 = H, sz = 4, up = 0.5}) => <svg style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}} width={W} height={H}>
+  {Array.from({length: n}, (_, i) => { const L = y1 - y0; const y = y1 - ((hash(i * 7) * L + f * up * (0.5 + hash(i))) % L); const x = hash(i * 11) * W + Math.sin(f * 0.02 + i) * 30; return <circle key={i} cx={x} cy={y} r={sz * (0.5 + hash(i * 3))} fill={col} opacity={0.25 + 0.5 * Math.abs(Math.sin(f * 0.04 + i))} />; })}
+</svg>;
+const Falling: React.FC<{f: number; n?: number; cols: string[]; sp?: number; seed?: number}> = ({f, n = 22, cols, sp = 1.4, seed = 0}) => <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+  {Array.from({length: n}, (_, i) => { const j = i + seed * 31; const y = ((hash(j * 9) * (H + 80) + f * sp * (0.6 + hash(j) * 0.8)) % (H + 80)) - 40; const x = (hash(j * 5) * W + Math.sin(f * 0.03 + j) * 50 + f * 0.4) % W; return <ellipse key={i} cx={x} cy={y} rx={9} ry={5} fill={cols[i % cols.length]} stroke={INK} strokeWidth={1.5} transform={`rotate(${f * 3 + j * 40} ${x} ${y})`} />; })}
+</svg>;
+const SteamPuffs: React.FC<{f: number; x: number; y: number; k?: number; s?: number}> = ({f, x, y, k = 1, s = 1}) => <svg style={{position: 'absolute', left: x - 160 * s, top: y - 420 * s}} width={320 * s} height={420 * s}>
+  {Array.from({length: 6}, (_, i) => { const ph = ((f * 1.1 + i * 37) % 200) / 200; return <circle key={i} cx={(160 + Math.sin(ph * 6 + i) * 30 + ph * 30) * s} cy={(400 - ph * 380) * s} r={(18 + ph * 50) * s} fill="#f4f0ea" opacity={(1 - ph) * 0.35 * k} />; })}
+</svg>;
+const Sparkle: React.FC<{f: number; x0: number; x1: number; y0: number; y1: number; n?: number}> = ({f, x0, x1, y0, y1, n = 18}) => <svg style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}} width={W} height={H}>
+  {Array.from({length: n}, (_, i) => { const a = Math.max(0, Math.sin(f * 0.09 + i * 2.3)); const x = x0 + hash(i * 3 + Math.floor((f + i * 20) / 120)) * (x1 - x0), y = y0 + hash(i * 7 + Math.floor((f + i * 20) / 120)) * (y1 - y0); return <path key={i} d={`M${x - 10 * a},${y} L${x + 10 * a},${y} M${x},${y - 7 * a} L${x},${y + 7 * a}`} stroke="#ffffff" strokeWidth={3} opacity={a} strokeLinecap="round" />; })}
+</svg>;
+const Jets: React.FC<{f: number; k: number; y?: number; every?: number}> = ({f, k, y = 150, every = 330}) => {
+  const c = Math.floor(k / every), u = clamp(((k % every) - 10) / 150);
+  return <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => { const x = lerp(-300, 2400, u) - i * 46 - Math.abs(i - 3) * 40, yy = y + (i - 3) * 30 + (c % 2 ? 40 : 0); const col = i % 2 ? '#F1BF00' : '#AA151B'; return <g key={i}><path d={`M${x - 40},${yy} L${x - 900},${yy + 8}`} stroke={col} strokeWidth={22} strokeLinecap="round" opacity={0.75} /><g transform={`translate(${x},${yy})`}><path d="M-44,0 L30,-7 L52,0 L30,7 Z" fill="#e9eef8" stroke={INK} strokeWidth={3} /><path d="M-6,-4 L-28,-28 L-14,-28 L10,-4 Z M-6,4 L-28,28 L-14,28 L10,4 Z" fill="#c9d3e8" stroke={INK} strokeWidth={2} /></g></g>; })}
+  </svg>;
+};
+const PapelPicado: React.FC<{f: number; y?: number}> = ({f, y = 0}) => {
+  const cols = ['#e63946', '#ffd166', '#06d6a0', '#118ab2', '#ef476f', '#f4a261'];
+  return <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
+    <path d={`M0,${y + 20} Q960,${y + 70} 1920,${y + 20}`} stroke={INK} strokeWidth={3} fill="none" />
+    {Array.from({length: 16}, (_, i) => { const t = (i + 0.5) / 16, x = t * W, yy = y + 20 + 50 * 4 * t * (1 - t) * 0.5 * 2; const sw = Math.sin(f * 0.07 + i * 0.9) * 7; return <g key={i} transform={`translate(${x},${yy}) rotate(${sw}) skewX(${sw * 0.6})`}><rect x={-46} y={0} width={92} height={70} fill={cols[i % 6]} stroke={INK} strokeWidth={2.5} /><circle cx={-18} cy={26} r={8} fill="#fffaf0" opacity={0.85} /><circle cx={18} cy={26} r={8} fill="#fffaf0" opacity={0.85} /><path d="M-30,52 L-20,44 L-10,52 L0,44 L10,52 L20,44 L30,52" stroke="#fffaf0" strokeWidth={4} fill="none" opacity={0.85} /></g>; })}
+  </svg>;
+};
+// slow eased Ken Burns for a full-bleed illustrated plate
+const Plate: React.FC<{src: string; k: number; d: number; dir?: number; s0?: number; s1?: number; ox?: number; oy?: number}> = ({src, k, d, dir = 1, s0 = 1.04, s1 = 1.13, ox = 50, oy = 50}) => {
+  const u = eIO(k / Math.max(1, d));
+  return <AbsoluteFill style={{transform: `scale(${lerp(s0, s1, u)}) translateX(${dir * lerp(-22, 22, u)}px)`, transformOrigin: `${ox}% ${oy}%`}}><Img src={staticFile(src)} style={{width: W, height: H}} /></AbsoluteFill>;
+};
 // ---------------------------------------------------------------- the patio (illustrated backgrounds + animated fire + HUDs)
-const BGS: Record<string, string> = {day: 'bg/es_day.jpg', eve: 'bg/es_day.jpg', night: 'bg/es_night.jpg', party: 'bg/es_night.jpg'};
-const FIRE: Record<string, [number, number, number]> = {day: [362, 560, 1], eve: [362, 560, 1], night: [252, 600, 1], party: [252, 600, 1]};
+const BGS: Record<string, string> = {day: 'bg/es_day.jpg', eve: 'bg/es_eve.jpg', night: 'bg/es_night.jpg', party: 'bg/es_night.jpg'};
+const FIRE: Record<string, [number, number, number]> = {day: [362, 560, 1], eve: [352, 545, 1], night: [252, 600, 1], party: [252, 600, 1]};
 const candleOff = LINES.find((l) => l.o.candles === 0);
 const Candles: React.FC<{f: number; on: number}> = ({f, on}) => <svg style={{position: 'absolute', left: 1068 - 60, top: 545}} width={120} height={60}>{[0, 1, 2, 3, 4].map((i) => { const x = 16 + i * 22, fl = 1 + Math.sin(f * 0.5 + i * 2) * 0.15; return <g key={i}><ellipse cx={x} cy={30} rx={12 * on} ry={16 * on} fill="#ffd166" opacity={0.35 * on} /><path d={`M${x},${36} q-5,-8 0,${-16 * fl * on} q5,8 0,${16 * fl * on} Z`} fill="#ffb347" stroke="#ff7b00" strokeWidth={1.5} opacity={on} />{on < 0.5 && <path d={`M${x},${30} q6,-14 -2,-26`} stroke="#ccc" strokeWidth={2} fill="none" opacity={0.6 * (1 - on)} />}</g>; })}</svg>;
 const CHECK: string[] = TL.check || [];
@@ -243,7 +291,7 @@ const Fire: React.FC<{f: number; x: number; y: number; k: number}> = ({f, x, y, 
   {Array.from({length: 14}, (_, i) => { const ph = ((f * (0.9 + hash(i) * 0.8) + i * 37) % 120) / 120; return <circle key={i} cx={100 + hash(i * 7) * 140 + Math.sin(f * 0.1 + i) * 10} cy={280 - ph * 230} r={3 + hash(i) * 3} fill="#ffcf6b" opacity={(1 - ph) * k} />; })}
 </svg>;
 const Smoke: React.FC<{f: number; x: number; y: number; k: number}> = ({f, x, y, k}) => <svg style={{position: 'absolute', left: x - 200, top: y - 560}} width={400} height={560}>
-  {Array.from({length: 7}, (_, i) => { const ph = ((f + i * 40) % 280) / 280; return <circle key={i} cx={200 + Math.sin(ph * 5 + i) * 40 + ph * 60} cy={520 - ph * 480} r={30 + ph * 70} fill="#e9e4dc" opacity={(1 - ph) * 0.28 * k} />; })}
+  {Array.from({length: 9}, (_, i) => { const ph = ((f * 1.2 + i * 31) % 280) / 280; return <circle key={i} cx={200 + Math.sin(ph * 5 + i) * 40 + ph * 60} cy={520 - ph * 480} r={30 + ph * 70} fill="#e9e4dc" opacity={(1 - ph) * 0.32 * k} />; })}
 </svg>;
 const ClockHud: React.FC<{f: number; night: number}> = ({f, night}) => {
   const {mins, flash} = clockAt(f);
@@ -280,6 +328,78 @@ const crowdEnter = (c: string, k: number, tx: number, ty: number) => {
   if (c === 'UK' || c === 'AD') y -= Math.sin(u * Math.PI) * 120;
   return {x, y, rot, vis: k >= d0};
 };
+// ---- v2: Spain's blocking (where she stands + what she is doing) per patio scene
+const isLonely = (s: any) => s.p.tod === 'night' && !(s.p.cast || []).length;
+const actOf = (s: any): string => {
+  const p = s.p;
+  if (p.crowd || (p.cast || []).length) return 'still';
+  if (p.check === 0) return 'pan'; if (p.check === 1) return 'spoon'; if (p.check === 2) return 'knife'; if (p.check === 3) return 'oil'; if (p.check === 4) return 'siesta'; if (p.check === 5) return 'cake';
+  if (p.tod === 'day') return s.p.clock === '09:15' ? 'plates' : 'prep';
+  if (isLonely(s)) return 'lonely';
+  return 'phone';
+};
+const WAY: Record<string, number[]> = {prep: [900, 1120, 760, 1000], plates: [1050, 1260, 1450, 1180], pan: [900, 760, 1010], spoon: [600, 700, 560], knife: [1120, 1000, 1180], oil: [900, 1080, 780], siesta: [900], cake: [900, 1040, 820], phone: [900, 760, 1000, 840], lonely: [900, 1150, 1340, 1020, 760], still: [900]};
+const SEG = 300, MOVE = 54;
+const spainAt = (s: any, f: number) => {
+  const act = actOf(s); const wp = WAY[act] || [900];
+  const k = Math.max(0, f - s.start); const n = Math.floor(k / SEG), ph = k % SEG;
+  const a = wp[n % wp.length], b = wp[(n + 1) % wp.length];
+  const slow = act === 'lonely' ? 2.2 : 1;
+  const u = clamp((ph - (SEG - MOVE * slow)) / (MOVE * slow));
+  const x = lerp(a, b, eIO(u)); const walking = u > 0 && u < 1 && a !== b;
+  const hopY = walking ? -Math.abs(Math.sin(u * Math.PI * (act === 'lonely' ? 3 : 4))) * (act === 'lonely' ? 16 : 34) : 0;
+  return {x, hopY, act, walking, face: b >= a ? 1 : -1};
+};
+// small props held by Spain (drawn relative to her position)
+const Prop: React.FC<{act: string; x: number; y: number; f: number; k: number; face: number}> = (pp) => { const side = pp.face >= 0 ? 1 : -1; const hx = pp.x + side * 205, hy = pp.y - 10; const el = PropIn({...pp, hx, hy, side}); return el ? <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: 'scale(1.3)', transformOrigin: `${hx}px ${hy}px`}}>{el}</div> : null; };
+const PropIn = ({act, f, k, hx, hy, side}: {act: string; x: number; y: number; f: number; k: number; face: number; hx: number; hy: number; side: number}): any => {
+  if (act === 'pan') { const c = (k % 200), up = c < 44 ? Math.sin((c / 44) * Math.PI) : 0; return <svg style={{position: 'absolute', left: hx - 120, top: hy - 260}} width={240} height={300}>
+    <g transform={`translate(120,240) rotate(${-8 + up * 14})`}><path d={`M${-side * 70},6 L${-side * 160},26`} stroke="#3b2f24" strokeWidth={14} strokeLinecap="round" /><ellipse rx={78} ry={22} fill="#2d2d2d" stroke={INK} strokeWidth={5} /></g>
+    <g transform={`translate(120,${226 - up * 170}) rotate(${(c / 44) * 180 * (c < 44 ? 1 : 0)})`}><ellipse rx={62} ry={16} fill="#f2c14e" stroke={INK} strokeWidth={4} /><ellipse cx={-14} cy={-3} rx={12} ry={4} fill="#d9902a" /></g></svg>; }
+  if (act === 'spoon') { const a = Math.sin(f * 0.16) * 28; return <svg style={{position: 'absolute', left: hx - 90, top: hy - 200}} width={180} height={220}><g transform={`translate(90,170) rotate(${a})`}><rect x={-6} y={-150} width={12} height={150} rx={6} fill="#b5793d" stroke={INK} strokeWidth={4} /><ellipse cy={-160} rx={22} ry={30} fill="#c98b4a" stroke={INK} strokeWidth={4} /></g></svg>; }
+  if (act === 'knife') { const c = Math.sin(f * 0.22); return <svg style={{position: 'absolute', left: hx - 130, top: hy - 150}} width={260} height={200}>
+    <g transform="translate(110,120) rotate(-18)"><path d="M-90,10 Q-100,-40 -40,-46 Q40,-50 70,-10 Q60,30 -20,34 Q-80,36 -90,10 Z" fill="#9b3b2f" stroke={INK} strokeWidth={5} /><path d="M70,-10 L120,-20 L124,0 L72,8 Z" fill="#e8d9c2" stroke={INK} strokeWidth={4} /><path d="M-60,-10 Q-20,-30 30,-14" stroke="#f3c9b8" strokeWidth={6} fill="none" /></g>
+    <g transform={`translate(${130 + c * 40},${70 - Math.abs(c) * 10}) rotate(-30)`}><rect x={-8} y={-10} width={70} height={14} rx={3} fill="#dfe6ee" stroke={INK} strokeWidth={3} /><rect x={-36} y={-12} width={30} height={18} rx={5} fill="#3b2f24" /></g>
+    {[0, 1, 2].map((i) => { const ph = ((f + i * 25) % 75) / 75; return <path key={i} d={`M${150 + i * 10},${100 + ph * 60} q14,-6 28,0`} stroke="#d97a6c" strokeWidth={6} fill="none" opacity={1 - ph} />; })}</svg>; }
+  if (act === 'oil') { const tilt = 30 + Math.sin(f * 0.07) * 25; const pour = tilt > 40; return <svg style={{position: 'absolute', left: hx - 120, top: hy - 220}} width={240} height={320}>
+    <g transform={`translate(120,140) rotate(${side * tilt})`}><path d="M-22,-70 h44 v30 q24,14 24,40 v80 q0,8 -8,8 h-76 q-8,0 -8,-8 v-80 q0,-26 24,-40 Z" fill="#b7c94a" stroke={INK} strokeWidth={5} opacity={0.95} /><rect x={-10} y={-92} width={20} height={24} fill="#3b2f24" /></g>
+    {pour && Array.from({length: 6}, (_, i) => <circle key={i} cx={120 + side * (60 + i * 3)} cy={130 + i * 26 + ((f * 4) % 26)} r={6} fill="#d8c235" stroke={INK} strokeWidth={1.5} />)}</svg>; }
+  if (act === 'phone') { const ring = (f % 150) < 30; return <svg style={{position: 'absolute', left: hx - 50, top: hy - 150}} width={100} height={170}><g transform={`translate(50,90) rotate(${ring ? Math.sin(f * 2.4) * 12 : side * 10})`}><rect x={-30} y={-60} width={60} height={110} rx={12} fill="#1b1430" stroke={INK} strokeWidth={4} /><rect x={-22} y={-48} width={44} height={78} rx={6} fill={ring ? '#7ef0b0' : '#6fa8dc'} /></g>{ring && [0, 1].map((i) => <path key={i} d={`M${82 + i * 8},${40 - i * 6} q14,30 0,60`} stroke="#ffd166" strokeWidth={4} fill="none" />)}</svg>; }
+  if (act === 'cake') return <svg style={{position: 'absolute', left: hx - 110, top: hy - 170}} width={220} height={200}><g transform="translate(110,150)"><rect x={-80} y={-60} width={160} height={60} rx={10} fill="#f7d1e0" stroke={INK} strokeWidth={5} /><rect x={-80} y={-60} width={160} height={16} fill="#fff" stroke={INK} strokeWidth={3} /><ellipse cy={4} rx={98} ry={14} fill="#fff" stroke={INK} strokeWidth={4} />{[-50, -25, 0, 25, 50].map((cx, i) => <g key={i}><rect x={cx - 4} y={-90} width={8} height={30} fill={i % 2 ? '#F1BF00' : '#AA151B'} /><path d={`M${cx},-92 q-6,-8 0,${-14 - Math.sin(f * 0.5 + i) * 3} q6,8 0,${14 + Math.sin(f * 0.5 + i) * 3} Z`} fill="#ffb347" /></g>)}</g></svg>;
+  if (act === 'plates') { const n = Math.min(6, Math.floor(k / 70)); return <svg style={{position: 'absolute', left: hx - 80, top: hy - 120}} width={160} height={140}>{Array.from({length: 3}, (_, i) => <ellipse key={i} cx={80} cy={100 - i * 12 - (n % 2) * 4} rx={60} ry={14} fill="#fff" stroke={INK} strokeWidth={4} />)}</svg>; }
+  if (act === 'prep') { const c = k % 240; const fl = c < 120 ? 1 : 0; return <svg style={{position: 'absolute', left: hx - 70, top: hy - 260}} width={140} height={300}><path d={`M70,300 q${Math.sin(f * 0.1) * 10},-80 0,-160`} stroke="#555" strokeWidth={2.5} fill="none" /><g transform={`translate(70,${110 + Math.sin(f * 0.07) * 8}) scale(${0.85 + fl * 0.15})`}><ellipse rx={44} ry={56} fill={(Math.floor(k / 240) % 2) ? '#F1BF00' : '#AA151B'} stroke={INK} strokeWidth={4} /><ellipse cx={-14} cy={-20} rx={9} ry={14} fill="#fff" opacity={0.5} /></g></svg>; }
+  return null;
+};
+const Zzz: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => <svg style={{position: 'absolute', left: x + 40, top: y - 330}} width={260} height={260}>{[0, 1, 2].map((i) => { const ph = ((f + i * 40) % 120) / 120; return <text key={i} x={40 + ph * 120 + i * 10} y={230 - ph * 200} fontFamily="Lilita" fontSize={60 + ph * 50} fill="#cfd3ff" stroke={INK} strokeWidth={3} paintOrder="stroke" opacity={1 - ph}>Z</text>; })}</svg>;
+// ---- v2: cutaways inside long patio scenes (kitchen close-up, reaction shot, empty-table close-up)
+type Ins = {a: number; b: number; t: string};
+const INSERTS: Ins[] = (() => {
+  const out: Ins[] = []; let firstSiesta = SCENES.find((s) => s.p.check === 4); const lim = firstSiesta ? firstSiesta.start : 0;
+  let n = 0;
+  for (const s of SCENES) {
+    if (s.type !== 'patio' || s.p.crowd || s.p.final) continue;
+    const d = s.end - s.start; if (d < 9.5 * 60) continue;
+    for (let t = s.start + 270; t + 156 < s.end - 50; t += 540) {
+      let ty = 'react';
+      if (s.p.tod === 'day' && s.start < lim) ty = 'kitchen';
+      else if (isLonely(s)) ty = n % 2 ? 'react' : 'chairs';
+      else if ((s.p.cast || []).length) ty = 'react2';
+      out.push({a: t, b: t + 156, t: ty}); n++;
+    }
+  }
+  return out;
+})();
+const insertAt = (f: number) => INSERTS.find((i) => f >= i.a && f < i.b) || null;
+const KitchenInsert: React.FC<{f: number; k: number; e: Expr}> = ({f, k, e}) => {
+  const c = (k + 20) % 130, up = c < 46 ? Math.sin((c / 46) * Math.PI) : 0;
+  return <AbsoluteFill style={{overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${1.08 + k * 0.0004}) translateX(${-k * 0.12}px)`, transformOrigin: '30% 70%'}}><Img src={staticFile('bg/kitchen.jpg')} style={{width: W, height: H}} />
+      <SteamPuffs f={f} x={440} y={760} k={1.2} s={1.2} />
+      <svg style={{position: 'absolute', left: 300, top: 420}} width={300} height={400}><g transform={`translate(150,${350 - up * 260}) rotate(${(c / 46) * 180 * (c < 46 ? 1 : 0)})`}><ellipse rx={112} ry={30} fill="#f2c14e" stroke={INK} strokeWidth={5} /><ellipse cx={-30} cy={-6} rx={20} ry={6} fill="#d9902a" /><ellipse cx={34} cy={4} rx={16} ry={5} fill="#d9902a" /></g></svg>
+    </AbsoluteFill>
+    <Char a={{c: HOST, x: 1300, y: 830 - up * 30, r: 190, e, look: -1, lookY: -0.4 - up * 0.4}} f={f} ex={{acc: ['flower']}} />
+  </AbsoluteFill>;
+};
 const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   const p = s.p, k = f - s.start, s0 = s.start, s1 = s.end;
   const tod = p.tod || 'day';
@@ -295,23 +415,42 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   let look = 0.5; if (lastL && f < lastL.end + 30) { if (cardOn || (cast.length && lastL.spk === cast[0]) || crowd) look = 1.1; else if (lastL.spk === 'N') look = 0.2; }
   const shakeX = shake.v && f - shake.at < 30 ? Math.sin(f * 2.1) * 9 * (1 - (f - shake.at) / 30) : 0;
   const hopY = hop.v && f - hop.at < 36 ? -Math.sin(((f - hop.at) / 36) * Math.PI) * 50 : 0;
-  const lonely = tod === 'night' && !cast.length ? 1 : 0;
-  const fireK = lonely ? 0.35 : tod === 'eve' && p.music === 'lonely' ? 0.6 : 1;
-  const cam = (p.music === 'lonely' || p.music === 'night' || lonely) ? 1.03 + 0.1 * eIO((f - s0) / Math.max(1, s1 - s0)) : 1.03 + 0.015 * Math.sin((f - s0) / 400);
+  const lonely = isLonely(s) ? 1 : 0;
+  const fireK = lonely ? 0.35 : 1;
+  // slow continuous drift (continuous across consecutive patio scenes: depends on absolute frame), plus a slow push in the sad scenes
+  const camS = 1.075 + 0.03 * Math.sin((f / (60 * 31)) * 2 * Math.PI) + (p.music === 'lonely' || p.music === 'night' ? 0.07 * eIO((f - s0) / Math.max(1, s1 - s0)) : 0);
+  const camX = 34 * Math.sin((f / (60 * 23)) * 2 * Math.PI), camY = 10 * Math.sin((f / (60 * 17)) * 2 * Math.PI);
   const [fx, fy] = FIRE[tod];
-  const food = optAt(f, 'food', 0, 1e9), wine = optAt(f, 'wine', 0, 1e9);
-  const tint = tod === 'eve' ? 0.18 : 0;
-  return <AbsoluteFill style={{overflow: 'hidden', transform: `translateX(${shakeX}px)`, background: '#1b1430'}}>
-    <AbsoluteFill style={{transform: `scale(${cam})`, transformOrigin: '900px 760px'}}>
+  const food = optAt(f, 'food', 0, 1e9);
+  const sp = spainAt(s, f); const act = sp.act;
+  const spX = crowd ? 860 : cast.length ? 900 : sp.x, spY = (crowd ? 830 : 860) + hopY + sp.hopY;
+  // siesta: asleep from the "sobremesa" line until the "shock" line
+  const sl = LINES.filter((l) => l.start >= s0 && l.start < s1);
+  const zA = sl.find((l) => l.spk === HOST && l.o.expr === 'calm'), zB = sl.find((l) => l.o.expr === 'shock');
+  const asleep = act === 'siesta' && zA && f > zA.start + 120 && (!zB || f < zB.start);
+  if (asleep) eAR = 'calm';
+  const ins = insertAt(f);
+  const insK = ins ? f - ins.a : 0;
+  let worldT: string | undefined; let worldO = '960px 540px';
+  if (ins && (ins.t === 'react' || ins.t === 'react2')) { const ox = ins.t === 'react2' ? (spX + 1250) / 2 : spX, oy = spY - 70, z = ins.t === 'react2' ? 1.45 : 1.75; worldO = `${ox}px ${oy}px`; worldT = `translate(${960 - ox}px, ${600 - oy}px) scale(${z + insK * 0.0006})`; }
+  if (ins && ins.t === 'chairs') { const ox = 1330, oy = 560; worldO = `${ox}px ${oy}px`; worldT = `translate(${960 - ox}px, ${560 - oy}px) scale(${1.85 + insK * 0.0008})`; }
+  const showHud = true;
+  const world = <AbsoluteFill style={{transform: worldT, transformOrigin: worldO}}>
+    <AbsoluteFill style={{transform: `translate(${camX}px,${camY}px) scale(${camS})`, transformOrigin: '900px 700px'}}>
       {xu < 1 && <Img src={staticFile(BGS[prevTod])} style={{position: 'absolute', width: W, height: H}} />}
       <Img src={staticFile(BGS[tod])} style={{position: 'absolute', width: W, height: H, opacity: xu}} />
+      {night ? <Stars f={f} n={40} h={230} /> : <Clouds f={f} n={5} y0={20} y1={120} sp={0.45} op={0.88} col={tod === 'eve' ? '#ffd9c2' : '#ffffff'} seed={tod === 'eve' ? 2 : 0} />}
+      {!night && <Birds f={f} period={380} y={200} seed={s.i} />}
       <Fire f={f} x={fx} y={fy} k={fireK} /><Smoke f={f} x={fx} y={fy - 60} k={fireK} />
+      {night > 0 && <Candles f={f} on={crowd ? 1 : candleOff && f > candleOff.start + 60 ? clamp(1 - (f - candleOff.start - 60) / 20) : 1} />}
+      {night > 0 && <Motes f={f} n={22} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />}
+      {!night && <Motes f={f} n={14} col="#fff6cf" y0={200} y1={900} sz={3} up={0.3} />}
     </AbsoluteFill>
-    {night > 0 && <Candles f={f} on={crowd ? 1 : candleOff && f > candleOff.start + 60 ? clamp(1 - (f - candleOff.start - 60) / 20) : 1} />}
-    {tint > 0 && <AbsoluteFill style={{background: `rgba(255,140,60,${tint})`, mixBlendMode: 'soft-light'}} />}
     {lonely > 0 && <AbsoluteFill style={{background: 'rgba(10,14,40,.28)'}} />}
     {/* Spain, the birthday host */}
-    <Char a={{c: HOST, x: crowd ? 860 : 900, y: (crowd ? 830 : 860) + hopY, r: 125, e: eAR, look}} f={f} ex={{acc: crowd || night ? ['flower', 'partyhat'] : ['flower']}} />
+    <Char a={{c: HOST, x: spX, y: spY + (asleep ? 30 : 0), r: 125, e: eAR, look: sp.walking ? sp.face * 1.1 : look}} f={f} ex={{acc: crowd || night ? ['flower', 'partyhat'] : ['flower'], rot: asleep ? -14 : sp.walking ? sp.face * 6 : 0, still: asleep}} />
+    {!crowd && !cast.length && !asleep && <Prop act={act} x={spX} y={spY} f={f} k={k} face={sp.face} />}
+    {asleep && <Zzz f={f} x={spX} y={spY} />}
     {/* the visitor (Andorra mid-story, Philippines at the end) */}
     {cast.length > 0 && (() => {
       const G = cast[0];
@@ -325,7 +464,7 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
         <Char a={{c: G, x, y, r: G === 'AD' ? 90 : 110, e: clE, look: lv > 0 ? 1 : -1}} f={f} ex={{acc: crowd ? [...(ACC[G] || []), 'partyhat'] : ACC[G] || []}} />
         {food.v && f >= food.at && !crowd && (LINES.find((l) => l.start === food.at) || {spk: ''}).spk === G && (plate
           ? <svg style={{position: 'absolute', left: x - 290, top: y + 10, transform: `scale(${back((f - food.at) / 14)})`}} width={200} height={120} viewBox="0 0 200 120"><ellipse cx={100} cy={96} rx={92} ry={20} fill="#fff" stroke={INK} strokeWidth={4} /><path d="M30,92 Q32,40 70,36 Q90,20 120,34 Q160,36 162,92 Z" fill="#c8742e" stroke={INK} strokeWidth={4} /><path d="M58,60 q14,-10 28,0 M96,54 q14,-10 28,0" stroke="#8a4a18" strokeWidth={4} fill="none" /><g transform="translate(150,70)"><path d="M-26,22 L-20,-4 Q0,-14 20,-4 L26,22 Z" fill="#f2c14e" stroke={INK} strokeWidth={4} /><path d="M-20,-4 Q0,-14 20,-4 Q0,4 -20,-4 Z" fill="#8a4a18" /></g></svg>
-          : <svg style={{position: 'absolute', left: x - 70, top: y + 70 - (lv > 0 ? 0 : 0), transform: `scale(${back((f - food.at) / 14)}) rotate(-6deg)`, display: lv > 0 ? 'none' : undefined}} width={140} height={90} viewBox="0 0 140 90"><rect x={6} y={14} width={128} height={70} rx={10} fill="#c1121f" stroke={INK} strokeWidth={4} /><path d="M70,14 V84 M6,48 H134" stroke="#ffd166" strokeWidth={8} /><path d="M70,14 q-22,-18 -30,-4 q10,8 30,4 q22,-18 30,-4 q-10,8 -30,4" fill="#ffd166" stroke={INK} strokeWidth={3} /></svg>)}
+          : <svg style={{position: 'absolute', left: x - 70, top: y + 70, transform: `scale(${back((f - food.at) / 14)}) rotate(-6deg)`, display: lv > 0 ? 'none' : undefined}} width={140} height={90} viewBox="0 0 140 90"><rect x={6} y={14} width={128} height={70} rx={10} fill="#c1121f" stroke={INK} strokeWidth={4} /><path d="M70,14 V84 M6,48 H134" stroke="#ffd166" strokeWidth={8} /><path d="M70,14 q-22,-18 -30,-4 q10,8 30,4 q22,-18 30,-4 q-10,8 -30,4" fill="#ffd166" stroke={INK} strokeWidth={3} /></svg>)}
       </>;
     })()}
     {crowd && CROWD.map((c) => {
@@ -337,10 +476,13 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
     {crowd && <Balloons f={f} k={crowdScene ? f - crowdScene.start : k} />}
     {crowd && <Bunting f={f} k={crowdScene ? f - crowdScene.start : k} />}
     {crowd && <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>{Array.from({length: 50}, (_, i) => { const x = (hash(i) * W + Math.sin(f / 40 + i) * 40) % W; const y = (hash(i * 9) * H + f * (2 + hash(i * 4) * 3)) % H; return <rect key={i} x={x} y={y} width={12} height={20} rx={3} fill={['#AA151B', '#F1BF00', '#ffffff', '#0038A8', '#2a9d8f'][i % 5]} transform={`rotate(${f * 4 + i * 37} ${x + 6} ${y + 10})`} />; })}</svg>}
-    <ClockHud f={f} night={night} />
-    <Checklist f={f} show={crowd ? 0 : 1} />
+  </AbsoluteFill>;
+  return <AbsoluteFill style={{overflow: 'hidden', transform: `translateX(${shakeX}px)`, background: '#1b1430'}}>
+    {ins && ins.t === 'kitchen' ? <KitchenInsert f={f} k={insK} e={eAR === 'calm' ? 'happy' : eAR} /> : world}
+    {showHud && <ClockHud f={f} night={night} />}
+    <Checklist f={f} show={crowd || ins ? 0 : 1} />
     <BigCard f={f} />
-    <Counter f={f} show={1} />
+    <Counter f={f} show={ins ? 0 : 1} />
   </AbsoluteFill>;
 };
 
@@ -352,13 +494,11 @@ const Andes: React.FC<{s: any; f: number}> = ({s, f}) => {
   const sp = stage >= 2 ? 9 : 5; const scroll = k * sp;
   const cx = lerp(520, 980, eOut(k / 200)), cy = 470 + Math.sin(f * 0.05) * 30;
   const prog = clamp(k / Math.max(1, s1 - s0));
-  return <AbsoluteFill style={{overflow: 'hidden', background: 'linear-gradient(180deg,#0b1230,#1f2d63 55%,#3b4f8f)'}}>
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#0b1230'}}>
+    {(() => { const off = (scroll * 0.18) % (W * 2); return [0, 1, 2].map((j) => <Img key={j} src={staticFile('bg/flight.jpg')} style={{position: 'absolute', left: j * W - off, top: 0, width: W + 2, height: H, transform: j % 2 ? 'scaleX(-1)' : undefined}} />); })()}
+    <Stars f={f} n={30} h={300} />
     <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
-      {Array.from({length: 80}, (_, i) => <circle key={i} cx={(hash(i * 3) * W - scroll * 0.05 + W * 4) % W} cy={hash(i * 5) * 560} r={1 + hash(i) * 2} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(f * 0.03 + i))} />)}
-      <circle cx={1580} cy={160} r={64} fill="#f4f1de" opacity={0.95} /><circle cx={1556} cy={146} r={12} fill="#e4dfc6" /><circle cx={1600} cy={180} r={8} fill="#e4dfc6" />
-      <path d={`M0,${900} ${Array.from({length: 21}, (_, i) => `L${i * 96},${880 + Math.sin(i * 1.3 + f * 0.04) * 14}`).join(' ')} L1920,1080 L0,1080 Z`} fill="#16264f" />
-      {Array.from({length: 40}, (_, i) => { const x = ((hash(i * 7) * W * 2 - scroll * 0.6) % (W * 2) + W * 2) % (W * 2) - 100; return <path key={i} d={`M${x},${930 + hash(i) * 120} q20,-8 40,0`} stroke="#9fb4e8" strokeWidth={3} fill="none" opacity={0.5} />; })}
-      {Array.from({length: 7}, (_, i) => { const x = ((hash(i * 11) * 2600 - scroll * (0.9 + hash(i) * 0.6)) % 2600 + 2600) % 2600 - 300; const y = 200 + hash(i * 4) * 560; const sc = 0.7 + hash(i * 2) * 0.9; return <g key={i} transform={`translate(${x},${y}) scale(${sc})`} opacity={0.85}><ellipse rx={150} ry={42} fill="#dfe6fb" stroke={INK} strokeWidth={4} /><ellipse cx={-50} cy={-26} rx={70} ry={44} fill="#dfe6fb" stroke={INK} strokeWidth={4} /><ellipse cx={40} cy={-34} rx={80} ry={52} fill="#dfe6fb" stroke={INK} strokeWidth={4} /><ellipse cx={0} cy={6} rx={146} ry={36} fill="#dfe6fb" /></g>; })}
+      {Array.from({length: 7}, (_, i) => { const x = ((hash(i * 11) * 2600 - scroll * (0.9 + hash(i) * 0.6)) % 2600 + 2600) % 2600 - 300; const y = 200 + hash(i * 4) * 560; const sc = 0.7 + hash(i * 2) * 0.9; return <g key={i} transform={`translate(${x},${y}) scale(${sc})`} opacity={0.85}><ellipse rx={150} ry={42} fill="#c9d2f2" stroke={INK} strokeWidth={4} /><ellipse cx={-50} cy={-26} rx={70} ry={44} fill="#dfe6fb" stroke={INK} strokeWidth={4} /><ellipse cx={40} cy={-34} rx={80} ry={52} fill="#dfe6fb" stroke={INK} strokeWidth={4} /><ellipse cx={0} cy={6} rx={146} ry={36} fill="#dfe6fb" /></g>; })}
       {/* trail */}
       {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={cx - 260 - i * 70 - ((k * sp) % 70)} cy={cy + 70 + Math.sin(f * 0.05 - i) * 10} r={20 - i * 3} fill="#fff" opacity={0.5 - i * 0.09} />)}
       {/* plane */}
@@ -480,154 +620,109 @@ const Cow: React.FC<{s?: number}> = ({s = 1}) => <g transform={`scale(${s})`}>
   <g transform="translate(-62,-22)"><ellipse rx={24} ry={20} fill="#f4f1ea" stroke={INK2} strokeWidth={5} /><ellipse cx={-10} cy={8} rx={12} ry={9} fill="#f2b8b8" stroke={INK2} strokeWidth={3} /><circle cx={2} cy={-6} r={3.5} fill={INK2} /><path d="M10,-18 l12,-10 M-14,-18 l-8,-12" stroke={INK2} strokeWidth={4} strokeLinecap="round" /></g>
 </g>;
 const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
-  const k = f - s.start, d = s.end - s.start, p = s.p, u = k / Math.max(1, d);
-  const cam = `scale(${1.02 + 0.06 * u}) translate(${-20 * u}px,0)`;
-  let body: any = null;
+  const k = f - s.start, d = s.end - s.start, p = s.p;
+  let body: any = null; let amb: any = null;
   const img = p.img;
-  const svg = (ch: any) => <svg style={{position: 'absolute', inset: 0, transform: cam}} width={W} height={H}>{ch}</svg>;
+  const ov = (ch: any) => <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>{ch}</svg>;
   const T = (x: number, y: number, t: string, sz: number, col: string = INK2, a: any = 'middle') => <text x={x} y={y} textAnchor={a} fontFamily="Lilita" fontSize={sz} fill={col}>{t}</text>;
   const card = (w: number, h: number, ch: any, fill = '#fffaf0') => <><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={fill} stroke={INK2} strokeWidth={6} />{ch}</>;
-  const ESF = (x: number, y: number, w: number) => <g transform={`translate(${x},${y})`}><rect width={w} height={w * 0.66} fill="#AA151B" stroke={INK2} strokeWidth={4} /><rect y={w * 0.165} width={w} height={w * 0.33} fill="#F1BF00" /></g>;
+  const dir = s.i % 2 ? 1 : -1;
+  let plate = {ox: 50, oy: 50};
   if (img === 'fiesta') {
-    body = <>{svg(<>
-      <rect x={0} y={0} width={W} height={H} fill="#bfe3ff" opacity={0.6} />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => { const u = clamp((k - 10 - i * 4) / 90); const x = lerp(-300, 2300, u) - i * 40, y = 220 + Math.abs(i - 3) * 60; return <g key={i}><path d={`M${x - 40},${y + 6} L${x - 1400},${y + 6}`} stroke={['#AA151B', '#F1BF00', '#AA151B', '#F1BF00', '#AA151B', '#F1BF00', '#AA151B'][i]} strokeWidth={34} strokeLinecap="round" opacity={0.85} /><g transform={`translate(${x},${y})`}><path d="M-60,0 L40,-10 L70,0 L40,10 Z" fill="#e9eef8" stroke={INK2} strokeWidth={4} /><path d="M-10,-6 L-40,-40 L-20,-40 L14,-6 Z M-10,6 L-40,40 L-20,40 L14,6 Z" fill="#c9d3e8" stroke={INK2} strokeWidth={3} /></g></g>; })}
-      <path d="M0,860 L200,760 L320,800 L460,700 L620,790 L780,720 L960,780 L1140,690 L1320,770 L1500,720 L1700,790 L1920,740 L1920,1080 L0,1080 Z" fill="#c98b5a" stroke={INK2} strokeWidth={6} />
-      <Pop k={k} t0={60} x={1430} y={560}>{card(560, 230, <>{T(0, -20, '12 DE OCTUBRE', 70, '#AA151B')}{T(0, 60, 'FIESTA NACIONAL', 50)}</>)}</Pop>
-    </>)}<Peek c="ES" f={f} k={k} x={300} e="laugh" /></>;
+    amb = <><Jets f={f} k={k} y={170} every={300} /><Clouds f={f} n={4} y0={30} y1={110} sp={0.5} /></>;
+    body = <>{ov(<Pop k={k} t0={60} x={1430} y={430}>{card(560, 230, <>{T(0, -20, '12 DE OCTUBRE', 70, '#AA151B')}{T(0, 60, 'FIESTA NACIONAL', 50)}</>)}</Pop>)}<Peek c="ES" f={f} k={k} x={300} e="laugh" /></>;
   } else if (img === 'tortilla') {
-    body = <>{svg(<>
-      <Pop k={k} t0={8} x={700} y={600}><ellipse rx={420} ry={120} fill="#fff" stroke={INK2} strokeWidth={6} /><ellipse cy={-40} rx={330} ry={100} fill="#f2c14e" stroke={INK2} strokeWidth={6} /><path d="M-330,-40 Q-320,40 0,50 Q320,40 330,-40" fill="#e0a83a" stroke={INK2} strokeWidth={6} /><path d="M0,-40 L330,-60 Q300,10 0,-40 Z" fill="#fff2b8" stroke={INK2} strokeWidth={4} />{[[-150, -60], [-60, -90], [80, -80], [180, -50], [-220, -30]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={26} ry={12} fill="#d9902a" opacity={0.8} />)}</Pop>
-      <Pop k={k} t0={40} x={1450} y={400}><g transform="rotate(4)"><rect x={-260} y={-190} width={520} height={380} fill="#f3e6c4" stroke={INK2} strokeWidth={6} />{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M-220,${-110 + i * 50} q110,${-10 + (i % 2) * 20} 220,0 q110,${(i % 2) * -20} 220,0`} stroke="#6b5a45" strokeWidth={5} fill="none" />)}{T(0, -140, 'NAVARRA', 46, '#7a3b1f')}</g></Pop>
-    </>)}<Big x={1450} y={760} k={k} t0={70} size={130} color="#e0a83a">1817</Big><Peek c="ES" f={f} k={k} x={1750} e="proud" /></>;
+    amb = <><SteamPuffs f={f} x={720} y={600} k={1} s={1} /><Motes f={f} n={18} col="#fff2c0" y0={150} y1={800} /></>;
+    body = <><Big x={1500} y={330} k={k} t0={40} size={150} color="#e0a83a">1817</Big><Big x={1500} y={480} k={k} t0={70} size={60} color="#7a3b1f">NAVARRA</Big><Peek c="ES" f={f} k={k} x={1750} e="proud" /></>;
   } else if (img === 'paella') {
-    body = <>{svg(<>
-      <path d="M0,520 C500,480 1300,560 1920,500 L1920,1080 L0,1080 Z" fill="#a9d18e" />
-      {Array.from({length: 7}, (_, r) => <path key={r} d={`M0,${560 + r * 70} C600,${530 + r * 70} 1300,${590 + r * 70} 1920,${550 + r * 70}`} stroke="#7fb36a" strokeWidth={10} fill="none" />)}
-      <Pop k={k} t0={10} x={700} y={700}><ellipse rx={420} ry={170} fill="#2d2d2d" stroke={INK2} strokeWidth={8} /><ellipse cy={-12} rx={380} ry={145} fill="#f0b429" stroke={INK2} strokeWidth={5} /><path d="M-420,0 L-520,-10 M420,0 L520,-10" stroke="#2d2d2d" strokeWidth={22} strokeLinecap="round" />{Array.from({length: 26}, (_, i) => <circle key={i} cx={Math.cos(i * 2.4) * (60 + (i * 37) % 280)} cy={-12 + Math.sin(i * 2.4) * (24 + (i * 13) % 100)} r={i % 3 ? 14 : 22} fill={i % 3 ? '#7ab648' : '#c96a3a'} stroke={INK2} strokeWidth={3} />)}</Pop>
-      <Pop k={k} t0={50} x={1440} y={330}>{card(620, 220, <>{T(0, -10, 'PAELLA = SARTÉN', 64, '#c1121f')}{T(0, 60, '(EN VALENCIANO)', 40)}</>)}</Pop>
-    </>)}<Peek c="ES" f={f} k={k} x={1700} e="happy" /></>;
+    amb = <><Fire f={f} x={545} y={900} k={1} /><SteamPuffs f={f} x={545} y={760} k={1.2} s={1.2} /><Birds f={f} period={300} y={160} /></>;
+    body = <>{ov(<Pop k={k} t0={50} x={1440} y={330}>{card(620, 220, <>{T(0, -10, 'PAELLA = SARTÉN', 64, '#c1121f')}{T(0, 60, '(EN VALENCIANO)', 40)}</>)}</Pop>)}<Peek c="ES" f={f} k={k} x={1700} e="happy" /></>;
   } else if (img === 'jamon') {
-    body = <>{svg(<>
-      <path d="M0,700 C500,660 1200,740 1920,690 L1920,1080 L0,1080 Z" fill="#d9c27a" stroke={INK2} strokeWidth={6} />
-      {[[200, 560, 1.2], [520, 520, 0.9], [1580, 540, 1.1], [1820, 600, 0.8]].map(([x, y, sc], i) => <g key={i} transform={`translate(${x},${y}) scale(${sc})`}><rect x={-16} y={40} width={32} height={140} fill="#6b4b33" stroke={INK2} strokeWidth={4} /><ellipse rx={130} ry={90} fill="#4e7d3a" stroke={INK2} strokeWidth={5} /><ellipse cx={-40} cy={-20} rx={60} ry={40} fill="#5f9446" /></g>)}
-      {Array.from({length: 5}, (_, i) => <Pop key={i} k={k} t0={14 + i * 8} x={520 + i * 230} y={860 + (i % 2) * 40}><g transform={`translate(0,${Math.abs(Math.sin(f * 0.1 + i)) * -10}) scale(${i % 2 ? -1 : 1},1)`}><ellipse rx={90} ry={50} fill="#4a3a3f" stroke={INK2} strokeWidth={5} /><ellipse cx={86} cy={-6} rx={36} ry={28} fill="#4a3a3f" stroke={INK2} strokeWidth={5} /><ellipse cx={116} cy={0} rx={12} ry={10} fill="#6b5257" stroke={INK2} strokeWidth={3} /><circle cx={92} cy={-14} r={4} fill="#fff" />{[-50, -20, 30, 60].map((lx) => <rect key={lx} x={lx - 8} y={36} width={16} height={34} rx={5} fill="#3b2f33" stroke={INK2} strokeWidth={3} />)}</g></Pop>)}
-      {Array.from({length: 12}, (_, i) => <Pop key={i} k={k} t0={40 + i * 3} x={300 + hash(i) * 1300} y={820 + hash(i * 3) * 160}><ellipse rx={14} ry={20} fill="#8a5a2b" stroke={INK2} strokeWidth={3} /><path d="M-14,-10 Q0,-30 14,-10" fill="#6b4b33" stroke={INK2} strokeWidth={3} /></Pop>)}
-      <Pop k={k} t0={60} x={1100} y={300}>{card(560, 190, <>{T(0, 0, 'MONTANERA', 76, '#7a3b1f')}{T(0, 60, 'OTOÑO + INVIERNO', 40)}</>)}</Pop>
-    </>)}</>;
+    amb = <><Falling f={f} n={24} cols={['#d9902a', '#b5793d', '#e8b23a']} sp={1.2} /><Clouds f={f} n={3} y0={40} y1={140} sp={0.4} /></>;
+    body = <>{ov(<Pop k={k} t0={60} x={1250} y={300}>{card(560, 190, <>{T(0, 0, 'MONTANERA', 76, '#7a3b1f')}{T(0, 60, 'OTOÑO + INVIERNO', 40)}</>)}</Pop>)}</>;
   } else if (img === 'olivo') {
-    body = <>{svg(<>
-      <path d="M0,520 C600,480 1300,540 1920,500 L1920,1080 L0,1080 Z" fill="#d9b77a" />
-      {Array.from({length: 5}, (_, r) => Array.from({length: 11}, (_, c) => { const sc = 0.5 + r * 0.18; return <Pop key={r + '_' + c} k={k} t0={4 + c * 2 + r * 5} x={60 + c * 180 + (r % 2) * 90} y={560 + r * 100}><g transform={`scale(${sc})`}><path d="M-8,0 Q-14,40 -4,80 L10,80 Q18,40 8,0 Z" fill="#6b4b33" stroke={INK2} strokeWidth={4} /><ellipse cy={-30} rx={80} ry={52} fill="#7c9a4d" stroke={INK2} strokeWidth={4} /><circle cx={-30} cy={-30} r={7} fill="#3b2f24" /><circle cx={24} cy={-18} r={7} fill="#3b2f24" /></g></Pop>; }))}
-      <Pop k={k} t0={50} x={1480} y={260}><path d="M-50,-170 h100 v60 q50,30 50,90 v200 q0,14 -14,14 h-172 q-14,0 -14,-14 v-200 q0,-60 50,-90 Z" fill="#b7c94a" stroke={INK2} strokeWidth={6} opacity={0.95} /><rect x={-70} y={20} width={140} height={90} rx={8} fill="#f6efe0" stroke={INK2} strokeWidth={4} />{T(0, 78, 'ACEITE', 34, '#4e6b1f')}</Pop>
-    </>)}<Big x={700} y={260} k={k} t0={30} size={110} color="#4e6b1f">N.º 1 DEL MUNDO</Big></>;
+    amb = <><Birds f={f} period={260} y={170} /><Motes f={f} n={22} col="#fff3b0" y0={300} y1={1000} /></>;
+    body = <><Big x={1240} y={300} k={k} t0={30} size={110} color="#4e6b1f">N.º 1 DEL MUNDO</Big><Big x={1240} y={430} k={k} t0={55} size={56} color="#3b2f24">ACEITE DE OLIVA</Big></>;
   } else if (img === 'reloj') {
     const ang = Math.min(1, k / 80) * 30;
-    body = <>{svg(<>
-      <Pop k={k} t0={6} x={620} y={520}><circle r={300} fill="#fffaf0" stroke={INK2} strokeWidth={12} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-270} x2={0} y2={-235} stroke={INK2} strokeWidth={10} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-150} stroke={INK2} strokeWidth={16} strokeLinecap="round" transform={`rotate(${300 + ang})`} /><line x1={0} y1={0} x2={0} y2={-230} stroke="#c1121f" strokeWidth={10} strokeLinecap="round" transform={`rotate(${f * 6})`} /><circle r={18} fill={INK2} /></Pop>
-      <Pop k={k} t0={40} x={1400} y={380}>{card(700, 300, <>{T(0, -70, '1940', 90, '#c1121f')}{T(0, 10, '+1 HORA', 64)}{T(0, 90, 'HORA DE EUROPA CENTRAL', 40, '#1d4e89')}</>)}</Pop>
-      <Pop k={k} t0={80} x={1400} y={720}><g>{[['PT', -230], ['UK', 0], ['ES', 230]].map(([c, x]) => <g key={c as string} transform={`translate(${x},0)`}><rect x={-100} y={-70} width={200} height={140} rx={16} fill="#1b1430" stroke={INK2} strokeWidth={4} /><text y={20} textAnchor="middle" fontFamily="Lilita" fontSize={56} fill={c === 'ES' ? '#ffd166' : '#7ef0b0'}>{c === 'ES' ? '22:00' : '21:00'}</text><text y={56} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={24} fill="#cfd3ff">{c === 'ES' ? 'ESPAÑA' : c === 'PT' ? 'PORTUGAL' : 'REINO UNIDO'}</text></g>)}</g></Pop>
+    amb = <><Stars f={f} n={30} h={200} /><Motes f={f} n={20} col="#ffd27a" y0={500} y1={1000} /></>;
+    body = <>{ov(<>
+      <Pop k={k} t0={30} x={1450} y={330}>{card(620, 280, <>{T(0, -60, '1940', 90, '#c1121f')}{T(0, 20, '+1 HORA', 64)}{T(0, 95, 'HORA DE EUROPA CENTRAL', 36, '#1d4e89')}</>)}</Pop>
+      <Pop k={k} t0={80} x={1220} y={760}><g>{[['PT', -230], ['UK', 0], ['ES', 230]].map(([c, x]) => <g key={c as string} transform={`translate(${x},0)`}><rect x={-100} y={-70} width={200} height={140} rx={16} fill="#1b1430" stroke={INK2} strokeWidth={4} /><text y={20} textAnchor="middle" fontFamily="Lilita" fontSize={56} fill={c === 'ES' ? '#ffd166' : '#7ef0b0'}>{c === 'ES' ? '22:00' : '21:00'}</text><text y={56} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={24} fill="#cfd3ff">{c === 'ES' ? 'ESPAÑA' : c === 'PT' ? 'PORTUGAL' : 'REINO UNIDO'}</text></g>)}</g></Pop>
+      <Pop k={k} t0={14} x={330} y={330}><circle r={110} fill="#fffaf0" stroke={INK2} strokeWidth={8} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-98} x2={0} y2={-84} stroke={INK2} strokeWidth={5} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-55} stroke={INK2} strokeWidth={9} strokeLinecap="round" transform={`rotate(${300 + ang})`} /><line x1={0} y1={0} x2={0} y2={-84} stroke="#c1121f" strokeWidth={5} strokeLinecap="round" transform={`rotate(${f * 6})`} /><circle r={9} fill={INK2} /></Pop>
     </>)}<Peek c="ES" f={f} k={k} x={240} e="shock" /></>;
   } else if (img === 'raya') {
-    const u = eOut((k - 20) / 80);
-    body = <>{svg(<>
-      <path d="M0,0 L1920,0 L1920,1080 L0,1080 Z" fill="#cfe7f5" />
-      <path d="M560,120 L1500,140 L1640,300 L1560,520 L1660,700 L1380,900 L900,960 L760,900 L700,760 L640,560 L600,380 Z" fill="#f1d9a0" stroke={INK2} strokeWidth={6} />
-      <path d="M560,120 L760,130 L720,300 L760,420 L700,560 L740,700 L700,880 L640,900 L560,820 L520,640 L470,460 L500,300 Z" fill="#b9dca0" stroke={INK2} strokeWidth={6} />
-      <path d="M760,130 L720,300 L760,420 L700,560 L740,700 L700,880" stroke="#c1121f" strokeWidth={12} fill="none" strokeDasharray="1400" strokeDashoffset={1400 * (1 - u)} strokeLinecap="round" />
-      {T(600, 520, 'PORTUGAL', 40, '#2f6b2f')}{T(1150, 520, 'ESPAÑA', 64, '#AA151B')}
-    </>)}<Big x={1450} y={820} k={k} t0={60} size={100} color="#c1121f">1.214 KM</Big><Big x={1450} y={935} k={k} t0={90} size={70} color="#1d4e89">DESDE 1297</Big></>;
+    amb = <><Sparkle f={f} x0={500} x1={1500} y0={760} y1={980} /><Birds f={f} period={280} y={180} /><Clouds f={f} n={3} y0={40} y1={140} sp={0.4} /></>;
+    body = <>{ov(<><FlagPole c="PT" x={240} y={300} w={190} f={f} /><FlagPole c="ES" x={1500} y={300} w={190} f={f} /></>)}<Big x={1300} y={680} k={k} t0={60} size={100} color="#c1121f">1.214 KM</Big><Big x={1300} y={800} k={k} t0={90} size={64} color="#1d4e89">DESDE 1297</Big></>;
   } else if (img === 'turistas') {
-    const bar = (x: number, v: number, c: string, lab: string, col: string) => { const h = 560 * v * eOut((k - 20) / 60); return <g><rect x={x - 130} y={900 - h} width={260} height={h} rx={14} fill={col} stroke={INK2} strokeWidth={6} /><g transform={`translate(${x - 70},${940})`}><Flag c={c} w={140} h={94} /></g>{T(x, 880 - h, lab, 64)}</g>; };
-    body = <>{svg(<>
-      {bar(700, 1, 'FR', '100 M', '#4f7cc9')}{bar(1200, 0.94, 'ES', '94 M', '#e8a33a')}
-      <Pop k={k} t0={80} x={1580} y={260}>{card(420, 150, T(0, 22, 'N.º 1 vs N.º 2', 54, '#c1121f'))}</Pop>
-    </>)}<Peek c="FR" f={f} k={k} x={300} e="smug" /></>;
+    const bar = (x: number, v: number, c: string, lab: string, col: string) => { const h = 360 * v * eOut((k - 20) / 60); return <g><rect x={x - 100} y={960 - h} width={200} height={h} rx={14} fill={col} stroke={INK2} strokeWidth={6} opacity={0.95} /><g transform={`translate(${x - 55},${880 - h - 150})`}><Flag c={c} w={110} h={74} /></g><rect x={x - 55} y={880 - h - 150} width={110} height={74} fill="none" stroke={INK2} strokeWidth={4} />{T(x, 945 - h - 15, lab, 60, '#fff')}</g>; };
+    amb = <><Clouds f={f} n={3} y0={30} y1={120} sp={0.5} /><Birds f={f} period={300} y={220} /></>;
+    body = <>{ov(<>{bar(820, 1, 'FR', '100 M', '#4f7cc9')}{bar(1100, 0.94, 'ES', '94 M', '#e8a33a')}<Pop k={k} t0={80} x={960} y={300}>{card(420, 130, T(0, 20, 'N.º 1 vs N.º 2', 54, '#c1121f'))}</Pop></>)}<Peek c="FR" f={f} k={k} x={300} e="smug" /></>;
   } else if (img === 'arroz') {
-    body = <>{svg(<>
-      <path d="M0,600 C600,560 1300,640 1920,590 L1920,1080 L0,1080 Z" fill="#8fc6d6" />
-      {Array.from({length: 4}, (_, r) => Array.from({length: 14}, (_, c) => <Pop key={r + '_' + c} k={k} t0={4 + c * 2 + r * 3} x={60 + c * 140 + (r % 2) * 70} y={640 + r * 100}><path d="M0,40 Q-6,0 -20,-40 M0,40 Q4,-10 10,-50 M0,40 Q8,0 26,-34" stroke="#5f9a3a" strokeWidth={6} fill="none" /><ellipse cx={10} cy={-54} rx={7} ry={12} fill="#e8d27a" /></Pop>))}
-      <Pop k={k} t0={50} x={600} y={300}><g><g transform="translate(-140,-80)"><Flag c="IT" w={240} h={160} /></g><rect x={-140} y={-80} width={240} height={160} fill="none" stroke={INK2} strokeWidth={5} />{T(-20, 140, 'N.º 1', 70, '#2a9d8f')}</g></Pop>
-      <Pop k={k} t0={70} x={1250} y={330}><g transform="scale(0.8)"><g transform="translate(-120,-80)"><Flag c="ES" w={240} h={160} /></g><rect x={-120} y={-80} width={240} height={160} fill="none" stroke={INK2} strokeWidth={5} />{T(0, 140, 'N.º 2', 70, '#c1121f')}</g></Pop>
-    </>)}<Peek c="IT" f={f} k={k} x={1700} e="smug" /></>;
+    amb = <><Sparkle f={f} x0={0} x1={1920} y0={620} y1={1050} n={24} /><Birds f={f} period={260} y={150} /><Clouds f={f} n={3} y0={30} y1={110} sp={0.4} /></>;
+    body = <>{ov(<><Pop k={k} t0={50} x={1180} y={320}><g><g transform="translate(-120,-80)"><Flag c="IT" w={240} h={160} /></g><rect x={-120} y={-80} width={240} height={160} fill="none" stroke={INK2} strokeWidth={5} /><g transform="translate(0,140)"><rect x={-110} y={-50} width={220} height={74} rx={14} fill="#fffaf0" stroke={INK2} strokeWidth={4} />{T(0, 8, 'N.º 1', 60, '#2a9d8f')}</g></g></Pop>
+      <Pop k={k} t0={70} x={1500} y={360}><g transform="scale(0.8)"><g transform="translate(-120,-80)"><Flag c="ES" w={240} h={160} /></g><rect x={-120} y={-80} width={240} height={160} fill="none" stroke={INK2} strokeWidth={5} /><g transform="translate(0,140)"><rect x={-110} y={-50} width={220} height={74} rx={14} fill="#fffaf0" stroke={INK2} strokeWidth={4} />{T(0, 8, 'N.º 2', 60, '#c1121f')}</g></g></Pop></>)}<Peek c="IT" f={f} k={k} x={1720} e="smug" /></>;
   } else if (img === 'britanicos') {
-    body = <>{svg(<>
-      <rect x={0} y={560} width={W} height={520} fill="#f3dc9b" /><rect x={0} y={420} width={W} height={150} fill="#3d9bd1" />
-      {Array.from({length: 18}, (_, i) => <Pop key={i} k={k} t0={6 + i * 3} x={100 + (i % 9) * 210} y={680 + Math.floor(i / 9) * 180}><path d="M-60,-40 Q0,-110 60,-40 Z" fill={['#c1121f', '#ffffff', '#1d4e89'][i % 3]} stroke={INK2} strokeWidth={4} /><line x1={0} y1={-60} x2={0} y2={40} stroke={INK2} strokeWidth={5} /><rect x={-50} y={40} width={100} height={22} rx={8} fill={['#ff8fab', '#ffd166', '#8fd3ff'][i % 3]} stroke={INK2} strokeWidth={3} /></Pop>)}
-      <Pop k={k} t0={40} x={1380} y={250}>{card(640, 220, <>{T(0, -10, '+18 MILLONES', 76, '#1d4e89')}{T(0, 60, 'DE BRITÁNICOS EN 2024', 40)}</>)}</Pop>
-    </>)}<Peek c="UK" f={f} k={k} x={360} e="happy" /></>;
+    amb = <><Sparkle f={f} x0={900} x1={1920} y0={330} y1={520} n={20} /><Birds f={f} period={240} y={190} col="#f4f4f4" /><Clouds f={f} n={3} y0={30} y1={110} sp={0.4} /></>;
+    body = <>{ov(<Pop k={k} t0={40} x={1380} y={300}>{card(640, 220, <>{T(0, -10, '+18 MILLONES', 76, '#1d4e89')}{T(0, 60, 'DE BRITÁNICOS EN 2024', 40)}</>)}</Pop>)}<Peek c="UK" f={f} k={k} x={360} e="happy" /></>;
   } else if (img === 'abendbrot') {
-    body = <>{svg(<>
-      <rect x={0} y={640} width={W} height={440} fill="#c98b5a" stroke={INK2} strokeWidth={6} />
-      <Pop k={k} t0={8} x={640} y={700}><ellipse rx={360} ry={70} fill="#fff" stroke={INK2} strokeWidth={6} /><path d="M-240,-10 Q-240,-120 -100,-120 L100,-120 Q240,-120 240,-10 Z" fill="#b5793d" stroke={INK2} strokeWidth={6} />{[-150, -60, 30, 120].map((x) => <path key={x} d={`M${x},-110 q20,20 0,40`} stroke="#8a5528" strokeWidth={5} fill="none" />)}<g transform="translate(260,-20)"><path d="M-60,30 L60,30 L40,-40 L-40,-40 Z" fill="#ffd166" stroke={INK2} strokeWidth={5} /><circle cx={-10} cy={0} r={7} fill="#e8b23a" /></g><g transform="translate(-300,-14)"><ellipse rx={70} ry={30} fill="#d0675a" stroke={INK2} strokeWidth={5} /><circle cx={-20} r={8} fill="#f6c8b8" /><circle cx={20} cy={6} r={6} fill="#f6c8b8" /></g></Pop>
-      <Pop k={k} t0={40} x={1420} y={360}><g>{[['DE', -230, '18:00', '#7ef0b0'], ['ES', 230, '22:00', '#ffd166']].map(([c, x, t, col]) => <g key={c as string} transform={`translate(${x},0)`}><rect x={-190} y={-110} width={380} height={220} rx={20} fill="#1b1430" stroke={INK2} strokeWidth={5} /><g transform="translate(-40,-90)"><Flag c={c as string} w={80} h={52} /></g><text y={60} textAnchor="middle" fontFamily="Lilita" fontSize={90} fill={col as string}>{t}</text></g>)}</g></Pop>
-    </>)}<Big x={1420} y={620} k={k} t0={70} size={90} color="#3b2f24">HORA DE CENAR</Big></>;
+    amb = <><Motes f={f} n={26} col="#ffe7a8" y0={100} y1={900} /></>;
+    body = <>{ov(<Pop k={k} t0={40} x={1340} y={330}><g>{[['DE', -210, '18:00', '#7ef0b0'], ['ES', 210, '22:00', '#ffd166']].map(([c, x, t, col]) => <g key={c as string} transform={`translate(${x},0)`}><rect x={-180} y={-110} width={360} height={220} rx={20} fill="#1b1430" stroke={INK2} strokeWidth={5} /><g transform="translate(-40,-90)"><Flag c={c as string} w={80} h={52} /></g><text y={60} textAnchor="middle" fontFamily="Lilita" fontSize={90} fill={col as string}>{t}</text></g>)}</g></Pop>)}<Big x={1340} y={560} k={k} t0={70} size={80} color="#fff">HORA DE CENAR</Big></>;
   } else if (img === 'andorra') {
-    body = <>{svg(<>
-      <path d="M0,760 L260,380 L460,560 L760,260 L1060,560 L1300,340 L1600,600 L1920,420 L1920,1080 L0,1080 Z" fill="#8aa0b8" stroke={INK2} strokeWidth={6} />
-      <path d="M260,380 L320,470 L280,450 L230,500 L210,440 Z M760,260 L830,370 L780,350 L720,400 L700,340 Z M1300,340 L1360,430 L1320,410 L1270,460 L1250,400 Z" fill="#fff" />
-      <FlagPole c="FR" x={560} y={420} w={260} f={f} /><FlagPole c="ES" x={1200} y={420} w={260} f={f} />
-      <Pop k={k} t0={50} x={560} y={975}>{T(0, 0, 'PRESIDENTE DE FRANCIA', 42, '#1d4e89')}</Pop><Pop k={k} t0={70} x={1330} y={975}>{T(0, 0, 'OBISPO DE URGELL', 42, '#AA151B')}</Pop>
-    </>)}<Big x={1400} y={250} k={k} t0={20} size={90} color="#0018A8">2 JEFES DE ESTADO</Big><Peek c="AD" f={f} k={k} x={960} e="scared" /></>;
+    amb = <><Clouds f={f} n={4} y0={30} y1={160} sp={0.35} /><Birds f={f} period={320} y={230} /></>;
+    body = <>{ov(<><FlagPole c="FR" x={1330} y={380} w={200} f={f} /><FlagPole c="ES" x={1620} y={380} w={200} f={f} /><Pop k={k} t0={50} x={1430} y={900}><rect x={-260} y={-40} width={520} height={110} rx={14} fill="#fffaf0" stroke={INK2} strokeWidth={4} />{T(0, 0, 'PRESIDENTE DE FRANCIA', 36, '#1d4e89')}{T(0, 50, '+ OBISPO DE URGELL', 36, '#AA151B')}</Pop></>)}<Big x={1400} y={250} k={k} t0={20} size={86} color="#0018A8">2 JEFES DE ESTADO</Big><Peek c="AD" f={f} k={k} x={520} e="scared" /></>;
   } else if (img === 'hablantes') {
-    body = <>{svg(<>
-      {Array.from({length: 13}, (_, i) => <Pop key={i} k={k} t0={6 + i * 3} x={180 + (i % 13) * 120} y={720}><g><circle r={44} fill="#006847" stroke={INK2} strokeWidth={4} /><circle r={30} fill="#fff" /><circle r={14} fill="#ce1126" /></g></Pop>)}
-      {Array.from({length: 5}, (_, i) => <Pop key={i} k={k} t0={50 + i * 4} x={180 + i * 120} y={880}><g><circle r={44} fill="#F1BF00" stroke={INK2} strokeWidth={4} /><circle r={18} fill="#AA151B" /></g></Pop>)}
-      {T(80, 650, 'MÉXICO: +130 M', 54, '#006847', 'start')}{T(80, 960, 'ESPAÑA: ~49 M', 54, '#AA151B', 'start')}
-      <Pop k={k} t0={40} x={1500} y={330}>{card(560, 200, <>{T(0, -4, '×3', 110, '#006847')}{T(0, 70, 'CASI TRES VECES', 40)}</>)}</Pop>
-    </>)}<Peek c="MX" f={f} k={k} x={1720} e="laugh" /></>;
+    amb = <><PapelPicado f={f} y={-10} /><Motes f={f} n={14} col="#fff2b0" y0={200} y1={900} /></>;
+    body = <>{ov(<g>
+      <rect x={30} y={600} width={900} height={380} rx={20} fill="rgba(255,250,240,.88)" stroke={INK2} strokeWidth={5} />
+      {Array.from({length: 13}, (_, i) => <Pop key={i} k={k} t0={6 + i * 3} x={100 + i * 64} y={760}><g><circle r={28} fill="#006847" stroke={INK2} strokeWidth={3} /><circle r={19} fill="#fff" /><circle r={9} fill="#ce1126" /></g></Pop>)}
+      {Array.from({length: 5}, (_, i) => <Pop key={i} k={k} t0={50 + i * 4} x={100 + i * 64} y={900}><g><circle r={28} fill="#F1BF00" stroke={INK2} strokeWidth={3} /><circle r={11} fill="#AA151B" /></g></Pop>)}
+      {T(70, 700, 'MÉXICO: +130 M', 48, '#006847', 'start')}{T(440, 915, 'ESPAÑA: ~49 M', 48, '#AA151B', 'start')}
+      <Pop k={k} t0={40} x={1450} y={330}>{card(520, 200, <>{T(0, -4, '×3', 110, '#006847')}{T(0, 70, 'CASI TRES VECES', 40)}</>)}</Pop></g>)}<Peek c="MX" f={f} k={k} x={1720} e="laugh" /></>;
   } else if (img === 'columbus') {
-    body = <>{svg(<>
-      <rect x={0} y={700} width={W} height={380} fill="#9aa3ad" /><rect x={0} y={690} width={W} height={20} fill="#e9e4dc" />
-      {Array.from({length: 8}, (_, i) => { const x = ((i * 260 + k * 3) % 2200) - 140; return <g key={i} transform={`translate(${x},640)`}><rect x={-6} y={-200} width={12} height={200} fill="#6b5a45" /><g transform="translate(6,-200)"><Flag c="US" w={150} h={80} /></g></g>; })}
-      <Pop k={k} t0={20} x={1300} y={300}><g transform="rotate(-3)"><rect x={-250} y={-180} width={500} height={360} rx={18} fill="#fff" stroke={INK2} strokeWidth={6} /><rect x={-250} y={-180} width={500} height={90} rx={18} fill="#c1121f" stroke={INK2} strokeWidth={6} />{T(0, -118, 'OCTUBRE', 52, '#fff')}{T(0, 40, '2.º LUNES', 70, INK2)}{T(0, 120, 'DESDE 1937', 44, '#1d4e89')}</g></Pop>
-    </>)}<Peek c="US" f={f} k={k} x={400} e="laugh" /></>;
+    amb = <><Falling f={f} n={40} cols={['#B22234', '#ffffff', '#3C3B6E', '#ffd166']} sp={2.2} /></>;
+    body = <>{ov(<Pop k={k} t0={20} x={1450} y={330}><g transform="rotate(-3)"><rect x={-230} y={-170} width={460} height={340} rx={18} fill="#fff" stroke={INK2} strokeWidth={6} /><rect x={-230} y={-170} width={460} height={86} rx={18} fill="#c1121f" stroke={INK2} strokeWidth={6} />{T(0, -110, 'OCTUBRE', 50, '#fff')}{T(0, 40, '2.º LUNES', 66, INK2)}{T(0, 115, 'DESDE 1937', 42, '#1d4e89')}</g></Pop>)}<Peek c="US" f={f} k={k} x={400} e="laugh" /></>;
   } else if (img === 'coria') {
-    body = <>{svg(<>
-      <path d="M0,720 C500,690 1300,760 1920,700 L1920,1080 L0,1080 Z" fill="#5fa8d3" stroke={INK2} strokeWidth={6} />
-      <g transform="translate(300,560)"><path d="M-200,0 L-120,-150 L120,-150 L200,0 Z" fill="#7a3b1f" stroke={INK2} strokeWidth={6} /><rect x={-150} y={0} width={300} height={160} fill="#f6efe0" stroke={INK2} strokeWidth={6} /></g>
-      <Pop k={k} t0={20} x={1000} y={420}><g><rect x={-150} y={-250} width={300} height={500} rx={10} fill="#f6efe0" stroke={INK2} strokeWidth={6} /><circle r={80} fill="#BC002D" /><g transform="translate(0,160)">{T(0, 0, 'HASEKURA', 44, INK2)}</g></g></Pop>
-      <Pop k={k} t0={55} x={1500} y={320}>{card(560, 220, <>{T(0, -10, '~700', 100, '#BC002D')}{T(0, 70, 'SE APELLIDAN «JAPÓN»', 40)}</>)}</Pop>
-    </>)}<Big x={1500} y={600} k={k} t0={80} size={90} color="#1d4e89">1614</Big><Peek c="JP" f={f} k={k} x={1760} e="happy" /></>;
+    amb = <><Falling f={f} n={30} cols={['#ffc4d6', '#ffb0c8', '#fff0f5']} sp={1.0} /><Sparkle f={f} x0={0} x1={600} y0={760} y1={1060} n={12} /></>;
+    body = <>{ov(<Pop k={k} t0={40} x={1460} y={330}>{card(540, 220, <>{T(0, -10, '~700', 100, '#BC002D')}{T(0, 70, 'SE APELLIDAN «JAPÓN»', 38)}</>)}</Pop>)}<Big x={1460} y={560} k={k} t0={80} size={90} color="#1d4e89">1614</Big><Peek c="JP" f={f} k={k} x={1760} e="happy" /></>;
   } else if (img === 'estrecho') {
     const u = eOut((k - 30) / 60);
-    body = <>{svg(<>
-      <rect x={0} y={0} width={W} height={H} fill="#4fa3d1" />
-      <path d="M0,0 L1920,0 L1920,330 Q1400,380 1100,340 Q800,300 400,380 Q160,420 0,400 Z" fill="#f1d9a0" stroke={INK2} strokeWidth={6} />
-      <path d="M0,1080 L1920,1080 L1920,760 Q1500,700 1100,740 Q800,780 400,700 Q160,660 0,690 Z" fill="#e6b980" stroke={INK2} strokeWidth={6} />
-      {T(1500, 200, 'ESPAÑA', 70, '#AA151B')}{T(1500, 950, 'MARRUECOS', 70, '#006233')}
-      <line x1={1000} y1={350} x2={1000} y2={350 + 380 * u} stroke="#fff" strokeWidth={10} strokeDasharray="30 18" />
-      {Array.from({length: 12}, (_, i) => <path key={i} d={`M${(i * 170 + f * 2) % 2000 - 40},${480 + (i % 3) * 70} q20,-10 40,0`} stroke="#bfe3ff" strokeWidth={4} fill="none" />)}
-    </>)}<Big x={1320} y={540} k={k} t0={60} size={120} color="#fff">14 KM</Big><Big x={560} y={540} k={k} t0={90} size={70} color="#ffd166">MUNDIAL 2030</Big></>;
+    amb = <><Sparkle f={f} x0={0} x1={1800} y0={400} y1={700} n={26} /><Birds f={f} period={220} y={160} col="#f4f4f4" /><Clouds f={f} n={3} y0={30} y1={110} sp={0.45} /></>;
+    body = <>{ov(<><line x1={700} y1={760} x2={700 + 0 * u} y2={760 - 330 * u} stroke="#fff" strokeWidth={10} strokeDasharray="28 18" strokeLinecap="round" /><circle cx={700} cy={760} r={14} fill="#AA151B" stroke="#fff" strokeWidth={4} /><circle cx={700} cy={430} r={14 * u} fill="#006233" stroke="#fff" strokeWidth={4} /></>)}<Big x={960} y={600} k={k} t0={60} size={110} color="#fff">14 KM</Big><Big x={1400} y={820} k={k} t0={90} size={70} color="#ffd166">MUNDIAL 2030</Big></>;
   } else if (img === 'idioma') {
-    body = <>{svg(<>
-      <Pop k={k} t0={6} x={620} y={540}><circle r={330} fill="#4fa3d1" stroke={INK2} strokeWidth={8} /><path d="M-200,-180 Q-120,-240 -40,-200 Q0,-120 -60,-60 Q-140,-20 -120,80 Q-100,200 -180,160 Q-280,60 -260,-80 Z" fill="#f1d9a0" stroke={INK2} strokeWidth={5} /><path d="M60,-240 Q160,-260 220,-160 Q260,-40 180,40 Q120,120 160,220 Q60,260 40,140 Q20,20 60,-80 Z" fill="#f1d9a0" stroke={INK2} strokeWidth={5} /></Pop>
-      {Array.from({length: 24}, (_, i) => { const a = i * 0.9 + f * 0.01, rr = 380 + (i % 3) * 30; return <g key={i} transform={`translate(${620 + Math.cos(a) * rr},${540 + Math.sin(a) * rr * 0.8}) scale(${eOut((k - i * 2) / 20)})`}><rect x={-34} y={-22} width={68} height={44} rx={14} fill="#fff" stroke={INK2} strokeWidth={3} /><text y={10} textAnchor="middle" fontFamily="Lilita" fontSize={26} fill="#AA151B">¡Ñ!</text></g>; })}
-    </>)}<Big x={1430} y={430} k={k} t0={30} size={130} color="#AA151B"><Num k={k} t0={30} to={635} dur={50} /> M</Big><Big x={1430} y={600} k={k} t0={60} size={60} color="#3b2f24">HABLAN ESPAÑOL</Big></>;
+    amb = <><Motes f={f} n={30} col="#ffe7a8" y0={100} y1={1000} /></>;
+    body = <>{ov(<>{Array.from({length: 16}, (_, i) => { const a = i * 0.39 * 1 + f * 0.012, rr = 230 + (i % 3) * 26; return <g key={i} transform={`translate(${990 + Math.cos(a) * rr},${700 + Math.sin(a) * rr * 0.55}) scale(${eOut((k - i * 2) / 20)})`}><rect x={-30} y={-20} width={60} height={40} rx={12} fill="#fff" stroke={INK2} strokeWidth={3} /><text y={10} textAnchor="middle" fontFamily="Lilita" fontSize={24} fill="#AA151B">¡Ñ!</text></g>; })}</>)}<Big x={1450} y={300} k={k} t0={30} size={130} color="#AA151B"><Num k={k} t0={30} to={635} dur={50} /> M</Big><Big x={1450} y={450} k={k} t0={60} size={56} color="#fff">HABLAN ESPAÑOL</Big></>;
   } else if (img === 'filipinas') {
-    body = <>{svg(<>
-      <rect x={0} y={0} width={W} height={H} fill="#7cc0e0" />
-      {[[700, 300, 1.2], [820, 520, 1.6], [760, 760, 1.1], [980, 640, 0.9], [620, 580, 0.7]].map(([x, y, sc], i) => <Pop key={i} k={k} t0={8 + i * 6} x={x} y={y}><g transform={`scale(${sc})`}><path d="M-90,0 Q-70,-70 0,-60 Q80,-70 90,0 Q60,60 0,50 Q-70,60 -90,0 Z" fill="#7fbf6a" stroke={INK2} strokeWidth={5} /><path d="M-30,-20 l10,-40 l10,40" stroke="#4e7d3a" strokeWidth={6} fill="none" /></g></Pop>)}
-      <Pop k={k} t0={40} x={1450} y={380}>{card(620, 300, <>{T(0, -80, 'FELIPE', 90, '#0038A8')}{T(0, 10, '→ FILIPINAS', 70, '#CE1126')}{T(0, 100, '1543', 60, INK2)}</>)}</Pop>
-    </>)}<Peek c="PH" f={f} k={k} x={1700} e="proud" /></>;
+    amb = <><Clouds f={f} n={4} y0={30} y1={150} sp={0.5} /><Birds f={f} period={260} y={220} /><Sparkle f={f} x0={900} x1={1920} y0={420} y1={760} n={20} /></>;
+    body = <>{ov(<Pop k={k} t0={40} x={1450} y={330}>{card(620, 300, <>{T(0, -80, 'FELIPE', 90, '#0038A8')}{T(0, 10, '→ FILIPINAS', 70, '#CE1126')}{T(0, 100, '1543', 60, INK2)}</>)}</Pop>)}<Peek c="PH" f={f} k={k} x={1700} e="proud" /></>;
   } else if (img === 'palabras') {
     const W2: [string, string][] = [['MESA', 'MESA'], ['SILLA', 'SILYA'], ['CUCHARA', 'KUTSARA'], ['TENEDOR', 'TINIDOR'], ['LAS DOS', 'ALAS DOS']];
-    body = <>{svg(<>
-      {W2.map(([es, tl], i) => <Pop key={i} k={k} t0={10 + i * 14} x={960} y={270 + i * 145}><g><rect x={-700} y={-55} width={560} height={110} rx={18} fill="#fff3b0" stroke={INK2} strokeWidth={5} />{T(-420, 22, es, 60, '#AA151B')}<path d="M-120,0 L120,0 M90,-26 L120,0 L90,26" stroke={INK2} strokeWidth={10} fill="none" strokeLinecap="round" /><rect x={140} y={-55} width={560} height={110} rx={18} fill="#d6e6ff" stroke={INK2} strokeWidth={5} />{T(420, 22, tl, 60, '#0038A8')}</g></Pop>)}
-    </>)}<Peek c="PH" f={f} k={k} x={1800} e="laugh" /></>;
+    amb = <><Motes f={f} n={20} col="#ffe7a8" y0={100} y1={1000} /></>;
+    body = <>{ov(<>{W2.map(([es, tl], i) => <Pop key={i} k={k} t0={10 + i * 14} x={900} y={290 + i * 135}><g><rect x={-620} y={-52} width={500} height={104} rx={18} fill="#fff3b0" stroke={INK2} strokeWidth={5} />{T(-370, 22, es, 58, '#AA151B')}<path d="M-100,0 L100,0 M72,-24 L100,0 L72,24" stroke="#fff" strokeWidth={12} fill="none" strokeLinecap="round" /><path d="M-100,0 L100,0 M72,-24 L100,0 L72,24" stroke={INK2} strokeWidth={6} fill="none" strokeLinecap="round" /><rect x={120} y={-52} width={500} height={104} rx={18} fill="#d6e6ff" stroke={INK2} strokeWidth={5} />{T(370, 22, tl, 58, '#0038A8')}</g></Pop>)}</>)}<Peek c="PH" f={f} k={k} x={1790} e="laugh" /></>;
   } else if (img === 'baler') {
-    body = <>{svg(<>
-      <path d="M0,760 C500,730 1300,790 1920,740 L1920,1080 L0,1080 Z" fill="#7fae5c" stroke={INK2} strokeWidth={6} />
-      {[150, 1700, 1820, 60].map((x, i) => <g key={i} transform={`translate(${x},${700 - (i % 2) * 40})`}><path d="M0,0 Q10,-180 0,-260" stroke="#6b4b33" strokeWidth={16} fill="none" />{[0, 1, 2, 3, 4].map((j) => <path key={j} d={`M0,-260 q${-90 + j * 45},-30 ${-120 + j * 60},40`} stroke="#3f7d4f" strokeWidth={14} fill="none" strokeLinecap="round" />)}</g>)}
-      <Pop k={k} t0={10} x={1000} y={720}><g transform="scale(0.78)"><rect x={-260} y={-200} width={520} height={400} fill="#efe1c0" stroke={INK2} strokeWidth={6} /><path d="M-300,-200 L0,-360 L300,-200 Z" fill="#a4562d" stroke={INK2} strokeWidth={6} /><rect x={-60} y={40} width={120} height={160} rx={60} fill="#5a3a22" stroke={INK2} strokeWidth={5} /><rect x={-40} y={-460} width={80} height={110} fill="#efe1c0" stroke={INK2} strokeWidth={5} /><path d="M0,-460 L0,-560" stroke={INK2} strokeWidth={6} /><g transform="translate(0,-560)"><rect width={110} height={70} fill="#AA151B" /><rect y={17} width={110} height={36} fill="#F1BF00" /></g></g></Pop>
-    </>)}<Big x={430} y={380} k={k} t0={40} size={140} color="#AA151B"><Num k={k} t0={40} to={337} dur={60} /></Big><Big x={430} y={520} k={k} t0={60} size={60} color="#3b2f24">DÍAS</Big><Big x={1420} y={400} k={k} t0={90} size={52} color="#0038A8">30 JUNIO: DÍA DE LA AMISTAD</Big></>;
+    amb = <><Birds f={f} period={300} y={200} /><Motes f={f} n={18} col="#fff2b0" y0={300} y1={1000} /></>;
+    body = <><Big x={420} y={380} k={k} t0={40} size={150} color="#AA151B"><Num k={k} t0={40} to={337} dur={60} /></Big><Big x={420} y={520} k={k} t0={60} size={64} color="#fff">DÍAS</Big><Big x={1380} y={860} k={k} t0={90} size={50} color="#0038A8">30 JUNIO: DÍA DE LA AMISTAD</Big></>;
   } else if (img === 'redes') {
-    body = <>{svg(<>
-      <Pop k={k} t0={6} x={700} y={560}><g><rect x={-200} y={-380} width={400} height={760} rx={50} fill="#1b1430" stroke={INK2} strokeWidth={8} /><rect x={-176} y={-330} width={352} height={640} rx={20} fill="#fffaf0" /><rect x={-150} y={-280} width={300} height={260} rx={14} fill="#cfe7f5" /><rect x={-130} y={-120} width={260} height={70} rx={10} fill="#f4f1de" stroke={INK2} strokeWidth={3} /><circle cx={0} cy={-200} r={50} fill="#F1BF00" stroke={INK2} strokeWidth={4} /><circle cx={0} cy={-200} r={22} fill="#AA151B" />{T(0, 60, '¡NADIE FUE!', 40, '#c1121f')}</g></Pop>
-      {Array.from({length: 16}, (_, i) => { const u = ((k * 0.012 + hash(i)) % 1); return <text key={i} x={760 + Math.sin(i * 3 + f * 0.03) * 160 + i * 6} y={900 - u * 800} fontFamily="Lilita" fontSize={50 + hash(i * 3) * 30} fill={['#ef476f', '#118ab2', '#ffd166'][i % 3]} opacity={1 - u} textAnchor="middle">{['♥', '👍', '↻'][i % 3]}</text>; })}
-    </>)}<Big x={1450} y={420} k={k} t0={30} size={120} color="#0038A8">+3 H/DÍA</Big><Big x={1450} y={560} k={k} t0={60} size={56} color="#3b2f24">EN REDES SOCIALES</Big><Peek c="PH" f={f} k={k} x={1750} e="laugh" /></>;
+    amb = <><Motes f={f} n={30} col="#9fd3ff" y0={0} y1={1080} sz={5} up={0.8} /></>;
+    body = <>{ov(<>
+      <Pop k={k} t0={6} x={620} y={560}><g><rect x={-200} y={-380} width={400} height={760} rx={50} fill="#1b1430" stroke={INK2} strokeWidth={8} /><rect x={-176} y={-330} width={352} height={640} rx={20} fill="#fffaf0" /><rect x={-150} y={-280} width={300} height={260} rx={14} fill="#cfe7f5" /><circle cx={0} cy={-200} r={50} fill="#F1BF00" stroke={INK2} strokeWidth={4} /><circle cx={0} cy={-200} r={22} fill="#AA151B" />{T(0, 60, '¡NADIE FUE!', 40, '#c1121f')}{T(0, 150, `♥ ${Math.round(12 + k * 7.3).toLocaleString('es-ES')}`, 40, '#ef476f')}</g></Pop>
+      {Array.from({length: 16}, (_, i) => { const u = ((k * 0.012 + hash(i)) % 1); return <text key={i} x={700 + Math.sin(i * 3 + f * 0.03) * 160 + i * 6} y={900 - u * 800} fontFamily="Lilita" fontSize={50 + hash(i * 3) * 30} fill={['#ef476f', '#118ab2', '#ffd166'][i % 3]} opacity={1 - u} textAnchor="middle" stroke={INK2} strokeWidth={2}>{['♥', '★', '↻'][i % 3]}</text>; })}
+    </>)}<Big x={1450} y={420} k={k} t0={30} size={120} color="#0038A8">+3 H/DÍA</Big><Big x={1450} y={560} k={k} t0={60} size={56} color="#fff">EN REDES SOCIALES</Big><Peek c="PH" f={f} k={k} x={1750} e="laugh" /></>;
   }
-  return <CutFrame k={k} label={p.label} year={p.year}>{body}<Stamp k={k} /></CutFrame>;
+  const src = img === 'palabras' ? 'bg/palabras.jpg' : img === 'baler' ? 'bg/baler.jpg' : img === 'redes' ? 'bg/redes.jpg' : `bg/${img}.jpg`;
+  return <AbsoluteFill style={{background: '#1b1430', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${lerp(1.03, 1.11, eIO(k / Math.max(1, d)))}) translateX(${dir * lerp(-24, 24, eIO(k / Math.max(1, d)))}px)`, transformOrigin: `${plate.ox}% ${plate.oy}%`}}>
+      <Img src={staticFile(src)} style={{width: W, height: H}} />
+      {amb}
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,8,20,.28) 0%, rgba(10,8,20,0) 26%, rgba(10,8,20,0) 78%, rgba(10,8,20,.32) 100%)'}} />
+    {body}
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 74, background: 'rgba(59,47,36,.92)', transform: `translateY(${(1 - eOut(k / 18)) * 80}px)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px'}}>
+      <div style={{fontFamily: 'Lilita', fontSize: 38, color: '#f6e7c1', letterSpacing: 2}}>{p.label}</div>
+      <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 30, color: '#ffd166', letterSpacing: 2}}>{p.year}</div>
+    </div>
+    <Stamp k={k} />
+  </AbsoluteFill>;
 };
 
 

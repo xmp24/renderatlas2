@@ -1,40 +1,170 @@
 [
-["e01","Why does Brazil speak Portuguese, when almost all of South America speaks Spanish?"],
-["e02","The answer is one line. A single line, drawn across a map, more than five hundred years ago."],
-["e03","And that line split the entire planet between just two countries."],
-["e04","It's 1493. A battered Spanish ship sails back into Europe with incredible news."],
-["e05","Christopher Columbus says he has found a new route to Asia, straight across the Atlantic."],
-["e06","He hasn't, of course. But nobody in Spain knows that yet."],
-["e07","Next door, Portugal hears the news. And Portugal is furious."],
-["e08","For decades, Portuguese sailors had been creeping down the coast of Africa, mapping every bay, every island, every current."],
-["e09","In 1488, they finally rounded the southern tip of the continent. The sea road to India, and its spices, was open."],
-["e10","Pepper, cinnamon, cloves. In Europe, a single ship full of spices could make you rich for life."],
-["e11","And now Spain, their neighbor and their biggest rival, had just jumped the queue by sailing west."],
-["e12","The King of Portugal claims the new lands belong to him. Spain says absolutely not."],
-["e13","Both kingdoms start preparing warships."],
-["e14","So they turn to the one man every Catholic king had to listen to. The Pope."],
-["e15","In 1493, the Pope takes a map of the Atlantic, and draws a line from pole to pole, one hundred leagues west of the Cape Verde islands."],
-["e16","Everything west of the line goes to Spain. Everything east goes to Portugal."],
-["e17","With one stroke of a pen, he hands out half the world. Most of it, no European had ever seen."],
-["e18","Spain is thrilled. Portugal is not."],
-["e19","The line is so close to Africa, that Portuguese ships would barely have room to swing out into the ocean on their way south."],
-["e20","So in 1494, the two kingdoms meet in a small Spanish town called Tordesillas, to negotiate face to face."],
-["e21","Portugal pushes. And pushes. And the line starts to move."],
-["e22","One hundred leagues. Two hundred. Three hundred and seventy leagues west of Cape Verde. Almost two thousand kilometers."],
-["e23","Spain shrugs and signs. After all, what could possibly be out there? Just open ocean. Right?"],
-["e24","Six years later, in 1500, a Portuguese fleet on its way to India swings far out into the Atlantic, and hits land."],
-["e25","A huge, green coastline. And it sits on the Portuguese side of the line."],
-["e26","That land is Brazil."],
-["e27","Some historians think it was an accident. Others think Portugal knew exactly what was out there all along."],
-["e28","Either way, Portugal had just won a slice of the New World that would grow into the fifth largest country on Earth."],
-["e29","Meanwhile, the rest of Europe watches two kingdoms split the planet. And they are not impressed."],
-["e30","France, England and the Netherlands simply ignore the line. The French king reportedly asked to see the clause in Adam's will that left the world to Spain and Portugal."],
-["e31","And there was a second problem. The Earth is round."],
-["e32","When Spanish and Portuguese ships reach the Spice Islands of Asia, from opposite directions, they start fighting over where the line falls on the other side of the planet."],
-["e33","In 1529, they draw a second line, this time in the Pacific. Spain sells its claim to the islands. But it keeps the Philippines anyway."],
-["e34","Over the next three centuries, Spain builds an empire from Mexico to Chile. Portugal builds Brazil, and trading posts from Africa to India and Japan."],
-["e35","Then settlers push past the line, wars redraw it, and new treaties replace it. Slowly, it disappears."],
-["e36","But you can still see it today. Look at South America. Portuguese on one side. Spanish on the other."],
-["e37","More than two hundred million people speak Portuguese in Brazil, because of a line drawn on a map in 1494."],
-["e38","So, where would you have drawn the line?"]
+[
+"e01",
+"Why does Brazil speak Portuguese, when almost all of South America speaks Spanish?"
+],
+[
+"e02",
+"The answer is one line. A single line, drawn across a map, more than five hundred years ago."
+],
+[
+"e03",
+"And that line split the entire planet between just two countries."
+],
+[
+"e03b",
+"This is the story of the Treaty of Tordesillas. And it still shapes the world today."
+],
+[
+"e04",
+"It's 1493. A battered Spanish ship sails back into Europe with incredible news."
+],
+[
+"e05",
+"Christopher Columbus says he has found a new route to Asia, straight across the Atlantic."
+],
+[
+"e06",
+"He hasn't, of course. But nobody in Spain knows that yet."
+],
+[
+"e07",
+"Next door, Portugal hears the news. And Portugal is furious."
+],
+[
+"e08",
+"For decades, Portuguese sailors had been creeping down the coast of Africa, mapping every bay, every island, every current."
+],
+[
+"e09",
+"In 1488, they finally rounded the southern tip of the continent. The sea road to India, and its spices, was open."
+],
+[
+"e10",
+"Pepper, cinnamon, cloves. In Europe, a single ship full of spices could make you rich for life."
+],
+[
+"e11",
+"And now Spain, their neighbor and their biggest rival, had just jumped the queue by sailing west."
+],
+[
+"e12",
+"The King of Portugal claims the new lands belong to him. Spain says absolutely not."
+],
+[
+"e13",
+"Both kingdoms start preparing warships."
+],
+[
+"e13b",
+"Two Catholic kingdoms, about to go to war over lands that almost nobody had even seen."
+],
+[
+"e14",
+"So they turn to the one man every Catholic king had to listen to. The Pope."
+],
+[
+"e15",
+"In 1493, the Pope takes a map of the Atlantic, and draws a line from pole to pole, one hundred leagues west of the Cape Verde islands."
+],
+[
+"e16",
+"Everything west of the line goes to Spain. Everything east goes to Portugal."
+],
+[
+"e17",
+"With one stroke of a pen, he hands out half the world. Most of it, no European had ever seen."
+],
+[
+"e18",
+"Spain is thrilled. Portugal is not."
+],
+[
+"e19",
+"The line is so close to Africa, that Portuguese ships would barely have room to swing out into the ocean on their way south."
+],
+[
+"e20",
+"So in 1494, the two kingdoms meet in a small Spanish town called Tordesillas, to negotiate face to face."
+],
+[
+"e21",
+"Portugal pushes. And pushes. And the line starts to move."
+],
+[
+"e22",
+"One hundred leagues. Two hundred. Three hundred and seventy leagues west of Cape Verde. Almost two thousand kilometers."
+],
+[
+"e23",
+"Spain shrugs and signs. After all, what could possibly be out there? Just open ocean. Right?"
+],
+[
+"e23b",
+"It would turn out to be one of the most expensive shrugs in history."
+],
+[
+"e24",
+"Six years later, in 1500, a Portuguese fleet on its way to India swings far out into the Atlantic, and hits land."
+],
+[
+"e25",
+"A huge, green coastline. And it sits on the Portuguese side of the line."
+],
+[
+"e26",
+"That land is Brazil."
+],
+[
+"e27",
+"Some historians think it was an accident. Others think Portugal knew exactly what was out there all along."
+],
+[
+"e28",
+"Either way, Portugal had just won a slice of the New World that would grow into the fifth largest country on Earth."
+],
+[
+"e29",
+"Meanwhile, the rest of Europe watches two kingdoms split the planet. And they are not impressed."
+],
+[
+"e30",
+"France, England and the Netherlands simply ignore the line. The French king reportedly asked to see the clause in Adam's will that left the world to Spain and Portugal."
+],
+[
+"e30b",
+"English, Dutch and French ships sailed straight across it, hunting for gold, furs and colonies of their own."
+],
+[
+"e31",
+"And there was a second problem. The Earth is round."
+],
+[
+"e32",
+"When Spanish and Portuguese ships reach the Spice Islands of Asia, from opposite directions, they start fighting over where the line falls on the other side of the planet."
+],
+[
+"e33",
+"In 1529, they draw a second line, this time in the Pacific. Spain sells its claim to the islands. But it keeps the Philippines anyway."
+],
+[
+"e34",
+"Over the next three centuries, Spain builds an empire from Mexico to Chile. Portugal builds Brazil, and trading posts from Africa to India and Japan."
+],
+[
+"e35",
+"Then settlers push past the line, wars redraw it, and new treaties replace it. Slowly, it disappears."
+],
+[
+"e36",
+"But you can still see it today. Look at South America. Portuguese on one side. Spanish on the other."
+],
+[
+"e37",
+"More than two hundred million people speak Portuguese in Brazil, because of a line drawn on a map in 1494."
+],
+[
+"e38",
+"So, where would you have drawn the line?"
+]
 ]

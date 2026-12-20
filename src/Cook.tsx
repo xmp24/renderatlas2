@@ -382,16 +382,16 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
           <div style={at(8, 12, {width: 104, height: 84, display: 'flex', alignItems: 'center', justifyContent: 'center'})}><Txt s={70} c={s[i] >= 8 ? '#2b8a3e' : s[i] <= 3 ? RED : INK} sw={0} style={{textShadow: 'none'}}>{s[i]}</Txt></div></div>; }); })}
     {has('spot') && [0, 1, 2].map((k) => <div key={'sp' + k} style={at(100 + k * 700, -260, {width: 380, height: 1500, background: 'linear-gradient(rgba(255,250,200,.22), rgba(255,250,200,0))', transform: `rotate(${Math.sin(t * 0.6 + k * 2) * 20}deg)`, transformOrigin: 'top center', filter: 'blur(10px)'})} />)}
     {/* stations: counters in the foreground, everyone stands behind their own counter */}
+    {ST && <div style={at(-200, 818, {width: 2320, height: 500, background: 'linear-gradient(#4a3b5e, #2a2038 40%, #17111f)', borderTop: `6px solid ${INK}`, boxShadow: 'inset 0 14px 0 rgba(255,255,255,.08)'})}>
+      <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 3px, transparent 3px 160px)', opacity: 0.8}} /></div>}
     {ST && stations.map((v, k) => { const w = (p.sw || 270) - 14; const x0 = v.x - w / 2; const col = COLS[(CAST.indexOf(v.c) + 2) % 8]; const d = dish[v.c]; const bu = burn.has(v.c); const px = v.x + (p.panx ?? 74), py = 700;
       const fl = flares.find((q) => [].concat(q.v).includes(v.c as never)); const flk = fl ? cl(1 - (f - fl.fr) / 120) : 0;
       return <React.Fragment key={'st' + v.c}>
-        <div style={at(x0, 690, {width: w, height: 420, background: `linear-gradient(90deg, ${col}, ${col}dd 70%, ${col}aa)`, border: `6px solid ${INK}`, borderRadius: '10px 10px 0 0'})}>
-          <div style={at(-6, -6, {width: w, height: 30, background: 'linear-gradient(#f8f9fa,#ced4da 60%,#868e96)', border: `6px solid ${INK}`, borderRadius: 10})} />
-          <div style={at(14, 40, {width: w - 40, height: 54, background: '#fff', border: `5px solid ${INK}`, borderRadius: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px'})}><FlagDot c={v.c} s={40} /><div style={{fontFamily: LIL, fontSize: w > 280 ? 30 : 24, color: INK, whiteSpace: 'nowrap', overflow: 'hidden'}}>{nameOf(v.c)}</div></div>
-          <div style={at(w * 0.12, 112, {width: w * 0.76 - 12, height: 112, background: '#343a40', border: `6px solid ${INK}`, borderRadius: 14})}><div style={at(10, 10, {width: w * 0.76 - 44, height: 80, borderRadius: 8, background: bu ? `rgba(255,${90 + Math.sin(t * 20) * 40},0,.85)` : 'rgba(255,150,60,.4)'})} /><div style={at(w * 0.2, -16, {width: w * 0.3, height: 10, borderRadius: 5, background: '#ced4da', border: `3px solid ${INK}`})} /></div>
-          {[0, 1, 2].map((i) => <div key={i} style={at(w * 0.24 + i * w * 0.2, 240, {width: 22, height: 22, borderRadius: 11, background: '#495057', border: `4px solid ${INK}`, transform: `rotate(${t * (bu ? 300 : 0)}deg)`})} />)}
-          <div style={at(12, 284, {width: w - 36, height: 120, borderTop: `5px solid ${INK}33`})} />
-        </div>
+        {(() => { const SW = w + 16, SH = SW * 0.66, sx0 = v.x - SW / 2, sy0 = 676; const spr = ['st_red', 'st_blue', 'st_yellow', 'st_green'][(CAST.indexOf(v.c) + 4) % 4];
+          return <><div style={at(sx0 + 10, sy0 + SH - 16, {width: SW - 20, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,.35)', filter: 'blur(4px)'})} />
+            <Img src={staticFile(`props/${spr}.png`)} style={at(sx0, sy0, {width: SW, height: SH})} />
+            <div style={at(v.x - SW * 0.1, sy0 + SH * 0.43, {width: SW * 0.2, height: SH * 0.3, borderRadius: 6, background: bu ? `rgba(255,${90 + Math.sin(t * 20) * 40},0,.75)` : `rgba(255,150,60,${0.22 + Math.sin(t * 3 + k) * 0.08})`, mixBlendMode: 'screen'})} />
+            <div style={at(v.x - Math.min(w - 30, 230) / 2, sy0 + SH - 30, {width: Math.min(w - 30, 230), height: 50, background: '#fff', border: `5px solid ${INK}`, borderRadius: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '0 8px', boxShadow: '0 5px 0 rgba(0,0,0,.25)'})}><FlagDot c={v.c} s={36} /><div style={{fontFamily: LIL, fontSize: 24, color: INK, whiteSpace: 'nowrap', overflow: 'hidden'}}>{nameOf(v.c)}</div></div></>; })()}
         {board[v.c] && (() => { const bl = boardFr[v.c] ?? sc.start; const ck = (f - bl) / FPS; const chopping = ck < 3.2; const beat = chopping ? Math.abs(Math.sin(ck * Math.PI * 3.2)) : 0; const bx = v.x - w / 2 + 62;
           return <><Sp n="board" x={bx} y={686 - beat * 3} w={128} />
             <div style={at(bx - 30, 628 - beat * 6, {transform: `scaleY(${1 - beat * 0.06})`})}><Emo n={board[v.c]} s={56} /></div>
@@ -432,6 +432,10 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
   return <AbsoluteFill style={{overflow: 'hidden', background: '#2b2140'}}>
     {world}
     {has('steam') && <Puffs x={960} y={1150} t={t} n={6} col="#fff" op={0.12} rise={700} size={120} seed={7} />}
+    {/* v3: ambient life in every set: drifting light motes + slow light sweep, so no frame is ever static */}
+    {Array.from({length: 18}, (_, i) => { const r1 = hash('m' + i + sc.i), r2 = hash(i + 'n' + sc.i); const ph = (t * (0.05 + r2 * 0.06) + r1) % 1;
+      return <div key={'mt' + i} style={at((r1 * 1920 + Math.sin(t * 0.7 + i) * 40), 1080 - ph * 1180, {width: 6 + r2 * 8, height: 6 + r2 * 8, borderRadius: '50%', background: 'rgba(255,240,200,.75)', opacity: Math.sin(ph * Math.PI) * 0.55, filter: 'blur(1px)'})} />; })}
+    <div style={at(-600 + ((t * 90 + sc.i * 300) % 3200), -200, {width: 260, height: 1600, background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.07), rgba(255,255,255,0))', transform: 'rotate(18deg)'})} />
     {has('confetti') && Array.from({length: 40}, (_, i) => { const r1 = hash('cf' + i), r2 = hash(i + 'cg'); return <div key={i} style={at((r1 * 1980 + Math.sin(t * 2 + i) * 40) % 1980, ((t * (180 + r2 * 120) + r2 * 1200) % 1250) - 120, {width: 18, height: 10, background: COLS[i % 8], transform: `rotate(${t * 200 + i * 40}deg)`})} />; })}
     {has('dark') && <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 60%, rgba(5,5,25,.2), rgba(5,5,25,.78) 75%)'}} />}
     {has('vignette') && <AbsoluteFill style={{background: 'radial-gradient(circle, transparent 42%, rgba(10,0,30,.55))'}} />}
@@ -466,27 +470,24 @@ const PropE: React.FC<{q: any[]; t: number; k: number}> = ({q, t, k}) => {
 
 // ---------- audience of countryballs (procedural bleachers so nobody floats)
 const AUD = ['CA', 'CN', 'NL', 'SE', 'PT', 'CH', 'MA', 'NG', 'TH', 'VN', 'SA', 'CL', 'PE', 'MY', 'SG', 'FI', 'EC', 'UY', 'CU', 'VE', 'PY', 'BO', 'CR', 'PA', 'DO'];
+// v3: audience sits in the real seats of a Google Flow grandstand (seat positions measured on the image)
+const SEATS: [number, number, number[]][] = [
+  [347, 413, [228, 299, 370, 444, 511, 583, 653, 723, 793, 866, 935, 1003, 1077, 1147, 1207]],
+  [421, 492, [198, 274, 349, 425, 498, 575, 651, 725, 801, 876, 952, 1027, 1098, 1177]],
+  [502, 579, [104, 182, 260, 337, 415, 491, 571, 649, 728, 806, 886, 961, 1039, 1116, 1194, 1271]],
+  [589, 674, [63, 145, 231, 314, 397, 478, 562, 646, 732, 815, 900, 983, 1064, 1147, 1232, 1312]]];
 const Audience: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS, p = sc.p, mood = p.aud || 'cheer';
   const z = 1.04 + lf / FPS * 0.025 + (mood === 'gasp' ? eout(lf / 20) * 0.06 : 0);
-  const rows = [{y: 420, n: 16, r: 34, c: '#5f3dc4'}, {y: 560, n: 13, r: 43, c: '#7048e8'}, {y: 730, n: 10, r: 56, c: '#c2255c'}, {y: 950, n: 8, r: 70, c: '#1971c2'}];
+  const KX = 2200 / 1376, KY = 1238 / 768; let n = 0;
   return <AbsoluteFill style={{overflow: 'hidden', background: '#1b1430'}}>
     <div style={{position: 'absolute', width: 1920, height: 1080, transform: `scale(${z}) translateX(${Math.sin(t * 0.4) * 16}px)`, transformOrigin: '50% 55%'}}>
-      <Img src={staticFile(`bg/${p.bg || 'k_audience'}.jpg`)} style={at(-140, -80, {width: 2200, height: 1240, filter: 'blur(6px) brightness(.7)'})} />
-      {rows.map((rw, ri) => { const sw = 2040 / rw.n; const W = sw * rw.n; const x0 = 960 - W / 2;
-        return <React.Fragment key={ri}>
-          {/* riser (stepped stand) */}
-          <div style={at(x0 - 60, rw.y + rw.r * 0.55, {width: W + 120, height: 400, background: `linear-gradient(#6c5ba7, #3b2d5c 18%, #241a3f 70%)`, borderTop: `${4 + ri}px solid ${INK}`, boxShadow: 'inset 0 8px 0 rgba(255,255,255,.18)'})} />
-          {Array.from({length: rw.n}, (_, i) => { const c = AUD[(i * 3 + ri * 7) % AUD.length]; const x = x0 + (i + 0.5) * sw; const ph = hash(c + ri) * 6; const sp = 0.8 + hash(c + 'sp' + ri) * 0.6; const r = rw.r;
-            const jump = mood === 'cheer' ? Math.max(0, Math.sin(t * 6 * sp + ph)) * r * 0.55 : mood === 'laugh' ? Math.abs(Math.sin(t * 10 * sp + ph)) * r * 0.18 : mood === 'gasp' ? (lf < 24 ? Math.sin(lf / 24 * Math.PI) * r * (0.3 + hash(c) * 0.5) : 0) : 0;
-            const e: Expr = mood === 'cheer' ? (i % 3 ? 'happy' : 'laugh') : mood === 'laugh' ? 'laugh' : mood === 'gasp' ? (i % 4 ? 'shock' : 'scared') : mood === 'boo' ? 'angry' : 'scared';
-            const seat = ['#e03131', '#1c7ed6', '#f59f00', '#2f9e44'][(ri * 2 + Math.floor(i / 4)) % 4];
-            return <React.Fragment key={c + ri}>
-              <div style={at(x - sw * 0.45, rw.y - r * 1.3, {width: sw * 0.9, height: r * 1.62, background: `linear-gradient(${seat}, ${seat}bb)`, border: `${Math.max(3, r * 0.08)}px solid ${INK}`, borderRadius: `${r * 0.5}px ${r * 0.5}px 6px 6px`})} />
-              <BallC c={c} x={x + Math.sin(t * 1.3 * sp + ph) * r * 0.06} y={rw.y - r * 0.15 - jump} r={r} e={e} f={f + i * 17} look={Math.sin(i + t * 0.5 * sp) * 0.5} rot={mood === 'laugh' ? Math.sin(t * 9 * sp + ph) * 10 : Math.sin(t * 2 * sp + ph) * 5} acc={[]} />
-              <div style={at(x - sw * 0.48, rw.y + r * 0.35, {width: sw * 0.96, height: r * 0.5, background: `linear-gradient(${seat}, ${seat}99)`, border: `${Math.max(3, r * 0.08)}px solid ${INK}`, borderRadius: r * 0.18})} />
-            </React.Fragment>; })}
-        </React.Fragment>; })}
+      <Img src={staticFile('bg/k_stands.jpg')} style={at(-140, -80, {width: 2200, height: 1238})} />
+      {SEATS.map(([top, bot, xs], ri) => xs.map((sx, i) => { const k = n++; const c = AUD[(k * 7 + ri * 3) % AUD.length]; if (hash(c + k) < 0.12) return null;
+        const r = (bot - top) * KY * 0.5; const x = -140 + sx * KX, y = -80 + bot * KY - r * 0.95; const ph = hash(c + ri) * 6; const sp = 0.8 + hash(c + 'sp' + ri) * 0.6;
+        const jump = mood === 'cheer' ? Math.max(0, Math.sin(t * 6 * sp + ph)) * r * 0.5 : mood === 'laugh' ? Math.abs(Math.sin(t * 10 * sp + ph)) * r * 0.16 : mood === 'gasp' ? (lf < 24 ? Math.sin(lf / 24 * Math.PI) * r * (0.3 + hash(c) * 0.5) : 0) : 0;
+        const e: Expr = mood === 'cheer' ? (i % 3 ? 'happy' : 'laugh') : mood === 'laugh' ? 'laugh' : mood === 'gasp' ? (i % 4 ? 'shock' : 'scared') : mood === 'boo' ? 'angry' : 'scared';
+        return <BallC key={'a' + k} c={c} x={x + Math.sin(t * 1.3 * sp + ph) * r * 0.06} y={y - jump} r={r} e={e} f={f + i * 17} look={Math.sin(i + t * 0.5 * sp) * 0.5} rot={mood === 'laugh' ? Math.sin(t * 9 * sp + ph) * 10 : Math.sin(t * 2 * sp + ph) * 5} acc={[]} />; }))}
       {mood === 'cheer' && Array.from({length: 30}, (_, i) => { const r1 = hash('ac' + i), r2 = hash(i + 'ad'); return <div key={i} style={at((r1 * 1980) % 1980, ((t * (200 + r2 * 120) + r2 * 1200) % 1250) - 120, {width: 18, height: 10, background: COLS[i % 8], transform: `rotate(${t * 200 + i * 40}deg)`})} />; })}
     </div>
     <div style={at(0, 60, {width: 1920, textAlign: 'center', transform: `scale(${back(lf / 12)}) rotate(-3deg)`})}><Txt s={92} c={YEL} sw={10}>{p.word || ({cheer: 'THE CROWD GOES WILD', laugh: 'HA HA HA!', gasp: 'GASP!', boo: 'BOOOO!'} as any)[mood]}</Txt></div>
@@ -494,9 +495,14 @@ const Audience: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
 };
 
 // ---------- show logo, judge cards, lineup, cards, facts, question
+const TitleBG: React.FC<{t: number; tint: string; op?: number}> = ({t, tint, op = 0.35}) => <>
+  <Img src={staticFile('bg/k_title.jpg')} style={at(-140, -80, {width: 2200, height: 1238, transform: `scale(${1.02 + Math.sin(t * 0.3) * 0.015}) rotate(${Math.sin(t * 0.2) * 0.4}deg)`})} />
+  <AbsoluteFill style={{background: tint, opacity: op, mixBlendMode: 'multiply'}} />
+  {Array.from({length: 22}, (_, i) => { const r1 = hash('tb' + i), r2 = hash(i + 'tc'); const ph = (t * (0.25 + r2 * 0.3) + r1) % 1; return <div key={'tb' + i} style={at(r1 * 1920, 1080 - ph * 1150, {opacity: Math.sin(ph * Math.PI) * 0.9, transform: `rotate(${t * 60 + i * 30}deg)`})}><Emo n="sparkles" s={26 + r2 * 26} /></div>; })}
+</>;
 const Logo: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS;
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #7048e8, #3b1d8f 55%, #140b2e)', overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #7048e8, #3b1d8f 55%, #140b2e)', overflow: 'hidden'}}><TitleBG t={t} tint={'#5f3dc4'} />
     <div style={at(960 - 1400, 540 - 1400, {width: 2800, height: 2800, background: 'repeating-conic-gradient(rgba(255,255,255,.09) 0 10deg, transparent 10deg 20deg)', transform: `rotate(${t * 14}deg)`})} />
     {Array.from({length: 10}, (_, i) => { const a = i / 10 * Math.PI * 2 + t * 0.6; const R = 640 + Math.sin(t + i) * 30; const ems = ['shallow-pan-of-food', 'taco', 'sushi', 'pizza', 'hamburger', 'curry-rice', 'cut-of-meat', 'pot-of-food', 'hot-dog', 'poultry-leg'];
       return <div key={i} style={at(960 + Math.cos(a) * R - 60, 520 + Math.sin(a) * R * 0.52 - 60, {transform: `scale(${back((lf - i * 3) / 16)}) rotate(${Math.sin(t * 2 + i) * 15}deg)`})}><div style={{width: 120, height: 120, borderRadius: 60, background: '#fff', border: `6px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Emo n={ems[i]} s={84} /></div></div>; })}
@@ -511,12 +517,11 @@ const Logo: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
 };
 const JCard: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS, p = sc.p; const col = p.col || '#1c7ed6';
-  return <AbsoluteFill style={{background: `linear-gradient(120deg, ${col}, #1b1430 75%)`, overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: `linear-gradient(120deg, ${col}, #1b1430 75%)`, overflow: 'hidden'}}><TitleBG t={t} tint={col} />
     {Array.from({length: 12}, (_, i) => <div key={i} style={at(-200 + i * 200 + (lf * 3) % 200, -100, {width: 70, height: 1400, background: 'rgba(255,255,255,.05)', transform: 'rotate(20deg)'})} />)}
-    <div style={at(140, 860, {width: 640, height: 90, borderRadius: '50%', background: 'rgba(0,0,0,.35)'})} />
-    <div style={at(160, 672, {width: 600, height: 200, background: 'linear-gradient(#ffd43b,#f08c00)', border: `8px solid ${INK}`, borderRadius: 30})} />
+    <div style={at(250, 845, {width: 420, height: 60, borderRadius: '50%', background: 'rgba(0,0,0,.4)', filter: 'blur(4px)'})} />
     <div style={at(460 - 300, -100, {width: 600, height: 900, background: 'linear-gradient(rgba(255,250,200,.35), rgba(255,250,200,0))', clipPath: 'polygon(40% 0, 60% 0, 100% 100%, 0 100%)'})} />
-    <BallC c={p.c} x={460} y={520 - eout(lf / 18) * 30 + (1 - eout(lf / 18)) * 300} r={200} e={(lf > 90 ? p.e2 : p.e) || 'smug'} f={f} look={0.4} rot={Math.sin(t * 1.5) * 4} acc={accOf(p.c)} />
+    <BallC c={p.c} x={460} y={660 - Math.abs(Math.sin(t * 2.2)) * 14 + (1 - eout(lf / 18)) * 300} r={200} e={(lf > 90 ? p.e2 : p.e) || 'smug'} f={f} look={0.4} rot={Math.sin(t * 1.5) * 4} acc={accOf(p.c)} />
     <div style={at(800 + (1 - eout((lf - 6) / 18)) * 1200, 120, {width: 1060})}>
       <div style={{display: 'inline-block', background: RED, border: `6px solid ${INK}`, borderRadius: 16, padding: '4px 22px'}}><Txt s={44} sw={5}>{p.role}</Txt></div>
       <Txt s={140} c={YEL} sw={13} style={{marginTop: 10}}>{p.name}</Txt>
@@ -532,7 +537,7 @@ const JCard: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
 };
 const Lineup: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS, items: [string, string, string][] = sc.p.items;
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, #ff922b, #d9480f 55%, #5c1a0b)', overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, #ff922b, #d9480f 55%, #5c1a0b)', overflow: 'hidden'}}><TitleBG t={t} tint={'#d9480f'} />
     <div style={at(0, 34, {width: 1920, textAlign: 'center', transform: `scale(${back(lf / 14)})`})}><Txt s={84} sw={9}>{sc.p.title || 'TONIGHT\'S CHEFS'}</Txt></div>
     <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + lf / FPS * 0.012})`}}>
     {items.map(([c, em, dish], i) => { const col = i % 7, row = Math.floor(i / 7); const x = 140 + col * 250, y = 190 + row * 430; const k = (lf - 8 - i * 7) / 16;
@@ -553,7 +558,7 @@ const Card: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS, p = sc.p, col = COLS[(p.col ?? 0) % 8];
   const k = back(lf / 22), out = cl((lf - (sc.end - sc.start - 10)) / 10);
   const alive = CAST.filter((c) => !isOut(c, sc.start));
-  return <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, ${col}, ${col}cc 50%, #2b2140 140%)`, overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, ${col}, ${col}cc 50%, #2b2140 140%)`, overflow: 'hidden'}}><TitleBG t={t} tint={col} />
     <div style={at(960 - 1400, 400 - 1400, {width: 2800, height: 2800, background: 'repeating-conic-gradient(rgba(255,255,255,.12) 0 9deg, transparent 9deg 18deg)', transform: `rotate(${t * 18}deg)`})} />
     <div style={at(510, 110, {width: 900, height: 560, transform: `perspective(1600px) rotateX(${(1 - k) * 80}deg) translateY(${out * -900}px)`, transformOrigin: 'top center'})}>
       <div style={{width: 900, height: 560, background: '#fff', border: `10px solid ${INK}`, borderRadius: 40, boxShadow: '0 20px 0 rgba(0,0,0,.3)', overflow: 'hidden'}}>
@@ -562,7 +567,7 @@ const Card: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
         {p.sub && <div style={{textAlign: 'center', marginTop: 18}}><Txt s={50} c={ORA} sw={6}>{p.sub}</Txt></div>}
       </div>
     </div>
-    <div style={at(0, 860, {width: 1920, height: 300, background: '#3b2a1e', borderTop: `8px solid ${INK}`})} />
+    <div style={at(0, 860, {width: 1920, height: 300, background: 'rgba(40,20,60,.35)', borderTop: `8px solid ${INK}`})} />
     {alive.map((c, i) => { const P0 = pp(c); const w = Math.min(150, 1800 / alive.length); const hop = Math.abs(Math.sin(t * P0.bf * 1.6 + P0.ph)) * 26 * P0.hop; const r = 56;
       return <React.Fragment key={c}><div style={at(960 + (i - (alive.length - 1) / 2) * w - r * 0.8, 852, {width: r * 1.6, height: 18, borderRadius: '50%', background: 'rgba(0,0,0,.35)'})} />
         <BallC c={c} x={960 + (i - (alive.length - 1) / 2) * w} y={862 - r - hop - (1 - eout((lf - i * 3) / 20)) * 400} r={r} e={i % 3 === 0 ? 'happy' : (p.mood || 'normal')} f={f} look={Math.sin(t + i)} rot={Math.sin(t * 2 + i) * 6} /></React.Fragment>; })}
@@ -589,9 +594,9 @@ const Fact: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
 };
 const Question: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS;
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, #ffd43b, #ff8a1f 60%, #c2255c)', overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, #ffd43b, #ff8a1f 60%, #c2255c)', overflow: 'hidden'}}><TitleBG t={t} tint={'#ff8a1f'} />
     <div style={at(0, 170, {width: 1920, textAlign: 'center', transform: `scale(${back(lf / 18)})`})}><Txt s={96} sw={10}>{sc.p.q1}</Txt><Txt s={120} c={YEL} sw={12}>{sc.p.q2}</Txt></div>
-    <div style={at(0, 900, {width: 1920, height: 200, background: '#7a2e0e', borderTop: `8px solid ${INK}`})} />
+    <div style={at(0, 900, {width: 1920, height: 200, background: 'rgba(60,20,40,.35)', borderTop: `8px solid ${INK}`})} />
     {CAST.map((c, i) => { const P0 = pp(c); const w = 1760 / CAST.length; const r = Math.min(66, w * 0.45); const y = 900 - r - Math.abs(Math.sin(t * P0.bf * 1.4 + P0.ph)) * 30;
       return <BallC key={c} c={c} x={80 + (i + 0.5) * w} y={y} r={r} e={i % 2 ? 'smug' : 'shock'} f={f} look={0} rot={Math.sin(t * 3 + i) * 8} />; })}
     <div style={at(1720, 60, {transform: `rotate(${Math.sin(t * 6) * 15}deg)`})}><Emo n="red-question-mark" s={150} /></div>

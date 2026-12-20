@@ -461,6 +461,35 @@ const Bubble: React.FC<{f: number}> = ({f}) => {
     </div>
   </div>;
 };
+// ---------------------------------------------------------------- v3: party food held by guests (bite cycles) + handover
+const FOODS: Record<string, string> = {DE: 'stein', FR: 'croissant', BE: 'fries', ES: 'churro', IT: 'pizza', UK: 'tea', US: 'burger', MA: 'tea', SN: 'drum', CH: 'choc', JP: 'onigiri', BR: 'juice', CA: 'syrup', MC: 'macaron',
+  AT: 'cake', NL: 'cheese', PL: 'pierogi', DK: 'cake', TR: 'doner', CL: 'cake'};
+const FoodItem: React.FC<{t: string; s?: number}> = ({t, s = 1}) => {
+  const st = {stroke: INK, strokeWidth: 4, strokeLinejoin: 'round' as const};
+  let g: any;
+  if (t === 'stein') g = <g><rect x={-22} y={-18} width={44} height={52} rx={6} fill="#f4b41a" {...st} /><path d="M22,-6 q18,0 18,16 q0,16 -18,16" fill="none" stroke={INK} strokeWidth={6} /><path d="M-26,-16 q6,-18 20,-10 q10,-14 24,-2 q14,-6 12,12 L-24,-10 Z" fill="#fffdf2" {...st} /></g>;
+  else if (t === 'croissant') g = <path d="M-34,10 Q-30,-22 0,-24 Q30,-22 34,10 Q20,0 12,6 Q0,-6 -12,6 Q-20,0 -34,10 Z" fill="#e0a046" {...st} />;
+  else if (t === 'fries') g = <g>{[-14, -5, 4, 13].map((x, i) => <rect key={i} x={x - 3} y={-34 + (i % 2) * 6} width={7} height={34} fill="#ffd166" stroke={INK} strokeWidth={2} />)}<path d="M-22,-6 L22,-6 L16,30 L-16,30 Z" fill="#e63946" {...st} /></g>;
+  else if (t === 'churro') g = <g transform="rotate(-30)"><rect x={-6} y={-36} width={12} height={72} rx={6} fill="#c8742e" {...st} /></g>;
+  else if (t === 'pizza') g = <g><path d="M-30,-20 L30,-20 L0,32 Z" fill="#ffd166" {...st} /><path d="M-30,-20 L30,-20" stroke="#c8742e" strokeWidth={9} /><circle cx={-8} cy={-6} r={5} fill="#c1121f" /><circle cx={8} cy={4} r={5} fill="#c1121f" /></g>;
+  else if (t === 'tea') g = <g><rect x={-20} y={-14} width={36} height={34} rx={8} fill="#fff" {...st} /><path d="M16,-6 q14,0 14,10 q0,10 -14,10" fill="none" stroke={INK} strokeWidth={5} /><path d="M-8,-22 q4,-8 0,-14 M4,-22 q4,-8 0,-14" stroke="#ccc" strokeWidth={3} fill="none" /></g>;
+  else if (t === 'burger') g = <g><path d="M-28,-2 Q-28,-26 0,-26 Q28,-26 28,-2 Z" fill="#e0a046" {...st} /><rect x={-30} y={-2} width={60} height={8} fill="#6a3d1e" stroke={INK} strokeWidth={3} /><rect x={-30} y={6} width={60} height={5} fill="#7cb518" /><rect x={-26} y={11} width={52} height={12} rx={5} fill="#e0a046" {...st} /></g>;
+  else if (t === 'drum') g = <g><ellipse cx={-4} cy={-6} rx={22} ry={16} fill="#b5651d" {...st} /><rect x={12} y={0} width={24} height={8} rx={4} fill="#fff" {...st} /></g>;
+  else if (t === 'choc') g = <g><rect x={-24} y={-16} width={48} height={32} rx={4} fill="#6a3d1e" {...st} /><path d="M-8,-16 V16 M8,-16 V16 M-24,0 H24" stroke="#4a2a12" strokeWidth={3} /></g>;
+  else if (t === 'onigiri') g = <g><path d="M0,-28 Q24,8 22,20 L-22,20 Q-24,8 0,-28 Z" fill="#fff" {...st} /><rect x={-12} y={4} width={24} height={16} fill="#1b4332" /></g>;
+  else if (t === 'juice') g = <g><path d="M-16,-22 L16,-22 L12,26 L-12,26 Z" fill="#ffb703" {...st} /><rect x={4} y={-40} width={4} height={22} fill="#e63946" /></g>;
+  else if (t === 'syrup') g = <g><path d="M-14,-10 Q-16,30 0,30 Q16,30 14,-10 L8,-16 L8,-28 L-8,-28 L-8,-16 Z" fill="#b5651d" {...st} /><path d="M-6,4 l6,-8 l6,8 l-6,10 Z" fill="#c1121f" /></g>;
+  else if (t === 'macaron') g = <g><ellipse cy={-8} rx={24} ry={10} fill="#f4a6c8" {...st} /><ellipse cy={8} rx={24} ry={10} fill="#f4a6c8" {...st} /><rect x={-22} y={-4} width={44} height={8} fill="#fff" /></g>;
+  else if (t === 'cheese') g = <path d="M-26,18 L26,18 L26,-6 L-26,4 Z M-26,4 L26,-6 L8,-22 Z" fill="#f9d56e" {...st} />;
+  else if (t === 'doner') g = <g><path d="M-18,30 L-26,-20 Q0,-36 26,-20 L18,30 Z" fill="#f2d7a8" {...st} /><path d="M-20,-14 Q0,-26 20,-14 L16,-4 Q0,-12 -16,-4 Z" fill="#8a4a18" /><circle cx={-6} cy={-18} r={3} fill="#7cb518" /><circle cx={8} cy={-20} r={3} fill="#c1121f" /></g>;
+  else if (t === 'pierogi') g = <path d="M-28,8 Q0,-30 28,8 Q0,18 -28,8 Z" fill="#f2d7a8" {...st} />;
+  else g = <g><path d="M-26,-4 L26,-4 L22,22 L-22,22 Z" fill="#5b2a12" {...st} /><path d="M-26,-4 Q0,-20 26,-4" fill="#fff" {...st} /><circle cy={-14} r={7} fill="#c1121f" stroke={INK} strokeWidth={3} /></g>;
+  return <g transform={`scale(${s})`}>{g}</g>;
+};
+// one guest eating: returns [itemX, itemY, rot, bite01] relative offsets for a ball at (x,y,r)
+const biteOf = (c: string, f: number) => { const i = (c.charCodeAt(0) * 7 + c.charCodeAt(1) * 3) % 17; const P = 150 + i * 13; const ph = (f + i * 37) % P; return ph < 26 ? Math.sin((ph / 26) * Math.PI) : 0; };
+const Crumbs: React.FC<{x: number; y: number; f: number; c: string}> = ({x, y, f, c}) => { const i = (c.charCodeAt(0) * 7 + c.charCodeAt(1) * 3) % 17; const P = 150 + i * 13; const ph = (f + i * 37) % P - 18; if (ph < 0 || ph > 40) return null;
+  return <svg style={{position: 'absolute', left: x - 40, top: y - 10, overflow: 'visible'}} width={80} height={80}>{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={40 + (j - 2) * 9 + Math.sin(j * 2) * 4} cy={10 + ph * (1.4 + j * 0.25) + ph * ph * 0.03} r={3.5} fill="#e0a046" stroke={INK} strokeWidth={1.5} opacity={1 - ph / 40} />)}</svg>; };
 const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   const p = s.p, k = f - s.start, s0 = s.start, s1 = s.end;
   const tod = p.tod || 'day';
@@ -524,17 +553,34 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
       const plate = G === CFG.surprise;
       return <>
         <Char a={{c: G, x, y, r: G === 'AD' ? 90 : 110, e: clE, look: lv > 0 ? 1 : -1}} f={f} ex={{acc: crowd ? [...(ACC[G] || []), 'partyhat'] : ACC[G] || []}} />
-        {food.v && f >= food.at && !crowd && (LINES.find((l) => l.start === food.at) || {spk: ''}).spk === G && (plate
-          ? <svg style={{position: 'absolute', left: x - 290, top: y + 10, transform: `scale(${back((f - food.at) / 14)})`}} width={200} height={120} viewBox="0 0 200 120"><ellipse cx={100} cy={96} rx={92} ry={20} fill="#fff" stroke={INK} strokeWidth={4} /><path d="M30,92 Q32,40 70,36 Q90,20 120,34 Q160,36 162,92 Z" fill="#c8742e" stroke={INK} strokeWidth={4} /><path d="M58,60 q14,-10 28,0 M96,54 q14,-10 28,0" stroke="#8a4a18" strokeWidth={4} fill="none" /><g transform="translate(150,70)"><path d="M-26,22 L-20,-4 Q0,-14 20,-4 L26,22 Z" fill="#f2c14e" stroke={INK} strokeWidth={4} /><path d="M-20,-4 Q0,-14 20,-4 Q0,4 -20,-4 Z" fill="#8a4a18" /></g></svg>
-          : <svg style={{position: 'absolute', left: x - 70, top: y + 70, transform: `scale(${back((f - food.at) / 14)}) rotate(-6deg)`, display: lv > 0 ? 'none' : undefined}} width={140} height={90} viewBox="0 0 140 90"><rect x={6} y={14} width={128} height={70} rx={10} fill="#c1121f" stroke={INK} strokeWidth={4} /><path d="M70,14 V84 M6,48 H134" stroke="#ffd166" strokeWidth={8} /><path d="M70,14 q-22,-18 -30,-4 q10,8 30,4 q22,-18 30,-4 q-10,8 -30,4" fill="#ffd166" stroke={INK} strokeWidth={3} /></svg>)}
+        {food.v && f >= food.at && !crowd && (LINES.find((l) => l.start === food.at) || {spk: ''}).spk === G && (() => {
+          const u = eIO((f - food.at - 20) / 40), arr = f - food.at - 60;
+          const hx = spX + 150, hy = spY + 40, vx = x - 150, vy = y + 30;
+          const px = lerp(vx, hx, u), py = lerp(vy, hy, u) - Math.sin(u * Math.PI) * 220, sc = back((f - food.at) / 14), rot = plate ? 0 : u * 360 * (u < 1 ? 1 : 0);
+          const lid = arr > 0 && !plate ? eOut(arr / 22) : 0;
+          return <>
+            <svg style={{position: 'absolute', left: px - 100, top: py - 60, overflow: 'visible', transform: `scale(${sc}) rotate(${rot}deg)`, display: lv > 0 && u < 1 ? 'none' : undefined}} width={200} height={120} viewBox="0 0 200 120">
+              {plate ? <><ellipse cx={100} cy={96} rx={92} ry={20} fill="#fff" stroke={INK} strokeWidth={4} /><path d="M30,92 Q32,40 70,36 Q90,20 120,34 Q160,36 162,92 Z" fill="#c8742e" stroke={INK} strokeWidth={4} /><path d="M58,60 q14,-10 28,0 M96,54 q14,-10 28,0" stroke="#8a4a18" strokeWidth={4} fill="none" /><g transform="translate(150,70)"><path d="M-26,22 L-20,-4 Q0,-14 20,-4 L26,22 Z" fill="#f2c14e" stroke={INK} strokeWidth={4} /><path d="M-20,-4 Q0,-14 20,-4 Q0,4 -20,-4 Z" fill="#8a4a18" /></g></>
+                : <><rect x={36} y={34} width={128} height={70} rx={10} fill="#c1121f" stroke={INK} strokeWidth={4} /><path d="M100,34 V104" stroke="#ffd166" strokeWidth={8} />
+                  <g transform={`translate(${100 + lid * 60},${30 - lid * 140}) rotate(${lid * 220})`}><rect x={-70} y={-14} width={140} height={22} rx={6} fill="#e63946" stroke={INK} strokeWidth={4} /><path d="M0,-14 q-22,-18 -30,-4 q10,8 30,4 q22,-18 30,-4 q-10,8 -30,4" fill="#ffd166" stroke={INK} strokeWidth={3} /></g></>}
+            </svg>
+            {arr > 0 && arr < 60 && <svg style={{position: 'absolute', left: hx - 150, top: hy - 220, overflow: 'visible'}} width={300} height={300}>{Array.from({length: 18}, (_, j) => { const a = (j / 18) * Math.PI * 2, d = eOut(arr / 40) * (90 + (j % 3) * 30); return <rect key={j} x={150 + Math.cos(a) * d} y={190 + Math.sin(a) * d * 0.7 + arr * arr * 0.04} width={10} height={16} rx={3} fill={['#ffd166', '#ef476f', '#06d6a0', '#118ab2'][j % 4]} opacity={1 - arr / 60} transform={`rotate(${j * 40 + arr * 8} ${150 + Math.cos(a) * d} ${190 + Math.sin(a) * d * 0.7})`} />; })}</svg>}
+            {plate && arr > 0 && <SteamPuffs f={f} x={hx} y={hy - 30} k={clamp(arr / 30)} s={0.7} />}
+          </>;
+        })()}
       </>;
     })()}
     {crowd && CROWD.map((c) => {
       const [tx, ty, r] = CROWD_POS[c] || [960, 900, 80];
       const en = crowdScene && s.start === crowdScene.start ? crowdEnter(c, k, tx, ty) : {x: tx, y: ty, rot: 0, vis: true};
       if (!en.vis) return null;
-      return <Char key={c} a={{c, x: en.x, y: en.y, r, e: c === 'JP' || c === 'UK' ? 'happy' : 'laugh', look: en.x < 900 ? 1 : -1}} f={f + CROWD.indexOf(c) * 11} ex={{rot: en.rot, acc: [...(ACC[c] || []), 'partyhat']}} />;
+      const bt = k > 90 ? biteOf(c, f) : 0; const side = en.x < 960 ? 1 : -1; const holdK = clamp((k - 70) / 20);
+      const fx2 = en.x + side * r * lerp(1.05, 0.45, bt), fy2 = en.y + r * lerp(0.35, -0.05, bt) + Math.sin(f * 0.07 + r) * 4;
+      return <React.Fragment key={c}><Char a={{c, x: en.x, y: en.y, r, e: bt > 0.3 ? 'happy' : (c === 'JP' || c === 'UK' ? 'happy' : 'laugh'), look: en.x < 900 ? 1 : -1}} f={f + CROWD.indexOf(c) * 11} ex={{rot: en.rot, sy: 1 - bt * 0.07, sx: 1 + bt * 0.05, acc: [...(ACC[c] || []), 'partyhat']}} />
+        {holdK > 0 && <svg style={{position: 'absolute', left: fx2 - 50, top: fy2 - 50, overflow: 'visible', transform: `scale(${holdK * r / 66}) rotate(${side * (-15 + bt * 35)}deg)`}} width={100} height={100}><g transform="translate(50,50)"><FoodItem t={FOODS[c] || 'cake'} /></g></svg>}
+        {holdK > 0 && <Crumbs x={en.x + side * r * 0.5} y={en.y + r * 0.2} f={f} c={c} />}</React.Fragment>;
     })}
+    {crowd && k > 120 && (() => { const bt = biteOf(HOST, f); const fx2 = spX + 125 * lerp(1.05, 0.45, bt), fy2 = spY + 125 * lerp(0.35, -0.05, bt); return <svg style={{position: 'absolute', left: fx2 - 50, top: fy2 - 50, overflow: 'visible', transform: `scale(${clamp((k - 120) / 20) * 1.6}) rotate(${-15 + bt * 35}deg)`}} width={100} height={100}><g transform="translate(50,50)"><FoodItem t={FOODS[HOST] || 'cake'} /></g></svg>; })()}
     {crowd && <Balloons f={f} k={crowdScene ? f - crowdScene.start : k} />}
     {crowd && <Bunting f={f} k={crowdScene ? f - crowdScene.start : k} />}
     {crowd && <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>{Array.from({length: 50}, (_, i) => { const x = (hash(i) * W + Math.sin(f / 40 + i) * 40) % W; const y = (hash(i * 9) * H + f * (2 + hash(i * 4) * 3)) % H; return <rect key={i} x={x} y={y} width={12} height={20} rx={3} fill={['#AA151B', '#F1BF00', '#ffffff', '#0038A8', '#2a9d8f'][i % 5]} transform={`rotate(${f * 4 + i * 37} ${x + 6} ${y + 10})`} />; })}</svg>}
@@ -863,12 +909,34 @@ const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     </AbsoluteFill>}
   </AbsoluteFill>;
 };
+// ---------------------------------------------------------------- v3: arrival at the door (guest rolls up the path, host peeks out)
+const DoorScene: React.FC<{s: any; f: number}> = ({s, f}) => {
+  const k = f - s.start, d = s.end - s.start, G = s.p.guest as string;
+  const [dx, dy] = CFG.doorPos || [960, 560];
+  const st = sty(G); const u = eIO(clamp(k / (d * 0.62)));
+  const gx = lerp(-180, dx - 170, u), gy = lerp(1010, dy + 300, u) - Math.abs(Math.sin(k * st.sp * 2.2)) * 26 * (1 - u);
+  const peek = eOut(clamp((k - d * 0.55) / 22));
+  const z = 1.0 + 0.12 * eIO(k / d);
+  const glow = 0.55 + 0.25 * Math.sin(k * 0.12);
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#0b0a18'}}>
+    <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `${dx}px ${dy + 120}px`}}>
+      <Img src={staticFile(CFG.door)} style={{position: 'absolute', width: W, height: H}} />
+      <Stars f={f} n={30} h={200} />
+      <div style={{position: 'absolute', left: dx - 260, top: dy - 260, width: 520, height: 600, borderRadius: '50%', background: `radial-gradient(rgba(255,200,110,${glow * 0.55}), rgba(255,200,110,0) 65%)`, mixBlendMode: 'screen'}} />
+      {peek > 0 && <Char a={{c: HOST, x: dx + 40, y: dy + 170 + (1 - peek) * 60, r: 80, e: 'shock', look: -1}} f={f} ex={{acc: [...HACC, 'partyhat']}} />}
+      <Char a={{c: G, x: gx, y: gy, r: 105, e: 'happy', look: 1}} f={f} ex={{acc: ACC[G] || [], rot: (1 - u) * Math.sin(k * 0.3) * 8}} />
+      <svg style={{position: 'absolute', left: gx + 60, top: gy - 10, overflow: 'visible'}} width={10} height={10}><g transform={`rotate(${Math.sin(k * 0.2) * 6})`}><rect x={0} y={0} width={90} height={60} rx={8} fill="#c1121f" stroke={INK} strokeWidth={4} /><path d="M45,0 V60 M0,30 H90" stroke="#ffd166" strokeWidth={6} /></g></svg>
+    </AbsoluteFill>
+    <Motes f={f} n={18} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />
+  </AbsoluteFill>;
+};
 const Scene: React.FC<{s: any; f: number}> = ({s, f}) => {
   if (s.type === 'hook') return <HookScene s={s} f={f} />;
   if (s.type === 'patio') return <Patio s={s} f={f} />;
   if (s.type === 'andes') return <Andes s={s} f={f} />;
   if (s.type === 'flash') return <Flash s={s} f={f} />;
   if (s.type === 'cut') return <CutScene s={s} f={f} />;
+  if (s.type === 'door') return <DoorScene s={s} f={f} />;
   if (s.type === 'bigcard') return <BigCardScene s={s} f={f} />;
   if (s.type === 'question') return <QuestionScene s={s} f={f} />;
   return null;

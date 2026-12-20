@@ -1,0 +1,887 @@
+{
+ "body": "mars",
+ "fps": 30,
+ "total": 28.82,
+ "frames": 865,
+ "area": 144371390.88248703,
+ "R": 3389.5,
+ "scr": 470,
+ "lines": [
+  {
+   "i": 0,
+   "who": "ru",
+   "t0": 0.0,
+   "slot": 2.35,
+   "L": {
+    "en": {
+     "text": "The whole world fits on Mars!",
+     "dur": 2.03,
+     "tempo": 1.0,
+     "src": "mars_en_00.wav"
+    },
+    "es": {
+     "text": "¡En Marte cabe el mundo entero!",
+     "dur": 2.2,
+     "tempo": 1.0,
+     "src": "mars_es_00.wav"
+    },
+    "ru": {
+     "text": "На Марсе поместится весь мир!",
+     "dur": 2.35,
+     "tempo": 1.0,
+     "src": "mars_ru_00.wav"
+    },
+    "hi": {
+     "text": "मंगल पर पूरी दुनिया आ जाएगी!",
+     "dur": 2.35,
+     "tempo": 1.0,
+     "src": "mars_hi_00.wav"
+    },
+    "id": {
+     "text": "Seluruh dunia muat di Mars!",
+     "dur": 2.01,
+     "tempo": 1.0,
+     "src": "mars_id_00.wav"
+    }
+   }
+  },
+  {
+   "i": 1,
+   "who": "in",
+   "t0": 2.52,
+   "slot": 1.09,
+   "L": {
+    "en": {
+     "text": "The whole world?!",
+     "dur": 1.09,
+     "tempo": 1.0,
+     "src": "mars_en_01.wav"
+    },
+    "es": {
+     "text": "¿El mundo entero?",
+     "dur": 1.03,
+     "tempo": 1.0,
+     "src": "mars_es_01.wav"
+    },
+    "ru": {
+     "text": "Весь мир?!",
+     "dur": 0.9,
+     "tempo": 1.0,
+     "src": "mars_ru_01.wav"
+    },
+    "hi": {
+     "text": "पूरी दुनिया?!",
+     "dur": 0.9,
+     "tempo": 1.0,
+     "src": "mars_hi_01.wav"
+    },
+    "id": {
+     "text": "Seluruh dunia?!",
+     "dur": 1.08,
+     "tempo": 1.0,
+     "src": "mars_id_01.wav"
+    }
+   }
+  },
+  {
+   "i": 2,
+   "who": "ru",
+   "t0": 3.73,
+   "slot": 0.93,
+   "L": {
+    "en": {
+     "text": "Me first!",
+     "dur": 0.84,
+     "tempo": 1.0,
+     "src": "mars_en_02.wav"
+    },
+    "es": {
+     "text": "¡Empiezo yo!",
+     "dur": 0.71,
+     "tempo": 1.0,
+     "src": "mars_es_02.wav"
+    },
+    "ru": {
+     "text": "Я первая!",
+     "dur": 0.93,
+     "tempo": 1.0,
+     "src": "mars_ru_02.wav"
+    },
+    "hi": {
+     "text": "पहले मैं!",
+     "dur": 0.81,
+     "tempo": 1.0,
+     "src": "mars_hi_02.wav"
+    },
+    "id": {
+     "text": "Aku duluan!",
+     "dur": 0.88,
+     "tempo": 1.0,
+     "src": "mars_id_02.wav"
+    }
+   }
+  },
+  {
+   "i": 3,
+   "who": "in",
+   "t0": 4.78,
+   "slot": 1.84,
+   "L": {
+    "en": {
+     "text": "India, coming through!",
+     "dur": 1.44,
+     "tempo": 1.0,
+     "src": "mars_en_03.wav"
+    },
+    "es": {
+     "text": "¡Paso yo, India!",
+     "dur": 1.01,
+     "tempo": 1.0,
+     "src": "mars_es_03.wav"
+    },
+    "ru": {
+     "text": "Индия, дорогу!",
+     "dur": 1.28,
+     "tempo": 1.0,
+     "src": "mars_ru_03.wav"
+    },
+    "hi": {
+     "text": "रास्ता दो, भारत आया!",
+     "dur": 1.84,
+     "tempo": 1.0,
+     "src": "mars_hi_03.wav"
+    },
+    "id": {
+     "text": "India, permisi!",
+     "dur": 1.13,
+     "tempo": 1.0,
+     "src": "mars_id_03.wav"
+    }
+   }
+  },
+  {
+   "i": 4,
+   "who": "ar",
+   "t0": 6.74,
+   "slot": 1.58,
+   "L": {
+    "en": {
+     "text": "Argentina, che!",
+     "dur": 1.39,
+     "tempo": 1.0,
+     "src": "mars_en_04.wav"
+    },
+    "es": {
+     "text": "¡Argentina, che!",
+     "dur": 1.26,
+     "tempo": 1.0,
+     "src": "mars_es_04.wav"
+    },
+    "ru": {
+     "text": "Аргентина, че!",
+     "dur": 1.39,
+     "tempo": 1.0,
+     "src": "mars_ru_04.wav"
+    },
+    "hi": {
+     "text": "अर्जेंटीना, चे!",
+     "dur": 1.58,
+     "tempo": 1.0,
+     "src": "mars_hi_04.wav"
+    },
+    "id": {
+     "text": "Argentina, che!",
+     "dur": 1.46,
+     "tempo": 1.0,
+     "src": "mars_id_04.wav"
+    }
+   }
+  },
+  {
+   "i": 5,
+   "who": "mx",
+   "t0": 8.44,
+   "slot": 1.77,
+   "L": {
+    "en": {
+     "text": "Mexico, güey!",
+     "dur": 1.36,
+     "tempo": 1.0,
+     "src": "mars_en_05.wav"
+    },
+    "es": {
+     "text": "¡México, güey!",
+     "dur": 1.22,
+     "tempo": 1.0,
+     "src": "mars_es_05.wav"
+    },
+    "ru": {
+     "text": "Мексика, амиго!",
+     "dur": 1.67,
+     "tempo": 1.0,
+     "src": "mars_ru_05.wav"
+    },
+    "hi": {
+     "text": "मेक्सिको, अमीगो!",
+     "dur": 1.7,
+     "tempo": 1.0,
+     "src": "mars_hi_05.wav"
+    },
+    "id": {
+     "text": "Meksiko, amigo!",
+     "dur": 1.77,
+     "tempo": 1.0,
+     "src": "mars_id_05.wav"
+    }
+   }
+  },
+  {
+   "i": 6,
+   "who": "id",
+   "t0": 10.33,
+   "slot": 2.25,
+   "L": {
+    "en": {
+     "text": "Indonesia, island by island!",
+     "dur": 2.14,
+     "tempo": 1.0,
+     "src": "mars_en_06.wav"
+    },
+    "es": {
+     "text": "¡Indonesia, isla por isla!",
+     "dur": 1.97,
+     "tempo": 1.0,
+     "src": "mars_es_06.wav"
+    },
+    "ru": {
+     "text": "Индонезия, остров за островом!",
+     "dur": 2.25,
+     "tempo": 1.0,
+     "src": "mars_ru_06.wav"
+    },
+    "hi": {
+     "text": "इंडोनेशिया, एक-एक टापू!",
+     "dur": 2.03,
+     "tempo": 1.0,
+     "src": "mars_hi_06.wav"
+    },
+    "id": {
+     "text": "Indonesia, pulau demi pulau!",
+     "dur": 2.24,
+     "tempo": 1.0,
+     "src": "mars_id_06.wav"
+    }
+   }
+  },
+  {
+   "i": 7,
+   "who": "co",
+   "t0": 12.7,
+   "slot": 1.34,
+   "L": {
+    "en": {
+     "text": "And Colombia!",
+     "dur": 1.04,
+     "tempo": 1.0,
+     "src": "mars_en_07.wav"
+    },
+    "es": {
+     "text": "¡Y Colombia, parce!",
+     "dur": 1.34,
+     "tempo": 1.0,
+     "src": "mars_es_07.wav"
+    },
+    "ru": {
+     "text": "И Колумбия!",
+     "dur": 1.04,
+     "tempo": 1.0,
+     "src": "mars_ru_07.wav"
+    },
+    "hi": {
+     "text": "और कोलंबिया!",
+     "dur": 1.32,
+     "tempo": 1.0,
+     "src": "mars_hi_07.wav"
+    },
+    "id": {
+     "text": "Dan Kolombia!",
+     "dur": 1.25,
+     "tempo": 1.0,
+     "src": "mars_id_07.wav"
+    }
+   }
+  },
+  {
+   "i": 8,
+   "who": "nar",
+   "t0": 14.16,
+   "slot": 2.88,
+   "L": {
+    "en": {
+     "text": "Six countries… not even 20%!",
+     "dur": 2.57,
+     "tempo": 1.0,
+     "src": "mars_en_08.wav"
+    },
+    "es": {
+     "text": "¡Seis países… y ni el 20%!",
+     "dur": 2.88,
+     "tempo": 1.0,
+     "src": "mars_es_08.wav"
+    },
+    "ru": {
+     "text": "Шесть стран… и даже не 20%!",
+     "dur": 2.86,
+     "tempo": 1.0,
+     "src": "mars_ru_08.wav"
+    },
+    "hi": {
+     "text": "छह देश… 20% भी नहीं!",
+     "dur": 2.19,
+     "tempo": 1.0,
+     "src": "mars_hi_08.wav"
+    },
+    "id": {
+     "text": "Enam negara… belum 20%!",
+     "dur": 2.35,
+     "tempo": 1.0,
+     "src": "mars_id_08.wav"
+    }
+   }
+  },
+  {
+   "i": 9,
+   "who": "ru",
+   "t0": 17.16,
+   "slot": 1.76,
+   "L": {
+    "en": {
+     "text": "Everyone else, jump in!",
+     "dur": 1.62,
+     "tempo": 1.0,
+     "src": "mars_en_09.wav"
+    },
+    "es": {
+     "text": "¡Todos los demás, adentro!",
+     "dur": 1.67,
+     "tempo": 1.0,
+     "src": "mars_es_09.wav"
+    },
+    "ru": {
+     "text": "Все остальные, залезайте!",
+     "dur": 1.76,
+     "tempo": 1.0,
+     "src": "mars_ru_09.wav"
+    },
+    "hi": {
+     "text": "बाकी सब, अंदर आओ!",
+     "dur": 1.59,
+     "tempo": 1.0,
+     "src": "mars_hi_09.wav"
+    },
+    "id": {
+     "text": "Yang lain, masuk semua!",
+     "dur": 1.66,
+     "tempo": 1.0,
+     "src": "mars_id_09.wav"
+    }
+   }
+  },
+  {
+   "i": 10,
+   "who": "nar",
+   "t0": 19.39,
+   "slot": 1.83,
+   "L": {
+    "en": {
+     "text": "The whole world, inside!",
+     "dur": 1.83,
+     "tempo": 1.0,
+     "src": "mars_en_10.wav"
+    },
+    "es": {
+     "text": "¡El mundo entero cabe!",
+     "dur": 1.63,
+     "tempo": 1.0,
+     "src": "mars_es_10.wav"
+    },
+    "ru": {
+     "text": "Весь мир внутри!",
+     "dur": 1.33,
+     "tempo": 1.0,
+     "src": "mars_ru_10.wav"
+    },
+    "hi": {
+     "text": "पूरी दुनिया अंदर!",
+     "dur": 1.33,
+     "tempo": 1.0,
+     "src": "mars_hi_10.wav"
+    },
+    "id": {
+     "text": "Seluruh dunia di dalam!",
+     "dur": 1.74,
+     "tempo": 1.0,
+     "src": "mars_id_10.wav"
+    }
+   }
+  },
+  {
+   "i": 11,
+   "who": "in",
+   "t0": 21.54,
+   "slot": 1.27,
+   "L": {
+    "en": {
+     "text": "And that gap?",
+     "dur": 0.91,
+     "tempo": 1.0,
+     "src": "mars_en_11.wav"
+    },
+    "es": {
+     "text": "¿Y ese hueco?",
+     "dur": 0.85,
+     "tempo": 1.0,
+     "src": "mars_es_11.wav"
+    },
+    "ru": {
+     "text": "А эта дырка?",
+     "dur": 0.77,
+     "tempo": 1.0,
+     "src": "mars_ru_11.wav"
+    },
+    "hi": {
+     "text": "और वो खाली जगह?",
+     "dur": 1.27,
+     "tempo": 1.0,
+     "src": "mars_hi_11.wav"
+    },
+    "id": {
+     "text": "Terus celah itu?",
+     "dur": 0.99,
+     "tempo": 1.0,
+     "src": "mars_id_11.wav"
+    }
+   }
+  },
+  {
+   "i": 12,
+   "who": "nar",
+   "t0": 22.93,
+   "slot": 1.75,
+   "L": {
+    "en": {
+     "text": "Room for another Australia!",
+     "dur": 1.57,
+     "tempo": 1.0,
+     "src": "mars_en_12.wav"
+    },
+    "es": {
+     "text": "¡Cabe otra Australia!",
+     "dur": 1.25,
+     "tempo": 1.0,
+     "src": "mars_es_12.wav"
+    },
+    "ru": {
+     "text": "Влезет ещё одна Австралия!",
+     "dur": 1.75,
+     "tempo": 1.0,
+     "src": "mars_ru_12.wav"
+    },
+    "hi": {
+     "text": "एक और ऑस्ट्रेलिया आ जाएगा!",
+     "dur": 1.7,
+     "tempo": 1.0,
+     "src": "mars_hi_12.wav"
+    },
+    "id": {
+     "text": "Muat satu Australia lagi!",
+     "dur": 1.74,
+     "tempo": 1.0,
+     "src": "mars_id_12.wav"
+    }
+   }
+  },
+  {
+   "i": 13,
+   "who": "au",
+   "t0": 24.95,
+   "slot": 1.33,
+   "L": {
+    "en": {
+     "text": "Me again, mate?",
+     "dur": 1.03,
+     "tempo": 1.0,
+     "src": "mars_en_13.wav"
+    },
+    "es": {
+     "text": "¿Otra vez yo, mate?",
+     "dur": 1.19,
+     "tempo": 1.0,
+     "src": "mars_es_13.wav"
+    },
+    "ru": {
+     "text": "Опять я, приятель?",
+     "dur": 1.2,
+     "tempo": 1.0,
+     "src": "mars_ru_13.wav"
+    },
+    "hi": {
+     "text": "फिर से मैं, दोस्त?",
+     "dur": 1.33,
+     "tempo": 1.0,
+     "src": "mars_hi_13.wav"
+    },
+    "id": {
+     "text": "Aku lagi, mate?",
+     "dur": 0.82,
+     "tempo": 1.0,
+     "src": "mars_id_13.wav"
+    }
+   }
+  },
+  {
+   "i": 14,
+   "who": "nar",
+   "t0": 26.4,
+   "slot": 2.05,
+   "L": {
+    "en": {
+     "text": "And on Jupiter? How many fit?",
+     "dur": 1.71,
+     "tempo": 1.0,
+     "src": "mars_en_14.wav"
+    },
+    "es": {
+     "text": "¿Y en Júpiter? ¿Cuántos caben?",
+     "dur": 1.88,
+     "tempo": 1.0,
+     "src": "mars_es_14.wav"
+    },
+    "ru": {
+     "text": "А на Юпитере? Сколько влезет?",
+     "dur": 1.68,
+     "tempo": 1.0,
+     "src": "mars_ru_14.wav"
+    },
+    "hi": {
+     "text": "और बृहस्पति पर? कितने आएँगे?",
+     "dur": 2.05,
+     "tempo": 1.0,
+     "src": "mars_hi_14.wav"
+    },
+    "id": {
+     "text": "Kalau di Jupiter? Muat berapa?",
+     "dur": 1.71,
+     "tempo": 1.0,
+     "src": "mars_id_14.wav"
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "cc": "ru",
+   "kind": "sil",
+   "t": 1.45,
+   "dur": 0.3,
+   "lon": 0,
+   "lat": 30,
+   "rot": 0,
+   "spr": {
+    "w": 1105,
+    "h": 641,
+    "cx": 552.5905765268445,
+    "cy": 320.6882074193964
+   },
+   "pct": 11.8,
+   "share": 11.8,
+   "km2": 17098246,
+   "state": 1
+  },
+  {
+   "cc": "in",
+   "kind": "sil",
+   "t": 5.13,
+   "dur": 0.28,
+   "lon": -90,
+   "lat": 78,
+   "rot": 45,
+   "spr": {
+    "w": 417,
+    "h": 450,
+    "cx": 208.7800621514096,
+    "cy": 225.12286857129874
+   },
+   "pct": 14.1,
+   "share": 2.3,
+   "km2": 3287263,
+   "state": 2
+  },
+  {
+   "cc": "ar",
+   "kind": "sil",
+   "t": 7.04,
+   "dur": 0.28,
+   "lon": 150,
+   "lat": 72,
+   "rot": 90,
+   "spr": {
+    "w": 258,
+    "h": 526,
+    "cx": 129.46727718344397,
+    "cy": 263.18413750799493
+   },
+   "pct": 16.0,
+   "share": 1.9,
+   "km2": 2780400,
+   "state": 3
+  },
+  {
+   "cc": "mx",
+   "kind": "sil",
+   "t": 8.74,
+   "dur": 0.28,
+   "lon": 150,
+   "lat": 48,
+   "rot": 20,
+   "spr": {
+    "w": 431,
+    "h": 299,
+    "cx": 215.80914273461488,
+    "cy": 149.91012257797874
+   },
+   "pct": 17.4,
+   "share": 1.4,
+   "km2": 1964375,
+   "state": 4
+  },
+  {
+   "cc": "id",
+   "kind": "sil",
+   "t": 10.68,
+   "dur": 0.3,
+   "lon": -18,
+   "lat": 66,
+   "rot": 20,
+   "spr": {
+    "w": 715,
+    "h": 274,
+    "cx": 357.93596185187215,
+    "cy": 137.42570723687743
+   },
+   "pct": 18.7,
+   "share": 1.3,
+   "km2": 1904569,
+   "state": 5
+  },
+  {
+   "cc": "co",
+   "kind": "sil",
+   "t": 12.95,
+   "dur": 0.28,
+   "lon": 132,
+   "lat": 30,
+   "rot": 90,
+   "spr": {
+    "w": 203,
+    "h": 272,
+    "cx": 101.61968960120933,
+    "cy": 136.38734517107855
+   },
+   "pct": 19.5,
+   "share": 0.8,
+   "km2": 1141748,
+   "state": 6
+  },
+  {
+   "cc": "world",
+   "kind": "pieces",
+   "t": 17.41,
+   "dur": 2.2,
+   "lon": -169.76,
+   "lat": -84.3,
+   "rot": 0,
+   "spr": null,
+   "pct": 93.3,
+   "share": 93.3,
+   "km2": 134700000.0,
+   "state": 7
+  },
+  {
+   "cc": "au",
+   "kind": "sil",
+   "t": 23.78,
+   "dur": 0.3,
+   "lon": -174,
+   "lat": -54,
+   "rot": 0,
+   "spr": {
+    "w": 575,
+    "h": 536,
+    "cx": 287.66125733023574,
+    "cy": 268.3072019761593
+   },
+   "pct": 98.6,
+   "share": 5.3,
+   "km2": 7692024,
+   "state": 8
+  }
+ ],
+ "beats": {
+  "six": 14.16,
+  "world": 19.39,
+  "gap": {
+   "t": 21.54,
+   "lon": -174,
+   "lat": -54,
+   "km2": 9687572
+  },
+  "overview": 26.2,
+  "final": 26.4,
+  "next": "jupiter"
+ },
+ "i18n": {
+  "title": {
+   "en": "HOW MANY COUNTRIES|FIT ON MARS?",
+   "es": "¿CUÁNTOS PAÍSES|CABEN EN MARTE?",
+   "ru": "СКОЛЬКО СТРАН|ВЛЕЗЕТ НА МАРС?",
+   "hi": "मंगल पर कितने|देश आएँगे?",
+   "id": "BERAPA NEGARA|MUAT DI MARS?"
+  },
+  "filled": {
+   "en": "MARS|FILLED",
+   "es": "MARTE|LLENO AL",
+   "ru": "МАРС|ЗАПОЛНЕН",
+   "hi": "मंगल|भरा",
+   "id": "MARS|TERISI"
+  },
+  "of": {
+   "en": "OF MARS",
+   "es": "DE MARTE",
+   "ru": "МАРСА",
+   "hi": "मंगल का",
+   "id": "DARI MARS"
+  },
+  "nofit": {
+   "en": "DOESN'T FIT!",
+   "es": "¡NO CABE!",
+   "ru": "НЕ ВЛЕЗАЕТ!",
+   "hi": "नहीं आया!",
+   "id": "TIDAK MUAT!"
+  },
+  "free": {
+   "en": "STILL FREE",
+   "es": "AÚN LIBRE",
+   "ru": "ЕЩЁ СВОБОДНО",
+   "hi": "अभी भी खाली",
+   "id": "MASIH KOSONG"
+  },
+  "vatican": {
+   "en": "≈ 660,000 VATICANS",
+   "es": "≈ 660.000 VATICANOS",
+   "ru": "≈ 660 000 ВАТИКАНОВ",
+   "hi": "≈ 6.6 लाख वेटिकन",
+   "id": "≈ 660.000 VATIKAN"
+  },
+  "six": {
+   "en": "6 COUNTRIES",
+   "es": "6 PAÍSES",
+   "ru": "6 СТРАН",
+   "hi": "6 देश",
+   "id": "6 NEGARA"
+  },
+  "world": {
+   "en": "ALL COUNTRIES ON EARTH",
+   "es": "TODOS LOS PAÍSES DEL MUNDO",
+   "ru": "ВСЕ СТРАНЫ МИРА",
+   "hi": "दुनिया के सारे देश",
+   "id": "SEMUA NEGARA DI DUNIA"
+  },
+  "mkm": {
+   "en": "{n} MILLION km²",
+   "es": "{n} MILLONES DE km²",
+   "ru": "{n} МЛН км²",
+   "hi": "{n} मिलियन km²",
+   "id": "{n} JUTA km²"
+  },
+  "write": {
+   "en": "Write your number 👇",
+   "es": "Escribe tu número 👇",
+   "ru": "Напиши своё число 👇",
+   "hi": "अपना नंबर लिखो 👇",
+   "id": "Tulis angkamu 👇"
+  },
+  "names": {
+   "ru": {
+    "en": "RUSSIA",
+    "es": "RUSIA",
+    "ru": "РОССИЯ",
+    "hi": "रूस",
+    "id": "RUSIA"
+   },
+   "in": {
+    "en": "INDIA",
+    "es": "INDIA",
+    "ru": "ИНДИЯ",
+    "hi": "भारत",
+    "id": "INDIA"
+   },
+   "ar": {
+    "en": "ARGENTINA",
+    "es": "ARGENTINA",
+    "ru": "АРГЕНТИНА",
+    "hi": "अर्जेंटीना",
+    "id": "ARGENTINA"
+   },
+   "mx": {
+    "en": "MEXICO",
+    "es": "MÉXICO",
+    "ru": "МЕКСИКА",
+    "hi": "मेक्सिको",
+    "id": "MEKSIKO"
+   },
+   "id": {
+    "en": "INDONESIA",
+    "es": "INDONESIA",
+    "ru": "ИНДОНЕЗИЯ",
+    "hi": "इंडोनेशिया",
+    "id": "INDONESIA"
+   },
+   "co": {
+    "en": "COLOMBIA",
+    "es": "COLOMBIA",
+    "ru": "КОЛУМБИЯ",
+    "hi": "कोलंबिया",
+    "id": "KOLOMBIA"
+   },
+   "br": {
+    "en": "BRAZIL",
+    "es": "BRASIL",
+    "ru": "БРАЗИЛИЯ",
+    "hi": "ब्राज़ील",
+    "id": "BRASIL"
+   },
+   "ve": {
+    "en": "VENEZUELA",
+    "es": "VENEZUELA",
+    "ru": "ВЕНЕСУЭЛА",
+    "hi": "वेनेज़ुएला",
+    "id": "VENEZUELA"
+   },
+   "us": {
+    "en": "USA",
+    "es": "EE. UU.",
+    "ru": "США",
+    "hi": "अमेरिका",
+    "id": "AMERIKA SERIKAT"
+   },
+   "au": {
+    "en": "AUSTRALIA",
+    "es": "AUSTRALIA",
+    "ru": "АВСТРАЛИЯ",
+    "hi": "ऑस्ट्रेलिया",
+    "id": "AUSTRALIA"
+   }
+  }
+ }
+}

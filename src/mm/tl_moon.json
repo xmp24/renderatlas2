@@ -1,0 +1,852 @@
+{
+ "body": "moon",
+ "fps": 30,
+ "total": 30.67,
+ "frames": 921,
+ "area": 37932328.09938046,
+ "R": 1737.4,
+ "scr": 470,
+ "lines": [
+  {
+   "i": 0,
+   "who": "ru",
+   "t0": 0.0,
+   "slot": 1.87,
+   "L": {
+    "en": {
+     "text": "The Moon is all mine!",
+     "dur": 1.87,
+     "tempo": 1.0,
+     "src": "moon_en_00.wav"
+    },
+    "es": {
+     "text": "¡La Luna es toda mía!",
+     "dur": 1.66,
+     "tempo": 1.0,
+     "src": "moon_es_00.wav"
+    },
+    "ru": {
+     "text": "Луна — вся моя!",
+     "dur": 1.82,
+     "tempo": 1.0,
+     "src": "moon_ru_00.wav"
+    },
+    "hi": {
+     "text": "चाँद पूरा मेरा है!",
+     "dur": 1.85,
+     "tempo": 1.0,
+     "src": "moon_hi_00.wav"
+    },
+    "id": {
+     "text": "Bulan ini punyaku!",
+     "dur": 1.46,
+     "tempo": 1.0,
+     "src": "moon_id_00.wav"
+    }
+   }
+  },
+  {
+   "i": 1,
+   "who": "in",
+   "t0": 1.99,
+   "slot": 1.6,
+   "L": {
+    "en": {
+     "text": "Move over, Russia!",
+     "dur": 1.26,
+     "tempo": 1.0,
+     "src": "moon_en_01.wav"
+    },
+    "es": {
+     "text": "¡Hazte a un lado, Rusia!",
+     "dur": 1.29,
+     "tempo": 1.0,
+     "src": "moon_es_01.wav"
+    },
+    "ru": {
+     "text": "Подвинься, Россия!",
+     "dur": 1.32,
+     "tempo": 1.0,
+     "src": "moon_ru_01.wav"
+    },
+    "hi": {
+     "text": "हटो रूस, मैं आया!",
+     "dur": 1.6,
+     "tempo": 1.0,
+     "src": "moon_hi_01.wav"
+    },
+    "id": {
+     "text": "Minggir, Rusia!",
+     "dur": 1.05,
+     "tempo": 1.0,
+     "src": "moon_id_01.wav"
+    }
+   }
+  },
+  {
+   "i": 2,
+   "who": "ru",
+   "t0": 3.71,
+   "slot": 1.49,
+   "L": {
+    "en": {
+     "text": "Hey, my border!",
+     "dur": 1.35,
+     "tempo": 1.0,
+     "src": "moon_en_02.wav"
+    },
+    "es": {
+     "text": "¡Oye, mi frontera!",
+     "dur": 1.44,
+     "tempo": 1.0,
+     "src": "moon_es_02.wav"
+    },
+    "ru": {
+     "text": "Эй, моя граница!",
+     "dur": 1.49,
+     "tempo": 1.0,
+     "src": "moon_ru_02.wav"
+    },
+    "hi": {
+     "text": "अरे, मेरी सीमा!",
+     "dur": 1.3,
+     "tempo": 1.0,
+     "src": "moon_hi_02.wav"
+    },
+    "id": {
+     "text": "Hei, perbatasanku!",
+     "dur": 1.46,
+     "tempo": 1.0,
+     "src": "moon_id_02.wav"
+    }
+   }
+  },
+  {
+   "i": 3,
+   "who": "ar",
+   "t0": 5.32,
+   "slot": 1.62,
+   "L": {
+    "en": {
+     "text": "Argentina's here, che!",
+     "dur": 1.59,
+     "tempo": 1.0,
+     "src": "moon_en_03.wav"
+    },
+    "es": {
+     "text": "¡Llegó Argentina, che!",
+     "dur": 1.46,
+     "tempo": 1.0,
+     "src": "moon_es_03.wav"
+    },
+    "ru": {
+     "text": "Аргентина здесь, че!",
+     "dur": 1.62,
+     "tempo": 1.0,
+     "src": "moon_ru_03.wav"
+    },
+    "hi": {
+     "text": "अर्जेंटीना आ गया!",
+     "dur": 1.34,
+     "tempo": 1.0,
+     "src": "moon_hi_03.wav"
+    },
+    "id": {
+     "text": "Argentina datang, che!",
+     "dur": 1.62,
+     "tempo": 1.0,
+     "src": "moon_id_03.wav"
+    }
+   }
+  },
+  {
+   "i": 4,
+   "who": "mx",
+   "t0": 7.06,
+   "slot": 1.84,
+   "L": {
+    "en": {
+     "text": "Mexico too, güey!",
+     "dur": 1.49,
+     "tempo": 1.0,
+     "src": "moon_en_04.wav"
+    },
+    "es": {
+     "text": "¡Y México, güey!",
+     "dur": 1.27,
+     "tempo": 1.0,
+     "src": "moon_es_04.wav"
+    },
+    "ru": {
+     "text": "И Мексика, амиго!",
+     "dur": 1.61,
+     "tempo": 1.0,
+     "src": "moon_ru_04.wav"
+    },
+    "hi": {
+     "text": "मेक्सिको भी, अमीगो!",
+     "dur": 1.84,
+     "tempo": 1.0,
+     "src": "moon_hi_04.wav"
+    },
+    "id": {
+     "text": "Meksiko juga, amigo!",
+     "dur": 1.8,
+     "tempo": 1.0,
+     "src": "moon_id_04.wav"
+    }
+   }
+  },
+  {
+   "i": 5,
+   "who": "id",
+   "t0": 9.02,
+   "slot": 2.31,
+   "L": {
+    "en": {
+     "text": "Indonesia, island by island!",
+     "dur": 2.26,
+     "tempo": 1.0,
+     "src": "moon_en_05.wav"
+    },
+    "es": {
+     "text": "¡Indonesia, isla por isla!",
+     "dur": 1.91,
+     "tempo": 1.0,
+     "src": "moon_es_05.wav"
+    },
+    "ru": {
+     "text": "Индонезия, остров за островом!",
+     "dur": 2.28,
+     "tempo": 1.0,
+     "src": "moon_ru_05.wav"
+    },
+    "hi": {
+     "text": "इंडोनेशिया, एक-एक टापू!",
+     "dur": 2.04,
+     "tempo": 1.0,
+     "src": "moon_hi_05.wav"
+    },
+    "id": {
+     "text": "Indonesia, pulau demi pulau!",
+     "dur": 2.31,
+     "tempo": 1.0,
+     "src": "moon_id_05.wav"
+    }
+   }
+  },
+  {
+   "i": 6,
+   "who": "co",
+   "t0": 11.45,
+   "slot": 1.58,
+   "L": {
+    "en": {
+     "text": "Colombia, parce!",
+     "dur": 1.58,
+     "tempo": 1.0,
+     "src": "moon_en_06.wav"
+    },
+    "es": {
+     "text": "¡Colombia, parce!",
+     "dur": 1.3,
+     "tempo": 1.0,
+     "src": "moon_es_06.wav"
+    },
+    "ru": {
+     "text": "Колумбия тоже!",
+     "dur": 1.22,
+     "tempo": 1.0,
+     "src": "moon_ru_06.wav"
+    },
+    "hi": {
+     "text": "कोलंबिया भी!",
+     "dur": 0.97,
+     "tempo": 1.0,
+     "src": "moon_hi_06.wav"
+    },
+    "id": {
+     "text": "Kolombia juga!",
+     "dur": 1.18,
+     "tempo": 1.0,
+     "src": "moon_id_06.wav"
+    }
+   }
+  },
+  {
+   "i": 9,
+   "who": "br",
+   "t0": 13.15,
+   "slot": 1.85,
+   "L": {
+    "en": {
+     "text": "Brazil, in pieces!",
+     "dur": 1.82,
+     "tempo": 1.0,
+     "src": "moon_en_09.wav"
+    },
+    "es": {
+     "text": "¡Brasil, en pedacitos!",
+     "dur": 1.84,
+     "tempo": 1.0,
+     "src": "moon_es_09.wav"
+    },
+    "ru": {
+     "text": "Бразилия — по кусочкам!",
+     "dur": 1.85,
+     "tempo": 1.0,
+     "src": "moon_ru_09.wav"
+    },
+    "hi": {
+     "text": "ब्राज़ील, टुकड़ों में!",
+     "dur": 1.7,
+     "tempo": 1.0,
+     "src": "moon_hi_09.wav"
+    },
+    "id": {
+     "text": "Brasil, potong-potong!",
+     "dur": 1.66,
+     "tempo": 1.0,
+     "src": "moon_id_09.wav"
+    }
+   }
+  },
+  {
+   "i": 7,
+   "who": "us",
+   "t0": 15.57,
+   "slot": 2.24,
+   "L": {
+    "en": {
+     "text": "Now me! USA!",
+     "dur": 2.17,
+     "tempo": 1.0,
+     "src": "moon_en_07.wav"
+    },
+    "es": {
+     "text": "¡Ahora yo! ¡Estados Unidos!",
+     "dur": 2.24,
+     "tempo": 1.0,
+     "src": "moon_es_07.wav"
+    },
+    "ru": {
+     "text": "Теперь я! США!",
+     "dur": 1.85,
+     "tempo": 1.0,
+     "src": "moon_ru_07.wav"
+    },
+    "hi": {
+     "text": "अब मैं! अमेरिका!",
+     "dur": 1.8,
+     "tempo": 1.0,
+     "src": "moon_hi_07.wav"
+    },
+    "id": {
+     "text": "Sekarang aku! Amerika!",
+     "dur": 1.84,
+     "tempo": 1.0,
+     "src": "moon_id_07.wav"
+    }
+   }
+  },
+  {
+   "i": 8,
+   "who": "ru",
+   "t0": 18.13,
+   "slot": 2.39,
+   "L": {
+    "en": {
+     "text": "Too big, cowboy!",
+     "dur": 1.78,
+     "tempo": 1.0,
+     "src": "moon_en_08.wav"
+    },
+    "es": {
+     "text": "¡Muy grande, vaquero!",
+     "dur": 2.08,
+     "tempo": 1.0,
+     "src": "moon_es_08.wav"
+    },
+    "ru": {
+     "text": "Слишком большой, ковбой!",
+     "dur": 2.26,
+     "tempo": 1.0,
+     "src": "moon_ru_08.wav"
+    },
+    "hi": {
+     "text": "बहुत बड़े हो, काउबॉय!",
+     "dur": 2.39,
+     "tempo": 1.0,
+     "src": "moon_hi_08.wav"
+    },
+    "id": {
+     "text": "Kebesaran, koboi!",
+     "dur": 2.05,
+     "tempo": 1.0,
+     "src": "moon_id_08.wav"
+    }
+   }
+  },
+  {
+   "i": 10,
+   "who": "ve",
+   "t0": 20.64,
+   "slot": 1.83,
+   "L": {
+    "en": {
+     "text": "Venezuela, squeeze in!",
+     "dur": 1.69,
+     "tempo": 1.0,
+     "src": "moon_en_10.wav"
+    },
+    "es": {
+     "text": "¡Venezuela, apretadita!",
+     "dur": 1.83,
+     "tempo": 1.0,
+     "src": "moon_es_10.wav"
+    },
+    "ru": {
+     "text": "Венесуэла, втиснись!",
+     "dur": 1.55,
+     "tempo": 1.0,
+     "src": "moon_ru_10.wav"
+    },
+    "hi": {
+     "text": "वेनेज़ुएला, घुस जाओ!",
+     "dur": 1.71,
+     "tempo": 1.0,
+     "src": "moon_hi_10.wav"
+    },
+    "id": {
+     "text": "Venezuela, nyempil!",
+     "dur": 1.69,
+     "tempo": 1.0,
+     "src": "moon_id_10.wav"
+    }
+   }
+  },
+  {
+   "i": 11,
+   "who": "nar",
+   "t0": 22.84,
+   "slot": 2.26,
+   "L": {
+    "en": {
+     "text": "Eight countries! Full Moon!",
+     "dur": 2.1,
+     "tempo": 1.0,
+     "src": "moon_en_11.wav"
+    },
+    "es": {
+     "text": "¡Ocho países! ¡Luna llena!",
+     "dur": 1.97,
+     "tempo": 1.0,
+     "src": "moon_es_11.wav"
+    },
+    "ru": {
+     "text": "Восемь стран! Полная Луна!",
+     "dur": 2.26,
+     "tempo": 1.0,
+     "src": "moon_ru_11.wav"
+    },
+    "hi": {
+     "text": "आठ देश! पूरा चाँद!",
+     "dur": 2.07,
+     "tempo": 1.0,
+     "src": "moon_hi_11.wav"
+    },
+    "id": {
+     "text": "Delapan negara! Bulan penuh!",
+     "dur": 2.2,
+     "tempo": 1.0,
+     "src": "moon_id_11.wav"
+    }
+   }
+  },
+  {
+   "i": 12,
+   "who": "nar",
+   "t0": 25.32,
+   "slot": 3.03,
+   "L": {
+    "en": {
+     "text": "And still room for over 600,000 Vaticans!",
+     "dur": 3.03,
+     "tempo": 1.0,
+     "src": "moon_en_12.wav"
+    },
+    "es": {
+     "text": "¡Y aún caben más de 600.000 Vaticanos!",
+     "dur": 2.79,
+     "tempo": 1.0,
+     "src": "moon_es_12.wav"
+    },
+    "ru": {
+     "text": "И ещё влезет больше 600 000 Ватиканов!",
+     "dur": 3.02,
+     "tempo": 1.0,
+     "src": "moon_ru_12.wav"
+    },
+    "hi": {
+     "text": "और अभी भी 6 लाख से ज़्यादा वेटिकन आ जाएँगे!",
+     "dur": 2.81,
+     "tempo": 1.0,
+     "src": "moon_hi_12.wav"
+    },
+    "id": {
+     "text": "Masih muat lebih dari 600 ribu Vatikan!",
+     "dur": 2.52,
+     "tempo": 1.0,
+     "src": "moon_id_12.wav"
+    }
+   }
+  },
+  {
+   "i": 13,
+   "who": "nar",
+   "t0": 28.47,
+   "slot": 1.83,
+   "L": {
+    "en": {
+     "text": "And on Mars? How many fit?",
+     "dur": 1.83,
+     "tempo": 1.0,
+     "src": "moon_en_13.wav"
+    },
+    "es": {
+     "text": "¿Y en Marte? ¿Cuántos caben?",
+     "dur": 1.73,
+     "tempo": 1.0,
+     "src": "moon_es_13.wav"
+    },
+    "ru": {
+     "text": "А на Марсе? Сколько влезет?",
+     "dur": 1.65,
+     "tempo": 1.0,
+     "src": "moon_ru_13.wav"
+    },
+    "hi": {
+     "text": "और मंगल पर? कितने आएँगे?",
+     "dur": 1.66,
+     "tempo": 1.0,
+     "src": "moon_hi_13.wav"
+    },
+    "id": {
+     "text": "Kalau di Mars? Muat berapa?",
+     "dur": 1.75,
+     "tempo": 1.0,
+     "src": "moon_id_13.wav"
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "cc": "ru",
+   "kind": "sil",
+   "t": 1.05,
+   "dur": 0.3,
+   "lon": 0,
+   "lat": 22,
+   "rot": 0,
+   "spr": {
+    "w": 1800,
+    "h": 1468,
+    "cx": 900.4527441439515,
+    "cy": 734.2197201127327
+   },
+   "pct": 45.1,
+   "share": 45.1,
+   "km2": 17098246,
+   "state": 1
+  },
+  {
+   "cc": "in",
+   "kind": "sil",
+   "t": 2.39,
+   "dur": 0.28,
+   "lon": 162,
+   "lat": 72,
+   "rot": 20,
+   "spr": {
+    "w": 799,
+    "h": 863,
+    "cx": 399.7025559239109,
+    "cy": 431.58579660551226
+   },
+   "pct": 53.7,
+   "share": 8.7,
+   "km2": 3287263,
+   "state": 2
+  },
+  {
+   "cc": "ar",
+   "kind": "sil",
+   "t": 5.72,
+   "dur": 0.28,
+   "lon": -126,
+   "lat": -72,
+   "rot": 270,
+   "spr": {
+    "w": 489,
+    "h": 1011,
+    "cx": 244.9709543071735,
+    "cy": 505.8396650646649
+   },
+   "pct": 61.1,
+   "share": 7.3,
+   "km2": 2780400,
+   "state": 3
+  },
+  {
+   "cc": "mx",
+   "kind": "sil",
+   "t": 7.41,
+   "dur": 0.28,
+   "lon": 138,
+   "lat": -60,
+   "rot": 270,
+   "spr": {
+    "w": 826,
+    "h": 569,
+    "cx": 413.4156148837211,
+    "cy": 284.85297598598993
+   },
+   "pct": 66.3,
+   "share": 5.2,
+   "km2": 1964375,
+   "state": 4
+  },
+  {
+   "cc": "id",
+   "kind": "sil",
+   "t": 9.37,
+   "dur": 0.3,
+   "lon": -162,
+   "lat": 0,
+   "rot": 270,
+   "spr": {
+    "w": 1381,
+    "h": 520,
+    "cx": 690.6913449389436,
+    "cy": 260.4970845397698
+   },
+   "pct": 71.3,
+   "share": 5.0,
+   "km2": 1904569,
+   "state": 5
+  },
+  {
+   "cc": "co",
+   "kind": "sil",
+   "t": 11.75,
+   "dur": 0.28,
+   "lon": -126,
+   "lat": 36,
+   "rot": 315,
+   "spr": {
+    "w": 381,
+    "h": 516,
+    "cx": 190.64299407350006,
+    "cy": 258.47134019648365
+   },
+   "pct": 74.3,
+   "share": 3.0,
+   "km2": 1141748,
+   "state": 6
+  },
+  {
+   "cc": "br",
+   "kind": "pieces",
+   "t": 13.25,
+   "dur": 1.35,
+   "lon": 170.22,
+   "lat": -8.4,
+   "rot": 0,
+   "spr": null,
+   "pct": 96.7,
+   "share": 22.4,
+   "km2": 8515767,
+   "state": 7
+  },
+  {
+   "cc": "ve",
+   "kind": "pieces",
+   "t": 20.74,
+   "dur": 0.9,
+   "lon": -21.36,
+   "lat": 39.33,
+   "rot": 0,
+   "spr": null,
+   "pct": 99.1,
+   "share": 2.4,
+   "km2": 916445,
+   "state": 8
+  }
+ ],
+ "beats": {
+  "bounce": {
+   "t": 16.27,
+   "pct": 122.7,
+   "spr": {
+    "w": 1228,
+    "h": 823,
+    "cx": 614.1457869842957,
+    "cy": 411.59540792783685
+   },
+   "km2": 9833517
+  },
+  "overview": 22.84,
+  "gap": {
+   "t": 25.32,
+   "lon": -138,
+   "lat": -12
+  },
+  "final": 28.47,
+  "next": "marte"
+ },
+ "i18n": {
+  "title": {
+   "en": "HOW MANY COUNTRIES|FIT ON THE MOON?",
+   "es": "¿CUÁNTOS PAÍSES|CABEN EN LA LUNA?",
+   "ru": "СКОЛЬКО СТРАН|ВЛЕЗЕТ НА ЛУНУ?",
+   "hi": "चाँद पर कितने|देश आएँगे?",
+   "id": "BERAPA NEGARA|MUAT DI BULAN?"
+  },
+  "filled": {
+   "en": "MOON|FILLED",
+   "es": "LUNA|LLENA AL",
+   "ru": "ЛУНА|ЗАПОЛНЕНА",
+   "hi": "चाँद|भरा",
+   "id": "BULAN|TERISI"
+  },
+  "of": {
+   "en": "OF THE MOON",
+   "es": "DE LA LUNA",
+   "ru": "ЛУНЫ",
+   "hi": "चाँद का",
+   "id": "DARI BULAN"
+  },
+  "nofit": {
+   "en": "DOESN'T FIT!",
+   "es": "¡NO CABE!",
+   "ru": "НЕ ВЛЕЗАЕТ!",
+   "hi": "नहीं आया!",
+   "id": "TIDAK MUAT!"
+  },
+  "free": {
+   "en": "STILL FREE",
+   "es": "AÚN LIBRE",
+   "ru": "ЕЩЁ СВОБОДНО",
+   "hi": "अभी भी खाली",
+   "id": "MASIH KOSONG"
+  },
+  "vatican": {
+   "en": "≈ 660,000 VATICANS",
+   "es": "≈ 660.000 VATICANOS",
+   "ru": "≈ 660 000 ВАТИКАНОВ",
+   "hi": "≈ 6.6 लाख वेटिकन",
+   "id": "≈ 660.000 VATIKAN"
+  },
+  "six": {
+   "en": "6 COUNTRIES",
+   "es": "6 PAÍSES",
+   "ru": "6 СТРАН",
+   "hi": "6 देश",
+   "id": "6 NEGARA"
+  },
+  "world": {
+   "en": "ALL COUNTRIES ON EARTH",
+   "es": "TODOS LOS PAÍSES DEL MUNDO",
+   "ru": "ВСЕ СТРАНЫ МИРА",
+   "hi": "दुनिया के सारे देश",
+   "id": "SEMUA NEGARA DI DUNIA"
+  },
+  "mkm": {
+   "en": "{n} MILLION km²",
+   "es": "{n} MILLONES DE km²",
+   "ru": "{n} МЛН км²",
+   "hi": "{n} मिलियन km²",
+   "id": "{n} JUTA km²"
+  },
+  "write": {
+   "en": "Write your number 👇",
+   "es": "Escribe tu número 👇",
+   "ru": "Напиши своё число 👇",
+   "hi": "अपना नंबर लिखो 👇",
+   "id": "Tulis angkamu 👇"
+  },
+  "names": {
+   "ru": {
+    "en": "RUSSIA",
+    "es": "RUSIA",
+    "ru": "РОССИЯ",
+    "hi": "रूस",
+    "id": "RUSIA"
+   },
+   "in": {
+    "en": "INDIA",
+    "es": "INDIA",
+    "ru": "ИНДИЯ",
+    "hi": "भारत",
+    "id": "INDIA"
+   },
+   "ar": {
+    "en": "ARGENTINA",
+    "es": "ARGENTINA",
+    "ru": "АРГЕНТИНА",
+    "hi": "अर्जेंटीना",
+    "id": "ARGENTINA"
+   },
+   "mx": {
+    "en": "MEXICO",
+    "es": "MÉXICO",
+    "ru": "МЕКСИКА",
+    "hi": "मेक्सिको",
+    "id": "MEKSIKO"
+   },
+   "id": {
+    "en": "INDONESIA",
+    "es": "INDONESIA",
+    "ru": "ИНДОНЕЗИЯ",
+    "hi": "इंडोनेशिया",
+    "id": "INDONESIA"
+   },
+   "co": {
+    "en": "COLOMBIA",
+    "es": "COLOMBIA",
+    "ru": "КОЛУМБИЯ",
+    "hi": "कोलंबिया",
+    "id": "KOLOMBIA"
+   },
+   "br": {
+    "en": "BRAZIL",
+    "es": "BRASIL",
+    "ru": "БРАЗИЛИЯ",
+    "hi": "ब्राज़ील",
+    "id": "BRASIL"
+   },
+   "ve": {
+    "en": "VENEZUELA",
+    "es": "VENEZUELA",
+    "ru": "ВЕНЕСУЭЛА",
+    "hi": "वेनेज़ुएला",
+    "id": "VENEZUELA"
+   },
+   "us": {
+    "en": "USA",
+    "es": "EE. UU.",
+    "ru": "США",
+    "hi": "अमेरिका",
+    "id": "AMERIKA SERIKAT"
+   },
+   "au": {
+    "en": "AUSTRALIA",
+    "es": "AUSTRALIA",
+    "ru": "АВСТРАЛИЯ",
+    "hi": "ऑस्ट्रेलिया",
+    "id": "AUSTRALIA"
+   }
+  }
+ }
+}

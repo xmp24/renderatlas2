@@ -1,0 +1,473 @@
+{
+ "ar": {
+  "mapa": "Argentina",
+  "lon": -65,
+  "lat": -35,
+  "ventana": [
+   -74,
+   -53
+  ],
+  "km2": 2780400,
+  "acento": "Argentinian"
+ },
+ "mx": {
+  "mapa": "Mexico",
+  "lon": -102,
+  "lat": 23,
+  "ventana": [
+   -118,
+   -86
+  ],
+  "km2": 1964375,
+  "acento": "Mexican"
+ },
+ "co": {
+  "mapa": "Colombia",
+  "lon": -73,
+  "lat": 4,
+  "ventana": [
+   -80,
+   -66
+  ],
+  "km2": 1141748,
+  "acento": "Colombian"
+ },
+ "pe": {
+  "mapa": "Peru",
+  "lon": -75,
+  "lat": -9.5,
+  "ventana": [
+   -82,
+   -68
+  ],
+  "km2": 1285216,
+  "acento": "Peruvian"
+ },
+ "bo": {
+  "mapa": "Bolivia",
+  "lon": -64.5,
+  "lat": -16.5,
+  "ventana": [
+   -70,
+   -57
+  ],
+  "km2": 1098581,
+  "acento": "Bolivian",
+  "voz": "pe"
+ },
+ "ve": {
+  "mapa": "Venezuela",
+  "lon": -66,
+  "lat": 7,
+  "ventana": [
+   -74,
+   -59
+  ],
+  "km2": 916445,
+  "acento": "Venezuelan",
+  "voz": "co"
+ },
+ "uy": {
+  "mapa": "Uruguay",
+  "lon": -56,
+  "lat": -32.8,
+  "ventana": [
+   -59,
+   -53
+  ],
+  "km2": 176215,
+  "acento": "Uruguayan"
+ },
+ "cl": {
+  "mapa": "Chile",
+  "lon": -71,
+  "lat": -37,
+  "ventana": [
+   -77,
+   -66
+  ],
+  "km2": 756102,
+  "acento": "Chilean",
+  "lat_ventana": [
+   -57,
+   -17
+  ]
+ },
+ "br": {
+  "mapa": "Brazil",
+  "lon": -52,
+  "lat": -10.5,
+  "ventana": [
+   -75,
+   -34
+  ],
+  "km2": 8515767,
+  "acento": "Brazilian Portuguese"
+ },
+ "pt": {
+  "mapa": "Portugal",
+  "lon": -8,
+  "lat": 39.6,
+  "ventana": [
+   -10,
+   -6
+  ],
+  "km2": 92212,
+  "acento": "Portuguese",
+  "voz": "br"
+ },
+ "cu": {
+  "mapa": "Cuba",
+  "lon": -79,
+  "lat": 21.6,
+  "ventana": [
+   -85.5,
+   -74
+  ],
+  "km2": 109884,
+  "acento": "Cuban",
+  "voz": "co"
+ },
+ "it": {
+  "mapa": "Italy",
+  "lon": 12.5,
+  "lat": 42.5,
+  "ventana": [
+   6,
+   19
+  ],
+  "km2": 302073,
+  "acento": "Italian"
+ },
+ "ch": {
+  "mapa": "Switzerland",
+  "lon": 8.2,
+  "lat": 46.8,
+  "ventana": [
+   5,
+   11
+  ],
+  "km2": 41285,
+  "acento": "Swiss German",
+  "voz": "de"
+ },
+ "sv": {
+  "mapa": "El Salvador",
+  "lon": -88.9,
+  "lat": 13.7,
+  "ventana": [
+   -91,
+   -87
+  ],
+  "km2": 21041,
+  "acento": "Salvadoran",
+  "voz": "co"
+ },
+ "gt": {
+  "mapa": "Guatemala",
+  "lon": -90.3,
+  "lat": 15.6,
+  "ventana": [
+   -93,
+   -88
+  ],
+  "km2": 108889,
+  "acento": "Guatemalan",
+  "voz": "mx"
+ },
+ "pa": {
+  "mapa": "Panama",
+  "lon": -80.1,
+  "lat": 8.4,
+  "ventana": [
+   -84,
+   -77
+  ],
+  "km2": 75320,
+  "acento": "Panamanian",
+  "voz": "co"
+ },
+ "be": {
+  "mapa": "Belgium",
+  "lon": 4.7,
+  "lat": 50.6,
+  "ventana": [
+   2,
+   7
+  ],
+  "km2": 30688,
+  "acento": "Belgian French",
+  "voz": "fr"
+ },
+ "jm": {
+  "mapa": "Jamaica",
+  "lon": -77.3,
+  "lat": 18.1,
+  "ventana": [
+   -79,
+   -76
+  ],
+  "km2": 10991,
+  "acento": "Jamaican",
+  "voz": "us"
+ },
+ "lu": {
+  "mapa": "Luxembourg",
+  "lon": 6.1,
+  "lat": 49.8,
+  "ventana": [
+   5,
+   7
+  ],
+  "km2": 2586,
+  "acento": "Luxembourgish",
+  "voz": "de"
+ },
+ "cr": {
+  "mapa": "Costa Rica",
+  "lon": -84,
+  "lat": 10,
+  "ventana": [
+   -86,
+   -82
+  ],
+  "km2": 51100,
+  "acento": "Costa Rican",
+  "voz": "co"
+ },
+ "au": {
+  "mapa": "Australia",
+  "lon": 134,
+  "lat": -26,
+  "ventana": [
+   112,
+   155
+  ],
+  "km2": 7692024,
+  "acento": "Australian",
+  "voz": "us"
+ },
+ "de": {
+  "mapa": "Germany",
+  "lon": 10.4,
+  "lat": 51.2,
+  "ventana": [
+   5,
+   16
+  ],
+  "km2": 357588,
+  "acento": "German"
+ },
+ "es": {
+  "mapa": "Spain",
+  "lon": -3.7,
+  "lat": 40,
+  "ventana": [
+   -10,
+   5
+  ],
+  "km2": 505990,
+  "acento": "Spain Spanish"
+ },
+ "in": {
+  "mapa": "India",
+  "lon": 80,
+  "lat": 22,
+  "ventana": [
+   67,
+   98
+  ],
+  "km2": 3287263,
+  "acento": "Indian",
+  "voz": "us"
+ },
+ "py": {
+  "mapa": "Paraguay",
+  "lon": -58.4,
+  "lat": -23.4,
+  "ventana": [
+   -63,
+   -54
+  ],
+  "km2": 406752,
+  "acento": "Paraguayan",
+  "voz": "ar"
+ },
+ "us": {
+  "mapa": "United States of America",
+  "lon": -105,
+  "lat": 47,
+  "ventana": [
+   -180,
+   -60
+  ],
+  "km2": 9525067,
+  "acento": "American",
+  "lat_ventana": [
+   23,
+   72
+  ]
+ },
+ "ca": {
+  "mapa": "Canada",
+  "lon": -96,
+  "lat": 62,
+  "ventana": [
+   -142,
+   -52
+  ],
+  "km2": 9984670,
+  "acento": "Canadian",
+  "lat_ventana": [
+   40,
+   84
+  ]
+ },
+ "cn": {
+  "mapa": "China",
+  "lon": 104,
+  "lat": 36,
+  "ventana": [
+   70,
+   140
+  ],
+  "km2": 9596961,
+  "acento": "Chinese",
+  "voz": "jp",
+  "lat_ventana": [
+   18,
+   56
+  ]
+ },
+ "ru": {
+  "mapa": "Russia",
+  "lon": 98,
+  "lat": 62,
+  "ventana": [
+   26,
+   195
+  ],
+  "km2": 17098246,
+  "acento": "Russian",
+  "voz": "de",
+  "lat_ventana": [
+   40.5,
+   83
+  ]
+ },
+ "ec": {
+  "mapa": "Ecuador",
+  "lon": -78.4,
+  "lat": -1.4,
+  "ventana": [
+   -81.5,
+   -75
+  ],
+  "km2": 256370,
+  "acento": "Ecuadorian"
+ },
+ "fr": {
+  "mapa": "France",
+  "lon": 2.5,
+  "lat": 46.5,
+  "ventana": [
+   -5.5,
+   10
+  ],
+  "km2": 551695,
+  "acento": "French"
+ },
+ "jp": {
+  "mapa": "Japan",
+  "lon": 138,
+  "lat": 37.5,
+  "ventana": [
+   129,
+   147
+  ],
+  "km2": 377975,
+  "acento": "Japanese"
+ },
+ "hn": {
+  "mapa": "Honduras",
+  "lon": -86.6,
+  "lat": 14.8,
+  "ventana": [
+   -90,
+   -83
+  ],
+  "km2": 112492,
+  "acento": "Honduran",
+  "voz": "mx"
+ },
+ "ni": {
+  "mapa": "Nicaragua",
+  "lon": -85,
+  "lat": 12.9,
+  "ventana": [
+   -88,
+   -82.5
+  ],
+  "km2": 130373,
+  "acento": "Nicaraguan",
+  "voz": "mx"
+ },
+ "do": {
+  "mapa": "Dominican Rep.",
+  "lon": -70.5,
+  "lat": 18.9,
+  "ventana": [
+   -72.1,
+   -68
+  ],
+  "km2": 48671,
+  "acento": "Dominican",
+  "voz": "co"
+ },
+ "nl": {
+  "mapa": "Netherlands",
+  "lon": 5.5,
+  "lat": 52.2,
+  "ventana": [
+   3,
+   7.5
+  ],
+  "km2": 41850,
+  "acento": "Dutch",
+  "voz": "de"
+ },
+ "gr": {
+  "mapa": "Greece",
+  "lon": 22.5,
+  "lat": 39,
+  "ventana": [
+   19,
+   29
+  ],
+  "km2": 131957,
+  "acento": "Greek",
+  "voz": "it"
+ },
+ "ie": {
+  "mapa": "Ireland",
+  "lon": -8,
+  "lat": 53.3,
+  "ventana": [
+   -11,
+   -5
+  ],
+  "km2": 70273,
+  "acento": "Irish",
+  "voz": "us"
+ },
+ "id": {
+  "mapa": "Indonesia",
+  "lon": 118,
+  "lat": -2.5,
+  "ventana": [
+   94,
+   142
+  ],
+  "km2": 1904569
+ }
+}

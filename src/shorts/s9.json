@@ -1,0 +1,123 @@
+{
+ "titulo": "SI CAVAS UN AGUJERO, ¿DÓNDE SALES?",
+ "_fuentes": "Antípodas calculadas con polígonos reales (data/paises_mapa.json): Santiago -> 33.45N 109.33E (China, cerca de Xi'an); Madrid -> 40.42S 176.30E (Nueva Zelanda); Salta -> 24.8N 114.6E (China); México 100 % al mar; EE. UU. ~100 % al mar. Tierra con mar al otro lado: ~85 % (Wikipedia Antipodes: 15 % de la tierra tiene tierra enfrente; Cambridge 1961: cinco sextos). Diámetro medio de la Tierra 12.742 km.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "cl",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Si hago un agujero, salgo en China!",
+   "voz": "[excited, determined, shouting over a drill] ¡Si hago un agujero, salgo en China!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "¿En China? ¡Venga ya!",
+   "voz": "[laughing, mocking] ¿En China? ¡Venga ya!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "cl",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "¡Quema, quema, quemaaa!",
+   "voz": "[panicking, comedic] ¡Quema, quema, quemaaa!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "¡Se los dije! ¡China!",
+   "voz": "[triumphant, laughing] ¡Se los dije! ¡China!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "ar",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "¿Recién llegás, che?",
+   "voz": "[smug, calm, amused] ¿Recién llegás, che?",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "es",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "¡Quita, que me toca! ¡Rumbo a la playa!",
+   "voz": "[excited, hurried] ¡Quita, que me toca! ¡Rumbo a la playa!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "es",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Eh… ¿y estas ovejas?",
+   "voz": "[confused, comedic] Eh... ¿y estas ovejas?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "de",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Nueva Zelanda. Justo debajo de Madrid.",
+   "voz": "[matter-of-fact, clear] Nueva Zelanda. Justo debajo de Madrid.",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "mx",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "¡Háganse a un lado, güey! ¡Voy yo!",
+   "voz": "[confident, excited] ¡Háganse a un lado, güey! ¡Voy yo!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "mx",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "¡Puro mar! ¡Puro maaar!",
+   "voz": "[panicking, spluttering, comedic] ¡Puro mar! ¡Puro maaar!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "us",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Bienvenido al club, amigo.",
+   "voz": "[relaxed, deadpan] Bienvenido al club, amigo.",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "de",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Casi todos acaban en el agua.",
+   "voz": "[amused, matter-of-fact, clear] Casi todos acaban en el agua.",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "cl",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "¿Y tú? ¿Dónde sales?",
+   "voz": "[curious, friendly] ¿Y tú? ¿Dónde sales?",
+   "estab": 0.5
+  }
+ ]
+}

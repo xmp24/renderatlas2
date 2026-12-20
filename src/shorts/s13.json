@@ -1,0 +1,166 @@
+{
+ "titulo": "¿CUÁNTOS PAÍSES CABEN EN CHILE?",
+ "_fuentes": "km2 de organismos oficiales/Wikipedia: cl 756102, pt 92212, gt 108889, it 302073, ch 41285, uy 176215, sv 21041. Suma 741715 = 98.10 %. Vaticano 0,49 -> 1543065",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "¡Ay, que no quepo! ¡Que no quepo!",
+   "voz": "[screaming, panicking, falling, Portuguese accent, speaking Spanish] ¡Ay, que no quepo! ¡Que no quepo!",
+   "estab": 0.0,
+   "voz_de": "br"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Ah… pues sí quepo.",
+   "voz": "[surprised, then relieved, Portuguese accent, speaking Spanish] Ah... ¡pues sí quepo!",
+   "estab": 0.5,
+   "voz_de": "br"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "¡Portugal, entero! ¿Quién más?",
+   "voz": "[laughing, excited, Chilean accent, speaking Spanish] ¡Portugal, entero! ¿Quién más?",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "¡Yo, yo, vos!",
+   "voz": "[very excited, shouting, Guatemalan accent, speaking Spanish] ¡Yo, yo, vos!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "¡Ay! ¡Mis pies, en el agua!",
+   "voz": "[panicking, Guatemalan accent, speaking Spanish] ¡Ay! ¡Mis pies, en el agua!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "¡Ahí voy yo, mamma mia!",
+   "voz": "[shouting, excited, Italian accent, speaking Spanish] ¡Ahí voy yo, mamma mia!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "¡Ay! ¡Quita esa bota, anda!",
+   "voz": "[angry, shouting, Portuguese accent, speaking Spanish] ¡Ay! ¡Quita esa bota, anda!",
+   "estab": 0.5,
+   "voz_de": "br"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "¡Orden! ¡Todos en trocitos!",
+   "voz": "[shouting, firm, Swiss German accent, speaking Spanish] ¡Orden! ¡Todos, en trocitos!",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "¿¡En qué!?",
+   "voz": "[shocked, panicking, Italian accent, speaking Spanish] ¿¡En qué!?",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "¡Ya van cuatro! ¿Y ese hueco?",
+   "voz": "[excited, amused, Chilean accent, speaking Spanish] ¡Ya van cuatro! ¿Y ese hueco?",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Permiso, permiso…",
+   "voz": "[calm, polite, Uruguayan accent, speaking Spanish] Permiso, permiso...",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "¡Voy yo! ¡Con mis pupusas!",
+   "voz": "[cheerful, excited, Salvadoran accent, speaking Spanish] ¡Voy yo! ¡Con mis pupusas!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "¡Seis países! ¡Y aún sobra sitio, po!",
+   "voz": "[laughing, proud, excited, Chilean accent, speaking Spanish] ¡Seis países! ¡Y aún sobra sitio, po!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "¿Y el Vaticano?",
+   "voz": "[curious, Guatemalan accent, speaking Spanish] ¿Y el Vaticano?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "De esos, ¡un millón y medio!",
+   "voz": "[smug, then excited, Chilean accent, speaking Spanish] De esos, ¡un millón y medio!",
+   "estab": 0.5,
+   "voz_de": "cl"
+  },
+  {
+   "id": "e1",
+   "quien": "py",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "¿Y en mí? ¿Cuántos caben?",
+   "voz": "[excited, cheerful, Paraguayan accent, speaking Spanish] ¿Y en mí? ¿Cuántos caben?",
+   "estab": 0.5,
+   "voz_de": "ar"
+  }
+ ]
+}

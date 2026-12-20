@@ -19,6 +19,8 @@ const eOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
 const eIO = (u: number) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
 const back = (u: number) => { u = clamp(u); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+// v4: camera that always covers the frame (no black borders): clamp translation for scale z about (ox,oy)
+const fitT = (ox: number, oy: number, z: number, tx: number, ty: number) => { z = Math.max(1, z); return [Math.max((1 - z) * (1920 - ox), Math.min((z - 1) * ox, tx)), Math.max((1 - z) * (1080 - oy), Math.min((z - 1) * oy, ty))]; };
 const hash = (i: number) => { let x = (i * 2654435761) | 0; x = Math.imul(x ^ (x >>> 15), 0x2c1b3c6d); x = Math.imul(x ^ (x >>> 12), 0x297a2d39); return ((x ^ (x >>> 15)) >>> 0) / 4294967296; };
 const CFG: any = TL.cfg;
 const NAME: Record<string, string> = {...TL.names, ALL: 'Everyone'};
@@ -27,7 +29,7 @@ const ACC: Record<string, string[]> = {ES: ['flower'], PH: ['strawhat'], AD: ['s
 Object.assign(ACC, CFG.acc || {});
 const HOST: string = CFG.host;
 const HACC: string[] = ACC[HOST] || [];
-const POS: Record<string, any> = {}; const CUR = {f: -1}; const BUBF = {f: -1, s: -1}; const XT = {f: -1, ox: 0, oy: 0, tx: 0, ty: 0, z: 1};
+const POS: Record<string, any> = {}; const CUR = {f: -1}; const BUBF = {f: -1, s: -1}; const XT = {f: -1, ox: 0, oy: 0, tx: 0, ty: 0, z: 1}; const CUTT = {t: '', o: ''};
 const BALL: Record<string, string> = {NS: 'CH'};
 const bc = (c: string) => BALL[c] || c;
 // motion personality: bob speed/amp, tilt, talk squash, phase, hop period
@@ -415,6 +417,25 @@ const INSERTS: Ins[] = (() => {
       out.push({a: t, b: t + 156, t: ty}); n++;
     }
   }
+  // v4: fast "shot director" cuts in the day/prep patio scenes (every ~1.7 s in the first minute, ~2.8 s later)
+  let m = 0;
+  for (const s of SCENES) {
+    if (s.type !== 'patio' || s.p.crowd || s.p.final || s.p.tod !== 'day' || (s.p.cast || []).length) continue;
+    const ls = LINES.filter((l: any) => l.start >= s.start && l.start < s.end).map((l: any) => l.start);
+    let t = s.start + 16;
+    while (t < s.end - 40) {
+      const cad = t < 60 * 60 ? 100 : 165;
+      const nl = ls.find((x: number) => x > t + 55 && x < t + cad);
+      const b = Math.min(s.end - 6, nl !== undefined ? nl : t + cad);
+      const ln = LINES.find((l: any) => l.start <= t + 4 && t < l.end + 20 && l.start >= s.start);
+      const host = ln && ln.spk === HOST;
+      const cyc = ['table', 'wide', 'fire', 'hostmed', 'wide2'];
+      const ty = host ? (m % 2 ? 'hostmed' : 'host') : cyc[m % cyc.length];
+      if (b - t > 30) out.push({a: t, b, t: 'shot:' + ty + ':' + (m % 2)});
+      t = b; m++;
+    }
+  }
+  out.sort((x, y) => x.a - y.a);
   return out;
 })();
 const insertAt = (f: number) => INSERTS.find((i) => f >= i.a && f < i.b) || null;
@@ -522,10 +543,20 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   const ins = insertAt(f);
   const insK = ins ? f - ins.a : 0;
   let worldT: string | undefined; let worldO = '960px 540px';
-  if (ins && (ins.t === 'react' || ins.t === 'react2')) { const ox = ins.t === 'react2' ? (spX + 1250) / 2 : spX, oy = spY - 70, z = ins.t === 'react2' ? 1.45 : 1.75; worldO = `${ox}px ${oy}px`; worldT = `translate(${960 - ox}px, ${600 - oy}px) scale(${z + insK * 0.0006})`; }
-  if (ins && ins.t === 'chairs') { const ox = CFG.table[0], oy = CFG.table[1]; worldO = `${ox}px ${oy}px`; worldT = `translate(${960 - ox}px, ${560 - oy}px) scale(${1.85 + insK * 0.0008})`; }
+  { let cam: number[] | null = null; // ox, oy, z, screen x, screen y
+    if (ins && (ins.t === 'react' || ins.t === 'react2')) cam = [ins.t === 'react2' ? (spX + 1250) / 2 : spX, spY - 70, (ins.t === 'react2' ? 1.45 : 1.75) + insK * 0.0006, 960, 600];
+    if (ins && ins.t === 'chairs') cam = [CFG.table[0], CFG.table[1], 1.85 + insK * 0.0008, 960, 560];
+    if (ins && ins.t.startsWith('shot:') && !cardOn) {
+      const [, ty, dd] = ins.t.split(':'); const dr = dd === '1' ? 1 : -1; const pk = 1 + 0.045 * (1 - eOut(insK / 10));
+      if (ty === 'host') cam = [spX, spY - 40, 1.6 * pk + insK * 0.0009, 960 + dr * insK * 0.22, 600];
+      if (ty === 'hostmed') cam = [(spX + CFG.table[0]) / 2, spY - 100, 1.28 * pk + insK * 0.0008, 960 + dr * insK * 0.3, 560];
+      if (ty === 'table') cam = [CFG.table[0], CFG.table[1], 1.55 * pk + insK * 0.0009, 1000 + dr * insK * 0.35, 560];
+      if (ty === 'fire') cam = [FIRE[tod][0], FIRE[tod][1] - 80, 1.5 * pk + insK * 0.0009, 900 + dr * insK * 0.3, 560];
+      if (ty === 'wide2') cam = [960, 600, 1.12 * pk + insK * 0.0007, 960 + dr * insK * 0.4, 600];
+    }
+    if (cam) { const [ox, oy, z, sx, sy] = cam; const [tx, ty] = fitT(ox, oy, z, sx - ox, sy - oy); worldO = `${ox}px ${oy}px`; worldT = `translate(${tx}px, ${ty}px) scale(${z})`; XT.f = f; XT.ox = ox; XT.oy = oy; XT.tx = tx; XT.ty = ty; XT.z = z; }
+    else { XT.f = f; XT.ox = 0; XT.oy = 0; XT.tx = 0; XT.ty = 0; XT.z = 1; } }
   const showHud = true;
-  { const m = worldT ? worldO.match(/([-\d.]+)px ([-\d.]+)px/) : null; if (m && ins) { const ox = +m[1], oy = +m[2]; const z = ins.t === 'chairs' ? 1.85 + insK * 0.0008 : (ins.t === 'react2' ? 1.45 : 1.75) + insK * 0.0006; XT.f = f; XT.ox = ox; XT.oy = oy; XT.tx = 960 - ox; XT.ty = (ins.t === 'chairs' ? 560 : 600) - oy; XT.z = z; } else { XT.f = f; XT.ox = 0; XT.oy = 0; XT.tx = 0; XT.ty = 0; XT.z = 1; } }
   const world = <AbsoluteFill style={{transform: worldT, transformOrigin: worldO}}>
     <AbsoluteFill style={{transform: `translate(${camX}px,${camY}px) scale(${camS})`, transformOrigin: '900px 700px'}}>
       {xu < 1 && <Img src={staticFile(BGS[prevTod])} style={{position: 'absolute', width: W, height: H}} />}
@@ -825,7 +856,8 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     {p.flags && ov(<>{(p.flags as string[]).map((c, i) => <FlagPole key={c + i} c={c} x={(p.fx || 1180) + i * 260} y={p.fy || 520} w={190} f={f + i * 9} />)}</>)}</>;
   const src = img === 'palabras' ? 'bg/palabras.jpg' : img === 'baler' ? 'bg/baler.jpg' : img === 'redes' ? 'bg/redes.jpg' : `bg/${img}.jpg`;
   return <AbsoluteFill style={{background: '#1b1430', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `scale(${lerp(zs[0], zs[1], eIO(k / Math.max(1, d)))}) translateX(${dir * lerp(-24, 24, eIO(k / Math.max(1, d)))}px)`, transformOrigin: `${plate.ox}% ${plate.oy}%`}}>
+    {(() => { const h = Math.round(d * 0.5); const B = k >= h && d > 300; const kk = B ? k - h : k, dd = B ? d - h : h; const uu = eIO(kk / Math.max(1, dd)); const z = B ? lerp(zs[1] + 0.1, zs[1] + 0.18, uu) * (1 + 0.04 * (1 - eOut(kk / 10))) : lerp(zs[0], zs[1], uu); const ox = (B ? (dir > 0 ? 34 : 66) : plate.ox) * 19.2, oy = (B ? 42 : plate.oy) * 10.8; const [tx, ty] = fitT(ox, oy, z, dir * (B ? -1 : 1) * lerp(-30, 30, uu), 0); CUTT.t = `translate(${tx}px,${ty}px) scale(${z})`; CUTT.o = `${ox}px ${oy}px`; return null; })()}
+    <AbsoluteFill style={{transform: CUTT.t, transformOrigin: CUTT.o}}>
       <Img src={staticFile(src)} style={{width: W, height: H}} />
       {amb}
     </AbsoluteFill>
@@ -870,42 +902,58 @@ const QuestionScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 
 // ---------------------------------------------------------------- v3: cold-open hook (empty party, slam text, "12 HORAS ANTES")
 const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
-  const k = f - s.start, d = s.end - s.start, le = s.p.lineEnd as number;
-  const L = LINES.find((l) => l.o.hook);
-  const talking = L && f >= L.start && f < L.end;
-  const z = clamp((k - le) / 9);                       // sharp punch-in on the empty chairs after her line
-  const zoom = eOut(z);
-  const ox = CFG.table[0], oy = CFG.table[1];
-  const sc = lerp(1.04 + 0.04 * clamp(k / Math.max(1, le)), 1.75, zoom);
-  const shake = k > le && k < le + 24 ? Math.sin(k * 2.3) * 14 * (1 - (k - le) / 24) : 0;
-  const t2 = d - 66;                                    // "12 HORAS ANTES" bumper
-  const bump = clamp((k - t2) / 8);
-  const slam = (t0: number) => k < t0 ? 0 : back((k - t0) / 12);
-  const hopY = talking ? -Math.abs(Math.sin((k - (L ? L.start - s.start : 0)) * 0.11)) * 36 : 0;
+  // v4 cold open: fast flash-forward montage cut on the narrator's words (clock -> cancelled calls -> empty chairs -> host crying), then rewind bumper
+  const k = f - s.start, d = s.end - s.start, le = s.p.lineEnd - s.start as number;
+  const cuts: number[] = s.p.cuts || [Math.round(le * 0.25), Math.round(le * 0.5), Math.round(le * 0.75)];
+  const sh = k < cuts[0] ? 0 : k < cuts[1] ? 1 : k < cuts[2] ? 2 : 3;
+  const t0 = [0, ...cuts][sh]; const kk = k - t0;
+  const t2 = d - 62; const bump = clamp((k - t2) / 6);
+  const flash = sh > 0 && kk < 5 ? 0.55 * (1 - kk / 5) : 0;
+  const slam = (t: number) => k < t ? 0 : back((k - t) / 11);
+  const shakeA = sh === 3 && kk > 6 && kk < 26 ? Math.sin(k * 2.3) * 12 * (1 - (kk - 6) / 20) : 0;
+  let cam: number[] = [960, 540, 1.06, 0, 0];
+  if (sh === 0) { const u = eIO(kk / Math.max(1, cuts[0])); cam = [1500, 260, lerp(1.05, 1.42, u), lerp(-40, 120, u), lerp(0, 120, u)]; }
+  if (sh === 1) cam = [960, 600, 1.12 + kk * 0.0012, 0, 0];
+  if (sh === 2) { const u = eIO(kk / Math.max(1, cuts[2] - cuts[1])); cam = [CFG.table[0], CFG.table[1], 1.7 + u * 0.08, lerp(300, -340, u), 560 - CFG.table[1] + 40]; }
+  if (sh === 3) cam = [780, 780, 1.55 + kk * 0.0012, 180 + shakeA, -230];
+  const [ox, oy, z] = cam; const [tx, ty] = fitT(ox, oy, z, cam[3], cam[4]);
+  const dark = sh === 1 ? 0.55 : sh === 3 && k > le ? 0.25 : 0.1;
+  const msgs = CARDS.slice(0, 4);
+  const clockTxt = (s.p.clock || '21:00') as string;
   return <AbsoluteFill style={{overflow: 'hidden', background: '#0b0a18'}}>
-    <AbsoluteFill style={{transform: `translate(${shake}px,0) translate(${(960 - ox) * zoom}px, ${(540 - oy) * zoom}px) scale(${sc})`, transformOrigin: `${ox}px ${oy}px`, filter: k > le ? 'saturate(0.55) brightness(0.8)' : undefined}}>
+    <AbsoluteFill style={{transform: `translate(${tx}px,${ty}px) scale(${z})`, transformOrigin: `${ox}px ${oy}px`, filter: sh === 1 ? 'blur(5px)' : undefined}}>
       <Img src={staticFile(BGS.night)} style={{position: 'absolute', width: W, height: H}} />
       <Stars f={f} n={40} h={230} />
-      {FIRE.night[2] > 0 && <Fire f={f} x={FIRE.night[0]} y={FIRE.night[1]} k={0.5} />}
+      {FIRE.night[2] > 0 && <Fire f={f} x={FIRE.night[0]} y={FIRE.night[1]} k={0.35} />}
       <Candles f={f} on={1} />
-      <Motes f={f} n={22} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />
-      <Char a={{c: HOST, x: 780, y: 860 + hopY, r: 125, e: k > le ? 'shock' : 'laugh', look: 0.9}} f={f} ex={{acc: [...HACC, 'partyhat']}} />
+      <Motes f={f} n={26} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />
+      {sh !== 2 && <Char a={{c: HOST, x: 780, y: 860 + Math.sin(k * 0.09) * 6, r: 125, e: sh === 3 ? 'cry' : 'sad', look: sh === 3 ? 0.2 : 0.9}} f={f} ex={{acc: [...HACC, 'partyhat'], rot: Math.sin(k * 0.05) * 4}} />}
       <Balloons f={f} k={999} />
     </AbsoluteFill>
-    {(() => { XT.f = f; XT.ox = ox; XT.oy = oy; XT.z = sc; XT.tx = shake + (960 - ox) * zoom; XT.ty = (540 - oy) * zoom; return null; })()}
-    {k <= le && <Bubble f={f} />}
-    {k > le && <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 30%, rgba(5,5,20,${0.55 * z}) 100%)`}} />}
-    {k > le - 2 && k < le + 6 && <AbsoluteFill style={{background: `rgba(255,255,255,${0.7 * (1 - (k - le + 2) / 8)})`}} />}
-    {k > le && <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', transform: `scale(${slam(le + 8)}) rotate(-3deg)`, fontFamily: 'Lilita', fontSize: 150, color: '#ffffff', WebkitTextStroke: '6px #1b1430', textShadow: '0 10px 0 #1b1430'}}>{CFG.hookA}</div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 500, display: 'flex', justifyContent: 'center', transform: `scale(${slam(le + 38)}) rotate(4deg)`}}>
-        <div style={{padding: '6px 40px', border: '10px solid #e63946', borderRadius: 22, fontFamily: 'Lilita', fontSize: 140, color: '#e63946', background: 'rgba(255,255,255,.92)', boxShadow: '0 14px 0 rgba(0,0,0,.35)'}}>{CFG.hookB}</div>
-      </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', opacity: clamp((k - le - 70) / 12), transform: `translateY(${(1 - eOut((k - le - 70) / 14)) * 30}px)`, fontFamily: 'Lilita', fontSize: 70, color: '#ffd166', WebkitTextStroke: '3px #1b1430'}}>{CFG.hookC}</div>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 35%, rgba(5,5,20,${0.35 + dark}) 100%)`}} />
+    {sh === 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center', transform: `scale(${back(kk / 10) * (1 + kk * 0.0015)}) rotate(-2deg)`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '18px 46px', borderRadius: 30, background: 'rgba(20,16,36,.9)', border: '6px solid #ffd166', fontFamily: 'Lilita', fontSize: 150, color: '#fffaf0', boxShadow: '0 16px 0 rgba(0,0,0,.4)'}}>
+        <svg width={130} height={130} viewBox="-65 -65 130 130"><circle r={58} fill="#fffaf0" stroke="#ffd166" strokeWidth={8} /><line x1={0} y1={0} x2={0} y2={-30} stroke="#1b1430" strokeWidth={8} strokeLinecap="round" transform={`rotate(${-90 + kk * 0.4})`} /><line x1={0} y1={0} x2={0} y2={-46} stroke="#e63946" strokeWidth={4} strokeLinecap="round" transform={`rotate(${kk * 12})`} /><circle r={6} fill="#1b1430" /></svg>
+        <span>{clockTxt.replace(':', (Math.floor(k / 15) % 2) ? ':' : ' ')}</span></div></div>}
+    {sh === 1 && <AbsoluteFill>
+      {msgs.map((c, i) => { const ti = i * 7; const u = back((kk - ti) / 9); const x = 360 + i * 400, y = 470 + (i % 2) * 120, r = [-7, 5, -4, 8][i]; return kk < ti ? null : <div key={c} style={{position: 'absolute', left: x - 170, top: y - 210, width: 340, height: 420, transform: `scale(${u}) rotate(${r}deg)`, borderRadius: 36, background: '#1b1430', border: '6px solid #fffaf0', boxShadow: '0 18px 0 rgba(0,0,0,.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16}}>
+        <FlagDot c={c} s={130} />
+        <div style={{fontFamily: 'Lilita', fontSize: 40, color: '#fffaf0'}}>{(NAME[c] || c).toUpperCase()}</div>
+        <div style={{transform: `scale(${slam(t0 + ti + 5)}) rotate(-12deg)`, padding: '4px 18px', border: '6px solid #e63946', borderRadius: 12, fontFamily: 'Lilita', fontSize: 44, color: '#e63946', background: 'rgba(255,255,255,.92)'}}>CANCELLED</div></div>; })}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', transform: `scale(${back(kk / 10)})`, fontFamily: 'Lilita', fontSize: 110, color: '#ffd166', WebkitTextStroke: '5px #1b1430', textShadow: '0 8px 0 #1b1430'}}>✆ 11 CALLS</div>
+    </AbsoluteFill>}
+    {sh === 2 && <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', transform: `scale(${back(kk / 10)}) rotate(-3deg)`, fontFamily: 'Lilita', fontSize: 150, color: '#ffffff', WebkitTextStroke: '6px #1b1430', textShadow: '0 10px 0 #1b1430'}}>{CFG.hookA}</div>}
+    {sh === 3 && <>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', transform: `scale(${slam(t0 + 3)}) rotate(4deg)`}}>
+        <div style={{padding: '6px 40px', border: '10px solid #e63946', borderRadius: 22, fontFamily: 'Lilita', fontSize: 150, color: '#e63946', background: 'rgba(255,255,255,.94)', boxShadow: '0 14px 0 rgba(0,0,0,.35)'}}>{CFG.hookB}</div></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', opacity: clamp((k - le - 4) / 8), transform: `translateY(${(1 - eOut((k - le - 4) / 12)) * 30}px)`, fontFamily: 'Lilita', fontSize: 78, color: '#ffd166', WebkitTextStroke: '4px #1b1430'}}>{CFG.hookC}</div>
     </>}
-    {bump > 0 && <AbsoluteFill style={{background: '#15112b', opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10}}>
-      <svg width={180} height={180} viewBox="-90 -90 180 180" style={{transform: `scale(${back((k - t2) / 12)})`}}><circle r={80} fill="#fffaf0" stroke="#ffd166" strokeWidth={10} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-70} x2={0} y2={-58} stroke="#1b1430" strokeWidth={5} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-40} stroke="#1b1430" strokeWidth={9} strokeLinecap="round" transform={`rotate(${-(k - t2) * 14})`} /><line x1={0} y1={0} x2={0} y2={-62} stroke="#e63946" strokeWidth={5} strokeLinecap="round" transform={`rotate(${-(k - t2) * 40})`} /><circle r={7} fill="#1b1430" /></svg>
-      <div style={{fontFamily: 'Lilita', fontSize: 96, color: '#ffd166', letterSpacing: 3, transform: `scale(${back((k - t2 - 4) / 12)})`}}>{CFG.hookD}</div>
+    {flash > 0 && <AbsoluteFill style={{background: `rgba(255,255,255,${flash})`}} />}
+    {bump > 0 && <AbsoluteFill style={{background: '#15112b', opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10, overflow: 'hidden'}}>
+      {Array.from({length: 9}, (_, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: ((i * 137 + (k - t2) * 38) % 1180) - 60, height: 6 + (i % 3) * 5, background: 'rgba(255,255,255,.08)'}} />)}
+      <div style={{position: 'absolute', left: 60, top: 50, fontFamily: 'Lilita', fontSize: 70, color: '#fffaf0', opacity: (Math.floor(k / 8) % 2) ? 1 : 0.35}}>◀◀ REWIND</div>
+      <svg width={180} height={180} viewBox="-90 -90 180 180" style={{transform: `scale(${back((k - t2) / 10)})`}}><circle r={80} fill="#fffaf0" stroke="#ffd166" strokeWidth={10} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-70} x2={0} y2={-58} stroke="#1b1430" strokeWidth={5} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-40} stroke="#1b1430" strokeWidth={9} strokeLinecap="round" transform={`rotate(${-(k - t2) * 14})`} /><line x1={0} y1={0} x2={0} y2={-62} stroke="#e63946" strokeWidth={5} strokeLinecap="round" transform={`rotate(${-(k - t2) * 40})`} /><circle r={7} fill="#1b1430" /></svg>
+      <div style={{fontFamily: 'Lilita', fontSize: 96, color: '#ffd166', letterSpacing: 3, transform: `scale(${back((k - t2 - 3) / 10)})`}}>{CFG.hookD}</div>
     </AbsoluteFill>}
   </AbsoluteFill>;
 };

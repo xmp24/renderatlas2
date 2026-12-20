@@ -395,3 +395,22 @@ export const FakeVideo: React.FC = () => {
     {!sameBg && prev && <Swipe lf={lf} col={TAGCOL[si % 8]} />}
   </AbsoluteFill>;
 };
+
+// ---------- THUMBNAIL plate (text added later with PIL)
+export const FakeThumb: React.FC<{host: string; bg: string; left: string[]; right: string[]; variant: number}> = ({host, bg, left, right, variant}) => {
+  const f = 30;
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#2b2140'}}>{FONTS}
+    <Img src={staticFile(`bg/${bg}.jpg`)} style={{width: 1920, height: 1080, transform: 'scale(1.08)', filter: 'saturate(1.25) contrast(1.05)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 70% 60%, transparent 35%, rgba(20,10,40,.55))'}} />
+    {variant === 1 ? <>
+      <div style={at(1350 - 660, 650 - 660)}><Ball c={host} r={300} e="smug" t={f} acc={['shades']} rot={-6} /></div>
+      <div style={at(1350 - 195, 650 + 36)}><Moustache r={300} t={0} /></div>
+      <div style={at(1350 - 330, 650 - 465)}><Fedora r={300} /></div>
+      {left.map((c, i) => <div key={c} style={at(-120 + i * 300, 700 - i * 40)}><Ball c={c} r={150} e="cry" t={f} acc={P(c).acc} wet={1} rot={i % 2 ? 8 : -8} /></div>)}
+    </> : <>
+      <div style={at(560 - 300 * 2.2, 640 - 300 * 2.2)}><Ball c={host} r={300} e="cry" t={f} acc={P(host).acc} wet={1} rot={6} /></div>
+      {right.map((c, i) => <div key={c} style={at(1020 + i * 330, 480 + (i % 2) * 60)}><Ball c={c} r={150} e="laugh" t={f} acc={P(c).acc} rot={i % 2 ? -10 : 10} /></div>)}
+      <div style={at(1080, 470, {transform: 'rotate(-12deg)'})}><Emo n="face-with-tears-of-joy" s={150} /></div>
+    </>}
+  </AbsoluteFill>;
+};

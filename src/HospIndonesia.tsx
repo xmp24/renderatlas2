@@ -318,6 +318,11 @@ const AmbFx: React.FC<{t?: string; f: number}> = ({t, f}) => {
   if (t === 'confetti') return <Falling f={f} n={34} cols={['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#ffffff']} sp={2} />;
   return null;
 };
+const Fireflies: React.FC<{f: number; n?: number; col?: string; y0?: number; y1?: number}> = ({f, n = 18, col = '#f6ff9e', y0 = 250, y1 = 900}) => <svg style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}} width={W} height={H}>{Array.from({length: n}, (_, i) => { const x = hash(i * 17) * W + Math.sin(f * (0.011 + hash(i) * 0.01) + i) * 90; const y = y0 + hash(i * 23) * (y1 - y0) + Math.cos(f * (0.013 + hash(i * 2) * 0.01) + i * 2) * 50; const a = Math.max(0, Math.sin(f * (0.05 + hash(i * 5) * 0.05) + i * 3)); return <g key={i}><circle cx={x} cy={y} r={9} fill={col} opacity={0.25 * a} /><circle cx={x} cy={y} r={2.6} fill={col} opacity={0.4 + 0.6 * a} /></g>; })}</svg>;
+const Gnats: React.FC<{f: number; cx: number; cy: number; n?: number}> = ({f, cx, cy, n = 7}) => <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>{Array.from({length: n}, (_, i) => { const x = cx + Math.sin(f * (0.21 + i * 0.03) + i * 1.3) * (22 + i * 4) + Math.sin(f * 0.04 + i) * 18; const y = cy + Math.cos(f * (0.17 + i * 0.04) + i) * (14 + i * 3); return <circle key={i} cx={x} cy={y} r={2} fill="#2b2238" opacity={0.75} />; })}</svg>;
+const Butterfly: React.FC<{f: number; seed: number; col: string}> = ({f, seed, col}) => { const P = 900; const ph = ((f + seed * 211) % P) / P; const x = -80 + ph * (W + 160); const y = 380 + Math.sin(ph * 9 + seed) * 120 + seed * 60; const fl = Math.abs(Math.sin(f * 0.45 + seed)); return <svg style={{position: 'absolute', left: x - 30, top: y - 30, overflow: 'visible'}} width={60} height={60}><g transform={`translate(30,30) rotate(${Math.sin(f * 0.05 + seed) * 20})`}><ellipse cx={-10 * fl - 2} cy={-4} rx={12 * fl + 2} ry={10} fill={col} stroke={INK} strokeWidth={2.5} /><ellipse cx={10 * fl + 2} cy={-4} rx={12 * fl + 2} ry={10} fill={col} stroke={INK} strokeWidth={2.5} /><rect x={-2} y={-12} width={4} height={20} rx={2} fill={INK} /></g></svg>; };
+const BulbTwinkle: React.FC<{f: number}> = ({f}) => { const B: number[][] = CFG.bulbs || []; return <svg style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}} width={W} height={H}>{B.map(([x, y], i) => { const a = 0.4 + 0.6 * Math.max(0, Math.sin(f * 0.07 + i * 1.9)); return <circle key={i} cx={x} cy={y} r={16} fill="#ffe08a" opacity={0.32 * a} />; })}</svg>; };
+const HearthGlow: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => { const a = 0.22 + 0.08 * Math.sin(f * 0.31) + 0.05 * Math.sin(f * 0.83); return <div style={{position: 'absolute', left: x - 520, top: y - 420, width: 1040, height: 840, borderRadius: '50%', background: `radial-gradient(rgba(255,150,60,${a}), rgba(255,150,60,0) 62%)`, mixBlendMode: 'screen'}} />; };
 // slow eased Ken Burns for a full-bleed illustrated plate
 const Plate: React.FC<{src: string; k: number; d: number; dir?: number; s0?: number; s1?: number; ox?: number; oy?: number}> = ({src, k, d, dir = 1, s0 = 1.04, s1 = 1.13, ox = 50, oy = 50}) => {
   const u = eIO(k / Math.max(1, d));
@@ -629,6 +634,11 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
       {FIRE[tod][2] > 0 && <><Fire f={f} x={fx} y={fy} k={fireK} /><Smoke f={f} x={fx} y={fy - 60} k={fireK} /></>}
       {night > 0 && <Candles f={f} on={crowd ? 1 : candleOff && f > candleOff.start + 60 ? clamp(1 - (f - candleOff.start - 60) / 20) : 1} />}
       <TreeLights f={f} on={night ? 1 : tod === 'eve' ? 0.6 : 0.25} />
+      {(night > 0 || tod === 'eve') && <BulbTwinkle f={f} />}
+      {CFG.season === 'summer' && (night > 0 || tod === 'eve') && <Fireflies f={f} n={night ? 22 : 10} />}
+      {CFG.season === 'summer' && !night && <><Butterfly f={f} seed={1} col="#ffd166" /><Butterfly f={f} seed={4} col="#7ec8ff" /></>}
+      {CFG.season === 'summer' && (CFG.gnats || []).map((g: number[], i: number) => <Gnats key={i} f={f + i * 50} cx={g[0]} cy={g[1]} />)}
+      {CFG.season !== 'summer' && <HearthGlow f={f} x={fx} y={fy} />}
       <SkyFx f={f} night={night} />
       {tod === 'party' && CFG.skyRect && <Fireworks f={f} rect={CFG.skyRect} n={4} period={150} />}
       {crowd && <GiftPile f={f} n={CROWD.length + 1} k={crowdScene ? f - crowdScene.start - 40 : 999} />}
@@ -1004,7 +1014,7 @@ const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     {sh === 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center', transform: `scale(${back(kk / 10) * (1 + kk * 0.0015)}) rotate(-2deg)`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '18px 46px', borderRadius: 30, background: 'rgba(20,16,36,.9)', border: '6px solid #ffd166', fontFamily: 'Lilita', fontSize: 150, color: '#fffaf0', boxShadow: '0 16px 0 rgba(0,0,0,.4)'}}>
         <svg width={130} height={130} viewBox="-65 -65 130 130"><circle r={58} fill="#fffaf0" stroke="#ffd166" strokeWidth={8} /><line x1={0} y1={0} x2={0} y2={-30} stroke="#1b1430" strokeWidth={8} strokeLinecap="round" transform={`rotate(${-90 + kk * 0.4})`} /><line x1={0} y1={0} x2={0} y2={-46} stroke="#e63946" strokeWidth={4} strokeLinecap="round" transform={`rotate(${kk * 12})`} /><circle r={6} fill="#1b1430" /></svg>
-        <span>{clockTxt.replace(':', (Math.floor(k / 15) % 2) ? ':' : ' ')}</span></div></div>}
+        <span>{clockTxt}</span></div></div>}
     {sh === 1 && <AbsoluteFill>
       {msgs.map((c, i) => { const ti = i * 7; const u = back((kk - ti) / 9); const x = 360 + i * 400, y = 470 + (i % 2) * 120, r = [-7, 5, -4, 8][i]; return kk < ti ? null : <div key={c} style={{position: 'absolute', left: x - 170, top: y - 210, width: 340, height: 420, transform: `scale(${u}) rotate(${r}deg)`, borderRadius: 36, background: '#1b1430', border: '6px solid #fffaf0', boxShadow: '0 18px 0 rgba(0,0,0,.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16}}>
         <FlagDot c={c} s={130} />
@@ -1019,11 +1029,15 @@ const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', opacity: clamp((k - le - 4) / 8), transform: `translateY(${(1 - eOut((k - le - 4) / 12)) * 30}px)`, fontFamily: 'Lilita', fontSize: 78, color: '#ffd166', WebkitTextStroke: '4px #1b1430'}}>{CFG.hookC}</div>
     </>}
     {flash > 0 && <AbsoluteFill style={{background: `rgba(255,255,255,${flash})`}} />}
-    {bump > 0 && <AbsoluteFill style={{background: '#15112b', opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10, overflow: 'hidden'}}>
-      {Array.from({length: 9}, (_, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: ((i * 137 + (k - t2) * 38) % 1180) - 60, height: 6 + (i % 3) * 5, background: 'rgba(255,255,255,.08)'}} />)}
-      <div style={{position: 'absolute', left: 60, top: 50, fontFamily: 'Lilita', fontSize: 70, color: '#fffaf0', opacity: (Math.floor(k / 8) % 2) ? 1 : 0.35}}>{CFG.rewind || '◀◀ REWIND'}</div>
+    {bump > 0 && <AbsoluteFill style={{opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10, overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `translateX(${Math.sin(k * 1.7) * 14}px) scale(${1.08 - clamp((k - t2) / 62) * 0.06})`, filter: 'saturate(0.75) contrast(1.1) hue-rotate(-8deg)'}}><Img src={staticFile(BGS.day)} style={{width: W, height: H}} /><Clouds f={-f * 6} n={5} y0={20} y1={120} sp={0.45} op={0.88} /><TreeLights f={f} on={0.3} /></AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,30,80,.28), rgba(20,30,80,.18))', mixBlendMode: 'multiply'}} />
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(180deg, rgba(255,255,255,.06) 0 2px, rgba(0,0,0,0) 2px 5px)'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: ((k * 23) % 1300) - 120, height: 70, background: 'linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0))', transform: `translateX(${Math.sin(k) * 20}px)`}} />
+      {Array.from({length: 9}, (_, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: ((i * 137 + (k - t2) * 38) % 1180) - 60, height: 6 + (i % 3) * 5, background: 'rgba(255,255,255,.14)'}} />)}
+      <div style={{position: 'absolute', left: 60, top: 50, fontFamily: 'Lilita', fontSize: 70, color: '#fffaf0', WebkitTextStroke: '4px #1b1430', opacity: (Math.floor(k / 8) % 2) ? 1 : 0.45}}>{CFG.rewind || '◀◀ REWIND'}</div>
       <svg width={180} height={180} viewBox="-90 -90 180 180" style={{transform: `scale(${back((k - t2) / 10)})`}}><circle r={80} fill="#fffaf0" stroke="#ffd166" strokeWidth={10} />{Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-70} x2={0} y2={-58} stroke="#1b1430" strokeWidth={5} transform={`rotate(${i * 30})`} />)}<line x1={0} y1={0} x2={0} y2={-40} stroke="#1b1430" strokeWidth={9} strokeLinecap="round" transform={`rotate(${-(k - t2) * 14})`} /><line x1={0} y1={0} x2={0} y2={-62} stroke="#e63946" strokeWidth={5} strokeLinecap="round" transform={`rotate(${-(k - t2) * 40})`} /><circle r={7} fill="#1b1430" /></svg>
-      <div style={{fontFamily: 'Lilita', fontSize: 96, color: '#ffd166', letterSpacing: 3, transform: `scale(${back((k - t2 - 3) / 10)})`}}>{CFG.hookD}</div>
+      <div style={{fontFamily: 'Lilita', fontSize: 104, color: '#ffd166', letterSpacing: 3, WebkitTextStroke: '5px #1b1430', textShadow: '0 8px 0 #1b1430', transform: `scale(${back((k - t2 - 3) / 10)})`}}>{CFG.hookD}</div>
     </AbsoluteFill>}
   </AbsoluteFill>;
 };

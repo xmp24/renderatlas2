@@ -45,6 +45,13 @@ const COLS = ['#ff6b6b', '#ffa94d', '#4dabf7', '#51cf66', '#845ef7', '#f06595', 
 const Emo: React.FC<{n: string; s: number; style?: React.CSSProperties}> = ({n, s, style}) =>
   <svg width={s} height={s} viewBox="0 0 36 36" style={{overflow: 'visible', ...style}} dangerouslySetInnerHTML={{__html: EMO[n] || EMO.star || ''}} />;
 const at = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
+// v3: hand-drawn prop sprites (Google Flow sheets, cut to PNG)
+const SPA: Record<string, number> = {basket: 0.984, board: 0.62, bowl: 0.747, chefhat: 0.971, cloche: 0.749, counter: 0.461, fire: 0.803, gasring: 0.835, knife: 1.055, ladle: 1.197, paddle: 1.42, pan: 0.765, plate: 0.564, redpot: 0.815, salt: 1.529, smallpan: 0.603, smoke: 1.0, sparkle3: 0.993, sparkles: 0.99, spatula: 1.097, spatula_mitt: 1.344, splash: 0.783, spoon: 0.994, star: 0.989, steam: 1.118, steelpot: 0.8, sweat: 0.882, trophy: 1.242, whisk: 1.36, wok: 0.709};
+const Sp: React.FC<{n: string; x: number; y: number; w: number; ax?: number; ay?: number; rot?: number; op?: number; style?: React.CSSProperties}> = ({n, x, y, w, ax = 0.5, ay = 0.5, rot = 0, op = 1, style}) => {
+  const h = w * (SPA[n] || 1);
+  return <Img src={staticFile(`props/${n}.png`)} style={at(x - w * ax, y - h * ay, {width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, transformOrigin: `${ax * 100}% ${ay * 100}%`, opacity: op, ...style})} />;
+};
+const SPRITE = new Set(Object.keys(SPA));
 const Txt: React.FC<{s: number; c?: string; st?: string; sw?: number; children: any; style?: React.CSSProperties; f?: string}> = ({s, c = '#fff', st = INK, sw, children, style, f = LIL}) =>
   <div style={{fontFamily: f, fontSize: s, color: c, WebkitTextStroke: `${sw ?? s * 0.09}px ${st}`, paintOrder: 'stroke fill', lineHeight: 1.05, textShadow: `0 ${s * 0.07}px 0 ${st}`, ...style}}>{children}</div>;
 // a ball drawn by its centre
@@ -154,6 +161,26 @@ const PanW: React.FC<{x: number; y: number; dish?: string; t: number; seed: numb
   </>;
 };
 
+const COOKW: Record<string, string> = {KR: 'wok', ID: 'wok', PH: 'wok', JP: 'wok', IN: 'steelpot', MX: 'redpot', RU: 'steelpot', BR: 'redpot', DE: 'steelpot', CO: 'redpot', IT: 'steelpot', ES: 'pan', AR: 'pan', US: 'pan', UK: 'smallpan', AU: 'pan', FR: 'pan'};
+const isPot = (c: string) => (COOKW[c] || 'pan').endsWith('pot');
+const Cookware: React.FC<{c: string; x: number; y: number; dish?: string; t: number; seed: number; burn: boolean; tossK: number; busy: boolean}> = ({c, x, y, dish, t, seed, burn, tossK, busy}) => {
+  const kind = COOKW[c] || 'pan', pot = kind.endsWith('pot');
+  const tk = tossK > 0 && tossK < 1 ? tossK : 0;
+  const jump = tk ? Math.sin(tk * Math.PI) * 180 : 0, spin = tk * 360, tilt = tk ? -Math.sin(tk * Math.PI) * 16 : 0;
+  const rattle = pot && busy ? Math.sin(t * 38 + seed) * 1.6 : 0; // lid rattling on the boil
+  const W = pot ? 122 : kind === 'smallpan' ? 150 : kind === 'wok' ? 172 : 165;
+  const ds = pot ? 62 : 72; const dishEl = dish ? <div style={at(x - ds / 2 + (pot ? 0 : -6), y - (pot ? 104 : 64) - jump, {transform: `rotate(${spin}deg)`, filter: burn ? 'brightness(.35) sepia(1)' : undefined})}><Emo n={dish} s={ds} /></div> : null;
+  const st = t * 2.4 + seed;
+  const ut = busy && !tk ? (pot ? <Sp n={c === 'IN' || c === 'RU' ? 'ladle' : 'spoon'} x={x + 10 + Math.cos(st * 2.2) * 24} y={y - 78 + Math.sin(st * 2.2) * 6} w={72} ax={0.22} ay={0.88} rot={18 + Math.sin(st * 2.2) * 14} />
+    : <Sp n={c === 'FR' || c === 'UK' ? 'whisk' : 'spatula'} x={x + 26 + Math.sin(st * 3) * 16} y={y - 46 - Math.abs(Math.sin(st * 3)) * 30} w={c === 'FR' || c === 'UK' ? 62 : 80} ax={0.2} ay={0.88} rot={32 + Math.sin(st * 3) * 26} />) : null;
+  const fl = {filter: burn ? 'brightness(.45) saturate(.6)' : undefined};
+  return <>
+    <Sp n="gasring" x={x + (pot ? 0 : -6)} y={y + 20} w={124} op={0.95} />
+    {pot ? <><Sp n={kind} x={x} y={y + 6} w={W} ax={0.5} ay={0.72} rot={rattle} style={fl} />{dishEl}</>
+      : <><Sp n={kind} x={x} y={y} w={W} ax={0.36} ay={0.62} rot={tilt} style={fl} />{dishEl}</>}
+    {ut}
+  </>;
+};
 // ---------- bubbles / captions / hud
 const nameOf = (c: string) => c === 'ALL' ? 'EVERYONE' : (NAMES[c] || c).toUpperCase();
 const Bubble: React.FC<{x: number; y: number; spk: string; text: string; k: number; big?: boolean; tail?: boolean; tx?: number}> = ({x, y, spk, text, k, big, tail = true}) => {
@@ -266,7 +293,10 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
   // ----- state
   const dish = mapState(p, sl, f, 'dish'); const burn = listState(p, sl, f, 'burn', 'unburn'); const sweat = listState(p, sl, f, 'sweat', 'nosweat');
   const plate = mapState(p, sl, f, 'plate'); const holds = mapState(p, sl, f, 'hold'); const board = mapState(p, sl, f, 'board');
+  const firstFr = (k: string) => { const m: Record<string, number> = {}; for (const l of sl) { if (l.start > f) break; const v = l.o[k]; if (v) for (const [a, b] of Object.entries(v)) { if (b === null) delete m[a]; else if (m[a] === undefined) m[a] = l.start; } } return m; };
+  const boardFr = firstFr('board'), plateFr = firstFr('plate');
   const fallen = listState(p, sl, f, 'fall', 'up'); const faint = listState(p, sl, f, 'faint', 'unfaint'); const cry = listState(p, sl, f, 'tears', 'notears');
+  const bgk = p.bg;
   const allOut = new Set(OUTS.filter((o) => o.fr <= f).map((o) => o.c));
   const balls = visible.map((c, k) => {
     const P0 = pp(c.c); const isS = !!cur && (cur.spk === c.c || cur.spk === 'ALL' && !c.judge || (cur.o.duo || []).includes(c.c));
@@ -277,12 +307,22 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
     if (ST && dish[c.c] && !isS) { rot += Math.sin(tt * 6 + k) * 5; x += Math.sin(tt * 6 + k) * 6; } // busy cooking
     if (has('dance')) { y -= Math.abs(Math.sin(t * Math.PI * (1.8 + P0.bf * 0.15) + k)) * 26 * P0.hop; rot = Math.sin(t * 4 + k) * 12; }
     if (c.moving) { const st = Math.abs(Math.sin(t * P0.spd / 38)); y -= st * 22 * P0.hop; rot = c.dir * 8 + Math.sin(t * P0.spd / 38) * 4; sy = 1 - st * 0.05; }
-    if (isS && cur) { const env = 0.5 + 0.5 * Math.abs(Math.sin((f - cur.start) * 0.42 + k)); sy *= 1 + env * 0.06; sx *= 1 - env * 0.04; y -= env * 5; }
+    if (isS && cur) { const ev: string | undefined = (cur as any).env; const vi = Math.floor((f - cur.start - ((cur as any).voff || 0)) / 2);
+      const env = ev ? (vi >= 0 && vi < ev.length ? Number(ev[vi]) / 9 : 0) : 0.5 + 0.5 * Math.abs(Math.sin((f - cur.start) * 0.42 + k));
+      sy *= 1 + env * 0.1; sx *= 1 - env * 0.06; y -= env * 9; rot += Math.sin(f * 0.21 + k) * env * 4; }
+    if (bgk === 'k_market' && !c.judge && !isS && !c.moving && !fallen.has(c.c)) { const rk = Math.sin(t * (0.9 + P0.bf * 0.12) + k * 1.7); x += rk * 60; y -= Math.abs(Math.sin(t * 7 + k)) * 14 * P0.hop; rot += Math.cos(t * (0.9 + P0.bf * 0.12) + k * 1.7) * 7; }
     if (isS && cur && cur.o.hop) { const h = (f - cur.start) / 26; if (h < 1) y -= Math.sin(h * Math.PI) * (planted ? 40 : 90) * P0.hop; }
     if (isS && cur && cur.o.shake && f - cur.start < 45) x += Math.sin((f - cur.start) * 1.9) * 9;
     if (cur && cur.spk === 'ALL' && !c.judge) { const h = (f - cur.start - k * 3) / 22; if (h > 0 && h < 1) y -= Math.sin(h * Math.PI) * (planted ? 30 : 55) * P0.hop; }
     if (has('panic') && !c.judge) { x += Math.sin(t * (2.5 + k * 0.4) + k * 2) * (ST ? 14 : 80 + k * 6); y -= Math.abs(Math.sin(t * (8 + k))) * (ST ? 10 : 30); rot = Math.sin(t * 10 + k) * 14; }
     if (c.judge) { const tq = events(sl, f, 'taste', 200).find(() => true); if (tq) { const kk = (f - tq.fr - 40 - (c.c === 'IT' ? 0 : c.c === 'FR' ? 14 : 28)) / 60; if (kk > 0 && kk < 1.6) { const ch = Math.abs(Math.sin(kk * 18)); sy *= 1 - ch * 0.05; sx *= 1 + ch * 0.03; } } }
+    let jr: {e: Expr; fx: string; s: number} | null = null;
+    if (c.judge && !isS) { const tq = events(sl, f, 'taste', 99999).slice(-1)[0];
+      if (tq) { const sline = sl.find((l) => l.start >= tq.fr && l.o.score); const ji = ['IT', 'FR', 'JP'].indexOf(c.c); const kk = (f - tq.fr - 40 - ji * 14) / 60;
+        if (sline && kk > 0.75 && f < sline.end + 30) { const sv = (Object.values(sline.o.score)[0] as number[])[ji];
+          jr = sv >= 8 ? {e: c.c === 'IT' ? 'laugh' : c.c === 'FR' ? 'proud' : 'happy', fx: c.c === 'IT' ? 'hearts' : 'sparkle', s: sv} : sv <= 3 ? {e: c.c === 'FR' ? 'smug' : c.c === 'IT' ? 'furious' : 'angry', fx: c.c === 'FR' ? 'smoke' : 'shake', s: sv} : {e: 'calm', fx: 'nod', s: sv};
+          const tt2 = (f - tq.fr) / FPS;
+          if (jr.fx === 'shake') rot += Math.sin(tt2 * 16) * 9; if (jr.fx === 'nod') y += Math.abs(Math.sin(tt2 * 5)) * 6; if (jr.fx === 'hearts' || jr.fx === 'sparkle') y -= Math.abs(Math.sin(tt2 * 6)) * 10; } } }
     let e: Expr = 'normal';
     if (isS && cur) e = (cur.o.expr || 'normal') as Expr;
     else if (cur) { const re = cur.o.react && !String(cur.o.react).includes(':') ? cur.o.react : REACT[(cur.o.expr || '') as string]; e = re && hash(c.c + cur.i) > 0.3 ? re : (hash(c.c + 'n' + cur.i) > 0.78 ? 'happy' : 'normal'); }
@@ -292,13 +332,13 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
     if (has('panic') && !isS && !c.judge) e = 'scared';
     if (has('dance') && !isS) e = 'laugh';
     if (c.outk > 0) e = 'cry';
+    if (jr && !re2.some(([cc]) => cc === c.c)) e = jr.e;
     if (fallen.has(c.c)) { rot = 90 * (hash(c.c) > 0.5 ? 1 : -1); y += r * 0.18; e = 'dead'; }
     if (faint.has(c.c)) { rot = -38 + Math.sin(t * 2) * 3; y += 10; e = 'dead'; }
     const look = cur && spkC && !isS ? cl((spkC.x - c.x) / 300, -1, 1) : Math.sin(tt * 0.3) * 0.4;
-    return {c, x, y, r, sx, sy, rot, e, look, isS, gray: (allOut.has(c.c) || c.outk > 0.5) && !p.keep ? 1 : 0};
+    return {c, x, y, r, sx, sy, rot, e, look, isS, jr, gray: (allOut.has(c.c) || c.outk > 0.5) && !p.keep ? 1 : 0};
   });
   const sorted = [...balls].sort((a, b) => a.c.y - b.c.y);
-  const bgk = p.bg;
   const props: any[] = [...(p.props || []).map((q: any) => ({q, fr: sc.start - 999})), ...sl.filter((l) => l.start <= f && l.o.prop).flatMap((l) => (Array.isArray(l.o.prop[0]) ? l.o.prop : [l.o.prop]).map((q: any) => ({q, fr: l.start})))];
   const tint = p.tod === 'night' ? 'rgba(20,30,100,.38)' : p.tod === 'dim' ? 'rgba(10,0,30,.35)' : 'rgba(0,0,0,0)';
   const BG = <Img src={staticFile(`bg/${bgk}.jpg`)} style={at(-140, -80, {width: 2200, height: 1240, filter: blur > 0.2 ? `blur(${blur}px)` : undefined})} />;
@@ -315,7 +355,13 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
     {(() => { const drawB = (b: any) => { const hold = holds[b.c.c];
       return <React.Fragment key={b.c.c}>
         <BallC c={b.c.c} x={b.x} y={b.y} r={b.r} e={b.e} f={f} look={b.c.moving ? b.c.dir : b.look} sx={b.sx} sy={b.sy} rot={b.rot} acc={accOf(b.c.c, [...(p.acc || [])])} gray={b.gray} />
-        {hold && !ST && <div style={at(b.x + b.r * 0.62, b.y - b.r * 0.1, {transform: `rotate(${Math.sin(t * 3 + b.x) * 10}deg)`})}><Emo n={hold} s={b.r * 0.95} /></div>}
+        {hold && !ST && !(bgk === 'k_market' && hold === 'basket') && (SPRITE.has(hold) ? <Sp n={hold} x={b.x + b.r * 1.05} y={b.y + b.r * 0.1} w={b.r * 1.1} rot={Math.sin(t * 3 + b.x) * 8} />
+          : <div style={at(b.x + b.r * 0.62, b.y - b.r * 0.1, {transform: `rotate(${Math.sin(t * 3 + b.x) * 10}deg)`})}><Emo n={hold} s={b.r * 0.95} /></div>)}
+        {bgk === 'k_market' && !b.c.judge && !fallen.has(b.c.c) && (() => { const got = sl.filter((l) => l.start + 50 <= f && l.o.grab && l.o.grab[b.c.c]).map((l) => l.o.grab[b.c.c] as string); const bx = b.x + b.r * 0.95, by = b.y + b.r * 0.42, bw = b.r * 1.25;
+          return <>{got.slice(-3).map((em, i) => <div key={i} style={at(bx - bw * 0.3 + i * bw * 0.2, by - bw * 0.62 - (i % 2) * 8, {transform: `rotate(${(i - 1) * 18}deg)`})}><Emo n={em} s={bw * 0.5} /></div>)}<Sp n="basket" x={bx} y={by} w={bw} rot={Math.sin(t * 4 + b.x) * 5} /></>; })()}
+        {b.jr && b.jr.fx === 'hearts' && [0, 1, 2].map((i) => { const ph = (t * 0.8 + i / 3) % 1; return <div key={'h' + i} style={at(b.x - 30 + (i - 1) * b.r * 0.7, b.y - b.r * 1.1 - ph * 120, {opacity: Math.sin(ph * Math.PI)})}><Emo n="red-heart" s={54} /></div>; })}
+        {b.jr && b.jr.fx === 'sparkle' && <Sp n="sparkles" x={b.x + b.r * 0.9} y={b.y - b.r * 0.9} w={b.r * 0.9} rot={t * 40} op={0.6 + 0.4 * Math.sin(t * 8)} />}
+        {b.jr && b.jr.fx === 'smoke' && [0, 1].map((i) => { const ph = (t * 0.7 + i * 0.5) % 1; return <Sp key={'js' + i} n="smoke" x={b.x + (i ? 30 : -30)} y={b.y - b.r * 1.05 - ph * 90} w={70 + ph * 50} op={Math.sin(ph * Math.PI) * 0.8} />; })}
         {sweat.has(b.c.c) && <Sweat x={b.x} y={b.y} r={b.r} t={t} seed={hash(b.c.c)} />}
         {cry.has(b.c.c) && <Tears x={b.x} y={b.y} r={b.r} t={t} />}
         {fallen.has(b.c.c) && <Dizzy x={b.x} y={b.y} r={b.r} t={t} />}
@@ -323,17 +369,20 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
     {/* judges table: the bg's own table redrawn in front of the seated judges */}
     {JG && taste && (() => { const d = taste.v; const k = (f - taste.fr) / 30; return (['IT', 'FR', 'JP'] as const).map((j, i) => { const [jx] = JUD[j]; const sx = lerp(jx - 700, jx, eout(k - i * 0.25));
       const fk = (f - taste.fr - 40 - i * 14) / 60; const lift = fk > 0 && fk < 1 ? Math.sin(fk * Math.PI) : 0;
-      return <React.Fragment key={j}><div style={at(sx - 72, 622, {width: 144, height: 40, borderRadius: '50%', background: '#fff', border: `5px solid ${INK}`, boxShadow: 'inset 0 -6px 0 #dee2e6'})} />
-        <div style={at(sx - 34, 580, {opacity: fk > 0.5 ? 0.85 : 1})}><Emo n={d} s={68} /></div>
+      const ck = cl((f - taste.fr - 22 - i * 6) / 22);
+      return <React.Fragment key={j}><Sp n="plate" x={sx} y={640} w={160} />
+        <div style={at(sx - 34, 584, {opacity: fk > 0.5 ? 0.85 : 1, transform: `scale(${fk > 0.5 ? 0.85 : 1})`})}><Emo n={d} s={68} /></div>
+        {ck < 1 && <Sp n="cloche" x={sx + ck * 60} y={612 - eout(ck) * 150} w={150} rot={ck * 25} op={1 - ck * ck} />}
+        {ck > 0 && ck < 1 && <Sp n="steam" x={sx} y={600 - ck * 60} w={80} ay={1} op={Math.sin(ck * Math.PI) * 0.8} />}
         <div style={at(jx + 62 - lift * 50, 610 - lift * 80, {transform: `rotate(${-30 - lift * 40}deg)`})}><Emo n="fork-and-knife" s={56} /></div></React.Fragment>; }); })()}
     {JG && events(sl, f, 'score', 99999).slice(-1).map((q) => { const s = Object.values(q.v)[0] as number[]; const k = (f - q.fr) / FPS; if (k > (q.l.end - q.l.start) / FPS + 1.2) return null;
       return (['IT', 'FR', 'JP'] as const).map((j, i) => { const kk = eout((k - 0.35 - i * 0.22) * 3); if (kk <= 0) return null; const [jx, jy] = JUD[j];
-        return <div key={j} style={at(jx + 78, jy - 40 - kk * 80 + Math.sin(t * 3 + i) * 4, {transform: `rotate(${(i - 1) * 6 + 8}deg)`})}>
-          <div style={at(38, 80, {width: 12, height: 110, background: '#a0743c', border: `4px solid ${INK}`, borderRadius: 6})} />
-          <div style={{width: 92, height: 92, borderRadius: 20, background: '#fff', border: `6px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${back(kk)})`}}><Txt s={64} c={s[i] >= 8 ? '#2b8a3e' : s[i] <= 3 ? RED : INK} sw={0} style={{textShadow: 'none'}}>{s[i]}</Txt></div></div>; }); })}
+        return <div key={j} style={at(jx + 60, jy - 60 - kk * 90 + Math.sin(t * 3 + i) * 4, {width: 120, height: 170, transform: `rotate(${(i - 1) * 6 + 8}deg) scale(${back(kk)})`, transformOrigin: '50% 100%'})}>
+          <Sp n="paddle" x={60} y={85} w={120} />
+          <div style={at(8, 12, {width: 104, height: 84, display: 'flex', alignItems: 'center', justifyContent: 'center'})}><Txt s={70} c={s[i] >= 8 ? '#2b8a3e' : s[i] <= 3 ? RED : INK} sw={0} style={{textShadow: 'none'}}>{s[i]}</Txt></div></div>; }); })}
     {has('spot') && [0, 1, 2].map((k) => <div key={'sp' + k} style={at(100 + k * 700, -260, {width: 380, height: 1500, background: 'linear-gradient(rgba(255,250,200,.22), rgba(255,250,200,0))', transform: `rotate(${Math.sin(t * 0.6 + k * 2) * 20}deg)`, transformOrigin: 'top center', filter: 'blur(10px)'})} />)}
     {/* stations: counters in the foreground, everyone stands behind their own counter */}
-    {ST && stations.map((v, k) => { const w = (p.sw || 270) - 14; const x0 = v.x - w / 2; const col = COLS[(CAST.indexOf(v.c) + 2) % 8]; const d = dish[v.c]; const bu = burn.has(v.c); const px = v.x + (p.panx ?? 66), py = 698;
+    {ST && stations.map((v, k) => { const w = (p.sw || 270) - 14; const x0 = v.x - w / 2; const col = COLS[(CAST.indexOf(v.c) + 2) % 8]; const d = dish[v.c]; const bu = burn.has(v.c); const px = v.x + (p.panx ?? 74), py = 700;
       const fl = flares.find((q) => [].concat(q.v).includes(v.c as never)); const flk = fl ? cl(1 - (f - fl.fr) / 120) : 0;
       return <React.Fragment key={'st' + v.c}>
         <div style={at(x0, 690, {width: w, height: 420, background: `linear-gradient(90deg, ${col}, ${col}dd 70%, ${col}aa)`, border: `6px solid ${INK}`, borderRadius: '10px 10px 0 0'})}>
@@ -343,16 +392,27 @@ const Room: React.FC<{sc: Scene; f: number; li: number}> = ({sc, f, li}) => {
           {[0, 1, 2].map((i) => <div key={i} style={at(w * 0.24 + i * w * 0.2, 240, {width: 22, height: 22, borderRadius: 11, background: '#495057', border: `4px solid ${INK}`, transform: `rotate(${t * (bu ? 300 : 0)}deg)`})} />)}
           <div style={at(12, 284, {width: w - 36, height: 120, borderTop: `5px solid ${INK}33`})} />
         </div>
-        {board[v.c] && <><div style={at(v.x - w / 2 + 6, 672, {width: 96, height: 26, background: '#c08a4b', border: `4px solid ${INK}`, borderRadius: 8})} /><div style={at(v.x - w / 2 + 20, 612)}><Emo n={board[v.c]} s={66} /></div></>}
+        {board[v.c] && (() => { const bl = boardFr[v.c] ?? sc.start; const ck = (f - bl) / FPS; const chopping = ck < 3.2; const beat = chopping ? Math.abs(Math.sin(ck * Math.PI * 3.2)) : 0; const bx = v.x - w / 2 + 62;
+          return <><Sp n="board" x={bx} y={686 - beat * 3} w={128} />
+            <div style={at(bx - 30, 628 - beat * 6, {transform: `scaleY(${1 - beat * 0.06})`})}><Emo n={board[v.c]} s={56} /></div>
+            {chopping && [0, 1, 2, 3].map((i) => { const ph = (ck * 1.6 + i * 0.25) % 1; return <div key={i} style={at(bx - 10 + (i - 1.5) * 22 * (0.4 + ph), 660 - Math.sin(ph * Math.PI) * 46, {opacity: 1 - ph, transform: `rotate(${ph * 300 + i * 50}deg) scale(${0.32 + 0.1 * (i % 2)})`})}><Emo n={board[v.c]} s={56} /></div>; })}
+            {chopping && <Sp n="knife" x={bx + 26} y={676 - beat * 22} w={58} ax={0.15} ay={0.85} rot={-30 + beat * 26} />}</>; })()}
+        {(bu || flk > 0) && <Sp n="fire" x={px} y={668 - flk * 40} w={150 + flk * 170 + (bu ? 40 + Math.sin(t * 9) * 10 : 0)} ay={0.85} op={bu ? 0.9 : cl(flk * 1.6)} style={{transform: `scaleY(${1 + Math.sin(t * 14 + k) * 0.06})`}} />}
         {!p.nofire && <><Flame x={px} y={706} s={30} t={t} seed={k * 1.7} big={bu ? 1.4 : flk * 2.5} /><Flame x={px - 34} y={706} s={22} t={t + 0.3} seed={k * 2.3} big={bu ? 1.2 : flk * 2} /><Flame x={px + 34} y={706} s={22} t={t + 0.6} seed={k * 3.1} big={bu ? 1.2 : flk * 2} /></>}
-        {plate[v.c] ? <><div style={at(px - 70, py - 20, {width: 140, height: 40, borderRadius: '50%', background: '#fff', border: `5px solid ${INK}`})} /><div style={at(px - 46, py - 84)}><Emo n={plate[v.c]} s={92} /></div></>
-          : <PanW x={px} y={py - 6} dish={d} t={t} seed={k} burn={bu} tossK={tossK(v.c)} s={1.05} />}
-        {d && !plate[v.c] && <Puffs x={px} y={py - 50} t={t} n={bu ? 7 : 4} col={bu ? '#2b2b2b' : '#ffffff'} op={bu ? 0.85 : 0.45} rise={bu ? 420 : 200} size={bu ? 44 : 26} seed={k} />}
+        {plate[v.c] ? (() => { const pf = plateFr[v.c] ?? sc.start; const pk = cl((f - pf - 6) / 34); const ex = lerp(px - 110, px, eout(pk)), ey = lerp(py - 60, py - 80, pk) - Math.sin(pk * Math.PI) * 140;
+            return <><Sp n="plate" x={px} y={py} w={180} /><div style={at(ex - 46, ey, {transform: `rotate(${(1 - pk) * -200}deg) scale(${0.8 + 0.2 * pk})`})}><Emo n={plate[v.c]} s={92} /></div>
+              {pk >= 1 && f - pf < 110 && <Sp n="sparkles" x={px + 50} y={py - 90} w={90} op={cl(1 - (f - pf - 40) / 70)} rot={(f - pf) * 2} />}
+              {pk < 1 && <Cookware c={v.c} x={px - 110} y={py - 6} t={t} seed={k} burn={bu} tossK={0} busy={false} />}</>; })()
+          : <Cookware c={v.c} x={px} y={py - 6} dish={d} t={t} seed={k} burn={bu} tossK={tossK(v.c)} busy={!!d && !(cur && cur.spk === v.c)} />}
+        {d && !plate[v.c] && !bu && [0, 1].map((i) => { const ph = (t * 0.5 + i * 0.5 + k * 0.13) % 1; return <Sp key={'stm' + i} n="steam" x={px + (isPot(v.c) ? 0 : -14) + Math.sin(t * 1.5 + i * 3) * 10} y={py - (isPot(v.c) ? 140 : 90) - ph * 150} w={70 + ph * 40} ay={1} op={Math.sin(ph * Math.PI) * 0.75} />; })}
+        {d && !plate[v.c] && bu && [0, 1, 2].map((i) => { const ph = (t * 0.45 + i / 3 + k * 0.1) % 1; return <Sp key={'smk' + i} n="smoke" x={px + Math.sin(t + i * 2) * 30 * ph} y={py - 90 - ph * 380} w={110 + ph * 160} op={Math.sin(ph * Math.PI) * 0.9} rot={ph * 40} />; })}
         {drops.filter((q) => q.v[v.c]).flatMap((q) => [].concat(q.v[v.c]).map((em: string, i: number) => { const kk = (f - q.fr - i * 16) / 34; if (kk < 0 || kk > 1.15) return null;
-          return <div key={q.fr + em + i} style={at(px - 30 + (i % 2 ? 16 : -16) * (1 - kk), py - 420 + eio(kk) * 360, {transform: `rotate(${kk * 300}deg) scale(${kk > 1 ? 1 - (kk - 1) * 6 : 1})`})}><Emo n={em} s={60} /></div>; }))}
+          return <React.Fragment key={q.fr + em + i}><div style={at(px - 30 + (i % 2 ? 16 : -16) * (1 - kk), py - 420 + eio(kk) * 340, {transform: `rotate(${kk * 300}deg) scale(${kk > 1 ? 1 - (kk - 1) * 6 : 1})`})}><Emo n={em} s={60} /></div>
+            {kk > 0.92 && <Sp n="splash" x={px - 8} y={py - (isPot(v.c) ? 110 : 52)} w={60 + (kk - 0.92) * 400} op={cl(1 - (kk - 0.92) * 4.5)} />}</React.Fragment>; }))}
       </React.Fragment>; })}
     {grabs.flatMap((q) => Object.entries(q.v).map(([c, em]) => { const b = balls.find((z) => z.c.c === c); if (!b) return null; const kk = (f - q.fr - 10) / 40; if (kk < 0 || kk > 1) return null;
-      const sx0 = b.c.x + (hash(c) > 0.5 ? 260 : -260), sy0 = 420; return <div key={c + q.fr} style={at(lerp(sx0, b.x + b.r * 0.6, kk) - 35, lerp(sy0, b.y - 20, kk) - Math.sin(kk * Math.PI) * 160 - 35, {transform: `rotate(${kk * 360}deg)`})}><Emo n={em as string} s={70} /></div>; }))}
+      const sx0 = b.c.x + (hash(c) > 0.5 ? 260 : -260), sy0 = 420; const tx = bgk === 'k_market' ? b.x + b.r * 0.95 : b.x + b.r * 0.6, ty = bgk === 'k_market' ? b.y - b.r * 0.2 : b.y - 20;
+      return <div key={c + q.fr} style={at(lerp(sx0, tx, kk) - 35, lerp(sy0, ty, kk) - Math.sin(kk * Math.PI) * 160 - 35, {transform: `rotate(${kk * 360}deg)`})}><Emo n={em as string} s={70} /></div>; }))}
     {props.filter(({q}) => q[5]).map(({q, fr}, i) => <PropE key={'f' + i} q={q} t={t} k={(f - fr) / 20} />)}
   </div>;
   // ----- overlays in screen space
@@ -400,6 +460,7 @@ const PropE: React.FC<{q: any[]; t: number; k: number}> = ({q, t, k}) => {
   if (anim === 'bob') dy = Math.sin(t * 2 + x) * 10; if (anim === 'spin') rot = t * 90; if (anim === 'sway') rot = Math.sin(t * 1.4 + x) * 8;
   if (anim === 'shake') rot = Math.sin(t * 30) * 6; if (anim === 'pulse') sc *= 1 + Math.sin(t * 6) * 0.06; if (anim === 'flicker') sc *= 1 + Math.sin(t * 17) * 0.05 + Math.sin(t * 23) * 0.04;
   if (anim === 'fly') { dy = -Math.sin(cl(k / 3) * Math.PI) * 300; rot = k * 120; }
+  if (SPRITE.has(n)) return <div style={at(x - s / 2, y - s / 2 + dy, {width: s, height: s, transform: `scale(${sc}) rotate(${rot}deg)`})}><Sp n={n} x={s / 2} y={s / 2} w={s / Math.max(1, SPA[n])} /></div>;
   return <div style={at(x - s / 2, y - s / 2 + dy, {transform: `scale(${sc}) rotate(${rot}deg)`})}><Emo n={n} s={s} /></div>;
 };
 

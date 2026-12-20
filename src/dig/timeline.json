@@ -1,0 +1,6647 @@
+{
+"total": 577.545,
+"frames": 34653,
+"lines": [
+{
+"id": "L001",
+"spk": "us",
+"text": "If I dig straight down, I'll pop out in China!",
+"t0": 0.0,
+"d": 2.96,
+"cara": "decidido"
+},
+{
+"id": "L002",
+"spk": "ca",
+"text": "Are you sure about that, buddy?",
+"t0": 3.01,
+"d": 2.13,
+"cara": "duda"
+},
+{
+"id": "L003",
+"spk": "N",
+"text": "What if every country dug a hole straight through the Earth?",
+"t0": 5.49,
+"d": 3.76,
+"cara": null
+},
+{
+"id": "L004",
+"spk": "N",
+"text": "Some hit land. Most hit water. And one digs right into someone's living room!",
+"t0": 9.3,
+"d": 6.31,
+"cara": null
+},
+{
+"id": "L005",
+"spk": "N",
+"text": "Chapter one: Europe!",
+"t0": 16.11,
+"d": 2.54,
+"cara": null
+},
+{
+"id": "L006",
+"spk": "es",
+"text": "Step aside! Spain digs first!",
+"t0": 19.445,
+"d": 2.97,
+"cara": "decidido"
+},
+{
+"id": "L007",
+"spk": "pt",
+"text": "With a SPOON?!",
+"t0": 22.535,
+"d": 1.9,
+"cara": "risa"
+},
+{
+"id": "L008",
+"spk": "es",
+"text": "A paella spoon. Very strong.",
+"t0": 24.555,
+"d": 2.77,
+"cara": "chulo"
+},
+{
+"id": "L009",
+"spk": "N",
+"text": "Straight down from Madrid: 12,742 km through the Earth.",
+"t0": 27.445,
+"d": 6.06,
+"cara": null
+},
+{
+"id": "L010",
+"spk": "es",
+"text": "Hot! Hot! HOT!",
+"t0": 34.125,
+"d": 1.62,
+"cara": "grito"
+},
+{
+"id": "L011",
+"spk": "N",
+"text": "Through the crust, the mantle… and right past the core!",
+"t0": 35.795,
+"d": 4.05,
+"cara": null
+},
+{
+"id": "L012",
+"spk": "es",
+"text": "¡Olé! I made it! …Wait. Sheep?",
+"t0": 41.035,
+"d": 2.73,
+"cara": "feliz"
+},
+{
+"id": "L013",
+"spk": "nz",
+"text": "G'day mate. You're in New Zealand.",
+"t0": 43.885,
+"d": 3.21,
+"cara": "risa"
+},
+{
+"id": "L014",
+"spk": "es",
+"text": "New Zealand?! I wanted the beach!",
+"t0": 47.215,
+"d": 2.28,
+"cara": "grito"
+},
+{
+"id": "L015",
+"spk": "N",
+"text": "Madrid's exact opposite point is in New Zealand.",
+"t0": 50.315,
+"d": 3.44,
+"cara": null
+},
+{
+"id": "L016",
+"spk": "pt",
+"text": "My turn! I'm right next to Spain.",
+"t0": 54.67,
+"d": 3.15,
+"cara": "decidido"
+},
+{
+"id": "L017",
+"spk": "N",
+"text": "Quick! Where does Portugal come out?",
+"t0": 58.04,
+"d": 2.63,
+"cara": null
+},
+{
+"id": "L018",
+"spk": "pt",
+"text": "Aaaaah!",
+"t0": 62.04,
+"d": 1.45,
+"cara": "grito"
+},
+{
+"id": "L019",
+"spk": "pt",
+"text": "SPLASH! Where's the land?!",
+"t0": 64.73,
+"d": 2.08,
+"cara": "grito"
+},
+{
+"id": "L020",
+"spk": "N",
+"text": "It missed New Zealand by about 250 km.",
+"t0": 66.93,
+"d": 3.93,
+"cara": null
+},
+{
+"id": "L021",
+"spk": "gb",
+"text": "Right. A proper British hole.",
+"t0": 71.675,
+"d": 2.93,
+"cara": "chulo"
+},
+{
+"id": "L022",
+"spk": "fr",
+"text": "With a cup of tea in your hand?",
+"t0": 74.725,
+"d": 2.27,
+"cara": "duda"
+},
+{
+"id": "L023",
+"spk": "gb",
+"text": "Obviously.",
+"t0": 77.115,
+"d": 1.46,
+"cara": "pasota"
+},
+{
+"id": "L024",
+"spk": "gb",
+"text": "Mind the gap!",
+"t0": 79.195,
+"d": 1.48,
+"cara": "miedo"
+},
+{
+"id": "L025",
+"spk": "gb",
+"text": "Bloody freezing! Where am I?",
+"t0": 82.285,
+"d": 2.58,
+"cara": "grito"
+},
+{
+"id": "L026",
+"spk": "N",
+"text": "Real fact: New Zealand's Antipodes Islands are named after London's opposite point.",
+"t0": 85.285,
+"d": 5.58,
+"cara": null
+},
+{
+"id": "L027",
+"spk": "gb",
+"text": "Islands named after me? Lovely.",
+"t0": 91.265,
+"d": 2.55,
+"cara": "feliz"
+},
+{
+"id": "L028",
+"spk": "N",
+"text": "Rapid fire!",
+"t0": 94.735,
+"d": 1.55,
+"cara": null
+},
+{
+"id": "L029",
+"spk": "fr",
+"text": "Zut alors! Let's go!",
+"t0": 96.385,
+"d": 2.54,
+"cara": "decidido"
+},
+{
+"id": "L030",
+"spk": "de",
+"text": "My calculations are perfect.",
+"t0": 98.975,
+"d": 2.62,
+"cara": "chulo"
+},
+{
+"id": "L031",
+"spk": "it",
+"text": "Mamma mia, here we go!",
+"t0": 101.645,
+"d": 2.49,
+"cara": "feliz"
+},
+{
+"id": "L032",
+"spk": "pl",
+"text": "Wait for me!",
+"t0": 104.185,
+"d": 1.27,
+"cara": "miedo"
+},
+{
+"id": "L033",
+"spk": "N",
+"text": "Splash, splash, splash, splash! Four for four in the Pacific.",
+"t0": 109.805,
+"d": 4.61,
+"cara": null
+},
+{
+"id": "L034",
+"spk": "de",
+"text": "My calculations… were not perfect.",
+"t0": 114.535,
+"d": 2.82,
+"cara": "triste"
+},
+{
+"id": "L035",
+"spk": "fr",
+"text": "Is anyone else wet?",
+"t0": 117.475,
+"d": 1.55,
+"cara": "nervioso"
+},
+{
+"id": "L036",
+"spk": "it",
+"text": "My pasta is ruined!",
+"t0": 119.145,
+"d": 2.01,
+"cara": "grito"
+},
+{
+"id": "L037",
+"spk": "ru",
+"text": "Amateurs. Russia already tried this.",
+"t0": 121.97,
+"d": 2.87,
+"cara": "chulo"
+},
+{
+"id": "L038",
+"spk": "N",
+"text": "The Kola Superdeep Borehole is the deepest hole ever drilled: 12,262 meters.",
+"t0": 125.26,
+"d": 7.25,
+"cara": null
+},
+{
+"id": "L039",
+"spk": "N",
+"text": "That's less than 0.1% of the way through the Earth.",
+"t0": 132.91,
+"d": 4.02,
+"cara": null
+},
+{
+"id": "L040",
+"spk": "ru",
+"text": "This time… we go all the way.",
+"t0": 137.05,
+"d": 2.82,
+"cara": "decidido"
+},
+{
+"id": "L041",
+"spk": "N",
+"text": "At Kola speed, that would take about 20,000 years.",
+"t0": 140.49,
+"d": 4.28,
+"cara": null
+},
+{
+"id": "L042",
+"spk": "ru",
+"text": "Cold water. Feels like home.",
+"t0": 145.91,
+"d": 2.07,
+"cara": "pasota"
+},
+{
+"id": "L043",
+"spk": "N",
+"text": "Europe: one on land… seven in the ocean.",
+"t0": 148.7,
+"d": 3.77,
+"cara": null
+},
+{
+"id": "L044",
+"spk": "N",
+"text": "Chapter two: Asia!",
+"t0": 153.17,
+"d": 2.5,
+"cara": null
+},
+{
+"id": "L045",
+"spk": "cn",
+"text": "Everyone digs to China. So where does China go?",
+"t0": 156.465,
+"d": 3.51,
+"cara": "chulo"
+},
+{
+"id": "L046",
+"spk": "jp",
+"text": "Good question, actually.",
+"t0": 160.095,
+"d": 2.18,
+"cara": "duda"
+},
+{
+"id": "L047",
+"spk": "cn",
+"text": "Only one way to find out!",
+"t0": 162.395,
+"d": 1.99,
+"cara": "decidido"
+},
+{
+"id": "L048",
+"spk": "cn",
+"text": "Turbo mode!",
+"t0": 165.005,
+"d": 1.47,
+"cara": "grito"
+},
+{
+"id": "L049",
+"spk": "N",
+"text": "The core is about 5,000 degrees, as hot as the surface of the Sun!",
+"t0": 166.525,
+"d": 5.22,
+"cara": null
+},
+{
+"id": "L050",
+"spk": "ar",
+"text": "¡Che! Welcome to Argentina!",
+"t0": 172.885,
+"d": 2.38,
+"cara": "feliz"
+},
+{
+"id": "L051",
+"spk": "cn",
+"text": "Argentina?! So far from home!",
+"t0": 175.385,
+"d": 2.92,
+"cara": "grito"
+},
+{
+"id": "L052",
+"spk": "N",
+"text": "Real fact: Beijing and Bahía Blanca are almost perfect opposites.",
+"t0": 178.725,
+"d": 5.06,
+"cara": null
+},
+{
+"id": "L053",
+"spk": "jp",
+"text": "Japan will use… a tunnel boring machine.",
+"t0": 184.68,
+"d": 3.47,
+"cara": "decidido"
+},
+{
+"id": "L054",
+"spk": "N",
+"text": "Japan built the Seikan Tunnel: almost 54 kilometers long.",
+"t0": 188.57,
+"d": 4.77,
+"cara": null
+},
+{
+"id": "L055",
+"spk": "jp",
+"text": "Exit point: Brazil. Probably.",
+"t0": 193.74,
+"d": 2.87,
+"cara": "chulo"
+},
+{
+"id": "L056",
+"spk": "jp",
+"text": "Everything is on schedule.",
+"t0": 197.23,
+"d": 2.35,
+"cara": "decidido"
+},
+{
+"id": "L057",
+"spk": "jp",
+"text": "This is… not Brazil.",
+"t0": 200.72,
+"d": 2.71,
+"cara": "triste"
+},
+{
+"id": "L058",
+"spk": "jp",
+"text": "I will recalculate.",
+"t0": 203.55,
+"d": 1.78,
+"cara": "nervioso"
+},
+{
+"id": "L059",
+"spk": "br",
+"text": "Close enough, amigo! Come to the party!",
+"t0": 205.45,
+"d": 3.89,
+"cara": "risa"
+},
+{
+"id": "L060",
+"spk": "N",
+"text": "And Brazil has about two million people of Japanese origin!",
+"t0": 209.76,
+"d": 4.01,
+"cara": null
+},
+{
+"id": "L061",
+"spk": "in",
+"text": "India digs deep! Let's go!",
+"t0": 214.755,
+"d": 2.96,
+"cara": "decidido"
+},
+{
+"id": "L062",
+"spk": "N",
+"text": "Your turn: where does India come out?",
+"t0": 217.935,
+"d": 2.94,
+"cara": null
+},
+{
+"id": "L063",
+"spk": "in",
+"text": "Ocean! But who is that over there?",
+"t0": 224.625,
+"d": 2.68,
+"cara": "duda"
+},
+{
+"id": "L064",
+"spk": "N",
+"text": "Closest land: Easter Island, about 670 km away.",
+"t0": 227.425,
+"d": 5.05,
+"cara": null
+},
+{
+"id": "L065",
+"spk": "id",
+"text": "Indonesia is ready! Ayo!",
+"t0": 233.39,
+"d": 2.64,
+"cara": "decidido"
+},
+{
+"id": "L066",
+"spk": "N",
+"text": "Indonesia goes all the way to… South America!",
+"t0": 236.65,
+"d": 3.72,
+"cara": null
+},
+{
+"id": "L067",
+"spk": "co",
+"text": "¡Qué más, parce! Welcome to Colombia!",
+"t0": 241.51,
+"d": 2.93,
+"cara": "feliz"
+},
+{
+"id": "L068",
+"spk": "id",
+"text": "Colombia! Do you have coffee?",
+"t0": 244.56,
+"d": 2.12,
+"cara": "feliz"
+},
+{
+"id": "L069",
+"spk": "co",
+"text": "The best coffee, hermano.",
+"t0": 246.8,
+"d": 2.02,
+"cara": "chulo"
+},
+{
+"id": "L070",
+"spk": "mn",
+"text": "From the steppe… straight down!",
+"t0": 249.435,
+"d": 2.54,
+"cara": "decidido"
+},
+{
+"id": "L071",
+"spk": "cl",
+"text": "Weón! You scared my guanacos!",
+"t0": 255.085,
+"d": 2.56,
+"cara": "enfado"
+},
+{
+"id": "L072",
+"spk": "mn",
+"text": "Chile? It's colder than home!",
+"t0": 257.765,
+"d": 2.39,
+"cara": "nervioso"
+},
+{
+"id": "L073",
+"spk": "ph",
+"text": "Philippines, going down!",
+"t0": 260.77,
+"d": 2.24,
+"cara": "decidido"
+},
+{
+"id": "L074",
+"spk": "N",
+"text": "And the Philippines?",
+"t0": 263.23,
+"d": 1.52,
+"cara": null
+},
+{
+"id": "L075",
+"spk": "br",
+"text": "Bem-vindo! Samba time!",
+"t0": 269.92,
+"d": 2.82,
+"cara": "risa"
+},
+{
+"id": "L076",
+"spk": "ph",
+"text": "Brazil! I love it here!",
+"t0": 272.86,
+"d": 2.04,
+"cara": "feliz"
+},
+{
+"id": "L077",
+"spk": "N",
+"text": "Rapid fire, Asia edition!",
+"t0": 275.62,
+"d": 2.41,
+"cara": null
+},
+{
+"id": "L078",
+"spk": "kr",
+"text": "Korea is fast! Watch this!",
+"t0": 278.13,
+"d": 2.63,
+"cara": "decidido"
+},
+{
+"id": "L079",
+"spk": "th",
+"text": "Thailand, let's go!",
+"t0": 280.81,
+"d": 2.09,
+"cara": "feliz"
+},
+{
+"id": "L080",
+"spk": "vn",
+"text": "Vietnam is coming too!",
+"t0": 282.95,
+"d": 2.4,
+"cara": "chulo"
+},
+{
+"id": "L081",
+"spk": "N",
+"text": "Three more splashes!",
+"t0": 289.5,
+"d": 1.96,
+"cara": null
+},
+{
+"id": "L082",
+"spk": "kr",
+"text": "Uruguay is right there! So close!",
+"t0": 291.58,
+"d": 2.92,
+"cara": "nervioso"
+},
+{
+"id": "L083",
+"spk": "th",
+"text": "Peru is right there too!",
+"t0": 294.62,
+"d": 1.91,
+"cara": "nervioso"
+},
+{
+"id": "L084",
+"spk": "vn",
+"text": "And Chile is right there!",
+"t0": 296.65,
+"d": 1.77,
+"cara": "triste"
+},
+{
+"id": "L085",
+"spk": "N",
+"text": "Asia: four on land, five in the ocean.",
+"t0": 299.04,
+"d": 3.56,
+"cara": null
+},
+{
+"id": "L086",
+"spk": "N",
+"text": "Chapter three: Africa!",
+"t0": 303.3,
+"d": 2.66,
+"cara": null
+},
+{
+"id": "L087",
+"spk": "za",
+"text": "South Africa has a head start, bru!",
+"t0": 306.755,
+"d": 2.62,
+"cara": "chulo"
+},
+{
+"id": "L088",
+"spk": "N",
+"text": "Mponeng gold mine is about four kilometers deep, the deepest mine on Earth.",
+"t0": 309.795,
+"d": 5.29,
+"cara": null
+},
+{
+"id": "L089",
+"spk": "N",
+"text": "Only 12,738 km to go.",
+"t0": 315.485,
+"d": 3.97,
+"cara": null
+},
+{
+"id": "L090",
+"spk": "za",
+"text": "Ocean?! Eish!",
+"t0": 323.165,
+"d": 1.84,
+"cara": "grito"
+},
+{
+"id": "L091",
+"spk": "us",
+"text": "Aloha! Hawaii's 800 km that way, buddy.",
+"t0": 325.125,
+"d": 3.84,
+"cara": "chulo"
+},
+{
+"id": "L092",
+"spk": "eg",
+"text": "Egypt built the pyramids. A hole is easy.",
+"t0": 329.78,
+"d": 3.37,
+"cara": "chulo"
+},
+{
+"id": "L093",
+"spk": "eg",
+"text": "Too much water. I prefer sand.",
+"t0": 336.26,
+"d": 2.57,
+"cara": "triste"
+},
+{
+"id": "L094",
+"spk": "N",
+"text": "Closest land: the Austral Islands of French Polynesia, about 750 km away.",
+"t0": 338.95,
+"d": 6.25,
+"cara": null
+},
+{
+"id": "L095",
+"spk": "ma",
+"text": "Morocco digs! New Zealand, here I come!",
+"t0": 346.015,
+"d": 3.47,
+"cara": "decidido"
+},
+{
+"id": "L096",
+"spk": "nz",
+"text": "So close, mate! Just 60 km!",
+"t0": 352.795,
+"d": 3.79,
+"cara": "risa"
+},
+{
+"id": "L097",
+"spk": "ma",
+"text": "NOOOOO!",
+"t0": 356.705,
+"d": 1.8,
+"cara": "grito"
+},
+{
+"id": "L098",
+"spk": "ma",
+"text": "Can I borrow a boat?",
+"t0": 358.625,
+"d": 1.57,
+"cara": "triste"
+},
+{
+"id": "L099",
+"spk": "nz",
+"text": "Swim, mate!",
+"t0": 360.315,
+"d": 2.1,
+"cara": "risa"
+},
+{
+"id": "L100",
+"spk": "ng",
+"text": "Naija no dey carry last!",
+"t0": 363.135,
+"d": 2.2,
+"cara": "decidido"
+},
+{
+"id": "L101",
+"spk": "ke",
+"text": "Kenya runs AND digs!",
+"t0": 365.385,
+"d": 2.29,
+"cara": "chulo"
+},
+{
+"id": "L102",
+"spk": "N",
+"text": "Nigeria and Kenya: two more for the ocean.",
+"t0": 371.425,
+"d": 3.51,
+"cara": null
+},
+{
+"id": "L103",
+"spk": "ke",
+"text": "Running in water is hard!",
+"t0": 375.055,
+"d": 1.95,
+"cara": "nervioso"
+},
+{
+"id": "L104",
+"spk": "bw",
+"text": "Does ANY African country hit land?",
+"t0": 377.82,
+"d": 2.69,
+"cara": "duda"
+},
+{
+"id": "L105",
+"spk": "N",
+"text": "Does Botswana hit land?",
+"t0": 380.73,
+"d": 1.97,
+"cara": null
+},
+{
+"id": "L106",
+"spk": "us",
+"text": "Aloha! Welcome to Hawaii!",
+"t0": 387.62,
+"d": 2.54,
+"cara": "feliz"
+},
+{
+"id": "L107",
+"spk": "bw",
+"text": "Hawaii?! I'm on vacation!",
+"t0": 390.28,
+"d": 2.89,
+"cara": "risa"
+},
+{
+"id": "L108",
+"spk": "N",
+"text": "Real fact: Hawaii's Big Island sits right opposite Botswana.",
+"t0": 393.59,
+"d": 4.64,
+"cara": null
+},
+{
+"id": "L109",
+"spk": "N",
+"text": "Africa: one on land, five in the ocean.",
+"t0": 398.93,
+"d": 3.71,
+"cara": null
+},
+{
+"id": "L110",
+"spk": "N",
+"text": "Chapter four: the Americas!",
+"t0": 403.34,
+"d": 2.91,
+"cara": null
+},
+{
+"id": "L111",
+"spk": "us",
+"text": "My turn! China, here I come!",
+"t0": 407.045,
+"d": 2.77,
+"cara": "decidido"
+},
+{
+"id": "L112",
+"spk": "ca",
+"text": "You said that at the start, eh.",
+"t0": 409.935,
+"d": 2.24,
+"cara": "pasota"
+},
+{
+"id": "L113",
+"spk": "us",
+"text": "Yeehaw!",
+"t0": 412.795,
+"d": 1.64,
+"cara": "grito"
+},
+{
+"id": "L114",
+"spk": "N",
+"text": "Remember: America promised us China…",
+"t0": 414.485,
+"d": 3.18,
+"cara": null
+},
+{
+"id": "L115",
+"spk": "us",
+"text": "This is NOT China!",
+"t0": 418.805,
+"d": 1.92,
+"cara": "enfado"
+},
+{
+"id": "L116",
+"spk": "au",
+"text": "Mate, China's way up there.",
+"t0": 420.845,
+"d": 2.57,
+"cara": "chulo"
+},
+{
+"id": "L117",
+"spk": "us",
+"text": "Can somebody call China?",
+"t0": 423.535,
+"d": 1.75,
+"cara": "triste"
+},
+{
+"id": "L118",
+"spk": "N",
+"text": "Almost all of the USA comes out in the Indian Ocean.",
+"t0": 425.405,
+"d": 3.98,
+"cara": null
+},
+{
+"id": "L119",
+"spk": "ca",
+"text": "Sorry! Coming through!",
+"t0": 430.305,
+"d": 2.16,
+"cara": "nervioso"
+},
+{
+"id": "L120",
+"spk": "mx",
+"text": "¡Órale! My turn, güey!",
+"t0": 432.515,
+"d": 2.47,
+"cara": "decidido"
+},
+{
+"id": "L121",
+"spk": "N",
+"text": "Canada and Mexico: also ocean.",
+"t0": 438.735,
+"d": 3.01,
+"cara": null
+},
+{
+"id": "L122",
+"spk": "mx",
+"text": "¡Puro mar, güey!",
+"t0": 441.865,
+"d": 1.65,
+"cara": "grito"
+},
+{
+"id": "L123",
+"spk": "ca",
+"text": "Sorry for the splash!",
+"t0": 443.635,
+"d": 1.45,
+"cara": "nervioso"
+},
+{
+"id": "L124",
+"spk": "N",
+"text": "It's a race!",
+"t0": 445.905,
+"d": 1.44,
+"cara": null
+},
+{
+"id": "L125",
+"spk": "ar",
+"text": "Chile! Race you to China!",
+"t0": 447.445,
+"d": 2.39,
+"cara": "decidido"
+},
+{
+"id": "L126",
+"spk": "cl",
+"text": "You're on, weón!",
+"t0": 449.955,
+"d": 1.75,
+"cara": "chulo"
+},
+{
+"id": "L127",
+"spk": "ar",
+"text": "Faster! FASTER!",
+"t0": 452.425,
+"d": 1.99,
+"cara": "grito"
+},
+{
+"id": "L128",
+"spk": "cl",
+"text": "Eat my dust!",
+"t0": 454.515,
+"d": 2.16,
+"cara": "risa"
+},
+{
+"id": "L129",
+"spk": "cn",
+"text": "You two again? I just visited you!",
+"t0": 457.095,
+"d": 2.52,
+"cara": "pasota"
+},
+{
+"id": "L130",
+"spk": "cl",
+"text": "I won!",
+"t0": 459.735,
+"d": 1.61,
+"cara": "risa"
+},
+{
+"id": "L131",
+"spk": "ar",
+"text": "Rematch!",
+"t0": 461.395,
+"d": 1.07,
+"cara": "enfado"
+},
+{
+"id": "L132",
+"spk": "co",
+"text": "Indonesia came to me… so I go to Indonesia!",
+"t0": 463.08,
+"d": 3.53,
+"cara": "decidido"
+},
+{
+"id": "L133",
+"spk": "co",
+"text": "Water?! Where's Indonesia?",
+"t0": 469.92,
+"d": 2.0,
+"cara": "grito"
+},
+{
+"id": "L134",
+"spk": "ec",
+"text": "Over here, ñaño! Ecuador got Indonesia!",
+"t0": 472.04,
+"d": 4.11,
+"cara": "risa"
+},
+{
+"id": "L135",
+"spk": "pe",
+"text": "Peru is going down! Vamos!",
+"t0": 476.965,
+"d": 2.73,
+"cara": "decidido"
+},
+{
+"id": "L136",
+"spk": "kh",
+"text": "Welcome to Cambodia!",
+"t0": 482.805,
+"d": 1.82,
+"cara": "feliz"
+},
+{
+"id": "L137",
+"spk": "pe",
+"text": "Ancient temples? Just like home!",
+"t0": 484.745,
+"d": 2.81,
+"cara": "risa"
+},
+{
+"id": "L138",
+"spk": "br",
+"text": "Brazil is HUGE. I must hit land!",
+"t0": 488.17,
+"d": 2.95,
+"cara": "decidido"
+},
+{
+"id": "L139",
+"spk": "N",
+"text": "Brazil is huge. Where does it come out?",
+"t0": 491.34,
+"d": 3.11,
+"cara": null
+},
+{
+"id": "L140",
+"spk": "br",
+"text": "Ocean?! But the Philippines came to ME!",
+"t0": 498.23,
+"d": 2.54,
+"cara": "enfado"
+},
+{
+"id": "L141",
+"spk": "N",
+"text": "The Americas: four on land, five in the ocean.",
+"t0": 501.39,
+"d": 4.34,
+"cara": null
+},
+{
+"id": "L142",
+"spk": "N",
+"text": "Last chapter: Oceania!",
+"t0": 506.43,
+"d": 2.94,
+"cara": null
+},
+{
+"id": "L143",
+"spk": "au",
+"text": "Aussie hole, mate! Let's go!",
+"t0": 510.165,
+"d": 2.31,
+"cara": "decidido"
+},
+{
+"id": "L144",
+"spk": "au",
+"text": "Wait… is this the Bermuda Triangle?!",
+"t0": 515.985,
+"d": 2.5,
+"cara": "miedo"
+},
+{
+"id": "L145",
+"spk": "N",
+"text": "Perth's opposite point is only about 70 km from Bermuda.",
+"t0": 518.605,
+"d": 4.67,
+"cara": null
+},
+{
+"id": "L146",
+"spk": "fj",
+"text": "Bula! From one beach to another!",
+"t0": 524.09,
+"d": 2.63,
+"cara": "feliz"
+},
+{
+"id": "L147",
+"spk": "ml",
+"text": "Welcome to the Sahara, in Mali!",
+"t0": 529.83,
+"d": 2.52,
+"cara": "feliz"
+},
+{
+"id": "L148",
+"spk": "fj",
+"text": "Where did all the water go?!",
+"t0": 532.47,
+"d": 1.8,
+"cara": "grito"
+},
+{
+"id": "L149",
+"spk": "ml",
+"text": "Here, have some sand!",
+"t0": 534.39,
+"d": 2.38,
+"cara": "risa"
+},
+{
+"id": "L150",
+"spk": "nz",
+"text": "Spain visited my sheep. Time to visit back!",
+"t0": 537.385,
+"d": 3.51,
+"cara": "chulo"
+},
+{
+"id": "L151",
+"spk": "N",
+"text": "If you fell through the Earth, the trip would take about 42 minutes.",
+"t0": 541.315,
+"d": 4.55,
+"cara": null
+},
+{
+"id": "L152",
+"spk": "nz",
+"text": "Wheeee!",
+"t0": 546.915,
+"d": 1.7,
+"cara": "feliz"
+},
+{
+"id": "L153",
+"spk": "N",
+"text": "Forty-two minutes later…",
+"t0": 548.665,
+"d": 2.22,
+"cara": null
+},
+{
+"id": "L154",
+"spk": "es",
+"text": "What are you doing in my LIVING ROOM?!",
+"t0": 552.125,
+"d": 3.82,
+"cara": "enfado"
+},
+{
+"id": "L155",
+"spk": "nz",
+"text": "G'day! Returning the visit, mate!",
+"t0": 556.065,
+"d": 3.1,
+"cara": "risa"
+},
+{
+"id": "L156",
+"spk": "es",
+"text": "You owe me a new floor!",
+"t0": 559.285,
+"d": 1.87,
+"cara": "enfado"
+},
+{
+"id": "L157",
+"spk": "nz",
+"text": "Nice paella, by the way.",
+"t0": 561.275,
+"d": 1.86,
+"cara": "chulo"
+},
+{
+"id": "L158",
+"spk": "N",
+"text": "Only about fifteen percent of land has land on the other side.",
+"t0": 563.555,
+"d": 4.35,
+"cara": null
+},
+{
+"id": "L159",
+"spk": "N",
+"text": "Final score: twelve on land… twenty-three in the ocean.",
+"t0": 569.205,
+"d": 4.89,
+"cara": null
+},
+{
+"id": "L160",
+"spk": "N",
+"text": "Where would YOUR hole come out?",
+"t0": 574.495,
+"d": 1.96,
+"cara": null
+}
+],
+"cam": [
+{
+"t": 0,
+"x": 1598.9,
+"y": 1290.3,
+"z": 1.45,
+"inc": 46,
+"rot": -6,
+"d": 0,
+"cut": true,
+"dip": 0.0,
+"sy": 700
+},
+{
+"t": 3.01,
+"x": 1678.9,
+"y": 1240.3,
+"z": 1.55,
+"inc": 44,
+"rot": 3,
+"d": 0.5,
+"cut": false,
+"dip": 0.0,
+"sy": 700
+},
+{
+"t": 5.29,
+"x": 5376,
+"y": 2202.9,
+"z": 0.17,
+"inc": 22,
+"rot": 0,
+"d": 1.8,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 15.71,
+"x": 3976,
+"y": 989.7,
+"z": 0.42,
+"inc": 30,
+"rot": 0,
+"d": 1.3,
+"cut": false,
+"dip": 0.25,
+"sy": 600
+},
+{
+"t": 18.95,
+"x": 3632.4,
+"y": 1225.0,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 19.445,
+"x": 3576.4,
+"y": 1225.0,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 22.535,
+"x": 3555.7333333333336,
+"y": 1238.3333333333333,
+"z": 1.4310000000000003,
+"inc": 46,
+"rot": -1,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 24.555,
+"x": 3576.4,
+"y": 1225.0,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 27.445,
+"x": 3632.4,
+"y": 1225.0,
+"z": 1.4310000000000003,
+"inc": 46,
+"rot": -1,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 34.225,
+"x": 8662.4,
+"y": 3693.6,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 40.735,
+"x": 8662.4,
+"y": 3693.6,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 41.035,
+"x": 8592.4,
+"y": 3703.6,
+"z": 1.45,
+"inc": 42,
+"rot": 2,
+"d": 0.8,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 49.615,
+"x": 6104,
+"y": 2484.3,
+"z": 0.165,
+"inc": 18,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.1,
+"sy": 600
+},
+{
+"t": 54.175,
+"x": 3480.1,
+"y": 1286.7,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 54.67,
+"x": 3424.1,
+"y": 1286.7,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 62.14,
+"x": 8510.1,
+"y": 3631.9,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 64.48,
+"x": 8510.1,
+"y": 3631.9,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 66.93,
+"x": 8600.1,
+"y": 3581.9,
+"z": 0.55,
+"inc": 36,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 71.18,
+"x": 3732.4,
+"y": 776.0,
+"z": 1.3,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 71.675,
+"x": 3676.4,
+"y": 776.0,
+"z": 1.261,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 74.725,
+"x": 3819.066666666667,
+"y": 822.6666666666666,
+"z": 1.3780000000000001,
+"inc": 46,
+"rot": -1,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 77.115,
+"x": 3676.4,
+"y": 776.0,
+"z": 1.261,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 79.295,
+"x": 8762.4,
+"y": 4142.6,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 82.035,
+"x": 8762.4,
+"y": 4142.6,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 84.985,
+"x": 8702.4,
+"y": 4112.6,
+"z": 0.9,
+"inc": 40,
+"rot": -3,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 94.135,
+"x": 4116,
+"y": 906.0,
+"z": 0.62,
+"inc": 40,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.2,
+"sy": 600
+},
+{
+"t": 105.605,
+"x": 6356,
+"y": 2624.5,
+"z": 0.155,
+"inc": 16,
+"rot": 0,
+"d": 1.2,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 108.905,
+"x": 8904,
+"y": 4020.4,
+"z": 0.62,
+"inc": 40,
+"rot": 3,
+"d": 1.1,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 121.475,
+"x": 4789.4,
+"y": 575.6,
+"z": 1.3,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 121.97,
+"x": 4733.4,
+"y": 575.6,
+"z": 1.261,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 140.59,
+"x": 9819.4,
+"y": 4343.0,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 145.66,
+"x": 9819.4,
+"y": 4343.0,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 152.77,
+"x": 6636,
+"y": 1437.0,
+"z": 0.42,
+"inc": 30,
+"rot": 0,
+"d": 1.3,
+"cut": false,
+"dip": 0.25,
+"sy": 600
+},
+{
+"t": 155.97,
+"x": 6995.2,
+"y": 1244.0,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 156.465,
+"x": 6939.2,
+"y": 1244.0,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 160.095,
+"x": 7095.2,
+"y": 1264.0,
+"z": 1.4310000000000003,
+"inc": 46,
+"rot": -1,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 162.395,
+"x": 6939.2,
+"y": 1244.0,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 165.105,
+"x": 1945.2,
+"y": 3674.6,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 172.635,
+"x": 1945.2,
+"y": 3674.6,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 184.185,
+"x": 7647.3,
+"y": 1393.6,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 184.68,
+"x": 7591.3,
+"y": 1393.5999999999997,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 197.33,
+"x": 2597.3,
+"y": 3525.0,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 200.47,
+"x": 2597.3,
+"y": 3525.0,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 214.26,
+"x": 5897.9,
+"y": 1627.7,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 214.755,
+"x": 5841.899999999999,
+"y": 1627.7,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 222.035,
+"x": 757.9,
+"y": 3290.9,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 224.375,
+"x": 757.9,
+"y": 3290.9,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 224.625,
+"x": 727.9,
+"y": 3300.9,
+"z": 0.75,
+"inc": 38,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 232.895,
+"x": 6727.8,
+"y": 2638.5,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 233.39,
+"x": 6671.8,
+"y": 2638.5,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 236.75,
+"x": 1677.8,
+"y": 2280.1,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 241.26,
+"x": 1677.8,
+"y": 2280.1,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 248.94,
+"x": 6729.8,
+"y": 931.6,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 249.435,
+"x": 6673.8,
+"y": 931.6,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 252.695,
+"x": 1679.8,
+"y": 3987.0,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 254.835,
+"x": 1679.8,
+"y": 3987.0,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 260.275,
+"x": 7123.4,
+"y": 2051.0,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 260.77,
+"x": 7067.399999999999,
+"y": 2051.0,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 267.33,
+"x": 2073.4,
+"y": 2867.6,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 269.67,
+"x": 2073.4,
+"y": 2867.6,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 275.02,
+"x": 6216,
+"y": 1667.1,
+"z": 0.36,
+"inc": 36,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.2,
+"sy": 600
+},
+{
+"t": 285.5,
+"x": 3136,
+"y": 2344.1,
+"z": 0.155,
+"inc": 16,
+"rot": 0,
+"d": 1.2,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 288.6,
+"x": 1848,
+"y": 3238.7,
+"z": 0.36,
+"inc": 38,
+"rot": 0,
+"d": 1.1,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 302.9,
+"x": 4256,
+"y": 2428.3,
+"z": 0.42,
+"inc": 30,
+"rot": 0,
+"d": 1.3,
+"cut": false,
+"dip": 0.25,
+"sy": 600
+},
+{
+"t": 306.26,
+"x": 4521.4,
+"y": 3224.9,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 306.755,
+"x": 4465.4,
+"y": 3224.9,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 320.175,
+"x": 9551.4,
+"y": 1693.7,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 322.915,
+"x": 9551.4,
+"y": 1693.7,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 329.285,
+"x": 4610.7,
+"y": 1581.8,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 329.78,
+"x": 4554.7,
+"y": 1581.8,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 333.87,
+"x": 9640.7,
+"y": 3336.8,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 336.01,
+"x": 9640.7,
+"y": 3336.8,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 345.52,
+"x": 3544.5,
+"y": 1450.3,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 346.015,
+"x": 3488.5,
+"y": 1450.3,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 350.205,
+"x": 8464.5,
+"y": 3438.3,
+"z": 0.92,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 352.545,
+"x": 8464.5,
+"y": 3438.3,
+"z": 1.0,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 362.535,
+"x": 4256,
+"y": 2372.2,
+"z": 0.55,
+"inc": 40,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.2,
+"sy": 600
+},
+{
+"t": 367.825,
+"x": 6496,
+"y": 2484.3,
+"z": 0.155,
+"inc": 16,
+"rot": 0,
+"d": 1.2,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 370.625,
+"x": 9296,
+"y": 2568.3,
+"z": 0.5,
+"inc": 40,
+"rot": 0,
+"d": 1.1,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 377.325,
+"x": 4430.4,
+"y": 3033.1,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 377.82,
+"x": 4374.4,
+"y": 3033.1,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 384.83,
+"x": 9460.4,
+"y": 1885.6,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 387.37,
+"x": 9460.4,
+"y": 1885.6,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 402.94,
+"x": 1456,
+"y": 2059.4,
+"z": 0.42,
+"inc": 30,
+"rot": 0,
+"d": 1.3,
+"cut": false,
+"dip": 0.25,
+"sy": 600
+},
+{
+"t": 406.55,
+"x": 1578.9,
+"y": 1280.3,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 407.045,
+"x": 1522.9000000000003,
+"y": 1280.3,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 409.935,
+"x": 1635.5666666666668,
+"y": 1230.3,
+"z": 1.4310000000000003,
+"inc": 46,
+"rot": -1,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 412.895,
+"x": 6608.9,
+"y": 3638.3,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 418.555,
+"x": 6608.9,
+"y": 3638.3,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 429.705,
+"x": 1232,
+"y": 1537.7,
+"z": 0.55,
+"inc": 40,
+"rot": 0,
+"d": 1.0,
+"cut": false,
+"dip": 0.2,
+"sy": 600
+},
+{
+"t": 435.135,
+"x": 3976,
+"y": 2484.3,
+"z": 0.155,
+"inc": 16,
+"rot": 0,
+"d": 1.2,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 437.935,
+"x": 6300,
+"y": 3464.1,
+"z": 0.42,
+"inc": 40,
+"rot": 0,
+"d": 1.1,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 445.405,
+"x": 1808.1,
+"y": 3425.45,
+"z": 0.95,
+"inc": 42,
+"rot": 0,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 452.425,
+"x": 6848.1,
+"y": 1503.15,
+"z": 0.7,
+"inc": 42,
+"rot": -4,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 455.865,
+"x": 6848.1,
+"y": 1503.15,
+"z": 0.8,
+"inc": 40,
+"rot": 2,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 462.585,
+"x": 1662.0,
+"y": 2332.3,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 463.08,
+"x": 1606.0,
+"y": 2332.3,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 467.33,
+"x": 6602.0,
+"y": 2586.3,
+"z": 0.7360000000000001,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 469.67,
+"x": 6602.0,
+"y": 2586.3,
+"z": 0.8,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 472.04,
+"x": 6542.0,
+"y": 2466.3,
+"z": 0.62,
+"inc": 38,
+"rot": 0,
+"d": 0.8,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 476.47,
+"x": 1578.9,
+"y": 2804.2,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 476.965,
+"x": 1522.9000000000003,
+"y": 2804.1999999999994,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 480.415,
+"x": 6608.9,
+"y": 2114.4,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 482.555,
+"x": 6608.9,
+"y": 2114.4,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 487.675,
+"x": 2395.4,
+"y": 2912.1,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 488.17,
+"x": 2339.4,
+"y": 2912.1,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 495.44,
+"x": 7425.4,
+"y": 2006.5,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 497.98,
+"x": 7425.4,
+"y": 2006.5,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 506.03,
+"x": 7896,
+"y": 3301.5,
+"z": 0.42,
+"inc": 30,
+"rot": 0,
+"d": 1.3,
+"cut": false,
+"dip": 0.25,
+"sy": 600
+},
+{
+"t": 509.67,
+"x": 6980.1,
+"y": 3409.2,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 510.165,
+"x": 6924.100000000001,
+"y": 3409.1999999999994,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 513.195,
+"x": 1860.1,
+"y": 1509.4,
+"z": 0.92,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 515.735,
+"x": 1860.1,
+"y": 1509.4,
+"z": 1.0,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 523.595,
+"x": 8732.3,
+"y": 2980.9,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 524.09,
+"x": 8676.3,
+"y": 2980.9,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 527.44,
+"x": 3682.3,
+"y": 1937.7,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 529.58,
+"x": 3682.3,
+"y": 1937.7,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 536.89,
+"x": 8629.8,
+"y": 3735.8,
+"z": 1.35,
+"inc": 44,
+"rot": -4,
+"d": 0.9,
+"cut": false,
+"dip": 0.3,
+"sy": 600
+},
+{
+"t": 537.385,
+"x": 8573.8,
+"y": 3735.8000000000006,
+"z": 1.3095,
+"inc": 42,
+"rot": -7,
+"d": 0.6,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 547.015,
+"x": 3579.8,
+"y": 1182.8,
+"z": 1.2420000000000002,
+"inc": 44,
+"rot": -2,
+"d": 0.8,
+"cut": true,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 551.775,
+"x": 3579.8,
+"y": 1182.8,
+"z": 1.35,
+"inc": 42,
+"rot": 4,
+"d": 0.9,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+},
+{
+"t": 568.505,
+"x": 6048,
+"y": 2428.3,
+"z": 0.16,
+"inc": 18,
+"rot": 0,
+"d": 1.2,
+"cut": false,
+"dip": 0.0,
+"sy": 600
+}
+],
+"actors": [
+{
+"k": "ca_h",
+"p": "ca",
+"x": 1708.9,
+"y": 1150.3,
+"t0": 0,
+"t1": 5.640000000000001,
+"r": 52,
+"enter": "none",
+"face": "duda",
+"style": "polite"
+},
+{
+"k": "mx_h",
+"p": "mx",
+"x": 1348.9,
+"y": 1420.3,
+"t0": 0,
+"t1": 5.640000000000001,
+"r": 52,
+"enter": "none",
+"face": "risa"
+},
+{
+"k": "pt_o2",
+"p": "pt",
+"x": 3362.4,
+"y": 1285.0,
+"t0": 19.1,
+"t1": 34.125,
+"r": 52,
+"enter": "drop",
+"face": "risa",
+"style": "calm"
+},
+{
+"k": "fr_o3",
+"p": "fr",
+"x": 3802.4,
+"y": 1095.0,
+"t0": 19.1,
+"t1": 34.125,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "jitter"
+},
+{
+"k": "es_nz",
+"p": "es",
+"x": 8632.4,
+"y": 3723.6,
+"t0": 40.735,
+"t1": 54.575,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "nz_1",
+"p": "nz",
+"x": 8482.4,
+"y": 3683.6,
+"t0": 40.035,
+"t1": 54.575,
+"r": 52,
+"enter": "none",
+"face": "neutral",
+"style": "calm"
+},
+{
+"k": "es_o6",
+"p": "es",
+"x": 3670.1,
+"y": 1246.7,
+"t0": 54.325,
+"t1": 62.04,
+"r": 52,
+"enter": "drop",
+"face": "chulo",
+"style": "proud"
+},
+{
+"k": "pt_sea",
+"p": "pt",
+"x": 8480.1,
+"y": 3661.9,
+"t0": 64.48,
+"t1": 71.58,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#2e9e55"
+},
+{
+"k": "fr_o8",
+"p": "fr",
+"x": 3952.4,
+"y": 936.0,
+"t0": 71.33,
+"t1": 79.195,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "jitter"
+},
+{
+"k": "de_o9",
+"p": "de",
+"x": 4022.4,
+"y": 706.0,
+"t0": 71.33,
+"t1": 79.195,
+"r": 52,
+"enter": "drop",
+"face": "neutral",
+"style": "stiff"
+},
+{
+"k": "gb_sea",
+"p": "gb",
+"x": 8732.4,
+"y": 4172.6,
+"t0": 82.035,
+"t1": 94.535,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#c8102e",
+"prop": "tea"
+},
+{
+"k": "fr_sea",
+"p": "fr",
+"x": 8801.8,
+"y": 4056.6,
+"t0": 107.705,
+"t1": 121.975,
+"r": 46,
+"enter": "splash",
+"face": "grito",
+"float": "#0055a4"
+},
+{
+"k": "de_sea",
+"p": "de",
+"x": 9111.2,
+"y": 4218.5,
+"t0": 108.055,
+"t1": 121.975,
+"r": 46,
+"enter": "splash",
+"face": "grito",
+"float": "#ffce00"
+},
+{
+"k": "it_sea",
+"p": "it",
+"x": 9086.0,
+"y": 3778.7,
+"t0": 108.405,
+"t1": 121.975,
+"r": 46,
+"enter": "splash",
+"face": "grito",
+"float": "#009246"
+},
+{
+"k": "pl_sea",
+"p": "pl",
+"x": 9324.3,
+"y": 4205.2,
+"t0": 108.755,
+"t1": 121.975,
+"r": 46,
+"enter": "splash",
+"face": "grito",
+"float": "#dc143c"
+},
+{
+"k": "pl_o15",
+"p": "pl",
+"x": 4489.4,
+"y": 555.6,
+"t0": 121.625,
+"t1": 140.49,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "bouncy"
+},
+{
+"k": "ru_sea",
+"p": "ru",
+"x": 9789.4,
+"y": 4373.0,
+"t0": 145.66,
+"t1": 148.7,
+"r": 52,
+"enter": "splash",
+"face": "pasota",
+"float": "#0039a6"
+},
+{
+"k": "jp_o17",
+"p": "jp",
+"x": 7255.2,
+"y": 1324.0,
+"t0": 156.12,
+"t1": 165.005,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "stiff"
+},
+{
+"k": "mn_o18",
+"p": "mn",
+"x": 6705.2,
+"y": 1114.0,
+"t0": 156.12,
+"t1": 165.005,
+"r": 52,
+"enter": "drop",
+"face": "neutral",
+"style": "bouncy"
+},
+{
+"k": "cn_ar",
+"p": "cn",
+"x": 1915.2,
+"y": 3704.6,
+"t0": 172.635,
+"t1": 184.585,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "ar_1",
+"p": "ar",
+"x": 2085.2,
+"y": 3664.6,
+"t0": 171.935,
+"t1": 184.585,
+"r": 52,
+"enter": "none",
+"face": "feliz",
+"prop": "mate",
+"style": "proud"
+},
+{
+"k": "cn_o21",
+"p": "cn",
+"x": 7307.3,
+"y": 1333.6,
+"t0": 184.335,
+"t1": 197.23,
+"r": 52,
+"enter": "drop",
+"face": "risa",
+"style": "proud"
+},
+{
+"k": "jp_sea",
+"p": "jp",
+"x": 2567.3,
+"y": 3555.0,
+"t0": 200.47,
+"t1": 214.66,
+"r": 52,
+"enter": "splash",
+"face": "nervioso",
+"float": "#bc002d"
+},
+{
+"k": "br_boat",
+"p": "br",
+"x": 2867.3,
+"y": 3465.0,
+"t0": 201.27,
+"t1": 214.66,
+"r": 52,
+"enter": "boat",
+"face": "risa",
+"style": "samba",
+"boat": true
+},
+{
+"k": "id_o24",
+"p": "id",
+"x": 6237.9,
+"y": 1907.7,
+"t0": 214.41,
+"t1": 221.935,
+"r": 52,
+"enter": "drop",
+"face": "feliz",
+"style": "bouncy"
+},
+{
+"k": "in_sea",
+"p": "in",
+"x": 817.9,
+"y": 3320.9,
+"t0": 224.375,
+"t1": 233.195,
+"r": 52,
+"enter": "splash",
+"face": "duda",
+"float": "#ff9933"
+},
+{
+"k": "ph_o26",
+"p": "ph",
+"x": 6947.8,
+"y": 2418.5,
+"t0": 233.045,
+"t1": 236.65,
+"r": 52,
+"enter": "drop",
+"face": "feliz",
+"style": "bouncy"
+},
+{
+"k": "id_co",
+"p": "id",
+"x": 1647.8,
+"y": 2310.1,
+"t0": 241.26,
+"t1": 249.24,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "co_1",
+"p": "co",
+"x": 1827.8,
+"y": 2340.1,
+"t0": 240.56,
+"t1": 249.24,
+"r": 52,
+"enter": "none",
+"face": "feliz",
+"prop": "coffee",
+"style": "samba"
+},
+{
+"k": "mn_cl",
+"p": "mn",
+"x": 1649.8,
+"y": 4017.0,
+"t0": 254.835,
+"t1": 260.575,
+"r": 52,
+"enter": "hole",
+"face": "miedo"
+},
+{
+"k": "cl_1",
+"p": "cl",
+"x": 1839.8,
+"y": 3987.0,
+"t0": 254.135,
+"t1": 260.575,
+"r": 52,
+"enter": "none",
+"face": "enfado",
+"style": "proud"
+},
+{
+"k": "id_o31",
+"p": "id",
+"x": 6933.4,
+"y": 2591.0,
+"t0": 260.425,
+"t1": 267.23,
+"r": 52,
+"enter": "drop",
+"face": "feliz",
+"style": "bouncy"
+},
+{
+"k": "ph_br",
+"p": "ph",
+"x": 2043.4,
+"y": 2897.6,
+"t0": 269.67,
+"t1": 275.32,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "br_1",
+"p": "br",
+"x": 2223.4,
+"y": 2917.6,
+"t0": 268.97,
+"t1": 275.32,
+"r": 52,
+"enter": "none",
+"face": "risa",
+"style": "samba"
+},
+{
+"k": "kr_sea",
+"p": "kr",
+"x": 2211.4,
+"y": 3620.9,
+"t0": 287.6,
+"t1": 299.14,
+"r": 50,
+"enter": "splash",
+"face": "grito",
+"float": "#cd2e3a"
+},
+{
+"k": "th_sea",
+"p": "th",
+"x": 1470.0,
+"y": 2873.3,
+"t0": 288.0,
+"t1": 299.14,
+"r": 50,
+"enter": "splash",
+"face": "grito",
+"float": "#2d2a4a"
+},
+{
+"k": "vn_sea",
+"p": "vn",
+"x": 1619.8,
+"y": 3086.8,
+"t0": 288.4,
+"t1": 299.14,
+"r": 50,
+"enter": "splash",
+"face": "grito",
+"float": "#da251d"
+},
+{
+"k": "bw_o37",
+"p": "bw",
+"x": 4261.4,
+"y": 3034.9,
+"t0": 306.41,
+"t1": 320.075,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "calm"
+},
+{
+"k": "za_sea",
+"p": "za",
+"x": 9521.4,
+"y": 1723.7,
+"t0": 322.915,
+"t1": 329.585,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#007749"
+},
+{
+"k": "us_surf",
+"p": "us",
+"x": 9781.4,
+"y": 1663.7,
+"t0": 323.615,
+"t1": 329.585,
+"r": 52,
+"enter": "surf",
+"face": "chulo",
+"surf": true,
+"style": "swagger"
+},
+{
+"k": "eg_sea",
+"p": "eg",
+"x": 9610.7,
+"y": 3366.8,
+"t0": 336.01,
+"t1": 345.82,
+"r": 52,
+"enter": "splash",
+"face": "triste",
+"float": "#ce1126"
+},
+{
+"k": "ma_sea",
+"p": "ma",
+"x": 8544.5,
+"y": 3498.3,
+"t0": 352.545,
+"t1": 362.835,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#c1272d"
+},
+{
+"k": "nz_2",
+"p": "nz",
+"x": 8531.0,
+"y": 3512.2,
+"t0": 351.845,
+"t1": 362.835,
+"r": 52,
+"enter": "none",
+"face": "risa",
+"style": "calm"
+},
+{
+"k": "ng_sea",
+"p": "ng",
+"x": 8830.6,
+"y": 2667.3,
+"t0": 369.925,
+"t1": 377.725,
+"r": 48,
+"enter": "splash",
+"face": "grito",
+"float": "#008751"
+},
+{
+"k": "ke_sea",
+"p": "ke",
+"x": 9767.0,
+"y": 2448.2,
+"t0": 370.325,
+"t1": 377.725,
+"r": 48,
+"enter": "splash",
+"face": "nervioso",
+"float": "#bb0000"
+},
+{
+"k": "za_o45",
+"p": "za",
+"x": 4630.4,
+"y": 3273.1,
+"t0": 377.475,
+"t1": 384.73,
+"r": 52,
+"enter": "drop",
+"face": "duda",
+"style": "proud"
+},
+{
+"k": "bw_us",
+"p": "bw",
+"x": 9430.4,
+"y": 1915.6,
+"t0": 387.37,
+"t1": 398.93,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "us_hw",
+"p": "us",
+"x": 9600.4,
+"y": 1875.6,
+"t0": 386.67,
+"t1": 398.93,
+"r": 52,
+"enter": "none",
+"face": "feliz",
+"prop": "lei",
+"style": "swagger"
+},
+{
+"k": "ca_o48",
+"p": "ca",
+"x": 1708.9,
+"y": 1150.3,
+"t0": 406.7,
+"t1": 412.795,
+"r": 52,
+"enter": "drop",
+"face": "pasota",
+"style": "polite"
+},
+{
+"k": "mx_o49",
+"p": "mx",
+"x": 1348.9,
+"y": 1420.3,
+"t0": 406.7,
+"t1": 412.795,
+"r": 52,
+"enter": "drop",
+"face": "risa",
+"style": "samba"
+},
+{
+"k": "us_sea",
+"p": "us",
+"x": 6578.9,
+"y": 3668.3,
+"t0": 418.555,
+"t1": 430.005,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#3c3b6e"
+},
+{
+"k": "au_surf",
+"p": "au",
+"x": 6838.9,
+"y": 3598.3,
+"t0": 419.255,
+"t1": 430.005,
+"r": 52,
+"enter": "surf",
+"face": "chulo",
+"surf": true,
+"style": "chill"
+},
+{
+"k": "ca_sea",
+"p": "ca",
+"x": 6616.4,
+"y": 3915.0,
+"t0": 437.235,
+"t1": 445.805,
+"r": 50,
+"enter": "splash",
+"face": "nervioso",
+"float": "#d80621"
+},
+{
+"k": "mx_sea",
+"p": "mx",
+"x": 5960.4,
+"y": 3039.1,
+"t0": 437.635,
+"t1": 445.805,
+"r": 50,
+"enter": "splash",
+"face": "grito",
+"float": "#006847"
+},
+{
+"k": "cl_cn",
+"p": "cl",
+"x": 6757.2,
+"y": 1489.5,
+"t0": 455.865,
+"t1": 462.885,
+"r": 52,
+"enter": "hole",
+"face": "risa"
+},
+{
+"k": "ar_cn",
+"p": "ar",
+"x": 6939.0,
+"y": 1556.8,
+"t0": 456.215,
+"t1": 462.885,
+"r": 52,
+"enter": "hole",
+"face": "enfado"
+},
+{
+"k": "cn_2",
+"p": "cn",
+"x": 6848.1,
+"y": 1463.15,
+"t0": 455.165,
+"t1": 462.885,
+"r": 52,
+"enter": "none",
+"face": "pasota",
+"prop": "tea",
+"style": "proud"
+},
+{
+"k": "ec_o57",
+"p": "ec",
+"x": 1472.0,
+"y": 2512.3,
+"t0": 462.735,
+"t1": 467.23,
+"r": 52,
+"enter": "drop",
+"face": "chulo",
+"style": "bouncy"
+},
+{
+"k": "co_sea",
+"p": "co",
+"x": 6662.0,
+"y": 2616.3,
+"t0": 469.67,
+"t1": 476.77,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#fcd116"
+},
+{
+"k": "ec_id",
+"p": "ec",
+"x": 6538.8,
+"y": 2479.3,
+"t0": 471.94,
+"t1": 476.77,
+"r": 52,
+"enter": "hole",
+"face": "risa"
+},
+{
+"k": "pe_kh",
+"p": "pe",
+"x": 6578.9,
+"y": 2144.4,
+"t0": 482.555,
+"t1": 487.975,
+"r": 52,
+"enter": "hole",
+"face": "feliz"
+},
+{
+"k": "kh_1",
+"p": "kh",
+"x": 6758.9,
+"y": 2114.4,
+"t0": 481.855,
+"t1": 487.975,
+"r": 52,
+"enter": "none",
+"face": "feliz",
+"style": "calm"
+},
+{
+"k": "ar_o62",
+"p": "ar",
+"x": 2555.4,
+"y": 3262.1,
+"t0": 487.825,
+"t1": 495.34,
+"r": 52,
+"enter": "drop",
+"face": "chulo",
+"style": "proud"
+},
+{
+"k": "br_sea",
+"p": "br",
+"x": 7395.4,
+"y": 2036.5,
+"t0": 497.98,
+"t1": 501.39,
+"r": 52,
+"enter": "splash",
+"face": "grito",
+"float": "#ffdf00"
+},
+{
+"k": "nz_o64",
+"p": "nz",
+"x": 7270.1,
+"y": 3549.2,
+"t0": 509.82,
+"t1": 513.095,
+"r": 52,
+"enter": "drop",
+"face": "neutral",
+"style": "calm"
+},
+{
+"k": "au_sea",
+"p": "au",
+"x": 1900.1,
+"y": 1539.4,
+"t0": 515.735,
+"t1": 523.895,
+"r": 52,
+"enter": "splash",
+"face": "miedo",
+"float": "#00843d"
+},
+{
+"k": "fj_ml",
+"p": "fj",
+"x": 3652.3,
+"y": 1967.7,
+"t0": 529.58,
+"t1": 537.19,
+"r": 52,
+"enter": "hole",
+"face": "miedo"
+},
+{
+"k": "ml_1",
+"p": "ml",
+"x": 3832.3,
+"y": 1947.7,
+"t0": 528.88,
+"t1": 537.19,
+"r": 52,
+"enter": "none",
+"face": "feliz",
+"style": "calm"
+},
+{
+"k": "au_o68",
+"p": "au",
+"x": 8289.8,
+"y": 3635.8,
+"t0": 537.04,
+"t1": 546.915,
+"r": 52,
+"enter": "drop",
+"face": "chulo",
+"style": "chill"
+}
+],
+"digs": [
+{
+"k": "us_hook",
+"p": "us",
+"x": 1538.9,
+"y": 1300.3,
+"t0": -1,
+"tool": "drill",
+"endT": 5.640000000000001
+},
+{
+"k": "es_d",
+"p": "es",
+"x": 3592.4,
+"y": 1245.0,
+"t0": 18.75,
+"tool": "spoon",
+"dive": 33.625
+},
+{
+"k": "pt_d",
+"p": "pt",
+"x": 3440.1,
+"y": 1306.7,
+"t0": 53.975,
+"tool": "shovel",
+"dive": 61.54
+},
+{
+"k": "gb_d",
+"p": "gb",
+"x": 3692.4,
+"y": 796.0,
+"t0": 70.98,
+"tool": "excavator",
+"dive": 78.695
+},
+{
+"k": "fr_rf",
+"p": "fr",
+"x": 3761.8,
+"y": 912.0,
+"t0": 94.435,
+"tool": "shovel",
+"r": 56,
+"dive": 105.505,
+"quick": true
+},
+{
+"k": "de_rf",
+"p": "de",
+"x": 4071.2,
+"y": 750.1,
+"t0": 94.435,
+"tool": "drill",
+"r": 56,
+"dive": 105.855,
+"quick": true
+},
+{
+"k": "it_rf",
+"p": "it",
+"x": 4046.0,
+"y": 1189.9,
+"t0": 94.435,
+"tool": "jackhammer",
+"r": 56,
+"dive": 106.205,
+"quick": true
+},
+{
+"k": "pl_rf",
+"p": "pl",
+"x": 4284.3,
+"y": 763.4,
+"t0": 94.435,
+"tool": "shovel",
+"r": 56,
+"dive": 106.555,
+"quick": true
+},
+{
+"k": "ru_d",
+"p": "ru",
+"x": 4749.4,
+"y": 595.6,
+"t0": 121.275,
+"tool": "derrick",
+"dive": 139.99
+},
+{
+"k": "cn_d",
+"p": "cn",
+"x": 6955.2,
+"y": 1264.0,
+"t0": 155.77,
+"tool": "turbo",
+"dive": 164.505
+},
+{
+"k": "jp_d",
+"p": "jp",
+"x": 7607.3,
+"y": 1413.6,
+"t0": 183.985,
+"tool": "tbm",
+"dive": 196.73
+},
+{
+"k": "in_d",
+"p": "in",
+"x": 5857.9,
+"y": 1647.7,
+"t0": 214.06,
+"tool": "drill",
+"dive": 221.435
+},
+{
+"k": "id_d",
+"p": "id",
+"x": 6687.8,
+"y": 2658.5,
+"t0": 232.695,
+"tool": "jackhammer",
+"dive": 236.15
+},
+{
+"k": "mn_d",
+"p": "mn",
+"x": 6689.8,
+"y": 951.6,
+"t0": 248.74,
+"tool": "shovel",
+"dive": 252.095
+},
+{
+"k": "ph_d",
+"p": "ph",
+"x": 7083.4,
+"y": 2071.0,
+"t0": 260.075,
+"tool": "drill",
+"dive": 266.73
+},
+{
+"k": "kr_rf",
+"p": "kr",
+"x": 7251.4,
+"y": 1347.7,
+"t0": 275.32,
+"tool": "drill",
+"r": 58,
+"dive": 285.4,
+"quick": true
+},
+{
+"k": "th_rf",
+"p": "th",
+"x": 6510.0,
+"y": 2095.3,
+"t0": 275.32,
+"tool": "shovel",
+"r": 58,
+"dive": 285.8,
+"quick": true
+},
+{
+"k": "vn_rf",
+"p": "vn",
+"x": 6659.8,
+"y": 1881.8,
+"t0": 275.32,
+"tool": "jackhammer",
+"r": 58,
+"dive": 286.2,
+"quick": true
+},
+{
+"k": "za_d",
+"p": "za",
+"x": 4481.4,
+"y": 3244.9,
+"t0": 306.06,
+"tool": "mine",
+"dive": 319.575
+},
+{
+"k": "eg_d",
+"p": "eg",
+"x": 4570.7,
+"y": 1601.8,
+"t0": 329.085,
+"tool": "shovel",
+"dive": 333.27
+},
+{
+"k": "ma_d",
+"p": "ma",
+"x": 3504.5,
+"y": 1470.3,
+"t0": 345.32,
+"tool": "drill",
+"dive": 349.605
+},
+{
+"k": "ng_rf",
+"p": "ng",
+"x": 3790.6,
+"y": 2301.4,
+"t0": 362.835,
+"tool": "jackhammer",
+"r": 58,
+"dive": 367.725,
+"quick": true
+},
+{
+"k": "ke_rf",
+"p": "ke",
+"x": 4727.0,
+"y": 2520.4,
+"t0": 362.835,
+"tool": "shovel",
+"r": 58,
+"dive": 368.125,
+"quick": true
+},
+{
+"k": "bw_d",
+"p": "bw",
+"x": 4390.4,
+"y": 3053.1,
+"t0": 377.125,
+"tool": "drill",
+"dive": 384.23
+},
+{
+"k": "us_d",
+"p": "us",
+"x": 1538.9,
+"y": 1300.3,
+"t0": 406.35,
+"tool": "drill",
+"dive": 412.295
+},
+{
+"k": "ca_rf",
+"p": "ca",
+"x": 1576.4,
+"y": 1053.6,
+"t0": 430.005,
+"tool": "shovel",
+"r": 58,
+"dive": 435.035,
+"quick": true
+},
+{
+"k": "mx_rf",
+"p": "mx",
+"x": 920.4,
+"y": 1929.5,
+"t0": 430.005,
+"tool": "jackhammer",
+"r": 58,
+"dive": 435.435,
+"quick": true
+},
+{
+"k": "ar_race",
+"p": "ar",
+"x": 1899.0,
+"y": 3411.8,
+"t0": 445.205,
+"tool": "turbo",
+"dive": 451.825
+},
+{
+"k": "cl_race",
+"p": "cl",
+"x": 1717.2,
+"y": 3479.1,
+"t0": 445.205,
+"tool": "drill",
+"dive": 451.925
+},
+{
+"k": "co_d",
+"p": "co",
+"x": 1622.0,
+"y": 2352.3,
+"t0": 462.385,
+"tool": "jackhammer",
+"dive": 466.73
+},
+{
+"k": "pe_d",
+"p": "pe",
+"x": 1538.9,
+"y": 2824.2,
+"t0": 476.27,
+"tool": "drill",
+"dive": 479.815
+},
+{
+"k": "br_d",
+"p": "br",
+"x": 2355.4,
+"y": 2932.1,
+"t0": 487.475,
+"tool": "turbo",
+"dive": 494.84
+},
+{
+"k": "au_d",
+"p": "au",
+"x": 6940.1,
+"y": 3429.2,
+"t0": 509.47,
+"tool": "excavator",
+"dive": 512.595
+},
+{
+"k": "fj_d",
+"p": "fj",
+"x": 8692.3,
+"y": 3000.9,
+"t0": 523.395,
+"tool": "shovel",
+"dive": 526.84
+},
+{
+"k": "nz_d",
+"p": "nz",
+"x": 8589.8,
+"y": 3755.8,
+"t0": 536.69,
+"tool": "drill",
+"dive": 546.415
+}
+],
+"tunnels": [
+{
+"p": "es",
+"p2": null,
+"lag": 0.0,
+"i": 33.625,
+"o": 40.635,
+"mar": false,
+"tool": "spoon",
+"hud": "normal",
+"x": 3592.4,
+"y": 1245.0,
+"dx": 8632.4,
+"dy": 3723.6,
+"living": false
+},
+{
+"p": "pt",
+"p2": null,
+"lag": 0.0,
+"i": 61.54,
+"o": 64.38,
+"mar": true,
+"tool": "shovel",
+"hud": "normal",
+"x": 3440.1,
+"y": 1306.7,
+"dx": 8480.1,
+"dy": 3661.9,
+"living": false
+},
+{
+"p": "gb",
+"p2": null,
+"lag": 0.0,
+"i": 78.695,
+"o": 81.935,
+"mar": true,
+"tool": "excavator",
+"hud": "normal",
+"x": 3692.4,
+"y": 796.0,
+"dx": 8732.4,
+"dy": 4172.6,
+"living": false
+},
+{
+"p": "ru",
+"p2": null,
+"lag": 0.0,
+"i": 139.99,
+"o": 145.56,
+"mar": true,
+"tool": "derrick",
+"hud": "kola",
+"x": 4749.4,
+"y": 595.6,
+"dx": 9789.4,
+"dy": 4373.0,
+"living": false
+},
+{
+"p": "cn",
+"p2": null,
+"lag": 0.0,
+"i": 164.505,
+"o": 172.535,
+"mar": false,
+"tool": "turbo",
+"hud": "normal",
+"x": 6955.2,
+"y": 1264.0,
+"dx": 1915.2,
+"dy": 3704.6,
+"living": false
+},
+{
+"p": "jp",
+"p2": null,
+"lag": 0.0,
+"i": 196.73,
+"o": 200.37,
+"mar": true,
+"tool": "tbm",
+"hud": "normal",
+"x": 7607.3,
+"y": 1413.6,
+"dx": 2567.3,
+"dy": 3555.0,
+"living": false
+},
+{
+"p": "in",
+"p2": null,
+"lag": 0.0,
+"i": 221.435,
+"o": 224.275,
+"mar": true,
+"tool": "drill",
+"hud": "normal",
+"x": 5857.9,
+"y": 1647.7,
+"dx": 817.9,
+"dy": 3320.9,
+"living": false
+},
+{
+"p": "id",
+"p2": null,
+"lag": 0.0,
+"i": 236.15,
+"o": 241.16,
+"mar": false,
+"tool": "jackhammer",
+"hud": "normal",
+"x": 6687.8,
+"y": 2658.5,
+"dx": 1647.8,
+"dy": 2310.1,
+"living": false
+},
+{
+"p": "mn",
+"p2": null,
+"lag": 0.0,
+"i": 252.095,
+"o": 254.735,
+"mar": false,
+"tool": "shovel",
+"hud": "normal",
+"x": 6689.8,
+"y": 951.6,
+"dx": 1649.8,
+"dy": 4017.0,
+"living": false
+},
+{
+"p": "ph",
+"p2": null,
+"lag": 0.0,
+"i": 266.73,
+"o": 269.57,
+"mar": false,
+"tool": "drill",
+"hud": "normal",
+"x": 7083.4,
+"y": 2071.0,
+"dx": 2043.4,
+"dy": 2897.6,
+"living": false
+},
+{
+"p": "za",
+"p2": null,
+"lag": 0.0,
+"i": 319.575,
+"o": 322.815,
+"mar": true,
+"tool": "mine",
+"hud": "normal",
+"x": 4481.4,
+"y": 3244.9,
+"dx": 9521.4,
+"dy": 1723.7,
+"living": false
+},
+{
+"p": "eg",
+"p2": null,
+"lag": 0.0,
+"i": 333.27,
+"o": 335.91,
+"mar": true,
+"tool": "shovel",
+"hud": "normal",
+"x": 4570.7,
+"y": 1601.8,
+"dx": 9610.7,
+"dy": 3366.8,
+"living": false
+},
+{
+"p": "ma",
+"p2": null,
+"lag": 0.0,
+"i": 349.605,
+"o": 352.445,
+"mar": true,
+"tool": "drill",
+"hud": "normal",
+"x": 3504.5,
+"y": 1470.3,
+"dx": 8544.5,
+"dy": 3498.3,
+"living": false
+},
+{
+"p": "bw",
+"p2": null,
+"lag": 0.0,
+"i": 384.23,
+"o": 387.27,
+"mar": false,
+"tool": "drill",
+"hud": "normal",
+"x": 4390.4,
+"y": 3053.1,
+"dx": 9430.4,
+"dy": 1915.6,
+"living": false
+},
+{
+"p": "us",
+"p2": null,
+"lag": 0.0,
+"i": 412.295,
+"o": 418.455,
+"mar": true,
+"tool": "drill",
+"hud": "normal",
+"x": 1538.9,
+"y": 1300.3,
+"dx": 6578.9,
+"dy": 3668.3,
+"living": false
+},
+{
+"p": "cl",
+"p2": "ar",
+"lag": 0.06,
+"i": 451.825,
+"o": 455.765,
+"mar": false,
+"tool": "drill",
+"tool2": "turbo",
+"hud": "race",
+"x": 1717.2,
+"y": 3479.1,
+"dx": 6757.2,
+"dy": 1489.5
+},
+{
+"p": "co",
+"p2": null,
+"lag": 0.0,
+"i": 466.73,
+"o": 469.57,
+"mar": true,
+"tool": "jackhammer",
+"hud": "normal",
+"x": 1622.0,
+"y": 2352.3,
+"dx": 6662.0,
+"dy": 2616.3,
+"living": false
+},
+{
+"p": "pe",
+"p2": null,
+"lag": 0.0,
+"i": 479.815,
+"o": 482.455,
+"mar": false,
+"tool": "drill",
+"hud": "normal",
+"x": 1538.9,
+"y": 2824.2,
+"dx": 6578.9,
+"dy": 2144.4,
+"living": false
+},
+{
+"p": "br",
+"p2": null,
+"lag": 0.0,
+"i": 494.84,
+"o": 497.88,
+"mar": true,
+"tool": "turbo",
+"hud": "normal",
+"x": 2355.4,
+"y": 2932.1,
+"dx": 7395.4,
+"dy": 2036.5,
+"living": false
+},
+{
+"p": "au",
+"p2": null,
+"lag": 0.0,
+"i": 512.595,
+"o": 515.635,
+"mar": true,
+"tool": "excavator",
+"hud": "normal",
+"x": 6940.1,
+"y": 3429.2,
+"dx": 1900.1,
+"dy": 1539.4,
+"living": false
+},
+{
+"p": "fj",
+"p2": null,
+"lag": 0.0,
+"i": 526.84,
+"o": 529.48,
+"mar": false,
+"tool": "shovel",
+"hud": "normal",
+"x": 8692.3,
+"y": 3000.9,
+"dx": 3652.3,
+"dy": 1967.7,
+"living": false
+},
+{
+"p": "nz",
+"p2": null,
+"lag": 0.0,
+"i": 546.415,
+"o": 551.675,
+"mar": false,
+"tool": "drill",
+"hud": "fall",
+"x": 8589.8,
+"y": 3755.8,
+"dx": 3549.8,
+"dy": 1212.8,
+"living": true
+}
+],
+"holes": [
+{
+"x": 8632.4,
+"y": 3723.6,
+"t": 40.285,
+"kind": "hole"
+},
+{
+"x": 8480.1,
+"y": 3661.9,
+"t": 64.38,
+"kind": "swirl"
+},
+{
+"x": 8732.4,
+"y": 4172.6,
+"t": 81.935,
+"kind": "swirl"
+},
+{
+"x": 8801.8,
+"y": 4056.6,
+"t": 107.705,
+"kind": "swirl"
+},
+{
+"x": 9111.2,
+"y": 4218.5,
+"t": 108.055,
+"kind": "swirl"
+},
+{
+"x": 9086.0,
+"y": 3778.7,
+"t": 108.405,
+"kind": "swirl"
+},
+{
+"x": 9324.3,
+"y": 4205.2,
+"t": 108.755,
+"kind": "swirl"
+},
+{
+"x": 9789.4,
+"y": 4373.0,
+"t": 145.56,
+"kind": "swirl"
+},
+{
+"x": 1915.2,
+"y": 3704.6,
+"t": 172.185,
+"kind": "hole"
+},
+{
+"x": 2567.3,
+"y": 3555.0,
+"t": 200.37,
+"kind": "swirl"
+},
+{
+"x": 817.9,
+"y": 3320.9,
+"t": 224.275,
+"kind": "swirl"
+},
+{
+"x": 1647.8,
+"y": 2310.1,
+"t": 240.81,
+"kind": "hole"
+},
+{
+"x": 1649.8,
+"y": 4017.0,
+"t": 254.385,
+"kind": "hole"
+},
+{
+"x": 2043.4,
+"y": 2897.6,
+"t": 269.22,
+"kind": "hole"
+},
+{
+"x": 2211.4,
+"y": 3620.9,
+"t": 287.6,
+"kind": "swirl"
+},
+{
+"x": 1470.0,
+"y": 2873.3,
+"t": 288.0,
+"kind": "swirl"
+},
+{
+"x": 1619.8,
+"y": 3086.8,
+"t": 288.4,
+"kind": "swirl"
+},
+{
+"x": 9521.4,
+"y": 1723.7,
+"t": 322.815,
+"kind": "swirl"
+},
+{
+"x": 9610.7,
+"y": 3366.8,
+"t": 335.91,
+"kind": "swirl"
+},
+{
+"x": 8544.5,
+"y": 3498.3,
+"t": 352.445,
+"kind": "swirl"
+},
+{
+"x": 8830.6,
+"y": 2667.3,
+"t": 369.925,
+"kind": "swirl"
+},
+{
+"x": 9767.0,
+"y": 2448.2,
+"t": 370.325,
+"kind": "swirl"
+},
+{
+"x": 9430.4,
+"y": 1915.6,
+"t": 386.92,
+"kind": "hole"
+},
+{
+"x": 6578.9,
+"y": 3668.3,
+"t": 418.455,
+"kind": "swirl"
+},
+{
+"x": 6616.4,
+"y": 3915.0,
+"t": 437.235,
+"kind": "swirl"
+},
+{
+"x": 5960.4,
+"y": 3039.1,
+"t": 437.635,
+"kind": "swirl"
+},
+{
+"x": 6757.2,
+"y": 1489.5,
+"t": 455.415,
+"kind": "hole"
+},
+{
+"x": 6939.0,
+"y": 1556.8,
+"t": 455.715,
+"kind": "hole"
+},
+{
+"x": 6662.0,
+"y": 2616.3,
+"t": 469.57,
+"kind": "swirl"
+},
+{
+"x": 6538.8,
+"y": 2479.3,
+"t": 471.64,
+"kind": "hole"
+},
+{
+"x": 6578.9,
+"y": 2144.4,
+"t": 482.105,
+"kind": "hole"
+},
+{
+"x": 7395.4,
+"y": 2036.5,
+"t": 497.88,
+"kind": "swirl"
+},
+{
+"x": 1900.1,
+"y": 1539.4,
+"t": 515.635,
+"kind": "swirl"
+},
+{
+"x": 3652.3,
+"y": 1967.7,
+"t": 529.13,
+"kind": "hole"
+}
+],
+"splashes": [
+{
+"x": 8480.1,
+"y": 3661.9,
+"t": 64.38
+},
+{
+"x": 8732.4,
+"y": 4172.6,
+"t": 81.935
+},
+{
+"x": 8801.8,
+"y": 4056.6,
+"t": 107.705
+},
+{
+"x": 9111.2,
+"y": 4218.5,
+"t": 108.055
+},
+{
+"x": 9086.0,
+"y": 3778.7,
+"t": 108.405
+},
+{
+"x": 9324.3,
+"y": 4205.2,
+"t": 108.755
+},
+{
+"x": 9789.4,
+"y": 4373.0,
+"t": 145.56
+},
+{
+"x": 2567.3,
+"y": 3555.0,
+"t": 200.37
+},
+{
+"x": 817.9,
+"y": 3320.9,
+"t": 224.275
+},
+{
+"x": 2211.4,
+"y": 3620.9,
+"t": 287.6
+},
+{
+"x": 1470.0,
+"y": 2873.3,
+"t": 288.0
+},
+{
+"x": 1619.8,
+"y": 3086.8,
+"t": 288.4
+},
+{
+"x": 9521.4,
+"y": 1723.7,
+"t": 322.815
+},
+{
+"x": 9610.7,
+"y": 3366.8,
+"t": 335.91
+},
+{
+"x": 8544.5,
+"y": 3498.3,
+"t": 352.445
+},
+{
+"x": 8830.6,
+"y": 2667.3,
+"t": 369.925
+},
+{
+"x": 9767.0,
+"y": 2448.2,
+"t": 370.325
+},
+{
+"x": 6578.9,
+"y": 3668.3,
+"t": 418.455
+},
+{
+"x": 6616.4,
+"y": 3915.0,
+"t": 437.235
+},
+{
+"x": 5960.4,
+"y": 3039.1,
+"t": 437.635
+},
+{
+"x": 6662.0,
+"y": 2616.3,
+"t": 469.57
+},
+{
+"x": 7395.4,
+"y": 2036.5,
+"t": 497.88
+},
+{
+"x": 1900.1,
+"y": 1539.4,
+"t": 515.635
+}
+],
+"arcs": [
+{
+"p": null,
+"x1": 3592.4,
+"y1": 1245.0,
+"x2": 8632.4,
+"y2": 3723.6,
+"t0": 50.215,
+"t1": 51.215,
+"col": "#ffd84a",
+"keep": 54.215,
+"n1": "MADRID",
+"n2": "NEW ZEALAND"
+},
+{
+"p": "fr",
+"x1": 3761.8,
+"y1": 912.0,
+"x2": 8801.8,
+"y2": 4056.6,
+"t0": 106.005,
+"t1": 107.705,
+"col": "#ffd84a"
+},
+{
+"p": "de",
+"x1": 4071.2,
+"y1": 750.1,
+"x2": 9111.2,
+"y2": 4218.5,
+"t0": 106.355,
+"t1": 108.055,
+"col": "#ffd84a"
+},
+{
+"p": "it",
+"x1": 4046.0,
+"y1": 1189.9,
+"x2": 9086.0,
+"y2": 3778.7,
+"t0": 106.705,
+"t1": 108.405,
+"col": "#ffd84a"
+},
+{
+"p": "pl",
+"x1": 4284.3,
+"y1": 763.4,
+"x2": 9324.3,
+"y2": 4205.2,
+"t0": 107.055,
+"t1": 108.755,
+"col": "#ffd84a"
+},
+{
+"p": "kr",
+"x1": 7251.4,
+"y1": 1347.7,
+"x2": 2211.4,
+"y2": 3620.9,
+"t0": 285.9,
+"t1": 287.6,
+"col": "#ffd84a"
+},
+{
+"p": "th",
+"x1": 6510.0,
+"y1": 2095.3,
+"x2": 1470.0,
+"y2": 2873.3,
+"t0": 286.3,
+"t1": 288.0,
+"col": "#ffd84a"
+},
+{
+"p": "vn",
+"x1": 6659.8,
+"y1": 1881.8,
+"x2": 1619.8,
+"y2": 3086.8,
+"t0": 286.7,
+"t1": 288.4,
+"col": "#ffd84a"
+},
+{
+"p": "ng",
+"x1": 3790.6,
+"y1": 2301.4,
+"x2": 8830.6,
+"y2": 2667.3,
+"t0": 368.225,
+"t1": 369.925,
+"col": "#ffd84a"
+},
+{
+"p": "ke",
+"x1": 4727.0,
+"y1": 2520.4,
+"x2": 9767.0,
+"y2": 2448.2,
+"t0": 368.625,
+"t1": 370.325,
+"col": "#ffd84a"
+},
+{
+"p": "ca",
+"x1": 1576.4,
+"y1": 1053.6,
+"x2": 6616.4,
+"y2": 3915.0,
+"t0": 435.535,
+"t1": 437.235,
+"col": "#ffd84a"
+},
+{
+"p": "mx",
+"x1": 920.4,
+"y1": 1929.5,
+"x2": 5960.4,
+"y2": 3039.1,
+"t0": 435.935,
+"t1": 437.635,
+"col": "#ffd84a"
+}
+],
+"cards": [
+{
+"type": "title",
+"t0": 0.0,
+"t1": 6.2
+},
+{
+"type": "title2",
+"t0": 5.49,
+"t1": 10.49
+},
+{
+"type": "chapter",
+"t0": 15.71,
+"t1": 18.95,
+"n": 1,
+"name": "EUROPE"
+},
+{
+"type": "upnext",
+"t0": 19.0,
+"t1": 21.45,
+"p": "es"
+},
+{
+"type": "sheep",
+"t0": 39.835,
+"t1": 54.575,
+"x": 8632.4,
+"y": 3723.6
+},
+{
+"type": "upnext",
+"t0": 54.225,
+"t1": 56.675,
+"p": "pt"
+},
+{
+"type": "poll",
+"t0": 57.94,
+"t1": 61.54,
+"q": "WHERE DOES PORTUGAL COME OUT?",
+"opts": [
+"NEW ZEALAND",
+"OCEAN NEXT TO NZ",
+"AUSTRALIA"
+],
+"ans": 1,
+"pct": [
+46,
+31,
+23
+],
+"rev": 60.94
+},
+{
+"type": "upnext",
+"t0": 71.23,
+"t1": 73.68,
+"p": "gb"
+},
+{
+"type": "fact",
+"t0": 84.985,
+"t1": 91.265,
+"head": "REAL FACT",
+"body": "New Zealand's Antipodes Islands got their name because they sit near London's opposite point."
+},
+{
+"type": "banner",
+"t0": 96.385,
+"t1": 98.385,
+"text": "RAPID FIRE!"
+},
+{
+"type": "upnext",
+"t0": 121.525,
+"t1": 123.975,
+"p": "ru"
+},
+{
+"type": "fact",
+"t0": 124.96,
+"t1": 132.91,
+"head": "REAL FACT",
+"body": "Kola Superdeep Borehole, Russia: 12,262 m deep. Deepest hole ever drilled (1970–1989). 180 °C at the bottom."
+},
+{
+"type": "iceberg",
+"t0": 145.06,
+"t1": 148.7,
+"x": 10049.4,
+"y": 4253.0
+},
+{
+"type": "scorecard",
+"t0": 148.4,
+"t1": 152.77,
+"cont": "EUROPE"
+},
+{
+"type": "chapter",
+"t0": 152.77,
+"t1": 155.97,
+"n": 2,
+"name": "ASIA"
+},
+{
+"type": "upnext",
+"t0": 156.02,
+"t1": 158.47,
+"p": "cn"
+},
+{
+"type": "fact",
+"t0": 169.535,
+"t1": 172.735,
+"head": "REAL FACT",
+"body": "Earth's core: about 5,000–5,500 °C — roughly as hot as the surface of the Sun."
+},
+{
+"type": "fact",
+"t0": 178.425,
+"t1": 184.185,
+"head": "REAL FACT",
+"body": "Beijing and Bahía Blanca, Argentina, are almost perfect antipodes — less than 100 km off."
+},
+{
+"type": "upnext",
+"t0": 184.235,
+"t1": 186.685,
+"p": "jp"
+},
+{
+"type": "fact",
+"t0": 188.27,
+"t1": 193.74,
+"head": "REAL FACT",
+"body": "Japan's Seikan Tunnel is 53.85 km long and runs 240 m below sea level."
+},
+{
+"type": "fact",
+"t0": 209.46,
+"t1": 214.26,
+"head": "REAL FACT",
+"body": "Brazil has the largest population of Japanese origin outside Japan — about 2 million people."
+},
+{
+"type": "upnext",
+"t0": 214.31,
+"t1": 216.76,
+"p": "in"
+},
+{
+"type": "poll",
+"t0": 217.835,
+"t1": 221.435,
+"q": "WHERE DOES INDIA COME OUT?",
+"opts": [
+"CHILE",
+"PACIFIC OCEAN",
+"PERU"
+],
+"ans": 1,
+"pct": [
+38,
+35,
+27
+],
+"rev": 220.835
+},
+{
+"type": "moai",
+"t0": 223.775,
+"t1": 233.195,
+"x": 634.2,
+"y": 3273.4
+},
+{
+"type": "upnext",
+"t0": 232.945,
+"t1": 235.395,
+"p": "id"
+},
+{
+"type": "upnext",
+"t0": 248.99,
+"t1": 251.44,
+"p": "mn"
+},
+{
+"type": "guanaco",
+"t0": 254.135,
+"t1": 260.575,
+"x": 1489.8,
+"y": 4077.0
+},
+{
+"type": "upnext",
+"t0": 260.325,
+"t1": 262.775,
+"p": "ph"
+},
+{
+"type": "poll",
+"t0": 263.13,
+"t1": 266.73,
+"q": "WHERE DOES THE PHILIPPINES COME OUT?",
+"opts": [
+"BRAZIL",
+"OCEAN",
+"MEXICO"
+],
+"ans": 0,
+"pct": [
+41,
+40,
+19
+],
+"rev": 266.13
+},
+{
+"type": "banner",
+"t0": 278.13,
+"t1": 280.13,
+"text": "RAPID FIRE!"
+},
+{
+"type": "scorecard",
+"t0": 298.74,
+"t1": 302.9,
+"cont": "ASIA"
+},
+{
+"type": "chapter",
+"t0": 302.9,
+"t1": 306.26,
+"n": 3,
+"name": "AFRICA"
+},
+{
+"type": "upnext",
+"t0": 306.31,
+"t1": 308.76,
+"p": "za"
+},
+{
+"type": "fact",
+"t0": 309.495,
+"t1": 315.485,
+"head": "REAL FACT",
+"body": "Mponeng gold mine, South Africa: about 4 km deep — the deepest mine in the world. The rock reaches 66 °C."
+},
+{
+"type": "upnext",
+"t0": 329.335,
+"t1": 331.785,
+"p": "eg"
+},
+{
+"type": "upnext",
+"t0": 345.57,
+"t1": 348.02,
+"p": "ma"
+},
+{
+"type": "upnext",
+"t0": 377.375,
+"t1": 379.825,
+"p": "bw"
+},
+{
+"type": "poll",
+"t0": 380.63,
+"t1": 384.23,
+"q": "DOES BOTSWANA HIT LAND?",
+"opts": [
+"YES",
+"NO",
+"ONLY A ROCK"
+],
+"ans": 0,
+"pct": [
+33,
+52,
+15
+],
+"rev": 383.63
+},
+{
+"type": "fact",
+"t0": 393.29,
+"t1": 398.63,
+"head": "REAL FACT",
+"body": "Hawaii's Big Island is antipodal to the Okavango Delta area of Botswana."
+},
+{
+"type": "scorecard",
+"t0": 398.63,
+"t1": 402.94,
+"cont": "AFRICA"
+},
+{
+"type": "chapter",
+"t0": 402.94,
+"t1": 406.55,
+"n": 4,
+"name": "THE AMERICAS"
+},
+{
+"type": "upnext",
+"t0": 406.6,
+"t1": 409.05,
+"p": "us"
+},
+{
+"type": "race",
+"t0": 451.525,
+"t1": 456.725,
+"a": "ar",
+"b": "cl",
+"win": "cl"
+},
+{
+"type": "upnext",
+"t0": 462.635,
+"t1": 465.085,
+"p": "co"
+},
+{
+"type": "upnext",
+"t0": 476.52,
+"t1": 478.97,
+"p": "pe"
+},
+{
+"type": "temple",
+"t0": 481.855,
+"t1": 487.975,
+"x": 6378.9,
+"y": 2024.4
+},
+{
+"type": "upnext",
+"t0": 487.725,
+"t1": 490.175,
+"p": "br"
+},
+{
+"type": "poll",
+"t0": 491.24,
+"t1": 494.84,
+"q": "WHERE DOES BRAZIL COME OUT?",
+"opts": [
+"PHILIPPINES",
+"OCEAN",
+"JAPAN"
+],
+"ans": 1,
+"pct": [
+45,
+37,
+18
+],
+"rev": 494.24
+},
+{
+"type": "scorecard",
+"t0": 501.09,
+"t1": 506.03,
+"cont": "AMERICAS"
+},
+{
+"type": "chapter",
+"t0": 506.03,
+"t1": 509.67,
+"n": 5,
+"name": "OCEANIA"
+},
+{
+"type": "upnext",
+"t0": 509.72,
+"t1": 512.17,
+"p": "au"
+},
+{
+"type": "upnext",
+"t0": 523.645,
+"t1": 526.095,
+"p": "fj"
+},
+{
+"type": "camel",
+"t0": 528.88,
+"t1": 537.19,
+"x": 3482.3,
+"y": 2017.7
+},
+{
+"type": "upnext",
+"t0": 536.94,
+"t1": 539.39,
+"p": "nz"
+},
+{
+"type": "fact",
+"t0": 541.015,
+"t1": 546.415,
+"head": "REAL FACT",
+"body": "Falling through a hole across the Earth would take about 42 minutes (around 38 with Earth's real density)."
+},
+{
+"type": "living",
+"t0": 551.575,
+"t1": 568.905
+},
+{
+"type": "fact",
+"t0": 563.255,
+"t1": 568.305,
+"head": "REAL FACT",
+"body": "Only about 15% of land has land on the other side — about 4% of Earth's surface."
+},
+{
+"type": "scorecard",
+"t0": 568.905,
+"t1": 574.395,
+"cont": "WORLD"
+},
+{
+"type": "question",
+"t0": 574.395,
+"t1": 577.495,
+"text": "Where would YOUR hole come out?"
+}
+],
+"tally": [
+{
+"t": 49.615,
+"p": "es",
+"c": "EUROPE",
+"land": true
+},
+{
+"t": 64.58,
+"p": "pt",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 82.135,
+"p": "gb",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 107.805,
+"p": "fr",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 108.155,
+"p": "de",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 108.505,
+"p": "it",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 108.855,
+"p": "pl",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 145.76,
+"p": "ru",
+"c": "EUROPE",
+"land": false
+},
+{
+"t": 172.735,
+"p": "cn",
+"c": "ASIA",
+"land": true
+},
+{
+"t": 200.57,
+"p": "jp",
+"c": "ASIA",
+"land": false
+},
+{
+"t": 224.475,
+"p": "in",
+"c": "ASIA",
+"land": false
+},
+{
+"t": 241.36,
+"p": "id",
+"c": "ASIA",
+"land": true
+},
+{
+"t": 254.935,
+"p": "mn",
+"c": "ASIA",
+"land": true
+},
+{
+"t": 269.77,
+"p": "ph",
+"c": "ASIA",
+"land": true
+},
+{
+"t": 287.7,
+"p": "kr",
+"c": "ASIA",
+"land": false
+},
+{
+"t": 288.1,
+"p": "th",
+"c": "ASIA",
+"land": false
+},
+{
+"t": 288.5,
+"p": "vn",
+"c": "ASIA",
+"land": false
+},
+{
+"t": 323.015,
+"p": "za",
+"c": "AFRICA",
+"land": false
+},
+{
+"t": 336.11,
+"p": "eg",
+"c": "AFRICA",
+"land": false
+},
+{
+"t": 352.645,
+"p": "ma",
+"c": "AFRICA",
+"land": false
+},
+{
+"t": 370.025,
+"p": "ng",
+"c": "AFRICA",
+"land": false
+},
+{
+"t": 370.425,
+"p": "ke",
+"c": "AFRICA",
+"land": false
+},
+{
+"t": 387.47,
+"p": "bw",
+"c": "AFRICA",
+"land": true
+},
+{
+"t": 418.655,
+"p": "us",
+"c": "AMERICAS",
+"land": false
+},
+{
+"t": 437.335,
+"p": "ca",
+"c": "AMERICAS",
+"land": false
+},
+{
+"t": 437.735,
+"p": "mx",
+"c": "AMERICAS",
+"land": false
+},
+{
+"t": 455.965,
+"p": "cl",
+"c": "AMERICAS",
+"land": true
+},
+{
+"t": 456.265,
+"p": "ar",
+"c": "AMERICAS",
+"land": true
+},
+{
+"t": 469.77,
+"p": "co",
+"c": "AMERICAS",
+"land": false
+},
+{
+"t": 476.47,
+"p": "ec",
+"c": "AMERICAS",
+"land": true
+},
+{
+"t": 482.655,
+"p": "pe",
+"c": "AMERICAS",
+"land": true
+},
+{
+"t": 498.08,
+"p": "br",
+"c": "AMERICAS",
+"land": false
+},
+{
+"t": 515.835,
+"p": "au",
+"c": "OCEANIA",
+"land": false
+},
+{
+"t": 529.68,
+"p": "fj",
+"c": "OCEANIA",
+"land": true
+},
+{
+"t": 551.975,
+"p": "nz",
+"c": "OCEANIA",
+"land": true
+}
+],
+"sfx": [
+{
+"t": 0.0,
+"n": "drill",
+"v": 0.7
+},
+{
+"t": 5.29,
+"n": "whoosh",
+"v": 0.6
+},
+{
+"t": 15.71,
+"n": "swoosh",
+"v": 0.8
+},
+{
+"t": 19.0,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 19.15,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 33.625,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 33.925,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 40.685,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 54.225,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 54.375,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 58.54,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 59.54,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 60.54,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 60.94,
+"n": "ding",
+"v": 0.8
+},
+{
+"t": 61.54,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 61.84,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 64.43,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 71.23,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 71.38,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 78.695,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 78.995,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 81.985,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 84.985,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 96.385,
+"n": "swoosh",
+"v": 0.7
+},
+{
+"t": 94.635,
+"n": "drill",
+"v": 0.5
+},
+{
+"t": 105.505,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 105.855,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 106.205,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 106.555,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 106.005,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 107.705,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 106.355,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 108.055,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 106.705,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 108.405,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 107.055,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 108.755,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 121.525,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 121.675,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 124.96,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 139.99,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 140.29,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 145.61,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 148.6,
+"n": "ding",
+"v": 0.6
+},
+{
+"t": 152.77,
+"n": "swoosh",
+"v": 0.8
+},
+{
+"t": 156.02,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 156.17,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 164.505,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 164.805,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 172.585,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 178.425,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 184.235,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 184.385,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 188.27,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 196.73,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 197.03,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 200.42,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 209.46,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 214.31,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 214.46,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 218.435,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 219.435,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 220.435,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 220.835,
+"n": "ding",
+"v": 0.8
+},
+{
+"t": 221.435,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 221.735,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 224.325,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 232.945,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 233.095,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 236.15,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 236.45,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 241.21,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 248.99,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 249.14,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 252.095,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 252.395,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 254.785,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 260.325,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 260.475,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 263.73,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 264.73,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 265.73,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 266.13,
+"n": "ding",
+"v": 0.8
+},
+{
+"t": 266.73,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 267.03,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 269.62,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 278.13,
+"n": "swoosh",
+"v": 0.7
+},
+{
+"t": 275.52,
+"n": "drill",
+"v": 0.5
+},
+{
+"t": 285.4,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 285.8,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 286.2,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 285.9,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 287.6,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 286.3,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 288.0,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 286.7,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 288.4,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 298.94,
+"n": "ding",
+"v": 0.6
+},
+{
+"t": 302.9,
+"n": "swoosh",
+"v": 0.8
+},
+{
+"t": 306.31,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 306.46,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 309.495,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 319.575,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 319.875,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 322.865,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 329.335,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 329.485,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 333.27,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 333.57,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 335.96,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 345.57,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 345.72,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 349.605,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 349.905,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 352.495,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 363.035,
+"n": "drill",
+"v": 0.5
+},
+{
+"t": 367.725,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 368.125,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 368.225,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 369.925,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 368.625,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 370.325,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 377.375,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 377.525,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 381.23,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 382.23,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 383.23,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 383.63,
+"n": "ding",
+"v": 0.8
+},
+{
+"t": 384.23,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 384.53,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 387.32,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 393.29,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 398.83,
+"n": "ding",
+"v": 0.6
+},
+{
+"t": 402.94,
+"n": "swoosh",
+"v": 0.8
+},
+{
+"t": 406.6,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 406.75,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 412.295,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 412.595,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 418.505,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 430.205,
+"n": "drill",
+"v": 0.5
+},
+{
+"t": 435.035,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 435.435,
+"n": "dive",
+"v": 0.5
+},
+{
+"t": 435.535,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 437.235,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 435.935,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 437.635,
+"n": "splash",
+"v": 0.8
+},
+{
+"t": 445.605,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 451.525,
+"n": "swoosh",
+"v": 0.7
+},
+{
+"t": 451.825,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 452.125,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 455.815,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 456.165,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 462.635,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 462.785,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 466.73,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 467.03,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 469.62,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 472.04,
+"n": "pop",
+"v": 0.8
+},
+{
+"t": 476.52,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 476.67,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 479.815,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 480.115,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 482.505,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 487.725,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 487.875,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 491.84,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 492.84,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 493.84,
+"n": "tick",
+"v": 0.5
+},
+{
+"t": 494.24,
+"n": "ding",
+"v": 0.8
+},
+{
+"t": 494.84,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 495.14,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 497.93,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 501.29,
+"n": "ding",
+"v": 0.6
+},
+{
+"t": 506.03,
+"n": "swoosh",
+"v": 0.8
+},
+{
+"t": 509.72,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 509.87,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 512.595,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 512.895,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 515.685,
+"n": "splash",
+"v": 0.9
+},
+{
+"t": 523.645,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 523.795,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 526.84,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 527.14,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 529.53,
+"n": "pop",
+"v": 0.9
+},
+{
+"t": 536.94,
+"n": "whoosh",
+"v": 0.5
+},
+{
+"t": 537.09,
+"n": "drill",
+"v": 0.6
+},
+{
+"t": 541.015,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 546.415,
+"n": "dive",
+"v": 0.8
+},
+{
+"t": 546.715,
+"n": "rumble",
+"v": 0.7
+},
+{
+"t": 563.255,
+"n": "ding",
+"v": 0.7
+},
+{
+"t": 569.105,
+"n": "ding",
+"v": 0.6
+},
+{
+"t": 574.395,
+"n": "ding",
+"v": 0.7
+}
+],
+"labels": [
+{
+"x": 8480.1,
+"y": 3661.9,
+"text": "TASMAN SEA",
+"t0": 64.88,
+"t1": 68.38,
+"col": "#1c6ea4"
+},
+{
+"x": 8632.4,
+"y": 3723.6,
+"text": "NEW ZEALAND",
+"t0": 66.93,
+"t1": 70.33,
+"col": "#1c6ea4"
+},
+{
+"x": 8732.4,
+"y": 4172.6,
+"text": "SOUTH PACIFIC",
+"t0": 82.435,
+"t1": 85.935,
+"col": "#1c6ea4"
+},
+{
+"x": 8701.6,
+"y": 4091.4,
+"text": "ANTIPODES ISLANDS",
+"t0": 84.985,
+"t1": 91.485,
+"col": "#1c6ea4"
+},
+{
+"x": 9789.4,
+"y": 4373.0,
+"text": "SOUTH PACIFIC",
+"t0": 146.06,
+"t1": 149.56,
+"col": "#1c6ea4"
+},
+{
+"x": 1915.2,
+"y": 3704.6,
+"text": "ARGENTINA",
+"t0": 173.035,
+"t1": 176.535,
+"col": "#b3201f"
+},
+{
+"x": 2567.3,
+"y": 3555.0,
+"text": "SOUTH ATLANTIC",
+"t0": 200.87,
+"t1": 204.37,
+"col": "#1c6ea4"
+},
+{
+"x": 817.9,
+"y": 3320.9,
+"text": "SOUTH PACIFIC",
+"t0": 224.775,
+"t1": 228.275,
+"col": "#1c6ea4"
+},
+{
+"x": 634.2,
+"y": 3273.4,
+"text": "EASTER ISLAND",
+"t0": 227.425,
+"t1": 230.825,
+"col": "#1c6ea4"
+},
+{
+"x": 1647.8,
+"y": 2310.1,
+"text": "COLOMBIA",
+"t0": 241.66,
+"t1": 245.16,
+"col": "#b3201f"
+},
+{
+"x": 1649.8,
+"y": 4017.0,
+"text": "PATAGONIA, CHILE",
+"t0": 255.235,
+"t1": 258.735,
+"col": "#b3201f"
+},
+{
+"x": 2043.4,
+"y": 2897.6,
+"text": "BRAZIL",
+"t0": 270.07,
+"t1": 273.57,
+"col": "#b3201f"
+},
+{
+"x": 9521.4,
+"y": 1723.7,
+"text": "NORTH PACIFIC",
+"t0": 323.315,
+"t1": 326.815,
+"col": "#1c6ea4"
+},
+{
+"x": 9610.7,
+"y": 3366.8,
+"text": "SOUTH PACIFIC",
+"t0": 336.41,
+"t1": 339.91,
+"col": "#1c6ea4"
+},
+{
+"x": 8544.5,
+"y": 3498.3,
+"text": "JUST OFF NEW ZEALAND",
+"t0": 352.945,
+"t1": 356.445,
+"col": "#1c6ea4"
+},
+{
+"x": 9430.4,
+"y": 1915.6,
+"text": "HAWAII, USA",
+"t0": 387.77,
+"t1": 391.27,
+"col": "#b3201f"
+},
+{
+"x": 6578.9,
+"y": 3668.3,
+"text": "INDIAN OCEAN",
+"t0": 418.955,
+"t1": 422.455,
+"col": "#1c6ea4"
+},
+{
+"x": 6662.0,
+"y": 2616.3,
+"text": "JAVA SEA",
+"t0": 470.07,
+"t1": 473.57,
+"col": "#1c6ea4"
+},
+{
+"x": 6578.9,
+"y": 2144.4,
+"text": "CAMBODIA",
+"t0": 482.955,
+"t1": 486.455,
+"col": "#b3201f"
+},
+{
+"x": 7395.4,
+"y": 2036.5,
+"text": "PHILIPPINE SEA",
+"t0": 498.38,
+"t1": 501.88,
+"col": "#1c6ea4"
+},
+{
+"x": 1882.2,
+"y": 1527.8,
+"text": "BERMUDA",
+"t0": 515.985,
+"t1": 520.185,
+"col": "#1c6ea4"
+},
+{
+"x": 3652.3,
+"y": 1967.7,
+"text": "SAHARA, MALI",
+"t0": 529.98,
+"t1": 533.48,
+"col": "#b3201f"
+}
+],
+"links": [
+{
+"x1": 8632.4,
+"y1": 3723.6,
+"x2": 3440.1,
+"y2": 1306.7,
+"t0": 54.175,
+"t1": 56.275
+},
+{
+"x1": 8480.1,
+"y1": 3661.9,
+"x2": 3692.4,
+"y2": 796.0,
+"t0": 71.18,
+"t1": 73.28
+},
+{
+"x1": 8732.4,
+"y1": 4172.6,
+"x2": 4749.4,
+"y2": 595.6,
+"t0": 121.475,
+"t1": 123.575
+},
+{
+"x1": 9789.4,
+"y1": 4373.0,
+"x2": 6955.2,
+"y2": 1264.0,
+"t0": 155.97,
+"t1": 158.07
+},
+{
+"x1": 1915.2,
+"y1": 3704.6,
+"x2": 7607.3,
+"y2": 1413.6,
+"t0": 184.185,
+"t1": 186.285
+},
+{
+"x1": 2567.3,
+"y1": 3555.0,
+"x2": 5857.9,
+"y2": 1647.7,
+"t0": 214.26,
+"t1": 216.36
+},
+{
+"x1": 817.9,
+"y1": 3320.9,
+"x2": 6687.8,
+"y2": 2658.5,
+"t0": 232.895,
+"t1": 234.995
+},
+{
+"x1": 1647.8,
+"y1": 2310.1,
+"x2": 6689.8,
+"y2": 951.6,
+"t0": 248.94,
+"t1": 251.04
+},
+{
+"x1": 1649.8,
+"y1": 4017.0,
+"x2": 7083.4,
+"y2": 2071.0,
+"t0": 260.275,
+"t1": 262.375
+},
+{
+"x1": 2043.4,
+"y1": 2897.6,
+"x2": 4481.4,
+"y2": 3244.9,
+"t0": 306.26,
+"t1": 308.36
+},
+{
+"x1": 9521.4,
+"y1": 1723.7,
+"x2": 4570.7,
+"y2": 1601.8,
+"t0": 329.285,
+"t1": 331.385
+},
+{
+"x1": 9610.7,
+"y1": 3366.8,
+"x2": 3504.5,
+"y2": 1470.3,
+"t0": 345.52,
+"t1": 347.62
+},
+{
+"x1": 8544.5,
+"y1": 3498.3,
+"x2": 4390.4,
+"y2": 3053.1,
+"t0": 377.325,
+"t1": 379.425
+},
+{
+"x1": 9430.4,
+"y1": 1915.6,
+"x2": 1538.9,
+"y2": 1300.3,
+"t0": 406.55,
+"t1": 408.65
+},
+{
+"x1": 6578.9,
+"y1": 3668.3,
+"x2": 1622.0,
+"y2": 2352.3,
+"t0": 462.585,
+"t1": 464.685
+},
+{
+"x1": 6662.0,
+"y1": 2616.3,
+"x2": 1538.9,
+"y2": 2824.2,
+"t0": 476.47,
+"t1": 478.57
+},
+{
+"x1": 6578.9,
+"y1": 2144.4,
+"x2": 2355.4,
+"y2": 2932.1,
+"t0": 487.675,
+"t1": 489.775
+},
+{
+"x1": 7395.4,
+"y1": 2036.5,
+"x2": 6940.1,
+"y2": 3429.2,
+"t0": 509.67,
+"t1": 511.77
+},
+{
+"x1": 1900.1,
+"y1": 1539.4,
+"x2": 8692.3,
+"y2": 3000.9,
+"t0": 523.595,
+"t1": 525.695
+},
+{
+"x1": 3652.3,
+"y1": 1967.7,
+"x2": 8589.8,
+"y2": 3755.8,
+"t0": 536.89,
+"t1": 538.99
+}
+]
+}

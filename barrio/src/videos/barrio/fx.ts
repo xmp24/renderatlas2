@@ -22,6 +22,9 @@ const P: Record<string, [number, number, Painter]> = {
   coin: [128, 128, (g) => { g.fillStyle = "#e8c050"; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); ink(g, 8); g.stroke(); g.strokeStyle = "#b08a2a"; g.lineWidth = 5; g.beginPath(); g.arc(64, 64, 38, 0, 7); g.stroke(); }],
   steam: [256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 10, 128, 128, 124); gr.addColorStop(0, "rgba(250,250,250,0.95)"); gr.addColorStop(0.7, "rgba(235,235,240,0.6)"); gr.addColorStop(1, "rgba(220,220,230,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }],
   rays: [512, 512, (g) => { g.translate(256, 256); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.fillStyle = i % 2 ? "rgba(255,240,180,0.0)" : "rgba(255,236,170,0.5)"; g.beginPath(); g.moveTo(0, 0); g.lineTo(-40, -256); g.lineTo(40, -256); g.fill(); } }],
+  glow: [256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 10, 128, 128, 126); gr.addColorStop(0, "rgba(200,150,255,0.9)"); gr.addColorStop(0.5, "rgba(150,90,255,0.35)"); gr.addColorStop(1, "rgba(120,60,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }],
+  ring: [256, 256, (g) => { g.strokeStyle = "rgba(190,140,255,0.9)"; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 110, 0, 7); g.stroke(); g.strokeStyle = "rgba(255,255,255,0.6)"; g.lineWidth = 3; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.stroke(); }],
+  mote: [64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 30); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(210,170,255,0.9)"); gr.addColorStop(1, "rgba(150,90,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }],
 };
 
 export class FxPool {

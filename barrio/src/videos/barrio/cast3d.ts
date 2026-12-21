@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
 
-export const NAMES = ["Hermano", "Padre", "Abuelo", "Madre", "Hermana", "Tia", "Panadero", "Vecina", "Tio"] as const;
+export const NAMES = ["Abuela", "Hermano", "Padre", "Abuelo", "Madre", "Hermana", "Tia", "Panadero", "Vecina", "Tio"] as const;
 export type Name = (typeof NAMES)[number];
 const SRC = new Map<string, THREE.Object3D>();
 let loading: Promise<void> | null = null;
@@ -25,6 +25,7 @@ export type Pose = {
   head?: V3;                            // [X (asentir), Y (girar), Z (ladear)]
   eyes?: number;                        // 1 normal, 0 cerrados, 1.4 sorpresa
   brow?: number;                        // subir cejas (m en el modelo)
+  browTilt?: number;                    // grados: + enfado/sospecha, - tristeza/preocupación
   mouth?: number;                       // 0 sonrisa, 1 boca abierta
   squash?: number;                      // 1 normal
   hide?: string[];                      // nodos a ocultar (p. ej. M_extra)
@@ -85,7 +86,7 @@ export class Figure {
     const e = p.eyes ?? 1, ey = Math.max(0.06, e), ew = e > 1 ? e : 1;
     for (const k of ["Ojo_L", "Ojo_R", "Brillo_L", "Brillo_R"]) { const o = this.n[k]; if (o) o.scale.set(this.restS[k].x * ew, this.restS[k].y * ey, this.restS[k].z * ew); }
     for (const k of ["Brillo_L", "Brillo_R"]) { const o = this.n[k]; if (o) o.visible = e > 0.35; }
-    for (const k of ["Ceja_L", "Ceja_R"]) { const o = this.n[k]; if (o) o.position.copy(this.rest[k]).add(new THREE.Vector3(0, p.brow ?? 0, 0)); }
+    for (const k of ["Ceja_L", "Ceja_R"]) { const o = this.n[k]; if (o) { o.position.copy(this.rest[k]).add(new THREE.Vector3(0, p.brow ?? 0, 0)); o.rotation.set(0, 0, D((p.browTilt ?? 0) * (k === "Ceja_L" ? 1 : -1))); } }
     const mo = p.mouth ?? 0; if (this.n["Boca"]) this.n["Boca"].visible = mo < 0.5; this.mouthO.visible = mo >= 0.5;
     if (mo >= 0.5) this.mouthO.scale.setScalar(0.8 + 0.4 * Math.min(1, mo));
     for (const k of Object.keys(this.n)) if (k.startsWith("M_")) this.n[k].visible = !(p.hide ?? []).includes(k);

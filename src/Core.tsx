@@ -134,12 +134,14 @@ export const Bubble: React.FC<{l: Line; f: number; x: number; y: number; side?: 
   </div>;
 };
 // narrator caption (storybook strip)
-export const Narration: React.FC<{f: number; bottom?: number}> = ({f, bottom = 40}) => {
+export const Narration: React.FC<{f: number; bottom?: number; top?: number; maxW?: number; skipRules?: boolean}> = ({f, bottom = 40, top, maxW = 1240, skipRules}) => {
   const l = lineAt(f); if (!l || l.spk !== 'N' || f > l.end + 24) return null;
+  if (skipRules && (l as any).o && (l as any).o.rules) return null;
+  const pos: any = top !== undefined ? {top: top + 22} : {bottom};
   const words = l.text.split(' ');
   const k = f - l.start, out = clamp((l.end + 24 - f) / 12);
-  return <div style={{position: 'absolute', left: 0, right: 0, bottom, display: 'flex', justifyContent: 'center', opacity: eOut(k / 10) * out, transform: `translateY(${(1 - eOut(k / 14)) * 18}px)`}}>
-    <div style={{position: 'relative', maxWidth: 1240, padding: '18px 40px 18px 92px', borderRadius: 22, background: 'linear-gradient(180deg,#fff8e8,#f3e2bf)', border: `5px solid ${INK}`, boxShadow: `0 8px 0 ${INK}, 0 18px 34px rgba(0,0,0,.35)`}}>
+  return <div style={{position: 'absolute', left: 0, right: 0, ...pos, display: 'flex', justifyContent: 'center', opacity: eOut(k / 10) * out, transform: `translateY(${(1 - eOut(k / 14)) * (top !== undefined ? -18 : 18)}px)`}}>
+    <div style={{position: 'relative', maxWidth: maxW, padding: '18px 40px 18px 92px', borderRadius: 22, background: 'linear-gradient(180deg,#fff8e8,#f3e2bf)', border: `5px solid ${INK}`, boxShadow: `0 8px 0 ${INK}, 0 18px 34px rgba(0,0,0,.35)`}}>
       <svg style={{position: 'absolute', left: 18, top: '50%', marginTop: -30}} width={60} height={60} viewBox="-30 -30 60 60"><circle r={27} fill="#e76f24" stroke={INK} strokeWidth={4} /><path d="M0,-15 C12,-8 12,8 0,16 C-12,8 -12,-8 0,-15 Z" fill="#ffd166" stroke={INK} strokeWidth={2.5} /><line x1={0} y1={-12} x2={0} y2={18} stroke={INK} strokeWidth={2.5} /></svg>
       <div style={{position: 'absolute', left: 30, top: -22, padding: '2px 14px', borderRadius: 10, background: '#e76f24', border: `3px solid ${INK}`, fontFamily: 'Lilita', fontSize: 20, letterSpacing: 2, color: '#fff'}}>NARRATOR</div>
       <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: 34, lineHeight: 1.22, color: '#3b2414', textAlign: 'center'}}>

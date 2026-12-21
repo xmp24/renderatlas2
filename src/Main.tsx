@@ -37,7 +37,7 @@ export const Main: React.FC = () => {
   return <AbsoluteFill style={{background: '#1b1430'}}>
     {xf && prev && <AbsoluteFill style={{transform: `scale(${1 + u * 0.06})`, filter: `blur(${u * 6}px)`}}><Scene s={prev} f={f} /></AbsoluteFill>}
     <AbsoluteFill style={{opacity: u, transform: xf ? `scale(${1.06 - u * 0.06})` : undefined}}><Scene s={s} f={f} /></AbsoluteFill>
-    {s.type !== 'question' && s.type !== 'rewind' && <Narration f={f} bottom={40} />}
+    {s.type !== 'question' && s.type !== 'rewind' && (s.type === 'loc' || s.type === 'cold' ? <Narration f={f} top={14} maxW={1040} /> : s.type === 'airport' ? <Narration f={f} top={180} maxW={1100} skipRules /> : <Narration f={f} bottom={40} />)}
     <StrikeFX f={f} />
     <CTA f={f} />
   </AbsoluteFill>;

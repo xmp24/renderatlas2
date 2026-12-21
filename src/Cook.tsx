@@ -46,7 +46,7 @@ const Emo: React.FC<{n: string; s: number; style?: React.CSSProperties}> = ({n, 
   <svg width={s} height={s} viewBox="0 0 36 36" style={{overflow: 'visible', ...style}} dangerouslySetInnerHTML={{__html: EMO[n] || EMO.star || ''}} />;
 const at = (x: number, y: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, ...extra});
 // v3: hand-drawn prop sprites (Google Flow sheets, cut to PNG)
-const SPA: Record<string, number> = {basket: 0.984, board: 0.62, bowl: 0.747, chefhat: 0.971, cloche: 0.749, counter: 0.461, fire: 0.803, gasring: 0.835, knife: 1.055, ladle: 1.197, paddle: 1.42, pan: 0.765, plate: 0.564, redpot: 0.815, salt: 1.529, smallpan: 0.603, smoke: 1.0, sparkle3: 0.993, sparkles: 0.99, spatula: 1.097, spatula_mitt: 1.344, splash: 0.783, spoon: 0.994, star: 0.989, steam: 1.118, steelpot: 0.8, sweat: 0.882, trophy: 1.242, whisk: 1.36, wok: 0.709};
+const SPA: Record<string, number> = {basket: 1.007, board: 0.623, bowl: 0.739, chefhat: 0.982, cloche: 0.751, counter: 0.456, fire: 0.81, gasring: 0.845, knife: 1.064, ladle: 1.165, paddle: 1.399, pan: 0.824, plate: 0.568, redpot: 0.817, salt: 1.514, smallpan: 0.609, smoke: 1.02, sparkle3: 0.984, sparkles: 0.988, spatula: 1.104, spatula_mitt: 1.335, splash: 0.789, spoon: 0.96, star: 1.0, steam: 1.091, steelpot: 0.832, sweat: 0.875, trophy: 1.253, whisk: 1.353, wok: 0.741};
 const Sp: React.FC<{n: string; x: number; y: number; w: number; ax?: number; ay?: number; rot?: number; op?: number; style?: React.CSSProperties}> = ({n, x, y, w, ax = 0.5, ay = 0.5, rot = 0, op = 1, style}) => {
   const h = w * (SPA[n] || 1);
   return <Img src={staticFile(`props/${n}.png`)} style={at(x - w * ax, y - h * ay, {width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, transformOrigin: `${ax * 100}% ${ay * 100}%`, opacity: op, ...style})} />;
@@ -472,10 +472,10 @@ const PropE: React.FC<{q: any[]; t: number; k: number}> = ({q, t, k}) => {
 const AUD = ['CA', 'CN', 'NL', 'SE', 'PT', 'CH', 'MA', 'NG', 'TH', 'VN', 'SA', 'CL', 'PE', 'MY', 'SG', 'FI', 'EC', 'UY', 'CU', 'VE', 'PY', 'BO', 'CR', 'PA', 'DO'];
 // v3: audience sits in the real seats of a Google Flow grandstand (seat positions measured on the image)
 const SEATS: [number, number, number[]][] = [
-  [347, 413, [228, 299, 370, 444, 511, 583, 653, 723, 793, 866, 935, 1003, 1077, 1147, 1207]],
-  [421, 492, [198, 274, 349, 425, 498, 575, 651, 725, 801, 876, 952, 1027, 1098, 1177]],
-  [502, 579, [104, 182, 260, 337, 415, 491, 571, 649, 728, 806, 886, 961, 1039, 1116, 1194, 1271]],
-  [589, 674, [63, 145, 231, 314, 397, 478, 562, 646, 732, 815, 900, 983, 1064, 1147, 1232, 1312]]];
+  [343, 417, [228, 299, 370, 444, 511, 583, 653, 723, 793, 866, 935, 1003, 1077, 1147, 1207]],
+  [418, 496, [198, 274, 349, 425, 498, 575, 651, 725, 801, 876, 952, 1027, 1098, 1177]],
+  [499, 583, [104, 182, 260, 337, 415, 491, 571, 649, 728, 806, 886, 961, 1039, 1116, 1194, 1271]],
+  [585, 680, [63, 145, 231, 314, 397, 478, 562, 646, 732, 815, 900, 983, 1064, 1147, 1232, 1312]]];
 const Audience: React.FC<{sc: Scene; f: number}> = ({sc, f}) => {
   const lf = f - sc.start, t = f / FPS, p = sc.p, mood = p.aud || 'cheer';
   const z = 1.04 + lf / FPS * 0.025 + (mood === 'gasp' ? eout(lf / 20) * 0.06 : 0);

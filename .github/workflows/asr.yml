@@ -1,0 +1,29 @@
+name: asr
+run-name: asr ${{ github.ref_name }}
+on:
+  push:
+    branches: ['asr-*']
+permissions:
+  contents: write
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        f: [red_N, red_RED, earth_N0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q faster-whisper
+      - run: |
+          python - <<'P'
+          import json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium.en', device='cpu', compute_type='int8')
+          segs, info = m.transcribe('${{ matrix.f }}.mp3', language='en', beam_size=5, word_timestamps=True)
+          json.dump([[w.start, w.end, w.word] for s in segs for w in s.words], open('w.json', 'w'))
+          P
+      - run: |
+          mkdir o && mv w.json o/${{ matrix.f }}.json && cd o && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm w
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/words-${{ github.ref_name }}-${{ matrix.f }}

@@ -1,0 +1,31 @@
+STYLE = 2D cartoon vector illustration background for an animated YouTube video, flat clean shapes, soft shading, bright saturated colors, clean outlines, wide 16:9 establishing shot, open empty ground in the bottom third for characters, no people, no humans, no text, no logos.
+
+RED video
+r_stage      A sunny town plaza with a huge empty wooden billboard frame on the left and a long wooden bench, light blue sky, beige paved ground
+r_london     London street, red telephone boxes, red double-decker buses, Big Ben (DONE 1st try)
+r_canada     Canadian autumn forest of bright red maple trees with falling leaves, wooden cabin, calm lake, mountains
+r_tomatina   Narrow old Spanish village street during La Tomatina, ground and walls splattered with smashed red tomatoes, crates of tomatoes, balconies
+r_july4      American small town main street at night on the 4th of July, red white and blue fireworks, bunting on houses, white dome capitol far away
+r_racetrack  Italian race track pit lane with shiny red race cars without logos, Tuscan hills and cypress trees
+r_mexico     Mexican market with strings of red chili peppers, colorful papel picado, adobe walls
+r_alps       Swiss Alps meadow, snowy peaks, wooden chalet, cows with bells, small red train on a stone bridge
+r_torii      Japanese mountain path with endless rows of bright red torii gates, green forest, stone lanterns
+r_uluru      Australian outback, giant red rock Uluru at sunset, red sand, small bushes
+r_redsquare  Moscow Red Square, colorful onion domes of St Basil's Cathedral, red brick Kremlin walls, light snow
+r_mars       Surface of Mars, red rocky desert with craters, small rover far away, orange sky, Earth as a tiny blue dot
+r_copenhagen Copenhagen Nyhavn harbor, colorful houses, wooden sailing boats, cobblestone quay
+r_rio        Rio de Janeiro Copacabana beach, Sugarloaf Mountain, palm trees, wavy black and white promenade pavement
+
+BLUE video
+b_hq         Round emergency meeting hall, huge world map screen on the wall, long curved desk, empty flagpoles
+b_laundry    Village courtyard with a long clothesline between two wooden poles with empty pegs, colorful houses behind
+b_santorini  Santorini village, white houses with blue domes above the deep blue sea
+b_rionight   Rio de Janeiro at night, starry sky over Sugarloaf Mountain and the beach
+b_marseille  French Mediterranean harbor, blue sea, fishing boats, lavender fields on the hills
+b_delft      Dutch Delft pottery workshop, shelves of blue and white plates and vases, windmill through the window
+b_fjord      Norwegian fjord, deep blue water, steep green cliffs, red wooden houses, waterfall
+b_finland    Finnish snowy forest by a frozen blue lake, small sauna cabin, northern lights
+b_denim      Old San Francisco denim workshop, stacks of blue jeans, sewing machines, Golden Gate Bridge through the window
+b_baikal     Frozen Lake Baikal in Siberia, clear blue cracked ice, mountains
+b_space      Planet Earth seen from space, blue oceans, stars, the Moon
+b_lair       Secret cave hideout with paint buckets and a giant vacuum machine full of blue paint

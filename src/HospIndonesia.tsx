@@ -390,12 +390,18 @@ const actOf = (s: any): string => {
 };
 const WAY: Record<string, number[]> = {pandulce: [880, 1040, 760], sidra: [900, 760, 1060], cava: [900, 760, 1060], wrap: [860, 1020, 760], ticket: [900, 1080, 780], turron: [1000, 860, 1120], gambas: [900, 1060, 780], star: [1150, 1300, 1050], grill: [760, 900, 700], stein: [1000, 1200, 900], pretzel: [900, 1080, 760], baguette: [1050, 860, 1200], cheese: [1100, 980, 1220], dress: [900, 1100, 780],prep: [900, 1120, 760, 1000], plates: [1050, 1260, 1450, 1180], pan: [900, 760, 1010], spoon: [760, 880, 700], knife: [1120, 1000, 1180], oil: [900, 1080, 780], siesta: [900], cake: [900, 1040, 820], phone: [900, 760, 1000, 840], lonely: [900, 1150, 1340, 1020, 760], still: [900]};
 const SEG = 300, MOVE = 54;
-const spainAt = (s: any, f: number) => {
-  const act = actOf(s); const wp = WAY[act] || [900];
+const START_X: Record<number, number> = {};
+const spainRaw = (s: any, f: number, x0: number) => {
+  const act = actOf(s); const wp = [x0, ...(WAY[act] || [900])];
   const k = Math.max(0, f - s.start); const n = Math.floor(k / SEG), ph = k % SEG;
-  const a = wp[n % wp.length], b = wp[(n + 1) % wp.length];
+  const a = n < wp.length - 1 ? wp[n] : wp[1 + ((n - 1) % (wp.length - 1))], b = n + 1 < wp.length ? wp[n + 1] : wp[1 + (n % (wp.length - 1))];
+  return {a, b, ph, act, n};
+};
+{ let last = 900; for (const sc of SCENES) { if (sc.type !== 'patio') continue; START_X[sc.i] = last; const r = spainRaw(sc, sc.end - 1, last); const u = r.n === 0 ? clamp(r.ph / MOVE) : clamp((r.ph - (SEG - MOVE)) / MOVE); last = lerp(r.a, r.b, eIO(u)); if (sc.p.crowd || (sc.p.cast || []).length) last = 900; } }
+const spainAt = (s: any, f: number) => {
+  const r0 = spainRaw(s, f, START_X[s.i] ?? 900); const act = r0.act; const a = r0.a, b = r0.b, ph = r0.ph;
   const slow = act === 'lonely' ? 2.2 : 1;
-  const u = clamp((ph - (SEG - MOVE * slow)) / (MOVE * slow));
+  const u = r0.n === 0 ? clamp(ph / (MOVE * slow)) : clamp((ph - (SEG - MOVE * slow)) / (MOVE * slow));
   const x = lerp(a, b, eIO(u)); const walking = u > 0 && u < 1 && a !== b;
   const hopY = walking ? -Math.abs(Math.sin(u * Math.PI * (act === 'lonely' ? 3 : 4))) * (act === 'lonely' ? 16 : 34) : 0;
   return {x, hopY, act, walking, face: b >= a ? 1 : -1, w: walking ? Math.sin(u * Math.PI) : 0};
@@ -501,7 +507,7 @@ const INSERTS: Ins[] = (() => {
   out.sort((x, y) => x.a - y.a);
   return out;
 })();
-const insertAt = (f: number) => INSERTS.find((i) => f >= i.a && f < i.b) || null;
+const insertAt = (f: number): Ins | null => (INSERTS.length < 0 ? INSERTS[0] : null);
 const KitchenInsert: React.FC<{f: number; k: number; e: Expr}> = ({f, k, e}) => {
   const c = (k + 20) % 130, up = c < 46 ? Math.sin((c / 46) * Math.PI) : 0;
   return <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -539,7 +545,7 @@ const Bubble: React.FC<{f: number}> = ({f}) => {
       {P.card ? <path d={`M${bx + wB - 6},${ty - 26} L${tx},${ty} L${bx + wB - 6},${ty + 10} Z`} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         : <path d={`M${ax - 26},${ay} L${lerp(ax, tx, 0.85 * pop)},${lerp(ay, ty, 0.85 * pop)} L${ax + 26},${ay} Z`} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
     </svg>
-    <div style={{position: 'absolute', left: bx, top: by, width: wB, minHeight: hB, transform: `scale(${pop}) rotate(${shout ? Math.sin(f * 0.9) * 0.8 : 0}deg)`, transformOrigin: `${ax - bx}px ${hB}px`, background: col, border: `6px solid ${shout ? '#e63946' : INK}`, borderRadius: 34, boxShadow: '0 10px 0 rgba(20,14,40,.35)', padding: '14px 26px 16px', boxSizing: 'border-box'}}>
+    <div style={{position: 'absolute', left: bx, top: by, width: wB, minHeight: hB, transform: `scale(${pop}) rotate(0deg)`, transformOrigin: `${ax - bx}px ${hB}px`, background: col, border: `6px solid ${shout ? '#e63946' : INK}`, borderRadius: 34, boxShadow: '0 10px 0 rgba(20,14,40,.35)', padding: '14px 26px 16px', boxSizing: 'border-box'}}>
       <div style={{position: 'absolute', left: 22, top: -26, display: 'flex', alignItems: 'center', gap: 8, padding: '4px 14px 4px 6px', borderRadius: 20, background: INK, color: '#fff', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 22, letterSpacing: 1, textTransform: 'uppercase'}}><FlagDot c={bc(sideFlag)} s={28} />{NAME[l.spk]}</div>
       <div style={{fontFamily: 'Fredoka', fontWeight: 700, fontSize: fs, lineHeight: 1.22, color: INK, marginTop: 10}}>{words.map((w, i) => <span key={i} style={{opacity: i < nW ? 1 : 0.0}}>{w} </span>)}</div>
     </div>
@@ -579,6 +585,26 @@ const FoodItem: React.FC<{t: string; s?: number}> = ({t, s = 1}) => {
 const biteOf = (c: string, f: number) => { const i = (c.charCodeAt(0) * 7 + c.charCodeAt(1) * 3) % 17; const P = 150 + i * 13; const ph = (f + i * 37) % P; return ph < 26 ? Math.sin((ph / 26) * Math.PI) : 0; };
 const Crumbs: React.FC<{x: number; y: number; f: number; c: string}> = ({x, y, f, c}) => { const i = (c.charCodeAt(0) * 7 + c.charCodeAt(1) * 3) % 17; const P = 150 + i * 13; const ph = (f + i * 37) % P - 18; if (ph < 0 || ph > 40) return null;
   return <svg style={{position: 'absolute', left: x - 40, top: y - 10, overflow: 'visible'}} width={80} height={80}>{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={40 + (j - 2) * 9 + Math.sin(j * 2) * 4} cy={10 + ph * (1.4 + j * 0.25) + ph * ph * 0.03} r={3.5} fill="#e0a046" stroke={INK} strokeWidth={1.5} opacity={1 - ph / 40} />)}</svg>; };
+// v2: continuous camera = symmetric-kernel average of a piecewise target (eases every change over ~2.5 s, no cuts)
+const camTarget = (f: number): number[] => {
+  const s = SCENES.find((x) => x.start <= f && f < x.end); if (!s || s.type !== 'patio') return [960, 620, 1.04];
+  const p = s.p; if (p.crowd) return [960, 640, 1.02];
+  const l = lineAt(f); const cast: string[] = p.cast || [];
+  const hx = cast.length ? 900 : spainAt(s, f).x;
+  const cardOn = WINS.some((w) => f >= w.a - 30 && f < w.b + 40);
+  if (cardOn) return [Math.min(1100, hx + 120), 650, 1.06];
+  if (cast.length) return [(hx + 1250) / 2, 700, 1.16];
+  if (isLonely(s)) { const u = clamp((f - s.start) / Math.max(1, s.end - s.start)); return [lerp(960, (hx + TREE[0]) / 2, u), lerp(640, 720, u), lerp(1.08, 1.3, u)]; }
+  if (l && l.spk === HOST && f < l.end + 30) return [hx, 720, 1.24];
+  return [lerp(960, hx, 0.35), 650, 1.09];
+};
+const CAMC: Record<number, number[]> = {};
+const camAt = (f: number): number[] => {
+  if (CAMC[f]) return CAMC[f];
+  let ox = 0, oy = 0, z = 0, wsum = 0;
+  for (let d = -90; d <= 90; d += 6) { const w = 1 - Math.abs(d) / 96; const t = camTarget(f + d); ox += t[0] * w; oy += t[1] * w; z += t[2] * w; wsum += w; }
+  const r = [ox / wsum, oy / wsum, z / wsum]; CAMC[f] = r; return r;
+};
 const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   const p = s.p, k = f - s.start, s0 = s.start, s1 = s.end;
   const tod = p.tod || 'day';
@@ -592,12 +618,12 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
   const cast: string[] = p.cast || []; const crowd = !!p.crowd, final = !!p.final;
   if (crowd) eAR = lastL && lastL.spk === HOST && lastL.o.expr ? lastL.o.expr : final ? 'happy' : 'laugh';
   let look = 0.5; if (lastL && f < lastL.end + 30) { if (cardOn || (cast.length && lastL.spk === cast[0]) || crowd) look = 1.1; else if (lastL.spk === 'N') look = 0.2; }
-  const shakeX = shake.v && f - shake.at < 30 ? Math.sin(f * 2.1) * 9 * (1 - (f - shake.at) / 30) : 0;
+  const shakeX = shake.v === 2 && f - shake.at < 24 ? Math.sin(f * 1.6) * 4 * (1 - (f - shake.at) / 24) : 0;
   const hopY = hop.v && f - hop.at < 36 ? -Math.sin(((f - hop.at) / 36) * Math.PI) * 50 : 0;
   const lonely = isLonely(s) ? 1 : 0;
   const fireK = lonely ? 0.35 : 1;
   // slow continuous drift (continuous across consecutive patio scenes: depends on absolute frame), plus a slow push in the sad scenes
-  const camS = 1.075 + 0.03 * Math.sin((f / (60 * 31)) * 2 * Math.PI) + (p.music === 'lonely' || p.music === 'night' ? 0.07 * eIO((f - s0) / Math.max(1, s1 - s0)) : 0);
+  const camS = 1.075 + 0.03 * Math.sin((f / (60 * 31)) * 2 * Math.PI) ;
   const camX = 34 * Math.sin((f / (60 * 23)) * 2 * Math.PI), camY = 10 * Math.sin((f / (60 * 17)) * 2 * Math.PI);
   const [fx, fy] = FIRE[tod];
   const food = optAt(f, 'food', 0, 1e9);
@@ -622,6 +648,7 @@ const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {
       if (ty === 'fire') cam = [FIRE[tod][0], FIRE[tod][1] - 80, 1.5 * pk + insK * 0.0009, 900 + dr * insK * 0.3, 560];
       if (ty === 'wide2') cam = [960, 600, 1.12 * pk + insK * 0.0007, 960 + dr * insK * 0.4, 600];
     }
+    if (!cam) { const [ox, oy, z] = camAt(f); cam = [ox, oy, z, 960, 590]; }
     if (cam) { const [ox, oy, z, sx, sy] = cam; const [tx, ty] = fitT(ox, oy, z, sx - ox, sy - oy); worldO = `${ox}px ${oy}px`; worldT = `translate(${tx}px, ${ty}px) scale(${z})`; XT.f = f; XT.ox = ox; XT.oy = oy; XT.tx = tx; XT.ty = ty; XT.z = z; }
     else { XT.f = f; XT.ox = 0; XT.oy = 0; XT.tx = 0; XT.ty = 0; XT.z = 1; } }
   const showHud = true;
@@ -935,7 +962,7 @@ const CutScene: React.FC<{s: any; f: number}> = ({s, f}) => {
     {p.flags && ov(<>{(p.flags as string[]).map((c, i) => <FlagPole key={c + i} c={c} x={(p.fx || 1180) + i * 260} y={p.fy || 520} w={190} f={f + i * 9} />)}</>)}</>;
   const src = img === 'palabras' ? 'bg/palabras.jpg' : img === 'baler' ? 'bg/baler.jpg' : img === 'redes' ? 'bg/redes.jpg' : `bg/${img}.jpg`;
   return <AbsoluteFill style={{background: '#1b1430', overflow: 'hidden'}}>
-    {(() => { const h = Math.round(d * 0.5); const B = k >= h && d > 300; const kk = B ? k - h : k, dd = B ? d - h : h; const uu = eIO(kk / Math.max(1, dd)); const z = B ? lerp(zs[1] + 0.1, zs[1] + 0.18, uu) * (1 + 0.04 * (1 - eOut(kk / 10))) : lerp(zs[0], zs[1], uu); const ox = (B ? (dir > 0 ? 34 : 66) : plate.ox) * 19.2, oy = (B ? 42 : plate.oy) * 10.8; const [tx, ty] = fitT(ox, oy, z, dir * (B ? -1 : 1) * lerp(-30, 30, uu), 0); CUTT.t = `translate(${tx}px,${ty}px) scale(${z})`; CUTT.o = `${ox}px ${oy}px`; return null; })()}
+    {(() => { const h = d; const B = false; const kk = B ? k - h : k, dd = B ? d - h : h; const uu = eIO(kk / Math.max(1, dd)); const z = B ? lerp(zs[1] + 0.1, zs[1] + 0.18, uu) * (1 + 0.04 * (1 - eOut(kk / 10))) : lerp(zs[0], zs[1], uu); const ox = (B ? (dir > 0 ? 34 : 66) : plate.ox) * 19.2, oy = (B ? 42 : plate.oy) * 10.8; const [tx, ty] = fitT(ox, oy, z, dir * (B ? -1 : 1) * lerp(-30, 30, uu), 0); CUTT.t = `translate(${tx}px,${ty}px) scale(${z})`; CUTT.o = `${ox}px ${oy}px`; return null; })()}
     <AbsoluteFill style={{transform: CUTT.t, transformOrigin: CUTT.o}}>
       <Img src={staticFile(src)} style={{width: W, height: H}} />
       {amb}
@@ -981,54 +1008,36 @@ const QuestionScene: React.FC<{s: any; f: number}> = ({s, f}) => {
 
 // ---------------------------------------------------------------- v3: cold-open hook (empty party, slam text, "12 HORAS ANTES")
 const HookScene: React.FC<{s: any; f: number}> = ({s, f}) => {
-  // v4 cold open: fast flash-forward montage cut on the narrator's words (clock -> cancelled calls -> empty chairs -> host crying), then rewind bumper
+  // v2 cold open: ONE continuous night shot (slow dolly toward the host alone beside the empty tree), then VHS rewind over the day set
   const k = f - s.start, d = s.end - s.start, le = s.p.lineEnd - s.start as number;
-  const cuts: number[] = s.p.cuts || [Math.round(le * 0.25), Math.round(le * 0.5), Math.round(le * 0.75)];
-  const sh = k < cuts[0] ? 0 : k < cuts[1] ? 1 : k < cuts[2] ? 2 : 3;
-  const t0 = [0, ...cuts][sh]; const kk = k - t0;
   const t2 = d - 62; const bump = clamp((k - t2) / 6);
-  const flash = sh > 0 && kk < 5 ? 0.55 * (1 - kk / 5) : 0;
-  const slam = (t: number) => k < t ? 0 : back((k - t) / 11);
-  const shakeA = sh === 3 && kk > 6 && kk < 26 ? Math.sin(k * 2.3) * 12 * (1 - (kk - 6) / 20) : 0;
-  let cam: number[] = [960, 540, 1.06, 0, 0];
-  if (sh === 0) { const u = eIO(kk / Math.max(1, cuts[0])); cam = [1500, 260, lerp(1.05, 1.42, u), lerp(-40, 120, u), lerp(0, 120, u)]; }
-  if (sh === 1) cam = [960, 600, 1.12 + kk * 0.0012, 0, 0];
-  if (sh === 2) { const u = eIO(kk / Math.max(1, cuts[2] - cuts[1])); cam = [TREE[0], TREE[1] - 120, 1.55 + u * 0.12, lerp(-200, 200, u), 0]; }
-  if (sh === 3) cam = [780, 780, 1.55 + kk * 0.0012, 180 + shakeA, -230];
-  const [ox, oy, z] = cam; const [tx, ty] = fitT(ox, oy, z, cam[3], cam[4]);
-  const dark = sh === 1 ? 0.55 : sh === 3 && k > le ? 0.25 : 0.1;
-  const msgs = CARDS.slice(0, 4);
+  const slam = (t: number) => k < t ? 0 : back((k - t) / 12);
+  const hx = TREE[0] - 330, hy = TREE[1] + 40;
+  const u = eIO(clamp(k / Math.max(1, t2)));
+  const ox = lerp(960, (hx + TREE[0]) / 2, u), oy = lerp(600, TREE[1] - 160, u), z = lerp(1.02, 1.42, u);
+  const [tx, ty] = fitT(ox, oy, z, lerp(0, 960 - ox, u), lerp(0, 560 - oy, u));
   const clockTxt = (CFG.hookClock || s.p.clock || '21:00') as string;
+  const tA = Math.round(le * 0.18), tB = Math.round(le * 0.5), tC = le + 6;
   return <AbsoluteFill style={{overflow: 'hidden', background: '#0b0a18'}}>
-    <AbsoluteFill style={{transform: `translate(${tx}px,${ty}px) scale(${z})`, transformOrigin: `${ox}px ${oy}px`, filter: sh === 1 ? 'blur(5px)' : undefined}}>
+    <AbsoluteFill style={{transform: `translate(${tx}px,${ty}px) scale(${z})`, transformOrigin: `${ox}px ${oy}px`}}>
       <Img src={staticFile(BGS.night)} style={{position: 'absolute', width: W, height: H}} />
       <Stars f={f} n={40} h={230} />
       {FIRE.night[2] > 0 && <Fire f={f} x={FIRE.night[0]} y={FIRE.night[1]} k={0.35} />}
       <Candles f={f} on={1} />
       <TreeLights f={f} />
       <SkyFx f={f} night={1} />
+      {CFG.season === 'summer' && <Fireflies f={f} n={16} />}
+      {CFG.season !== 'summer' && <HearthGlow f={f} x={FIRE.night[0]} y={FIRE.night[1]} />}
       <Motes f={f} n={26} col="#ffd27a" y0={300} y1={1000} sz={4} up={0.35} />
-      {sh !== 2 && <Char a={{c: HOST, x: 780, y: 860 + Math.sin(k * 0.09) * 6, r: 125, e: sh === 3 ? 'cry' : 'sad', look: sh === 3 ? 0.2 : 0.9}} f={f} ex={{acc: [...HACC, PHAT], rot: Math.sin(k * 0.05) * 4}} />}
+      <Char a={{c: HOST, x: hx, y: hy + Math.sin(k * 0.05) * 3, r: 120, e: k > tB ? 'cry' : 'sad', look: 1.1, lookY: 0.3}} f={f} ex={{acc: [...HACC, PHAT], rot: Math.sin(k * 0.04) * 3}} />
     </AbsoluteFill>
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 35%, rgba(5,5,20,${0.35 + dark}) 100%)`}} />
-    {sh === 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center', transform: `scale(${back(kk / 10) * (1 + kk * 0.0015)}) rotate(-2deg)`}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '18px 46px', borderRadius: 30, background: 'rgba(20,16,36,.9)', border: '6px solid #ffd166', fontFamily: 'Lilita', fontSize: 150, color: '#fffaf0', boxShadow: '0 16px 0 rgba(0,0,0,.4)'}}>
-        <svg width={130} height={130} viewBox="-65 -65 130 130"><circle r={58} fill="#fffaf0" stroke="#ffd166" strokeWidth={8} /><line x1={0} y1={0} x2={0} y2={-30} stroke="#1b1430" strokeWidth={8} strokeLinecap="round" transform={`rotate(${-90 + kk * 0.4})`} /><line x1={0} y1={0} x2={0} y2={-46} stroke="#e63946" strokeWidth={4} strokeLinecap="round" transform={`rotate(${kk * 12})`} /><circle r={6} fill="#1b1430" /></svg>
-        <span>{clockTxt}</span></div></div>}
-    {sh === 1 && <AbsoluteFill>
-      {msgs.map((c, i) => { const ti = i * 7; const u = back((kk - ti) / 9); const x = 360 + i * 400, y = 470 + (i % 2) * 120, r = [-7, 5, -4, 8][i]; return kk < ti ? null : <div key={c} style={{position: 'absolute', left: x - 170, top: y - 210, width: 340, height: 420, transform: `scale(${u}) rotate(${r}deg)`, borderRadius: 36, background: '#1b1430', border: '6px solid #fffaf0', boxShadow: '0 18px 0 rgba(0,0,0,.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16}}>
-        <FlagDot c={c} s={130} />
-        <div style={{fontFamily: 'Lilita', fontSize: 40, color: '#fffaf0'}}>{(NAME[c] || c).toUpperCase()}</div>
-        <div style={{transform: `scale(${slam(t0 + ti + 5)}) rotate(-12deg)`, padding: '4px 18px', border: '6px solid #e63946', borderRadius: 12, fontFamily: 'Lilita', fontSize: 44, color: '#e63946', background: 'rgba(255,255,255,.92)'}}>{CFG.cancel || 'CANCELLED'}</div></div>; })}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', transform: `scale(${back(kk / 10)})`, fontFamily: 'Lilita', fontSize: 110, color: '#ffd166', WebkitTextStroke: '5px #1b1430', textShadow: '0 8px 0 #1b1430'}}>{CFG.calls || '✆ 11 CALLS'}</div>
-    </AbsoluteFill>}
-    {sh === 2 && <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', transform: `scale(${back(kk / 10)}) rotate(-3deg)`, fontFamily: 'Lilita', fontSize: 150, color: '#ffffff', WebkitTextStroke: '6px #1b1430', textShadow: '0 10px 0 #1b1430'}}>{CFG.hookA}</div>}
-    {sh === 3 && <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', transform: `scale(${slam(t0 + 3)}) rotate(4deg)`}}>
-        <div style={{padding: '6px 40px', border: '10px solid #e63946', borderRadius: 22, fontFamily: 'Lilita', fontSize: 150, color: '#e63946', background: 'rgba(255,255,255,.94)', boxShadow: '0 14px 0 rgba(0,0,0,.35)'}}>{CFG.hookB}</div></div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', opacity: clamp((k - le - 4) / 8), transform: `translateY(${(1 - eOut((k - le - 4) / 12)) * 30}px)`, fontFamily: 'Lilita', fontSize: 78, color: '#ffd166', WebkitTextStroke: '4px #1b1430'}}>{CFG.hookC}</div>
-    </>}
-    {flash > 0 && <AbsoluteFill style={{background: `rgba(255,255,255,${flash})`}} />}
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 60%, rgba(0,0,0,0) 40%, rgba(5,5,20,.45) 100%)'}} />
+    <div style={{position: 'absolute', right: 40, top: 40, transform: `scale(${slam(tA)})`, transformOrigin: 'right top', display: 'flex', alignItems: 'center', gap: 16, padding: '10px 28px', borderRadius: 22, background: 'rgba(20,16,36,.9)', border: '5px solid #ffd166', fontFamily: 'Lilita', fontSize: 72, color: '#fffaf0'}}>
+      <svg width={64} height={64} viewBox="-32 -32 64 64"><circle r={28} fill="#fffaf0" stroke="#ffd166" strokeWidth={5} /><line x1={0} y1={0} x2={0} y2={-14} stroke="#1b1430" strokeWidth={5} strokeLinecap="round" transform={`rotate(${-30 + k * 0.2})`} /><line x1={0} y1={0} x2={0} y2={-22} stroke="#e63946" strokeWidth={3} strokeLinecap="round" transform={`rotate(${k * 6})`} /></svg>
+      <span>{clockTxt}</span></div>
+    <div style={{position: 'absolute', left: 90, top: 330, display: 'flex', transform: `scale(${slam(tB)}) rotate(-4deg)`, transformOrigin: 'left center'}}>
+      <div style={{padding: '6px 40px', border: '10px solid #e63946', borderRadius: 22, fontFamily: 'Lilita', fontSize: 140, color: '#e63946', background: 'rgba(255,255,255,.94)', boxShadow: '0 14px 0 rgba(0,0,0,.35)'}}>{CFG.hookA}</div></div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 880, textAlign: 'center', opacity: clamp((k - tC) / 10), transform: `translateY(${(1 - eOut((k - tC) / 14)) * 30}px)`, fontFamily: 'Lilita', fontSize: 84, color: '#ffd166', WebkitTextStroke: '5px #1b1430', textShadow: '0 8px 0 #1b1430'}}>{CFG.hookC}</div>
     {bump > 0 && <AbsoluteFill style={{opacity: bump, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10, overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `translateX(${Math.sin(k * 1.7) * 14}px) scale(${1.08 - clamp((k - t2) / 62) * 0.06})`, filter: 'saturate(0.75) contrast(1.1) hue-rotate(-8deg)'}}><Img src={staticFile(BGS.day)} style={{width: W, height: H}} /><Clouds f={-f * 6} n={5} y0={20} y1={120} sp={0.45} op={0.88} /><TreeLights f={f} on={0.3} /></AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,30,80,.28), rgba(20,30,80,.18))', mixBlendMode: 'multiply'}} />

@@ -1,0 +1,6 @@
+node_modules
+build
+out
+audio/*.wav
+public/mix.wav
+voice/*.wav

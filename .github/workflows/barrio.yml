@@ -7,6 +7,7 @@ on:
       frames: {required: true}
       jobs: {default: '20'}
       tag: {required: true}
+      start: {default: '0'}
 permissions:
   contents: write
 jobs:
@@ -28,10 +29,10 @@ jobs:
       - run: npm install --no-audit --no-fund --loglevel=error
       - run: npx remotion bundle src/index.ts --out-dir=build && npx remotion browser ensure
       - name: Render
-        env: {I: '${{ matrix.i }}', N: '${{ inputs.jobs }}', TOTAL: '${{ inputs.frames }}', COMP: '${{ inputs.comp }}'}
+        env: {I: '${{ matrix.i }}', N: '${{ inputs.jobs }}', TOTAL: '${{ inputs.frames }}', COMP: '${{ inputs.comp }}', ST: '${{ inputs.start }}'}
         run: |
           set -e
-          PER=$(( (TOTAL + N - 1) / N )); S=$(( I * PER )); E=$(( S + PER - 1 )); [ $E -ge $TOTAL ] && E=$(( TOTAL - 1 ))
+          PER=$(( (TOTAL + N - 1) / N )); S=$(( ST + I * PER )); E=$(( S + PER - 1 )); [ $E -ge $(( ST + TOTAL )) ] && E=$(( ST + TOTAL - 1 ))
           ok=0
           for try in 1 2; do
             if npx remotion render build $COMP seg.mp4 --frames=$S-$E --muted --gl=swangle --concurrency=4 --crf=16 --x264-preset=veryfast --jpeg-quality=95 --log=error --timeout=400000; then

@@ -79,7 +79,30 @@ const camDe = (t: number): Cam => {
   const yo = seg(t), r = {x: 0, y: 0, z: 0, inc: 0, rot: 0, sy: 0}; let n = 0;
   for (let k = -6; k <= 6; k++) {const u = Math.max(0, t + k * 0.035); if (seg(u) !== yo) continue; const c = camCruda(u), w = Math.exp(-(k * k) / 14); n += w; r.x += c.x * w; r.y += c.y * w; r.z += Math.log(c.z) * w; r.inc += c.inc * w; r.rot += c.rot * w; r.sy += c.sy * w;}
   const z = Math.exp(r.z / n);
-  return {x: r.x / n + (Math.sin(t * 0.23) * 14) / z, y: r.y / n + (Math.sin(t * 0.31 + 1) * 10) / z, z: z * (1 + 0.022 * Math.sin(t * 0.27)), inc: r.inc / n + Math.sin(t * 0.19) * 1.2, rot: r.rot / n + Math.sin(t * 0.35) * 1.3, sy: r.sy / n};
+  return encuadre({x: r.x / n + (Math.sin(t * 0.23) * 14) / z, y: r.y / n + (Math.sin(t * 0.31 + 1) * 10) / z, z: z * (1 + 0.022 * Math.sin(t * 0.27)), inc: r.inc / n + Math.sin(t * 0.19) * 1.2, rot: r.rot / n + Math.sin(t * 0.35) * 1.3, sy: r.sy / n});
+};
+// keep the visible ground rectangle inside the map (never show the paper border or the table)
+const esquinas = (c: Cam) => {
+  const r = (c.rot * Math.PI) / 180, i = (c.inc * Math.PI) / 180, cr = Math.cos(r), sr = Math.sin(r), ci = Math.cos(i), si = Math.sin(i);
+  return [[0, 0], [WD, 0], [0, HT], [WD, HT]].map(([u, v]) => {
+    const a = u - CX, b = v - c.sy, y = (b * PERSP) / (ci * PERSP + b * si), f = PERSP / (PERSP - y * si), x = a / f;
+    return [(x * cr + y * sr) / c.z, (-x * sr + y * cr) / c.z];
+  });
+};
+const enMapa = (c0: Cam): Cam => {
+  const M = 12; let c = {...c0}; let o = esquinas(c);
+  const ox = o.map((p) => p[0]), oy = o.map((p) => p[1]);
+  const k = Math.max(1, (Math.max(...ox) - Math.min(...ox)) / (MW - 2 * M), (Math.max(...oy) - Math.min(...oy)) / (MH - 2 * M));
+  if (k > 1) {c = {...c, z: c.z * k * 1.0005}; o = esquinas(c);}
+  const px = o.map((p) => p[0]), py = o.map((p) => p[1]);
+  return {...c, x: Math.min(Math.max(c.x, M - Math.min(...px)), MW - M - Math.max(...px)), y: Math.min(Math.max(c.y, M - Math.min(...py)), MH - M - Math.max(...py))};
+};
+// if keeping inside the map pushes the subject too far from centre, zoom in a little (max x1.6)
+const encuadre = (c: Cam): Cam => {
+  for (let m = 1; ; m += 0.02) {
+    const n = enMapa({...c, z: c.z * m}), p = proyector(n)(c.x, c.y);
+    if (m >= 1.6 || (p && Math.abs(p.x - CX) <= 640 && p.y - c.sy >= -420 && p.y - c.sy <= 300)) return n;
+  }
 };
 const escZ = (z: number) => cl(Math.pow(0.95 / z, 0.8), 1, 4.2);
 const proyector = (c: Cam) => {

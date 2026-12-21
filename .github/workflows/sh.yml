@@ -1,0 +1,81 @@
+name: shorts-render
+run-name: shorts ${{ github.ref_name }}
+on:
+  push:
+    branches: ['sh-r-*']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 -c "import json;c=json.load(open('render.json'));m=[{'comp':x['comp'],'i':i,'n':x['jobs'],'total':x['frames']} for x in c['comps'] for i in range(x['jobs']) if not x.get('only') or i in x['only']];print('matrix='+json.dumps(m))" >> "$GITHUB_OUTPUT"
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion bundle src/index-sh.ts --out-dir=build
+      - run: tar -cf bundle.tar build
+      - uses: actions/upload-artifact@v4
+        with: {name: bundle, path: bundle.tar, retention-days: 1, compression-level: 0}
+  render:
+    needs: [plan, bundle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: {name: bundle}
+      - run: tar -xf bundle.tar && npx remotion browser ensure
+      - name: render segment
+        env:
+          I: ${{ matrix.job.i }}
+          N: ${{ matrix.job.n }}
+          TOTAL: ${{ matrix.job.total }}
+          COMP: ${{ matrix.job.comp }}
+        run: |
+          set -e
+          PER=$(( (TOTAL + N - 1) / N ))
+          S=$(( I * PER )); E=$(( S + PER - 1 )); [ $E -ge $TOTAL ] && E=$(( TOTAL - 1 ))
+          mkdir -p parts
+          for ((p=S; p<=E; p+=240)); do
+            q=$(( p + 239 )); [ $q -gt $E ] && q=$E
+            f=parts/p$(printf %06d $p).mp4; ok=0
+            for try in 1 2 3; do
+              if npx remotion render build $COMP $f --frames=$p-$q --muted --concurrency=4 --crf=18 --x264-preset=veryfast --jpeg-quality=92 --log=error; then
+                n=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $f | tr -d '\r')
+                [ "$n" = "$(( q - p + 1 ))" ] && { ok=1; break; }
+              fi
+              rm -f $f
+            done
+            [ $ok = 1 ] || exit 1
+            echo "file '$(basename $f)'" >> parts/list.txt
+          done
+          npx remotion ffmpeg -v error -f concat -safe 0 -i parts/list.txt -c copy seg.mp4
+          n=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 seg.mp4 | tr -d '\r')
+          [ "$n" = "$(( E - S + 1 ))" ] || exit 1
+          openssl rand -hex 32 > k.txt
+          openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in seg.mp4 -out seg.bin
+          rm -f k.txt seg.mp4
+          mkdir -p out && mv seg.bin k.enc out/ && echo "$S $E" > out/range.txt
+      - name: push segment
+        run: |
+          cd out && git init -q -b out && git add -A
+          git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm seg
+          for t in 1 2 3 4 5 6 7 8; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-${{ github.ref_name }}-${{ matrix.job.comp }}-${{ matrix.job.i }} && break; sleep $((t * 7 + RANDOM % 10)); done

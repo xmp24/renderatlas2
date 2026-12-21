@@ -76,7 +76,7 @@ const WINS: {c: string; a: number; b: number; arrive: boolean}[] = TL.cardwins;
 const lineAt = (f: number) => { for (let i = LINES.length - 1; i >= 0; i--) if (LINES[i].start <= f) return LINES[i]; return null; };
 const amp = (spk: string, f: number) => {
   for (const l of LINES) if (l.start <= f && f < l.end) {
-    if (l.spk === spk || (l.spk === 'ALL' && spk !== 'N' && spk !== HOST)) return l.env[f - l.start] || 0;
+    if (l.spk === spk || (l.spk === 'ALL' && spk !== 'N' && spk !== HOST)) { const i0 = f - l.start; let m = 0, n = 0; for (let d = -4; d <= 4; d++) { const v = l.env[i0 + d]; if (v !== undefined) { const w = 5 - Math.abs(d); m += v * w; n += w; } } const edge = Math.min(1, i0 / 6, (l.end - f) / 8); return n ? (m / n) * 0.85 * Math.max(0, edge) : 0; }
   }
   return 0;
 };
@@ -271,7 +271,7 @@ const SteamPuffs: React.FC<{f: number; x: number; y: number; k?: number; s?: num
   {Array.from({length: 6}, (_, i) => { const ph = ((f * 1.1 + i * 37) % 200) / 200; return <circle key={i} cx={(160 + Math.sin(ph * 6 + i) * 30 + ph * 30) * s} cy={(400 - ph * 380) * s} r={(18 + ph * 50) * s} fill="#f4f0ea" opacity={(1 - ph) * 0.35 * k} />; })}
 </svg>;
 const Sparkle: React.FC<{f: number; x0: number; x1: number; y0: number; y1: number; n?: number}> = ({f, x0, x1, y0, y1, n = 18}) => <svg style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}} width={W} height={H}>
-  {Array.from({length: n}, (_, i) => { const a = Math.max(0, Math.sin(f * 0.09 + i * 2.3)); const x = x0 + hash(i * 3 + Math.floor((f + i * 20) / 120)) * (x1 - x0), y = y0 + hash(i * 7 + Math.floor((f + i * 20) / 120)) * (y1 - y0); return <path key={i} d={`M${x - 10 * a},${y} L${x + 10 * a},${y} M${x},${y - 7 * a} L${x},${y + 7 * a}`} stroke="#ffffff" strokeWidth={3} opacity={a} strokeLinecap="round" />; })}
+  {Array.from({length: n}, (_, i) => { const ph = f * 0.09 + i * 2.3; const a = Math.max(0, Math.sin(ph)); const cyc = Math.floor(ph / (2 * Math.PI)); const x = x0 + hash(i * 3 + cyc * 17) * (x1 - x0), y = y0 + hash(i * 7 + cyc * 13) * (y1 - y0); return <path key={i} d={`M${x - 10 * a},${y} L${x + 10 * a},${y} M${x},${y - 7 * a} L${x},${y + 7 * a}`} stroke="#ffffff" strokeWidth={3} opacity={a} strokeLinecap="round" />; })}
 </svg>;
 const Jets: React.FC<{f: number; k: number; y?: number; every?: number}> = ({f, k, y = 150, every = 330}) => {
   const c = Math.floor(k / every), u = clamp(((k % every) - 10) / 150);
@@ -586,7 +586,9 @@ const biteOf = (c: string, f: number) => { const i = (c.charCodeAt(0) * 7 + c.ch
 const Crumbs: React.FC<{x: number; y: number; f: number; c: string}> = ({x, y, f, c}) => { const i = (c.charCodeAt(0) * 7 + c.charCodeAt(1) * 3) % 17; const P = 150 + i * 13; const ph = (f + i * 37) % P - 18; if (ph < 0 || ph > 40) return null;
   return <svg style={{position: 'absolute', left: x - 40, top: y - 10, overflow: 'visible'}} width={80} height={80}>{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={40 + (j - 2) * 9 + Math.sin(j * 2) * 4} cy={10 + ph * (1.4 + j * 0.25) + ph * ph * 0.03} r={3.5} fill="#e0a046" stroke={INK} strokeWidth={1.5} opacity={1 - ph / 40} />)}</svg>; };
 // v2: continuous camera = symmetric-kernel average of a piecewise target (eases every change over ~2.5 s, no cuts)
-const camTarget = (f: number): number[] => {
+const CT: Record<number, number[]> = {};
+const camTarget = (f: number): number[] => { if (CT[f]) return CT[f]; const r = camTarget0(f); CT[f] = r; return r; };
+const camTarget0 = (f: number): number[] => {
   const s = SCENES.find((x) => x.start <= f && f < x.end); if (!s || s.type !== 'patio') return [960, 620, 1.04];
   const p = s.p; if (p.crowd) return [960, 640, 1.02];
   const l = lineAt(f); const cast: string[] = p.cast || [];
@@ -602,7 +604,7 @@ const CAMC: Record<number, number[]> = {};
 const camAt = (f: number): number[] => {
   if (CAMC[f]) return CAMC[f];
   let ox = 0, oy = 0, z = 0, wsum = 0;
-  for (let d = -90; d <= 90; d += 6) { const w = 1 - Math.abs(d) / 96; const t = camTarget(f + d); ox += t[0] * w; oy += t[1] * w; z += t[2] * w; wsum += w; }
+  for (let d = -90; d <= 90; d += 1) { const w = 1 - Math.abs(d) / 91; const t = camTarget(f + d); ox += t[0] * w; oy += t[1] * w; z += t[2] * w; wsum += w; }
   const r = [ox / wsum, oy / wsum, z / wsum]; CAMC[f] = r; return r;
 };
 const Patio: React.FC<{s: any; f: number}> = ({s, f}) => {

@@ -1,7 +1,7 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
 import {AbsoluteFill, useCurrentFrame, staticFile, delayRender, continueRender, Img} from 'remotion';
 import {T, CTRY, MAIN} from './geo';
-import {camAt, w2s, View} from './cam';
+import {camAt, camSpeed, w2s, View} from './cam';
 import {drawMap, setShade} from './draw';
 
 export const FONTS = `
@@ -21,6 +21,7 @@ const stroke = (w: number, c = INK) => `${w}px ${w}px 0 ${c}, -${w}px ${w}px 0 $
 const Flag: React.FC<{c: string; h?: number; style?: React.CSSProperties}> = ({c, h = 26, style}) => (c ? <Img src={staticFile(`flags/${c}.svg`)} style={{height: h, width: h * 4 / 3, borderRadius: 4, boxShadow: '0 0 0 2px rgba(255,255,255,0.9)', objectFit: 'cover', ...style}} /> : null);
 
 // ---------------------------------------------------------------- canvas map
+let TMP: HTMLCanvasElement | null = null;
 let shadeHandle: number | null = null; let shadeImg: HTMLImageElement | null = null;
 const useShade = () => {
   const [ok, setOk] = useState(!!shadeImg && shadeImg.complete);
@@ -35,7 +36,19 @@ const useShade = () => {
 const MapCanvas: React.FC<{t: number; v: View}> = ({t, v}) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const ok = useShade();
-  useLayoutEffect(() => { const c = ref.current; if (!c) return; const ctx = c.getContext('2d')!; drawMap(ctx, t, v); }, [t, v[0], v[1], v[2], ok]);
+  useLayoutEffect(() => {
+    const c = ref.current; if (!c) return; const ctx = c.getContext('2d')!;
+    // motion blur on fast camera moves: average n sub-frames over a 0.5-frame shutter
+    const sp = camSpeed(t); const n = Math.max(1, Math.min(6, Math.ceil(sp / 8)));
+    if (n === 1) { drawMap(ctx, t, v); return; }
+    if (!TMP) { TMP = document.createElement('canvas'); TMP.width = 1920; TMP.height = 1080; }
+    const tc = TMP.getContext('2d')!;
+    for (let k = 0; k < n; k++) {
+      const tk = t + (k / (n - 1) - 0.5) * (0.5 / 60);
+      drawMap(tc, tk, camAt(tk));
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(TMP, 0, 0); ctx.globalAlpha = 1;
+    }
+  }, [t, v[0], v[1], v[2], ok]);
   return <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />;
 };
 

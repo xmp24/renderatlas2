@@ -54,10 +54,11 @@ const drawEyes = (ctx: CanvasRenderingContext2D, X: number, Y: number, r: number
 };
 
 
-// ---------- pixel strip ----------
-const TT = 250; // strip width in km
-const lineAt = (D: Data, s: number) => { const l = D.line, n = l.n; let u = ((s / l.L) % 1 + 1) % 1 * n; const i = Math.floor(u) % n, j = (i + 1) % n, f = u - Math.floor(u);
+// ---------- pixel strip (buffer(country) - country, clipped square pixels) ----------
+const lineAt = (D: Data, s: number) => { const l = D.line, n = l.n; const u = (((s / l.L) % 1) + 1) % 1 * n; const i = Math.floor(u) % n, j = (i + 1) % n, f = u - Math.floor(u);
   return [l.C[i * 2] * (1 - f) + l.C[j * 2] * f, l.C[i * 2 + 1] * (1 - f) + l.C[j * 2 + 1] * f, l.N[i * 2] * (1 - f) + l.N[j * 2] * f, l.N[i * 2 + 1] * (1 - f) + l.N[j * 2 + 1] * f]; };
+const addPoly = (p: Path2D, q: number[]) => { p.moveTo(q[0], q[1]); for (let j = 2; j < q.length; j += 2) p.lineTo(q[j], q[j + 1]); p.closePath(); };
+const LP = (D: Data) => { const l = D.line; if (!l._B) { l._B = new Path2D(); for (const g of l.B) for (const r of g) addPoly(l._B, r); l._E = new Path2D(); addPoly(l._E, l.E); l._ch = l.ch.map((c: number[][]) => { const p = new Path2D(); for (const q of c) addPoly(p, q); return p; }); } return l; };
 const flagData = new Map<string, {w: number; h: number; d: Uint8ClampedArray}>();
 const flagPx = (k: string, w: number, h: number) => { const key = k + '_' + w + '_' + h; let r = flagData.get(key); if (!r) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true})!; const im = flagTrue(k) as any; if (im) x.drawImage(im, 0, 0, w, h); else { x.fillStyle = '#999'; x.fillRect(0, 0, w, h); } r = {w, h, d: x.getImageData(0, 0, w, h).data}; flagData.set(key, r); } return r; };
 const hx2 = (r: number, g: number, b: number) => '#' + ((1 << 24) + (Math.round(r) << 16) + (Math.round(g) << 8) + Math.round(b)).toString(16).slice(1);
@@ -66,38 +67,27 @@ const mixc = (a: number[], b: number[], u: number) => hx2(a[0] + (b[0] - a[0]) *
 const dominant = (f: {w: number; d: Uint8ClampedArray}, x0: number, y0: number, w: number, h: number) => { const m = new Map<number, number[]>(); let best: number[] = [0, 0, 0, 0];
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { const i = (y * f.w + x) * 4; const k = (f.d[i] >> 5) * 64 + (f.d[i + 1] >> 5) * 8 + (f.d[i + 2] >> 5); let v = m.get(k); if (!v) { v = [0, 0, 0, 0]; m.set(k, v); } v[0] += f.d[i]; v[1] += f.d[i + 1]; v[2] += f.d[i + 2]; v[3]++; if (v[3] > best[3]) best = v; }
   return [best[0] / best[3], best[1] / best[3], best[2] / best[3]]; };
+// stepwise downscale so small emblems stay smooth
+const small = (im: any) => { if (!im) return im; let c = im; while (c.width > 220) { const n = document.createElement('canvas'); n.width = Math.round(c.width / 2); n.height = Math.round(c.height / 2); const x = n.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, n.width, n.height); c = n; } return c; };
 const build = (D: Data, e: any) => {
-  if (e._b) return e._b; const R = D.line.rows as number, n = e.cols as number, N = n * R; const Q = 4;
-  const cols = Math.min(n, 220); const f = flagPx(e.c, cols * Q, R * Q); const cd: number[][] = new Array(N); const quad: number[][] = new Array(N); const cen = new Float32Array(N * 2); const ang = new Float32Array(N); const cs = new Float32Array(N);
-  const s0 = e.s0m, s1 = Math.max(e.s1m, e.s0m + 12); const paths = new Map<string, Path2D>(); const grid = new Path2D(); const outl = new Path2D();
-  const L: number[][] = []; for (let j = 0; j <= n; j++) L.push(lineAt(D, s0 + (s1 - s0) * j / n));
-  const pt = (j: number, i: number) => { const l = L[j]; const v = (i / R) * 2 - 1; return [l[0] + l[2] * v, l[1] + l[3] * v]; };
-  for (let j = 0; j < n; j++) for (let i = 0; i < R; i++) {
-    const q = j * R + i; const a = pt(j, i), b = pt(j + 1, i), c = pt(j + 1, i + 1), d = pt(j, i + 1); quad[q] = [...a, ...b, ...c, ...d];
-    cen[q * 2] = (a[0] + b[0] + c[0] + d[0]) / 4; cen[q * 2 + 1] = (a[1] + b[1] + c[1] + d[1]) / 4; ang[q] = Math.atan2(b[1] - a[1], b[0] - a[0]); cs[q] = Math.hypot(d[0] - a[0], d[1] - a[1]);
-    let fx = Math.floor(((j + 0.5) / n) * cols); if (!e.lr) fx = cols - 1 - fx; const fy = e.to ? R - 1 - i : i; const col = dominant(f, fx * Q, fy * Q, Q, Q); cd[q] = col; const h = hx2(col[0], col[1], col[2]);
-    let p = paths.get(h); if (!p) { p = new Path2D(); paths.set(h, p); } p.moveTo(a[0], a[1]); p.lineTo(b[0], b[1]); p.lineTo(c[0], c[1]); p.lineTo(d[0], d[1]); p.closePath();
-  }
-  if (e.s1m - e.s0m > 15) { for (let i = 1; i < R; i++) for (let j = 0; j <= n; j++) { const a = pt(j, i); if (j) grid.lineTo(a[0], a[1]); else grid.moveTo(a[0], a[1]); }
-    for (let j = 1; j < n; j++) { const a = pt(j, 0), b = pt(j, R); grid.moveTo(a[0], a[1]); grid.lineTo(b[0], b[1]); } }
-  for (const i of [0, R]) for (let j = 0; j <= n; j++) { const a = pt(j, i); if (j) outl.lineTo(a[0], a[1]); else outl.moveTo(a[0], a[1]); }
-  for (const j of [0, n]) { const a = pt(j, 0), b = pt(j, R); outl.moveTo(a[0], a[1]); outl.lineTo(b[0], b[1]); }
-  // source colours: flag as seen on the staged silhouette (cover fit)
-  const im: any = flagTrue(e.c); const iw = im ? im.width : 3, ih = im ? im.height : 2; const w = e.sb[2] - e.sb[0], h = e.sb[3] - e.sb[1]; const sc = Math.max(w / iw, h / ih); const F2 = flagPx(e.c, 300, Math.max(2, Math.round(300 * ih / iw)));
+  if (e._b) return e._b; const N = e.cel.length as number; const im: any = flagTrue(e.c); const iw = im ? im.width : 3, ih = im ? im.height : 2; const FW = 120, FH = 80; const f = flagPx(e.c, FW, FH);
+  const cd: number[][] = []; const paths = new Map<string, Path2D>(); const grid = new Path2D(); const seg = new Path2D(); for (const q of e.seg) addPoly(seg, q); const cp: Path2D[] = [];
+  for (let q = 0; q < N; q++) { const x = Math.round(clamp(e.uv[q * 2] * FW - 6, 0, FW - 12)), y = Math.round(clamp(e.uv[q * 2 + 1] * FH - 7, 0, FH - 14)); const col = dominant(f, x, y, 12, 14); cd.push(col); const h = hx2(col[0], col[1], col[2]); let p = paths.get(h); if (!p) { p = new Path2D(); paths.set(h, p); } addPoly(p, e.cel[q]); addPoly(grid, e.cel[q]); const o = new Path2D(); addPoly(o, e.cel[q]); cp.push(o); }
+  const w = e.sb[2] - e.sb[0], h = e.sb[3] - e.sb[1]; const sc = Math.max(w / iw, h / ih); const F2 = flagPx(e.c, 300, Math.max(2, Math.round(300 * ih / iw)));
   const sx = (e.sb[0] + e.sb[2]) / 2 - iw * sc / 2, sy = (e.sb[1] + e.sb[3]) / 2 - ih * sc / 2; const src: number[][] = new Array(N);
   for (let q = 0; q < N; q++) { const X = clamp((e.px[q * 2] - sx) / (iw * sc), 0, 0.999), Y = clamp((e.px[q * 2 + 1] - sy) / (ih * sc), 0, 0.999); const i = (Math.floor(Y * F2.h) * F2.w + Math.floor(X * F2.w)) * 4; src[q] = [F2.d[i], F2.d[i + 1], F2.d[i + 2]]; }
-  const sil = new Path2D(); for (const q of e.S) { for (let j = 0; j < q.length; j += 2) { if (j) sil.lineTo(q[j], q[j + 1]); else sil.moveTo(q[j], q[j + 1]); } sil.closePath(); }
-  e._b = {R, n, N, cd, quad, cen, ang, cs, paths, grid, outl, src, sil, sil2: src.map((c) => hx2(c[0], c[1], c[2]))}; return e._b;
+  const sil = new Path2D(); for (const q of e.S) addPoly(sil, q);
+  e._b = {N, cd, paths, grid, seg, cp, src, sil, sil2: src.map((c) => hx2(c[0], c[1], c[2])), im: small(im)}; return e._b;
 };
-const relT = (e: any, j: number, i: number, R: number) => e.tb + (e.te - e.fl - e.tb) * ((j + (i * 0.8 + 0.2 * hash(j * 7 + i)) / R) / e.cols);
+const relT = (e: any, q: number) => e.tb + (e.te - e.fl - e.tb) * clamp(e.rel[q] * 0.97 + 0.03 * hash(q * 7 + e.idx));
+// true-proportion flags printed on the placed pixels (background keeps the pixel colours)
+const drawFlags = (ctx: CanvasRenderingContext2D, e: any, b: any, z: number, al: number) => { if (al <= 0 || !b.im) return; ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.clip(b.seg); ctx.globalAlpha *= al; for (const [x, y, an, w, h] of e.flg) { ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.drawImage(b.im, -w / 2, -h / 2, w, h); ctx.restore(); } ctx.restore(); };
 const covOf = (e: any, t: number) => clamp((t - e.tb - e.fl) / Math.max(0.05, e.te - e.fl - e.tb));
 const roundCov = (D: Data, t: number) => {
   const {r} = roundAt(D, t); let cnt = 0, km = 0; let cur: any = null;
   for (const e of D.EV) { if (e.r !== r || t < e.t) continue; cur = e; if (t >= e.tb + e.fl) { const u = covOf(e, t); km = Math.max(km, e.s0 + (e.s1 - e.s0) * u); cnt = u >= 1 ? e.cnt : Math.max(cnt, e.cnt - 1); } }
   return {r, cnt, km, cur};
 };
-const bandPath = (D: Data, a: number, b: number, v = 0) => { const p = new Path2D(); const n = Math.max(2, Math.ceil((b - a) / 25)); for (let i = 0; i <= n; i++) { const l = lineAt(D, a + (b - a) * i / n); const x = l[0] + l[2] * v, y = l[1] + l[3] * v; if (i) p.lineTo(x, y); else p.moveTo(x, y); } return p; };
-
 const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number, TH?: any) => {
   const cam = TH ? {cx: TH.cx, cy: TH.cy, z: TH.z} : camAt(D, f); const z = cam.z; const ox = W / 2 - cam.cx * z, oy = H / 2 - cam.cy * z;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -105,29 +95,29 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number,
   ctx.setTransform(z, 0, 0, z, ox, oy);
   const vx0 = cam.cx - W / 2 / z, vx1 = cam.cx + W / 2 / z, vy0 = cam.cy - H / 2 / z, vy1 = cam.cy + H / 2 / z;
   for (const p of PIECES) { if (!p.path) continue; const b = p.bbox; if (b[2] / 4 < vx0 || b[0] / 4 > vx1 || b[3] / 4 < vy0 || b[1] / 4 > vy1) continue; ctx.fillStyle = '#f3ead2'; ctx.fill(p.path); ctx.lineWidth = 1.1 / z; ctx.strokeStyle = '#c4b590'; ctx.stroke(p.path); }
-  const HP = hostPath(D); const hb = HOSTB[D.host]; const fl = flagK(KOF[D.host]);
-  ctx.save(); ctx.clip(HP); if (fl) drawCover(ctx, fl, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); ctx.restore();
-  ctx.lineWidth = 3 / z; ctx.strokeStyle = '#1b1b1b'; ctx.stroke(HP);
-  // empty track where the pixels will go
-  const RLm = D.line.L; const l0 = lineAt(D, 0); const tw = 2 * Math.hypot(l0[2], l0[3]); const dU = ease(clamp((t - 0.6) / 3.2));
-  if (dU > 0) { const p = bandPath(D, 0, RLm * dU); ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.lineWidth = tw + 5 / z; ctx.strokeStyle = 'rgba(20,40,70,0.55)'; ctx.stroke(p); ctx.lineWidth = tw; ctx.strokeStyle = '#dbe9f5'; ctx.stroke(p);
-    ctx.lineWidth = 2.5 / z; ctx.strokeStyle = 'rgba(40,80,130,0.55)'; ctx.setLineDash([12 / z, 9 / z]); ctx.stroke(p); ctx.setLineDash([]); }
+  const HP = hostPath(D); const hb = HOSTB[D.host]; const fl = flagK(KOF[D.host]); const ln = LP(D); const tw = ln.T as number; const RLm = ln.L as number;
   const {r, rt} = roundAt(D, t); const st = roundCov(D, t); const fadeOld = clamp((t - rt) / 0.6);
   const vis = D.EV.filter((e: any) => (e.r === r && t >= e.t) || (e.r === r - 1 && fadeOld < 1));
+  if (ln.isl) { ctx.fillStyle = 'rgba(255,255,255,0.20)'; ctx.fill(ln._E); }
+  // empty strip glued to the border
+  const dU = ease(clamp((t - 0.6) / 3.2)) * ln.ch.length; if (dU > 0) { if (dU >= ln.ch.length) { ctx.fillStyle = '#dbe9f5'; ctx.fill(ln._B, 'evenodd'); ctx.lineWidth = 2.5 / z; ctx.strokeStyle = 'rgba(20,40,70,0.6)'; ctx.stroke(ln._B); } else for (let i = 0; i < dU; i++) { ctx.fillStyle = '#dbe9f5'; ctx.strokeStyle = '#dbe9f5'; ctx.lineWidth = 0.6 / z; ctx.fill(ln._ch[i]); ctx.stroke(ln._ch[i]); } }
   // --- placed pixels ---
   for (const e of vis) {
     if (t < e.tb + e.fl * 0.9) continue; const b = build(D, e); ctx.globalAlpha = e.r === r ? 1 : 1 - fadeOld;
-    if (t >= e.te + 0.2) { for (const [c, p] of b.paths) { ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 0.7 / z; ctx.fill(p); ctx.stroke(p); } ctx.lineWidth = 1 / z; ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.stroke(b.grid); ctx.lineWidth = 2.6 / z; ctx.strokeStyle = '#111'; ctx.stroke(b.outl); }
-    else for (let q = 0; q < b.N; q++) { const la = relT(e, Math.floor(q / b.R), q % b.R, b.R) + e.fl; if (t < la) continue; const k = b.quad[q]; ctx.beginPath(); ctx.moveTo(k[0], k[1]); ctx.lineTo(k[2], k[3]); ctx.lineTo(k[4], k[5]); ctx.lineTo(k[6], k[7]); ctx.closePath(); const w = clamp(1 - (t - la) / 0.2) * 0.7; ctx.fillStyle = mixc(b.cd[q], [255, 255, 255], w); ctx.fill(); ctx.lineWidth = 1 / z; ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.stroke(); }
+    if (t >= e.te + 0.2) { for (const [c, p] of b.paths) { ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 0.8 / z; ctx.fill(p); ctx.stroke(p); } drawFlags(ctx, e, b, z, clamp((t - e.te - 0.2) / 0.3)); ctx.lineWidth = 1 / z; ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.stroke(b.grid); ctx.lineWidth = 2.6 / z; ctx.strokeStyle = '#111'; ctx.lineJoin = 'round'; ctx.stroke(b.seg); }
+    else for (let q = 0; q < b.N; q++) { const la = relT(e, q) + e.fl; if (t < la) continue; const w = clamp(1 - (t - la) / 0.2) * 0.7; const c = mixc(b.cd[q], [255, 255, 255], w); ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 0.8 / z; ctx.fill(b.cp[q]); ctx.stroke(b.cp[q]); ctx.lineWidth = 1 / z; ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.stroke(b.cp[q]); }
     ctx.globalAlpha = 1;
   }
+  const CH = ln._ch as Path2D[]; const nC = CH.length; const glow = (i: number, c: string) => { ctx.fillStyle = c; ctx.fill(CH[i]); };
   // --- missing gap when a round fails ---
   const fail = D.CARDS.find((c: any) => c.k === 'fail' && t >= c.t0 - 0.05 && t < c.t1); let gap: any = null;
-  if (fail) { const a = st.km / D.ringL * RLm; const p = bandPath(D, a, RLm); const pu = 0.55 + 0.25 * Math.sin((t - fail.t0) * 7); const u = clamp((t - fail.t0) / 0.3) * clamp((fail.t1 - t) / 0.3); ctx.lineWidth = tw; ctx.strokeStyle = `rgba(229,57,53,${pu * u})`; ctx.stroke(p); gap = {s: (a + RLm) / 2, km: D.ringL - st.km, u}; }
+  if (fail) { const a = st.km / D.ringL; const pu = 0.6 + 0.2 * Math.sin((t - fail.t0) * 7); const u = clamp((t - fail.t0) / 0.3) * clamp((fail.t1 - t) / 0.3); for (let i = Math.ceil(a * nC); i < nC; i++) glow(i, `rgba(229,57,53,${pu * u})`); gap = {s: (a + 1) / 2 * RLm, km: D.ringL - st.km, u}; }
   // --- light wave when the ring closes ---
   const clo = vis.find((e: any) => e.closer && e.r === r && t >= e.te && t < e.te + 1.9);
-  if (clo) { const u = (t - clo.te) / 1.5; ctx.lineCap = 'round'; if (u < 1.08) for (let i = 0; i < 14; i++) { const h = u * RLm - i * RLm * 0.012; if (h < 0 || h > RLm) continue; ctx.lineWidth = tw * 1.25; ctx.strokeStyle = `rgba(255,250,200,${0.75 * (1 - i / 14)})`; ctx.stroke(bandPath(D, Math.max(0, h - RLm * 0.012), h)); }
-    const v = clamp(1 - Math.abs(t - clo.te - 1.6) / 0.3); if (v > 0) { ctx.lineWidth = tw * (1 + 0.25 * v); ctx.strokeStyle = `rgba(255,255,255,${0.55 * v})`; ctx.stroke(bandPath(D, 0, RLm)); } ctx.lineCap = 'butt'; }
+  if (clo) { const h = (t - clo.te) / 1.5 * nC; for (let i = 0; i < nC; i++) { const d = h - i; if (d >= 0 && d < nC * 0.16) glow(i, `rgba(255,250,200,${0.85 * (1 - d / (nC * 0.16))})`); } const v = clamp(1 - Math.abs(t - clo.te - 1.6) / 0.3); if (v > 0) { ctx.fillStyle = `rgba(255,255,255,${0.6 * v})`; ctx.fill(ln._B, 'evenodd'); } }
+  // host on top: the inner edge of the strip IS its border
+  ctx.save(); ctx.clip(HP); if (fl) drawCover(ctx, fl, hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]); ctx.restore();
+  ctx.lineJoin = 'round'; ctx.lineWidth = (ln.isl ? 1.8 : 3) / z; ctx.strokeStyle = '#1b1b1b'; ctx.stroke(HP); if (ln.isl) { ctx.lineWidth = 2.6 / z; ctx.stroke(ln._E); }
   // --- staged silhouettes and flying pixels ---
   for (const e of vis) {
     if (e.r !== r || t >= e.te + 0.05) continue; const b = build(D, e); const pop = back(clamp((t - e.t) / 0.32)); const br = clamp((t - e.tb + 0.14) / 0.18);
@@ -136,10 +126,10 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number,
       ctx.save(); ctx.clip(b.sil); const fe = flagTrue(e.c); if (fe) drawCover(ctx, fe, e.sb[0], e.sb[1], e.sb[2] - e.sb[0], e.sb[3] - e.sb[1]); ctx.restore();
       ctx.lineJoin = 'round'; ctx.lineWidth = 3 / z; ctx.strokeStyle = '#fff'; ctx.stroke(b.sil); ctx.lineWidth = 1.4 / z; ctx.strokeStyle = '#111'; ctx.stroke(b.sil); ctx.restore(); }
     if (br > 0) { const ss = e.ss;
-      for (let q = 0; q < b.N; q++) { const j = Math.floor(q / b.R), i = q % b.R; const tr = relT(e, j, i, b.R); const u = clamp((t - tr) / e.fl); if (u >= 1) continue; const x0 = e.px[q * 2], y0 = e.px[q * 2 + 1];
+      for (let q = 0; q < b.N; q++) { const tr = relT(e, q); const u = clamp((t - tr) / e.fl); if (u >= 1) continue; const x0 = e.px[q * 2], y0 = e.px[q * 2 + 1];
         if (u <= 0) { ctx.globalAlpha = br; ctx.fillStyle = b.sil2[q]; ctx.fillRect(x0 - ss * 0.5, y0 - ss * 0.5, ss, ss); if (ss * z > 4) { ctx.lineWidth = 0.8 / z; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.strokeRect(x0 - ss * 0.5, y0 - ss * 0.5, ss, ss); } ctx.globalAlpha = 1; continue; }
-        const k = u * u * (3 - 2 * u); const x1 = b.cen[q * 2], y1 = b.cen[q * 2 + 1]; const d = Math.hypot(x1 - x0, y1 - y0); const arc = Math.sin(Math.PI * u) * clamp(d * 0.22, 12 / z, 90 / z) * (0.75 + 0.5 * hash(q + e.idx * 31));
-        const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k - arc; const s = (ss + (b.cs[q] - ss) * k) * (1 + 0.25 * Math.sin(Math.PI * u)); const c = Math.cos(b.ang[q] * k), sn = Math.sin(b.ang[q] * k);
+        const k = u * u * (3 - 2 * u); const x1 = e.cc[q * 2], y1 = e.cc[q * 2 + 1]; const d = Math.hypot(x1 - x0, y1 - y0); const arc = Math.sin(Math.PI * u) * clamp(d * 0.22, 12 / z, 90 / z) * (0.75 + 0.5 * hash(q + e.idx * 31));
+        const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k - arc; const s = (ss + (e.ca[q] - ss) * k) * (1 + 0.25 * Math.sin(Math.PI * u)); const an = Math.sin(Math.PI * k) * (hash(q * 3 + 1) - 0.5) * 1.6; const c = Math.cos(an), sn = Math.sin(an);
         const w = s / 2; ctx.beginPath(); ctx.moveTo(x - w * c + w * sn, y - w * sn - w * c); ctx.lineTo(x + w * c + w * sn, y + w * sn - w * c); ctx.lineTo(x + w * c - w * sn, y + w * sn + w * c); ctx.lineTo(x - w * c - w * sn, y - w * sn + w * c); ctx.closePath();
         ctx.fillStyle = mixc(b.src[q], b.cd[q], k); ctx.fill(); ctx.lineWidth = 1 / z; ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.stroke(); } }
   }
@@ -150,15 +140,12 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number,
   ctx.fillStyle = 'rgba(255,110,140,0.45)'; for (const sgn of [-1, 1]) { ctx.beginPath(); ctx.ellipse(fx + sgn * fr * 1.9, fy + fr, fr * 0.45, fr * 0.25, 0, 0, Math.PI * 2); ctx.fill(); }
   drawEyes(ctx, fx, fy, fr, t, 0.3, look[0], look[1], scared); ctx.lineCap = 'round'; ctx.strokeStyle = '#111'; ctx.lineWidth = Math.max(2, fr * 0.16);
   if (scared) { ctx.beginPath(); ctx.ellipse(fx, fy + fr * 1.45, fr * 0.3, fr * 0.38, 0, 0, Math.PI * 2); ctx.fillStyle = '#5a1010'; ctx.fill(); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(fx, fy + fr * 1.05, fr * 0.4, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
-  // names and faces on the strip
-  const th = tw * z; const upk = z * tw / TT;
-  for (const e of vis) { if (t < e.te + 0.05) continue; const len = (e.s1m - e.s0m) * upk; const a = clamp((t - e.te - 0.05) / 0.25) * (e.r === r ? 1 : 1 - fadeOld); const mid = (e.s0m + e.s1m) / 2; ctx.globalAlpha = a;
-    const er = Math.min(th * 0.27, 15); const fs = Math.min(34, th * 0.62); ctx.font = `${fs}px Lilita`; const txt = e.n.toUpperCase(); const tl = ctx.measureText(txt).width + txt.length * 1.2; const eyesW = er * 4.4; const full = tl + eyesW + 10 < len * 0.94; const only = !full && tl < len * 0.92;
-    const a1 = lineAt(D, mid + 10), a0 = lineAt(D, mid - 10); const dir = a1[0] - a0[0] >= 0 ? 1 : -1; const tot = full ? tl + eyesW : tl; 
-    if (full || (!only && len > eyesW * 1.05)) { const s = full ? mid - dir * (tot / 2 - eyesW / 2) / upk : mid; const l = lineAt(D, s), l2 = lineAt(D, s + 8), l1 = lineAt(D, s - 8); const [X, Y] = S(l[0], l[1]); ctx.save(); ctx.translate(X, Y); ctx.rotate(Math.atan2((l2[1] - l1[1]) * dir, (l2[0] - l1[0]) * dir)); drawEyes(ctx, 0, 0, er, t, hash(e.idx), 0, 0); ctx.restore(); }
-    if (full || only) { let s = mid - dir * (full ? tot / 2 - eyesW : tl / 2) / upk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const gl: any[] = [];
-      for (const ch of txt) { const w = ctx.measureText(ch).width + 1.2; const c = s + dir * w / 2 / upk; const l = lineAt(D, c), l2 = lineAt(D, c + 8), l1 = lineAt(D, c - 8); const [X, Y] = S(l[0], l[1]); gl.push([ch, X, Y, Math.atan2((l2[1] - l1[1]) * dir, (l2[0] - l1[0]) * dir)]); s += dir * w / upk; }
-      for (const pass of [0, 1]) for (const [ch, X, Y, an] of gl) { ctx.save(); ctx.translate(X, Y); ctx.rotate(an); if (!pass) { ctx.lineWidth = fs * 0.24; ctx.strokeStyle = '#111'; ctx.strokeText(ch, 0, 0); } else { ctx.fillStyle = '#fff'; ctx.fillText(ch, 0, 0); } ctx.restore(); } }
+  // names and faces on the strip (follow a smoothed centre line so the text never shakes)
+  const labs = vis.filter((e: any) => e.r === r && e.lab && t >= e.te + 0.05); const nR = D.EV.filter((e: any) => e.r === r).length;
+  for (const e of vis) { if (t < e.te + 0.05) continue; const a = clamp((t - e.te - 0.05) / 0.25) * (e.r === r ? 1 : 1 - fadeOld); ctx.globalAlpha = a;
+    if (e.gl.length) { const fs = e.fs * z; ctx.font = `${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; for (const pass of [0, 1]) for (const [ch, x, y, an] of e.gl) { const [X, Y] = S(x, y); ctx.save(); ctx.translate(X, Y); ctx.rotate(an); if (!pass) { ctx.lineWidth = fs * 0.27; ctx.strokeStyle = '#111'; ctx.strokeText(ch, 0, 0); } else { ctx.fillStyle = '#fff'; ctx.fillText(ch, 0, 0); } ctx.restore(); } }
+    if (e.eye) { const [X, Y] = S(e.eye[0], e.eye[1]); ctx.save(); ctx.translate(X, Y); ctx.rotate(e.eye[2]); drawEyes(ctx, 0, 0, tw * z * 0.25, t, hash(e.idx), 0, 0); ctx.restore(); }
+    if (e.lab && e.r === r && (e.s1m - e.s0m) * z > 26) { const age = labs.length - 1 - labs.indexOf(e); const la = nR <= 14 ? 1 : age < 3 ? 1 : 0; if (la) { const l = lineAt(D, (e.s0m + e.s1m) / 2); const [X0, Y0] = S(l[0] + l[2] * 1.15, l[1] + l[3] * 1.15); const nn = Math.hypot(l[2], l[3]) || 1; const nx = l[2] / nn, ny = l[3] / nn; ctx.font = '21px Lilita'; const txt = e.n.toUpperCase(); const w = ctx.measureText(txt).width; const X = X0 + nx * (w / 2 + 10), Y = Y0 + ny * 18; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.strokeText(txt, X, Y); ctx.fillStyle = '#fff'; ctx.fillText(txt, X, Y); } }
     ctx.globalAlpha = 1; }
   // staged country: face, name, ruler with km
   for (const e of vis) { if (e.r !== r || t >= e.tb + 0.12) continue; const pop = back(clamp((t - e.t) / 0.32)); const a = 1 - clamp((t - e.tb + 0.08) / 0.2); const [X, Y] = S(e.rc[0], e.rc[1]); ctx.globalAlpha = a; const er = clamp(e.es * z, 0, 24) * pop; if (er > 3) drawEyes(ctx, X, Y, er, t, hash(e.idx), 0.3, 0.3);
@@ -166,12 +153,10 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number,
     const pl = (s: string, x: number, y: number, fs: number, col: string) => { ctx.font = `${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = fs * 0.24; ctx.strokeStyle = '#111'; ctx.strokeText(s, x, y); ctx.fillStyle = col; ctx.fillText(s, x, y); };
     if (ru > 0) { const ex = ax + (bx - ax) * ru, ey = ay + (by - ay) * ru; const L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L, ny = (bx - ax) / L; const line = (w: number, c: string) => { ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); for (const [px, py, h] of [[ax, ay, 13], [ex, ey, 13]] as number[][]) { ctx.moveTo(px - nx * h, py - ny * h); ctx.lineTo(px + nx * h, py + ny * h); } if (L > 60) for (let i = 1; i < 10; i++) if (i / 10 < ru) { const px = ax + (bx - ax) * i / 10, py = ay + (by - ay) * i / 10; ctx.moveTo(px - nx * 6, py - ny * 6); ctx.lineTo(px + nx * 6, py + ny * 6); } ctx.stroke(); }; line(9, '#111'); line(4, '#ffd23f'); }
     const by2 = (e.sb[3] - e.sb[1]) * z / 2; const LY = Y + Math.max(er * 1.5 + 22, Math.min(by2 + 24, 150)); pl(e.n.toUpperCase(), X, LY, 32 * pop, '#fff'); pl(`${e.L < 1 ? '<1' : nf(e.L * ru)} km`, X, LY + 32, 30 * pop, '#ffd23f'); if (e.zoom > 1) pl(`ZOOM ×${e.zoom}`, X, Y - by2 - 26, 20, '#7fd3ff'); ctx.globalAlpha = 1; }
-  if (gap) { const l = lineAt(D, gap.s); let [X, Y] = S(l[0], l[1]); X = clamp(X, 230, W - 230); Y = clamp(Y, 330, H - 150); ctx.globalAlpha = gap.u; ctx.font = '46px Lilita'; const s = `${nf(gap.km)} km MISSING`; const w = ctx.measureText(s).width + 44; ctx.beginPath(); (ctx as any).roundRect(X - w / 2, Y - 36, w, 72, 16); ctx.fillStyle = '#e53935'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, X, Y + 2); ctx.globalAlpha = 1; }
+  if (gap) { const l = lineAt(D, gap.s); let [X, Y] = S(l[0] + l[2] * 1.4, l[1] + l[3] * 1.4); const gn = Math.hypot(l[2], l[3]) || 1; X = clamp(X + l[2] / gn * 215, 230, W - 230); Y = clamp(Y + l[3] / gn * 50, 330, H - 130); ctx.globalAlpha = gap.u; ctx.font = '46px Lilita'; const s = `${nf(gap.km)} km MISSING`; const w = ctx.measureText(s).width + 44; ctx.beginPath(); (ctx as any).roundRect(X - w / 2, Y - 36, w, 72, 16); ctx.fillStyle = '#e53935'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, X, Y + 2); ctx.globalAlpha = 1; }
   if (TH) return;
-  for (const b of D.BUB) { if (t < b.t0 || t >= b.t1) continue; let X = fx, Y = fy - fr * 1.6;
-    if (b.ev >= 0) { const e = D.EV[b.ev]; const v = clamp((t - e.tb) / Math.max(0.05, e.te - e.tb)); const k = v * v * (3 - 2 * v); const p = S(e.rc[0] + (e.fc[0] - e.rc[0]) * k, e.rc[1] + (e.fc[1] - e.rc[1]) * k); X = p[0]; Y = p[1] - clamp(e.es * z, 4, 22) - 8; }
-    const u = back(clamp((t - b.t0) / 0.3)); const o = 1 - clamp((t - b.t1 + 0.25) / 0.25);
-    if (b.side) { const er = b.ev < 0 ? fr * 1.6 : clamp(D.EV[b.ev].es * z, 4, 22); drawSide(ctx, X, b.ev < 0 ? Y + er : Y + er + 8, er, b.txt, u, o, b.ev < 0, b.side); } else drawBubble(ctx, X, Y, b.txt, u, o, b.ev < 0); }
+  for (const b of D.BUB) { if (t < b.t0 || t >= b.t1) continue; const u = back(clamp((t - b.t0) / 0.3)); const o = 1 - clamp((t - b.t1 + 0.25) / 0.25); if (b.ev < 0) { drawBubble(ctx, fx, fy - fr * 1.6, b.txt, u, o, true); continue; }
+    const p = S(D.EV[b.ev].rc[0], D.EV[b.ev].rc[1]); drawFree(ctx, p[0] + b.ox, p[1] + b.oy, p[0] + b.tx, p[1] + b.ty, b.txt, u, o); }
 };
 const drawBubble = (ctx: CanvasRenderingContext2D, X: number, Y: number, txt: string, u: number, o: number, host: boolean) => {
   ctx.save(); ctx.font = '34px Fredoka'; ctx.font = '700 34px Fredoka';
@@ -194,18 +179,15 @@ const drawBubble = (ctx: CanvasRenderingContext2D, X: number, Y: number, txt: st
   lines.forEach((l, i) => ctx.fillText(l, bx + bw / 2, by + 13 + 20 + i * 40));
   ctx.restore();
 };
-// bubble placed beside the country (used when there is no room above it)
-const drawSide = (ctx: CanvasRenderingContext2D, X: number, CY: number, er: number, txt: string, u: number, o: number, host: boolean, side: string) => {
+// speech bubble at a precomputed free spot; the tail points at the country
+const drawFree = (ctx: CanvasRenderingContext2D, CX: number, CY: number, tx: number, ty: number, txt: string, u: number, o: number) => {
   ctx.save(); ctx.font = '700 34px Fredoka'; const lines: string[] = []; let cur = '';
   for (const w of txt.split(' ')) { const s = cur ? cur + ' ' + w : w; if (ctx.measureText(s).width > 420 && cur) { lines.push(cur); cur = w; } else cur = s; } if (cur) lines.push(cur);
-  const bw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 44, bh = lines.length * 40 + 26, d = er * 1.9 + 44; const R = side === 'r';
-  const bx = clamp(R ? X + d : X - d - bw, 20, W - bw - 20), by = clamp(CY - bh / 2, 96, H - bh - 140);
-  const ex = R ? bx : bx + bw, tipX = X + (R ? 1 : -1) * (er * 1.9 + 6), my = clamp(CY, by + 30, by + bh - 30);
-  ctx.globalAlpha = o; ctx.translate(ex, my); ctx.scale(u, u); ctx.translate(-ex, -my);
-  const box = new Path2D(); box.roundRect(bx, by, bw, bh, 22); const tail = new Path2D(); tail.moveTo(ex + (R ? 3 : -3), my - 13); tail.lineTo(tipX, CY); tail.lineTo(ex + (R ? 3 : -3), my + 13); tail.closePath();
-  ctx.save(); ctx.translate(0, 6); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fill(box); ctx.restore();
-  const bg = host ? '#fff3c4' : '#ffffff'; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#111'; ctx.stroke(tail); ctx.fillStyle = bg; ctx.fill(box); ctx.lineWidth = 5; ctx.stroke(box); ctx.fillStyle = bg; ctx.fill(tail);
-  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, bx + bw / 2, by + 33 + i * 40)); ctx.restore();
+  const bw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 44, bh = lines.length * 40 + 26; const bx = clamp(CX - bw / 2, 20, W - bw - 20), by = clamp(CY - bh / 2, 90, H - bh - 20); const cx = bx + bw / 2, cy = by + bh / 2;
+  const L = Math.hypot(tx - cx, ty - cy) || 1; const nx = -(ty - cy) / L * 17, ny = (tx - cx) / L * 17; const Lm = Math.min(L, Math.min(bw / 2 / Math.max(0.01, Math.abs(tx - cx) / L), bh / 2 / Math.max(0.01, Math.abs(ty - cy) / L)) + 62); const ex = cx + (tx - cx) / L * Lm, ey = cy + (ty - cy) / L * Lm;
+  ctx.globalAlpha = o; ctx.translate(cx, cy); ctx.scale(u, u); ctx.translate(-cx, -cy); const box = new Path2D(); (box as any).roundRect(bx, by, bw, bh, 22); const tail = new Path2D(); tail.moveTo(cx + nx, cy + ny); tail.lineTo(ex, ey); tail.lineTo(cx - nx, cy - ny); tail.closePath();
+  ctx.save(); ctx.translate(0, 6); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fill(box); ctx.restore(); ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#111'; ctx.stroke(tail); ctx.stroke(box); ctx.fillStyle = '#fff'; ctx.fill(box); ctx.fill(tail);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, cx, by + 33 + i * 40)); ctx.restore();
 };
 const MapCanvas: React.FC<{D: Data; f: number; t: number; TH?: any}> = ({D, f, t, TH}) => { const ref = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const c = ref.current; if (c) drawWorld(c.getContext('2d')!, D, f, t, TH); }); return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />; };
 
@@ -279,8 +261,8 @@ const Cards: React.FC<{D: Data; t: number}> = ({D, t}) => {
       <div style={{...F, fontSize: 34, color: '#111'}}>WRITE YOUR NUMBER IN THE COMMENTS · WE CHECK AT THE END</div></Panel></AbsoluteFill>);
     if (c.k === 'round') out.push(<AbsoluteFill key={key}><Panel top={380} u={u} o={o}>
       <div style={{...F, fontSize: 40, color: '#1e63d6'}}>{c.a}</div><div style={{...F, fontSize: 82, color: '#111', lineHeight: 1}}>{c.b}</div></Panel></AbsoluteFill>);
-    if (c.k === 'fail') out.push(<AbsoluteFill key={key}><Panel top={90} u={u} o={o} rot={-2}>
-      <div style={{...F, fontSize: 120, color: '#e53935', lineHeight: 1, ...stroke('#111', 5)}}>{c.a}</div><div style={{...F, fontSize: 44, color: '#111'}}>{c.b}</div></Panel></AbsoluteFill>);
+    if (c.k === 'fail') { const bs = (c.b as string).split(' · '); out.push(<div key={key} style={{position: 'absolute', left: 22, top: 110, width: 500, opacity: o, transform: `rotate(-2deg) scale(${u})`, transformOrigin: 'left top', padding: '14px 18px 18px', borderRadius: 20, background: '#fff', border: '6px solid #111', boxShadow: '0 9px 0 #111', textAlign: 'center'}}>
+      <div style={{...F, fontSize: Math.min(110, 780 / (c.a as string).length), color: '#e53935', lineHeight: 1.05, ...stroke('#111', 4)}}>{c.a}</div>{bs.map((q, i) => <div key={i} style={{...F, fontSize: 36, color: '#111', lineHeight: 1.15}}>{q}</div>)}</div>); }
     if (c.k === 'duel') { const win = c.la >= c.lb ? 0 : 1; const rv = clamp((t - c.t0 - 1.2) / 1.3); const sh = t > c.t0 + 2.6; const mx = Math.max(c.la, c.lb);
       out.push(<AbsoluteFill key={key}><Dim a={0.45 * o} /><Panel top={170} u={u} o={o} w={1240}>
         <div style={{...F, fontSize: 52, color: '#111'}}>{c.title}</div>
@@ -321,7 +303,7 @@ const Cards: React.FC<{D: Data; t: number}> = ({D, t}) => {
   for (const c of D.CALL as any[]) {
     if (t < c.t0 || t >= c.t1) continue; const u = back(clamp((t - c.t0) / 0.3)); const o = 1 - clamp((t - c.t1 + 0.3) / 0.3);
     const bg = c.col === 'g' ? '#7be07b' : c.col === 'o' ? '#ffb74d' : '#ffd23f';
-    out.push(<div key={'c' + c.t0} style={{position: 'absolute', top: c.bot ? 934 : 132, left: '50%', opacity: o, transform: `translateX(-50%) rotate(-1.5deg) scale(${u})`, padding: '10px 28px', borderRadius: 14, background: bg, border: '4px solid #111', boxShadow: '0 6px 0 #111', ...F, fontSize: 46, color: '#111', whiteSpace: 'nowrap'}}>{c.txt}</div>);
+    const pt = (c.txt as string).split(' · '); out.push(<div key={'c' + c.t0} style={{position: 'absolute', top: 205, right: 22, width: 392, opacity: o, transform: `rotate(-1.5deg) scale(${u})`, transformOrigin: 'right top', padding: '10px 14px', borderRadius: 14, background: bg, border: '4px solid #111', boxShadow: '0 6px 0 #111', ...F, color: '#111', textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.05}}>{pt.map((q, i) => <div key={i} style={{fontSize: Math.min(50, 640 / Math.max(8, q.length))}}>{q}</div>)}</div>);
   }
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };

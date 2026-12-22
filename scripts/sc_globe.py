@@ -1,16 +1,14 @@
 # sc_globe.py - the map: relief globe, city lights that go out, India outline, ships/planes and the settlement front driven by sim_1000_years.csv
 from assets import *
 import json, csv, os
-HERE = os.path.dirname(os.path.abspath(__file__)); TX = os.path.join(HERE, '..', 'tex') + os.sep; R = 100.0
+HERE = os.path.dirname(os.path.abspath(__file__)); TX = os.path.join(HERE, '..', 'tex2') + os.sep; R = 100.0
 def sph(lon, lat, r=R):
     a, b = np.radians(lon), np.radians(lat); return np.stack([r * np.cos(b) * np.cos(a), r * np.cos(b) * np.sin(a), r * np.sin(b)], -1)
 IND = sph(79., 22., 1.0)
 SIM = [float(r['empty_land_settled_pct']) / 100 for r in csv.DictReader(open(os.path.join(HERE, '..', 'sim_1000_years.csv')))]
 def settled(y): return float(np.interp(y, range(1001), SIM))
 # year shown on the HUD in the last part (shared with the compositor)
-def year_at(t):
-    if t < 46.0: return 0.
-    return float(np.interp(t, [46.0, 47.5, 50.0, 52.3, 54.0, 56.6, 57.9, 59.0, 64.0], [0.1, 1, 6, 14, 40, 100, 126, 154, 154]))
+from timeline import year_at
 def img(n, data=False):
     i = bpy.data.images.load(TX + n, check_existing=True); i.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; return i
 _H = {}
@@ -33,7 +31,7 @@ def globe_mat(name, colimg, indimg=None):
     wv = uniform(nt, 'wave', 9.); lit = math_n(nt, 'SUBTRACT', 1.0, sstep(nt, math_n(nt, 'SUBTRACT', ang, wv), -.10, .10)); lit = math_n(nt, 'MAXIMUM', lit, ind); empty = math_n(nt, 'SUBTRACT', 1.0, lit)
     front = math_n(nt, 'MULTIPLY', math_n(nt, 'SUBTRACT', 1.0, sstep(nt, math_n(nt, 'ABSOLUTE', math_n(nt, 'SUBTRACT', ang, wv)), .0, .13)), math_n(nt, 'SUBTRACT', 1.0, ind))
     st = uniform(nt, 'settled', 0.); have = math_n(nt, 'MULTIPLY', math_n(nt, 'SUBTRACT', 1.0, sstep(nt, math_n(nt, 'SUBTRACT', rk, st), -.012, .004)), math_n(nt, 'GREATER_THAN', st, .00005)); have = math_n(nt, 'MULTIPLY', math_n(nt, 'MULTIPLY', have, land), math_n(nt, 'SUBTRACT', 1.0, ind))
-    edge = math_n(nt, 'MULTIPLY', math_n(nt, 'SUBTRACT', 1.0, sstep(nt, math_n(nt, 'ABSOLUTE', math_n(nt, 'SUBTRACT', rk, st)), .0, .007)), math_n(nt, 'MULTIPLY', land, math_n(nt, 'GREATER_THAN', st, .0005)))
+    edge = math_n(nt, 'MULTIPLY', math_n(nt, 'SUBTRACT', 1.0, sstep(nt, math_n(nt, 'ABSOLUTE', math_n(nt, 'SUBTRACT', rk, st)), .0, .007)), math_n(nt, 'MULTIPLY', land, math_n(nt, 'GREATER_THAN', st, .004)))
     # colours: empty land goes grey, India and the settled land warm
     bw = nd(nt, 'ShaderNodeRGBToBW'); L(c.outputs[0], bw.inputs[0]); gy = nd(nt, 'ShaderNodeCombineColor'); [L(math_n(nt, 'MULTIPLY', bw.outputs[0], k), gy.inputs[i]) for i, k in enumerate((.80, .90, 1.0))]
     def mix(f, a, b, bt='MIX'):
@@ -72,7 +70,7 @@ def gc(a, b, h):
     p, q = sph(*a, 1.0), sph(*b, 1.0); w = math.acos(np.clip(p @ q, -1, 1)); s = np.linspace(0, 1, 60)[:, None]; v = (np.sin((1 - s) * w) * p + np.sin(s * w) * q) / math.sin(w); return v * (R + .5 + h * np.sin(PI * s) ** .8)
 class Trail:
     def __init__(s, P, t0, dur, w, mat, me, size):
-        s.P, s.t0, s.dur, s.w = P, t0, dur, w; s.L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); s.L /= s.L[-1]; s.n = 48; m = bpy.data.meshes.new('trail'); m.vertices.add(2 * s.n); k = [(i, i + 1, s.n + i + 1, s.n + i) for i in range(s.n - 1)]; m.from_pydata([(0, 0, 0)] * 0, [], []) if False else None; m.clear_geometry(); m.from_pydata([(0, 0, 0)] * (2 * s.n), [], k); m.materials.append(mat); s.me = m; s.tr = inst(m); s.tr.visible_shadow = False; s.o = inst(me); s.size = size
+        s.P, s.t0, s.dur, s.w = P, t0, dur, w; s.L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); s.L /= s.L[-1]; s.n = 64; m = bpy.data.meshes.new('trail'); m.vertices.add(2 * s.n); k = [(i, i + 1, s.n + i + 1, s.n + i) for i in range(s.n - 1)]; m.from_pydata([(0, 0, 0)] * 0, [], []) if False else None; m.clear_geometry(); m.from_pydata([(0, 0, 0)] * (2 * s.n), [], k); m.materials.append(mat); s.me = m; s.tr = inst(m); s.tr.visible_shadow = False; s.o = inst(me); s.size = size
     def at(s, u): return np.stack([np.interp(u, s.L, s.P[:, i]) for i in range(3)], -1)
     def update(s, t):
         x = (t - s.t0) / s.dur; u = float(np.clip(x, 0, 1)); u = u * .25 + .75 * u * u * (3 - 2 * u); vis = 0 < x < 1.25; s.o.hide_render = not (0 < x < 1.02); s.tr.hide_render = not vis
@@ -90,10 +88,10 @@ def ship_mesh():
     return m.mesh('ship')
 def build(shot):
     S = {'shot': shot}; rng = np.random.default_rng(11); main_material((0, 0, 0, 1), 1e7); w = bpy.data.worlds.new('W'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear(); b1, b2 = nd(nt, 'ShaderNodeBackground'), nd(nt, 'ShaderNodeBackground'); b1.inputs[0].default_value = (.30, .42, .75, 1); b1.inputs[1].default_value = 1.0; nt.links.new(uniform(nt, 'amb', .3), b1.inputs[1]); b2.inputs[0].default_value = (.004, .008, .022, 1); lp = nd(nt, 'ShaderNodeLightPath'); ms = nd(nt, 'ShaderNodeMixShader'); nt.links.new(lp.outputs['Is Camera Ray'], ms.inputs[0]); nt.links.new(b1.outputs[0], ms.inputs[1]); nt.links.new(b2.outputs[0], ms.inputs[2]); o = nd(nt, 'ShaderNodeOutputWorld'); nt.links.new(ms.outputs[0], o.inputs[0])
-    AB, DB = (50, 110, -6, 54), (72, 82, 23.5, 33.5); near = shot in 'GCBAIJL'
+    AB, DB = (50, 110, -6, 54), (74.4, 80.4, 25.6, 31.6); near = shot in 'GCBAIJL'
     patch('world', (-180, 180, -90, 90), 1080, 540, globe_mat('gw', 'g_world.jpg'), sink=[AB]); patch('asia', AB, 700, 700, globe_mat('ga', 'g_asia.jpg', 'g_ind_asia.png'), .0, [DB] if shot == 'G' else None)
     if shot == 'G': patch('delhi', DB, 300, 300, globe_mat('gd', 'g_delhi.jpg', None), .0)
-    B = json.load(open(TX + 'borders.json')); lw = dict(A=.30, B=.26, C=.12, G=.12, I=.18, J=.3, L=.22)[shot]
+    B = json.load(open(TX + 'borders.json')); lw = dict(A=.24, G=.085, I=.15, J=.22)[shot]
     lines('bo', B['other'], R + .10, lw * .55, emit_mat('mo', (.80, .88, 1., 1), 'bord', .55)); lines('bi', B['india'], R + .16, lw * 1.25, emit_mat('mi', (1, .50, .10, 1), 'ind', 1.5))
     a = bpy.data.materials.new('atm'); a.use_nodes = True; nt = a.node_tree; nt.nodes.clear(); g = nd(nt, 'ShaderNodeNewGeometry'); vd = nd(nt, 'ShaderNodeVectorMath', operation='DOT_PRODUCT'); nt.links.new(g.outputs['Normal'], vd.inputs[0]); nt.links.new(g.outputs['Incoming'], vd.inputs[1]); c = math_n(nt, 'ABSOLUTE', vd.outputs['Value']); s_ = math_n(nt, 'SQRT', math_n(nt, 'SUBTRACT', 1.0, math_n(nt, 'MULTIPLY', c, c))); rp = nd(nt, 'ShaderNodeValToRGB'); nt.links.new(s_, rp.inputs[0]); cr = rp.color_ramp; cr.interpolation = 'EASE'; k = R / 104.5
     for i, (p, v) in enumerate([(.0, 0), (.70, .05), (k - .004, .62), (k + .004, .50), (.985, .07), (1.0, 0)]): e_ = cr.elements[i] if i < 2 else cr.elements.new(p); e_.position = p; e_.color = (v, v, v, 1)
@@ -103,14 +101,14 @@ def build(shot):
     st = MB(); d = rng.normal(size=(900, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True)
     for p in d: st.blob(*(p * 3000), rng.uniform(1.1, 2.6) * (1 if rng.random() < .93 else 1.7), shade(lin('#dfe8ff', 0), rng.uniform(.15, .55)), sub=0)
     so = st.obj('stars'); so.visible_diffuse = so.visible_glossy = False
-    cm = [cloud(rng, 1.9).mesh(f'c{i}') for i in range(5)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]; S['cl'] = []
+    cm = [cloud(rng, 1.9, 3 if shot == 'G' else 2).mesh(f'c{i}') for i in range(5)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]; S['cl'] = []
     for i in range(210):
         p = rng.normal(size=3); p /= np.linalg.norm(p); la, lo = math.degrees(math.asin(p[2])), math.degrees(math.atan2(p[1], p[0])); di = math.acos(np.clip(p @ IND, -1, 1))
-        if di < .30 or abs(la) > 72 or (shot in 'GC' and di < .5): continue
-        S['cl'].append((inst(cm[i % 5]), lo, la, rng.uniform(.6, 1.25) * (.8 if shot in 'CIJL' else 1), rng.random() * 6))
+        if di < .30 or abs(la) > 72 or (shot == 'G' and di < .42): continue
+        S['cl'].append((inst(cm[i % 5]), lo, la, rng.uniform(.6, 1.25) * (.62 if shot == 'G' else .8 if shot != 'A' else 1), rng.random() * 6))
     if shot == 'G':   # cloud deck to fall through, over Delhi
         for i in range(64): q = rng.uniform(.10, 1.0) ** .7 * 5.5; an = rng.random() * 6.28; S['cl'].append((inst(cm[i % 5]), 77.2 + q * math.cos(an) * 1.1, 28.6 + q * math.sin(an), rng.uniform(.10, .24), rng.random() * 6, rng.uniform(.6, 1.4)))
-    if shot in 'IJL':
+    if shot in 'IJ':
         sm, pm = ship_mesh(), plane_mesh(); mt, mp = emit_mat('t1', (.95, .97, 1, 1), None, .8), emit_mat('t2', (1, .62, .18, 1), None, 1.3); S['tr'] = []; z = 1.15 if shot == 'I' else 1.7
         mum, che, koc = (72.3, 18.7), (81., 13.), (75.8, 9.5)
         SR = [([mum, (66, 21), (60.5, 24.6), (56.8, 26.1), (52.6, 26.6), (50.4, 28.2)], 46.0, 3.0), ([mum, (64, 22.2), (60.2, 25), (56.5, 26.5), (53.5, 25.6)], 46.7, 2.7), ([mum, (62, 9), (52, 1), (42, -3.6), (40.4, -4.3)], 47.6, 3.4), ([koc, (62, 6), (52, -6), (42, -10), (40, -14)], 48.2, 3.6), ([koc, (60, 12), (50, 12.6), (43.6, 12.4), (40, 17), (36.2, 24), (33.4, 28.4)], 48.0, 3.8), ([koc, (70, -8), (55, -28), (35, -35.5), (19, -35.4), (12, -22), (8.5, -4), (6.2, 3.6)], 48.6, 5.6), ([che, (88, 8), (95.5, 5.8), (101, 2.4), (103.9, 1.0)], 47.0, 3.6), ([che, (92, 14), (97, 14.8)], 48.4, 2.6), ([che, (90, -6), (105, -22), (114.6, -31.6)], 49.0, 4.4),
@@ -120,17 +118,16 @@ def build(shot):
         CT = [(77.2, 28.6), (72.9, 19.1), (55.3, 25.2), (36.8, -1.3), (31.2, 30.), (12.5, 41.9), (2.3, 48.8), (103.8, 1.3), (121.4, 31.2), (28, -26), (139.7, 35.7), (151, -33.8), (3.4, 6.5), (37.6, 55.7), (-46.6, -23.5), (-3.7, 40.4), (18, 59), (69, 41)]
         if shot != 'I':
             for i in range(120): a_, b_ = rng.choice(9 if i < 40 else len(CT), 2, replace=False); t0 = 51.6 + i * .102; PL.append((CT[a_], CT[b_], t0, rng.uniform(1.7, 2.6)))
+        rt = lambda q: 64.0 + (q - 46.0) * 1.36
+        SR = [(P, rt(t0), du * 1.4) for P, t0, du in SR]; PL = [(a_, b_, rt(t0) if t0 < 51.55 else 72.2 + (t0 - 51.6) * 1.05, du * 1.4) for a_, b_, t0, du in PL]
         for P, t0, du in SR: S['tr'].append(Trail(route(P), t0, du, .42 * z, mt, sm, 1.35 * z))
         for a_, b_, t0, du in PL: dd = math.acos(np.clip(sph(*a_, 1.) @ sph(*b_, 1.), -1, 1)); S['tr'].append(Trail(gc(a_, b_, 5 + 13 * dd), t0, du, .30 * z, mp, pm, 1.25 * z))
     S['sun'] = sun(0, 0, 3.6, (1, .95, .86), 1.0); S['cam'] = camera(32, .01, 9000); return S
 # camera: target lon, lat, altitude (radii of 100, log), tilt (deg from vertical), heading
-CAM = {'A': [(0, (28, 20, 215, 6, -8)), (1.3, (43, 20, 196, 8, -6)), (2.7, (60, 20, 176, 11, -4)), (4.0, (74, 20, 160, 14, -2))],
- 'B': [(4.0, (100, 14, 118, 34, 26)), (5.6, (92, 17, 104, 31, 18)), (7.1, (86, 19, 92, 28, 11)), (8.5, (81, 20.5, 82, 25, 5))],
- 'C': [(8.5, (90, 27, 40, 47, 30)), (9.9, (85, 27.5, 38.5, 46, 18)), (11.2, (79.5, 27.5, 37.5, 44, 6)), (12.5, (74, 27, 37, 41, -6))],
- 'G': [(12.5, (78.5, 22, 92, 26, 8)), (13.7, (77.6, 25.5, 40, 25, 5)), (14.9, (77.25, 27.9, 11.5, 24, 2)), (16.0, (77.2, 28.5, 2.9, 22, 0)), (17.0, (77.2, 28.66, .62, 18, 0)), (17.6, (77.2, 28.7, .30, 16, 0))],
- 'I': [(44.6, (76, 19, 56, 30, 4)), (46.5, (66, 20, 58, 34, -4)), (48.6, (52, 17, 74, 36, -12)), (50.6, (38, 25, 82, 34, -10)), (52.4, (24, 33, 84, 32, -6))],
- 'J': [(52.3, (96, 8, 205, 10, 0)), (54.2, (72, 13, 214, 9, 0)), (56.2, (45, 16, 222, 8, 0)), (58.1, (18, 18, 226, 8, 0))],
- 'L': [(58.0, (34, 28, 150, 20, -4)), (59.8, (19, 38, 105, 26, -2)), (61.8, (9, 44, 76, 30, 1)), (64.0, (2, 47, 62, 33, 4))]}
+CAM = {'A': [(0, (30, 20, 206, 7, -8)), (2.5, (45, 20, 186, 9, -6)), (5.0, (59, 19.5, 160, 14, -2)), (7.6, (71, 19, 130, 20, 3)), (10.2, (79.5, 19, 104, 25, 6))],
+ 'G': [(10.2, (84.5, 26, 47, 42, 16)), (12.0, (81.6, 26.2, 42.5, 41, 10)), (13.8, (79.2, 26.8, 35.5, 37, 5)), (15.2, (77.9, 27.7, 20, 30, 2)), (16.5, (77.35, 28.35, 7.6, 23, 0)), (17.6, (77.2, 28.6, 2.9, 19, 0)), (18.0, (77.2, 28.62, 2.0, 18, 0))],
+ 'I': [(62.4, (75, 19.5, 56, 30, 4)), (65.2, (66, 20.5, 59, 33, -3)), (68.0, (54.5, 20.5, 70, 34, -9)), (70.6, (41, 26, 80, 33, -8)), (73.0, (28, 33, 86, 32, -5))],
+ 'J': [(73.0, (84, 11, 214, 10, 0)), (75.6, (66, 14, 212, 9, 0)), (78.2, (46, 20, 200, 10, -1)), (80.8, (25, 31, 158, 18, -2)), (83.0, (12, 41, 108, 26, 0)), (85.0, (6, 45, 82, 30, 2))]}
 _cs = {}
 def cam_at(shot, t):
     if shot not in _cs: _cs[shot] = Spl([(a, (*b[:2], math.log(b[2]), *b[3:])) for a, b in CAM[shot]])
@@ -138,13 +135,13 @@ def cam_at(shot, t):
 def update(S, shot, t):
     pos, tgt, up, h = cam_at(shot, t); look(S['cam'], pos, tgt, up=up); P = pos / np.linalg.norm(pos)
     # sun: night in A, sunrise in B, morning after
-    base = np.degrees(np.arctan2(tgt[1], tgt[0])); az = dict(A=lambda: 150 + 3 * t, B=lambda: 165 - 95 * smooth(t, 4.0, 7.6), C=lambda: 118, G=lambda: 112, I=lambda: 88 - 5 * (t - 44.6), J=lambda: 96 - 14 * (t - 52.3), L=lambda: base + 62)[shot](); el = dict(A=12, B=16, C=30, G=26, I=24, J=20, L=30)[shot]; lon0 = az if shot in 'ABCGIJL' else 0
+    base = np.degrees(np.arctan2(tgt[1], tgt[0])); az = dict(A=lambda: 152 - 62 * smooth(t, 4.0, 9.8), G=lambda: 114 - .4 * (t - 10), I=lambda: 88 - 3.4 * (t - 62.4), J=lambda: base + 26 + 34 * smooth(t, 77.5, 84.5))[shot](); el = dict(A=13 + 9 * float(smooth(t, 4.0, 9.8)), G=28, I=24, J=20 + 8 * float(smooth(t, 77.5, 84.5)))[shot]; lon0 = az if True else 0
     d = sph(float(lon0), el, 1.0); S['sun'].rotation_quaternion = Vector(-d).to_track_quat('-Z', 'Y'); S['atm_sun'].default_value = tuple(d)
-    ang = 1.95 - 2.0 * smooth(t, .3, 3.3) if shot == 'A' else -1.; setu('wave', ang if ang > .02 else -1.); setu('amb', dict(A=.24, B=.30, L=.42).get(shot, .5)); nn = dict(A=1.0, B=1.0 - .75 * float(smooth(t, 4.6, 7.4)), C=.12, G=.1, I=.35, J=.75, L=.9)[shot]; setu('night', nn)
-    setu('grey', dict(A=.55, B=.7, C=.7, G=.72 * (1 - .9 * float(smooth(t, 14.2, 15.8))), I=.5, J=.42, L=.45)[shot]); setu('itint', dict(A=.42, B=.42, C=.42, G=.42 * (1 - float(smooth(t, 13.8, 15.4))), I=.55, J=.6, L=.6)[shot]); setu('flash', .45 if shot == 'A' else 0)
-    setu('settled', settled(year_at(t)) if shot in 'IJL' else 0.); setu('bord', dict(A=.35 * (1 - float(smooth(t, 1.2, 3.4))), C=.75 * (1 - float(smooth(t, 9.4, 11.6))) + .08).get(shot, .06)); setu('ind', 1.0 if shot != 'G' else 1 - float(smooth(t, 14.4, 15.6)))
+    ang = 1.95 - 2.0 * smooth(t, .4, 4.2) if shot == 'A' else -1.; setu('wave', ang if ang > .02 else -1.); setu('amb', (.24 + .22 * float(smooth(t, 4.4, 9.4)) if shot == 'A' else .5)); nn = dict(A=1. - .8 * float(smooth(t, 5.2, 9.6)), G=.12, I=.35, J=.75 + .15 * float(smooth(t, 78, 83)))[shot]; setu('night', nn)
+    setu('grey', dict(A=.55 + .15 * float(smooth(t, 4, 9)), G=.72 * (1 - .9 * float(smooth(t, 14.8, 16.8))), I=.5, J=.44)[shot]); setu('itint', dict(A=.42, G=.42 * (1 - float(smooth(t, 14.4, 16.6))), I=.55, J=.6)[shot]); setu('flash', .45 if shot == 'A' else 0)
+    setu('settled', settled(year_at(t)) if shot in 'IJ' else 0.); setu('bord', dict(A=.35 * (1 - float(smooth(t, 1.4, 4.2))) + .05, G=(.75 * (1 - float(smooth(t, 13.6, 15.0))) + .06) * (1 - float(smooth(t, 15.4, 16.6)))).get(shot, .06)); setu('ind', 1.0 if shot != 'G' else 1 - float(smooth(t, 15.4, 16.8)))
     setu('atm', float(np.clip((h - 9) / 25, 0, 1))); S['atm'].hide_render = h < 9.5
-    pulse = .5 + .5 * math.sin((t - 60) * 5.2); setu('black', float(smooth(t, 60.0, 60.35)) if shot == 'L' else 0); setu('redk', .06 + .9 * pulse * pulse)
+    pulse = .5 + .5 * math.sin((t - 82.9) * 4.4); setu('black', float(smooth(t, 82.9, 83.4)) if shot == 'J' else 0); setu('redk', .06 + .9 * pulse * pulse)
     for q in S['cl']:
-        o, lo, la, s, r = q[:5]; alt = R + 2.0 if len(q) < 6 else R + q[5]; lo2 = lo + .32 * (t % 30) * (1 if len(q) < 6 else .1); p = sph(lo2, la, 1.0); e = np.array([-math.sin(math.radians(lo2)), math.cos(math.radians(lo2)), 0]); n = np.cross(p, e); c, k = math.cos(r) * .3, math.sin(r) * .3; a, b = e * math.cos(c) + n * math.sin(c), n * math.cos(c) - e * math.sin(c); M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = a * s, b * s, p * s * .7, p * alt; o.matrix_world = mat4(M)
+        o, lo, la, s, r = q[:5]; alt = R + 2.0 if len(q) < 6 else R + q[5]; lo2 = lo + .2 * (t % 100 - 45) * (1 if len(q) < 6 else .1); p = sph(lo2, la, 1.0); e = np.array([-math.sin(math.radians(lo2)), math.cos(math.radians(lo2)), 0]); n = np.cross(p, e); c, k = math.cos(r) * .3, math.sin(r) * .3; a, b = e * math.cos(c) + n * math.sin(c), n * math.cos(c) - e * math.sin(c); M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = a * s, b * s, p * s * .7, p * alt; o.matrix_world = mat4(M)
     for x in S.get('tr', []): x.update(t)

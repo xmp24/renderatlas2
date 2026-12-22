@@ -76,8 +76,8 @@ def build(shot):
     pp = []; kd = []
     for i in range(170):
         x = rng.uniform(-200, 200); y = rng.choice([-4.5, -10, -29, -33.5]) + rng.uniform(-1.2, 1.2); pp.append(dict(x=x, y=y, z=Z, yaw=rng.uniform(-.9, .9), speed=0, turn=.6, phone=1 if rng.random() < .25 else 0, wave=0)); kd.append(KINDS.index(['cap', 'shirt', 'turban', 'cap', 'tee', 'salwar'][rng.integers(6)]))
-    for i, (x, y, k) in enumerate([(q - 100, w, e) for q, w, e in [(-24, -5.2, 'cap'), (-22.7, -4.6, 'shirt'), (-20.9, -5.6, 'cap'), (-18.8, -4.4, 'turban'), (-17.4, -5.0, 'cap'), (-14.5, -4.3, 'salwar'), (-12.8, -5.2, 'cap'), (-10.5, -4.6, 'shirt')]]): pp.append(dict(x=x, y=y, z=Z, yaw=rng.uniform(-.4, .4), turn=.5, call=1 if i in (1, 6) else 0)); kd.append(KINDS.index(k))
-    for i in range(22): pp.append(dict(x=rng.uniform(-120, 160), y=-rng.uniform(8, 30), z=Z, yaw=rng.choice([PI / 2, -PI / 2]), speed=rng.uniform(1, 1.4), t0=26)); kd.append(0)
+    for i, (x, y, k) in enumerate([(q - 100, w, e) for q, w, e in [(-24, -5.2, 'cap'), (-22.7, -4.6, 'shirt'), (-20.9, -5.6, 'cap'), (-18.8, -4.4, 'turban'), (-17.4, -5.0, 'cap'), (-14.5, -4.3, 'salwar'), (-12.8, -5.2, 'cap'), (-10.5, -4.6, 'shirt')]]): pp.append(dict(x=x, y=y, z=Z, yaw=rng.uniform(-.4, .4), turn=.8, call=1 if i in (1, 6) else 0)); kd.append(KINDS.index(k))
+    for i in range(46): pp.append(dict(x=rng.uniform(-120, 160), y=-rng.uniform(8, 30), z=Z, yaw=rng.choice([PI / 2, -PI / 2]), speed=rng.uniform(1, 1.4), t0=26)); kd.append(0)
     S['crowd'] = Crowd('workers', pp, rng, kd)
     S['anim'] = [Flock('gulls', 40, rng, (-40, 70, 36), 60, 12, '#eceff2', 11, 2.0), Flock('gulls2', 22, rng, (-105, 60, 14), 24, 6, '#eceff2', 9, 1.6), Flags('fl', [(-101.5, -8, 15, 3.6, 2.4, .5, tiranga()), (60, -8, 15, 3.6, 2.4, .5, tiranga())], 48), Smoke('st', [(-430, 340, 34), (200, 480, 34)], 9, lin('#b9bcc0'), 46, 7, rng, (3, 1), 9)]
     p = MB(); [p.cyl(x, -8, Z, .1, 11.3, WHITE, 6) for x in (-101.5, 60)]; p.obj('poles')
@@ -86,7 +86,7 @@ def build(shot):
     cm = [cloud(rng, 70).mesh(f'c{i}') for i in range(3)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]
     for i in range(44): a = rng.random() * 6.28; q = rng.uniform(1700, 4200); o = inst(cm[i % 3], T(q * math.cos(a), q * math.sin(a), q * rng.uniform(.12, .3) + 60, a, rng.uniform(1, 2.4))); o.visible_shadow = False
     S['cam'] = camera(27, .2, 14000)
-    S['posF'] = Spl([(25.9, (-330, 300, 118)), (27.2, (-232, 236, 82)), (28.4, (-150, 178, 60))]); S['tgtF'] = Spl([(25.9, (-60, 0, 10)), (27.2, (-20, -6, 14)), (28.4, (22, -10, 18))])
+    S['posF'] = Spl([(25.8, (-318, 262, 96)), (28.4, (-246, 202, 66)), (31.2, (-168, 118, 30)), (34.4, (-119, 38, 9.6))]); S['tgtF'] = Spl([(25.8, (-70, 0, 12)), (28.4, (-78, -2, 13)), (31.2, (-101, -6, 10)), (34.4, (-117, -12, 8.2))])
     S['posP'] = Spl([(28.4, (-127, -19.5, 8.4)), (29.4, (-124.5, -17.4, 7.7)), (30.4, (-122, -15.6, 7.1))]); S['tgtP'] = Spl([(28.4, (-104, 60, 9.5)), (29.4, (-106, 60, 9)), (30.4, (-108, 60, 8.6))]); return S
 def update(S, shot, t):
     setu('wt', t * .32)

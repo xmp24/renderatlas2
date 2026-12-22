@@ -32,9 +32,10 @@ jobs:
         run: |
           set -eo pipefail
           nproc; grep -m1 'model name' /proc/cpuinfo; F="${FR:-$A-$B}"; mkdir -p f out/$ID
-          for try in 1 2; do ${ENG:+xvfb-run -a} python scripts/render.py --shot $SHOT --frames $F --w ${W:-1280} --spp ${SPP:-12} ${ENG:+--engine $ENG} --out f 2>&1 | grep -E "BUILD|FRAME|rror|File " | tee -a out/$ID/log.txt && break; done
+          if [ "$ENG" = Q ]; then python scripts/bench_q.py $SHOT $FR f 2>&1 | grep -E 'rror|File ' || true; cp f/t.txt out/$ID/log.txt; else
+          for try in 1 2; do ${ENG:+xvfb-run -a} python scripts/render.py --shot $SHOT --frames $F --w ${W:-1920} --spp ${SPP:-8} ${ENG:+--engine $ENG} --out f 2>&1 | grep -E "BUILD|FRAME|rror|File " | tee -a out/$ID/log.txt && break; done; fi
           openssl rand -hex 32 > k.txt; openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out out/$ID/k.enc
-          if [ -n "$FR" ]; then tar cf s.bin f; else ffmpeg -v error -framerate 60 -start_number $A -i f/${SHOT}_%05d.png -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv s.mp4; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 s.mp4); [ "$n" = $((B-A+1)) ]; mv s.mp4 s.bin; fi
+          if [ -n "$FR" ]; then tar cf s.bin f; else ffmpeg -v error -framerate 60 -start_number $A -i f/${SHOT}_%05d.png -c:v libx264 -preset medium -crf 11 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv s.mp4; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 s.mp4); [ "$n" = $((B-A+1)) ]; mv s.mp4 s.bin; fi
           openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in s.bin -out out/$ID/seg.bin; rm k.txt s.bin
       - run: |
           cd out && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm seg

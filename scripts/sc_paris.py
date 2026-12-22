@@ -83,15 +83,15 @@ def build(shot):
         b = MB(); b.box(0, 0, 0, 8, 40, 2.2, lin('#1f3557', .6), top=(1, .96)); b.box(0, -2, 2.2, 6.6, 30, 2.4, GL, topc=WHITE); bm = b.mesh('boat'); [inst(bm, T(x, 178 + y, 0, PI / 2)) for x, y in ((-90, 22), (-160, -30), (120, -28), (230, 20))]
         S['cam'] = camera(24, .5, 9000); S['posH'] = Spl([(37.9, (-400, -430, 60)), (39.6, (-320, -400, 112)), (41.4, (-225, -385, 172))]); S['tgtH'] = Spl([(37.9, (-10, 0, 135)), (39.6, (-2, 0, 130)), (41.4, (8, 6, 122))])
     else:
-        et.obj('eiffel', T(16, 470, 0, .35)); g = MB(); g.quad((-3000, -3000, -.02), (3000, -3000, -.02), (3000, 3000, -.02), (-3000, 3000, -.02), lin('#5f6165')); [g.box(s * 9.5, 100, 0, 9, 620, .16, lin('#b3aea4')) for s in (-1, 1)]; [g.box(s * 5.05, 100, 0, .3, 620, .2, lin('#d6d1c6')) for s in (-1, 1)]
+        et.obj('eiffel', T(16, 470, 0, .35)); g = MB(); g.quad((-3000, -3000, -.02), (3000, -3000, -.02), (3000, 3000, -.02), (-3000, 3000, -.02), lin('#5f6165')); [g.box(s * 9.5, 60, 0, 9, 700, .16, lin('#b3aea4')) for s in (-1, 1)]; [g.box(s * 5.05, 60, 0, .3, 700, .2, lin('#d6d1c6')) for s in (-1, 1)]
         for i in range(17): g.quad((-4.6 + i * .56, 30, .01), (-4.32 + i * .56, 30, .01), (-4.32 + i * .56, 34, .01), (-4.6 + i * .56, 34, .01), WHITE)
         for y in np.arange(-6, 330, 3.0): [g.quad((x, y, .012), (x + .06, y, .012), (x + .06, y + 1.4, .012), (x, y + 1.4, .012), WHITE) for x in (0,)]
         g.obj('ground')
         for s in (-1, 1):
-            y = -40.
+            y = -150.
             while y < 370:
                 w = rng.uniform(15, 21); haus(rng, w - .1, 14, .42, int(rng.integers(4, 7))).obj('hs', T(s * 21, y + w / 2, .1, s * -PI / 2 if s > 0 else PI / 2)); y += w + (9 if rng.random() < .16 else 0)
-        for y in np.arange(-24, 360, 13): [inst(tree(rng, 'plane', 1.1).mesh('t'), T(s * 6.3, y + (5 if s > 0 else 0), .16)) for s in (-1, 1) if not (s < 0 and 0 < y < 22)]; [inst(plamp().mesh('l'), T(s * 5.8, y + 6.5 + (5 if s > 0 else 0), .16)) for s in (-1, 1) if s > 0 or y > 5]
+        for y in np.arange(-24, 360, 13): [inst(tree(rng, 'plane', 1.1).mesh('t'), T(s * 6.3, y + (5 if s > 0 else 0), .16)) for s in (-1, 1) if not (s < 0 and y < 22)]; [inst(plamp().mesh('l'), T(s * 5.8, y + 6.5 + (5 if s > 0 else 0), .16)) for s in (-1, 1) if s > 0 or y > 5]
         V = [car(CARC[i], k).mesh(f'c{i}{k}') for i, k in ((0, 'hatch'), (4, 'hatch'), (3, 'sedan'), (6, 'hatch'), (5, 'hatch'))]
         for y in np.arange(18, 330, 5.2): inst(V[rng.integers(5)], T(4.0, y, .01)) if rng.random() < .8 else None
         inst(V[4], T(-1.8, 40, .01, .1)); c = MB(); red, cr = lin('#b5242a'), lin('#f1e6cf')   # cafe on the left pavement
@@ -105,7 +105,14 @@ def build(shot):
         # pigeons on the ground
         pg = MB(); pc = lin('#79828e'); pg.blob(0, 0, .12, .085, pc, sq=.85); pg.blob(0, .09, .22, .045, lin('#4d6a6a')); pg.add([(-.04, -.06, .13), (.04, -.06, .13), (0, -.22, .1)], [(0, 1, 2)], shade(pc, .7)); pg.box(0, .14, .21, .015, .04, .015, lin('#d9a05a')); [pg.tube((x, 0, 0), (x, 0, .08), .008, lin('#c96f4a'), 3) for x in (-.03, .03)]; pm = pg.mesh('pigeon'); S['pg'] = [(inst(pm), rng.uniform(-7.4, -.2), rng.uniform(4.5, 15), rng.random() * 6.28, rng.uniform(.6, 1.6)) for _ in range(34)]
         lf = MB(); lf.add([(-.06, 0, 0), (0, -.09, .01), (.06, 0, 0), (0, .09, .01)], [(0, 1, 2, 3)], lin('#d08a2c')); lm = [lf.mesh('leaf')]; S['lf'] = [(inst(lm[0]), rng.uniform(-9, 6), rng.uniform(2, 34), rng.uniform(0, 7), rng.random() * 6, rng.uniform(.8, 1.7)) for _ in range(110)]
-        S['cam'] = camera(25, .05, 9000); S['posK'] = Spl([(41.4, (-6.7, -3.6, 1.65)), (43.0, (-6.1, -.8, 1.5)), (44.6, (-5.3, 2.2, 1.5))]); S['tgtK'] = Spl([(41.4, (-6.0, 16, 3.6)), (43.0, (-4.6, 19, 4.6)), (44.6, (-2.9, 22, 5.6))])
+        S['cam'] = camera(25, .05, 9000); S['posK'] = Spl([(37.8, (-3.0, -112, 50)), (40.0, (-3.6, -76, 32)), (42.0, (-4.6, -42, 15)), (43.8, (-5.9, -17, 5.0)), (45.6, (-6.8, -5.0, 1.95)), (47.8, (-6.7, -2.2, 1.6))]); S['tgtK'] = Spl([(37.8, (12, 300, 104)), (40.0, (9, 180, 60)), (42.0, (2, 74, 20)), (43.8, (-4, 30, 5.5)), (45.6, (-6.6, 16, 3.0)), (47.8, (-6.3, 16, 3.2))])
+        lb = [pblock(rng).mesh(f'pb{i}') for i in range(4)]
+        for i in range(-12, 13):
+            for j in range(-3, 17):
+                if i == 0 or (abs(i) <= 1 and 395 < j * 72 < 560): continue
+                inst(lb[rng.integers(4)], T(math.copysign(28.6 + 42 + (abs(i) - 1) * 92, i), j * 72, 0, rng.integers(2) * PI))
+        [inst(lb[rng.integers(4)], T(0, 660 + k * 72, 0)) for k in range(8)]
+        gl = MB(); gl.box(16, 470, 0, 170, 130, .14, GRASS); gl.box(16, 470, 0, 60, 132, .16, lin('#cdbf9f')); gl.obj('champ'); S['anim'].append(Flock('p2', 30, rng, (4, 90, 44), 34, 6, '#4d5661', 10, 1.4))
     return S
 def update(S, shot, t):
     [a.update(t) for a in S['anim']]

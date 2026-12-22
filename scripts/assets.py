@@ -193,9 +193,9 @@ def gate():
     n = 10; pts = [(4.8 * math.cos(PI * i / n), 20 + 4.8 * math.sin(PI * i / n)) for i in range(n + 1)]
     for i in range(n): (x0, z0), (x1, z1) = pts[i], pts[i + 1]; m.add([(x0, -5, z0), (x1, -5, z1), (x1, -5, 28), (x0, -5, 28), (x0, 5, z0), (x1, 5, z1), (x1, 5, 28), (x0, 5, 28)], [(0, 1, 2, 3), (7, 6, 5, 4), (4, 5, 1, 0)], [s, s, d])
     m.box(0, 0, 28, 29.5, 11.5, 1.2, shade(s, 1.1), bottom=True); m.box(0, 0, 29.2, 27.5, 10, 6.2, s); m.merge(text_mb('INDIA', 4.2, d, FONT), T(0, -5.05, 30.6)); m.box(0, 0, 35.4, 29, 11, 1, shade(s, 1.1), bottom=True); m.box(0, 0, 36.4, 20, 8, 2, s); m.box(0, 0, 38.4, 13, 6, 1.7, s); m.loft([(40, 3, 3), (41, 2.6, 2.6), (42, 1.4, 1.4)], d, 12); return m
-def cloud(rng, r=30):
+def cloud(rng, r=30, sub=2):
     m = MB(); c = lin('#ffffff')
-    for i in range(rng.integers(6, 10)): a = rng.random() * 6.28; q = rng.random() ** .6 * r * 1.35; k = r * rng.uniform(.42, .8) * (1 - .35 * q / (1.35 * r)); m.blob(q * math.cos(a) * 1.35, q * math.sin(a) * .8, k * .28, k, c, rng, .62, .07, sub=2)
+    for i in range(rng.integers(6, 10)): a = rng.random() * 6.28; q = rng.random() ** .6 * r * 1.35; k = r * rng.uniform(.42, .8) * (1 - .35 * q / (1.35 * r)); m.blob(q * math.cos(a) * 1.35, q * math.sin(a) * .8, k * .28, k, c, rng, .62, .07 if sub == 2 else .03, sub=sub)
     return m
 def bird(col='#8b929b'):
     c = lin(col); m = MB(); m.add([(0, .22, 0), (.05, 0, .04), (0, -.26, .02), (-.05, 0, .04), (0, 0, -.05)], [(0, 1, 3), (1, 2, 3), (0, 4, 1), (1, 4, 2), (2, 4, 3), (3, 4, 0)], c); return m

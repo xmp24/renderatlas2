@@ -1,6 +1,6 @@
 # Delhi: arrival from the clouds down to a busy street (day 1, 9 am)
 from assets import *
-T_STOP = 22.95
+T_STOP = 23.2
 B, P = 84.0, 75.0
 def block(rng, kind, signs=False, avenue=0):
     m = MB(); h = P / 2; m.box(0, 0, 0, P, P, .18, PAVE)
@@ -133,8 +133,8 @@ def build(shot):
         if i == 0: cm2 = [cloud(rng, 60).mesh(f'far{i}') for i in range(3)]; [m_.polygons.foreach_set('use_smooth', np.ones(len(m_.polygons), bool)) for m_ in cm2]
         o = inst(cm2[i % 3]); o.visible_shadow = False; a = rng.uniform(-.75, .75); q = rng.uniform(1500, 3000); S.setdefault('cl', []).append((o, q * math.sin(a), q * math.cos(a), q * rng.uniform(.14, .34), rng.uniform(1.0, 2.2), rng.random() * 6))
     S['cam'] = camera(26 if shot == 'D' else 30, .1, 9000)
-    S['posD'] = Spl([(16.5, (-290, -1320, 1330)), (17.0, (-250, -1150, 1050)), (18.2, (-165, -800, 560)), (19.4, (-80, -455, 235)), (20.5, (-25, -205, 86)), (21.6, (-4, -62, 27)), (22.6, (1.0, -8, 9.2)), (23.6, (2.2, 13, 5.0))]); S['tgtD'] = Spl([(16.5, (-80, -430, 0)), (17.0, (-60, -350, 0)), (18.2, (-20, -180, 0)), (19.4, (0, -20, 0)), (20.5, (0, 70, 0)), (21.6, (0, 115, 3)), (22.6, (.5, 108, 6)), (23.6, (.5, 98, 7.5))])
-    S['posE'] = Spl([(23.5, (-3.0, 24.9, 1.75)), (24.8, (-.9, 25.6, 1.5)), (26.0, (1.3, 26.4, 1.25))]); S['tgtE'] = Spl([(23.5, (-1.0, 34, 2.0)), (24.8, (.0, 34, 2.45)), (26.0, (1.0, 34, 3.0))]); return S
+    S['posD'] = Spl([(11.8, (-262, -1210, 1120)), (13.2, (-200, -950, 760)), (14.8, (-125, -630, 408)), (16.4, (-62, -372, 188)), (18.0, (-22, -178, 76)), (19.4, (-6, -72, 32)), (20.7, (0, -16, 13.5)), (21.8, (1.6, 6, 7.6))]); S['tgtD'] = Spl([(11.8, (-60, -380, 0)), (13.2, (-36, -260, 0)), (14.8, (-14, -120, 0)), (16.4, (-3, -10, 0)), (18.0, (0, 70, 0)), (19.4, (0, 108, 2.5)), (20.7, (.4, 116, 6)), (21.8, (.6, 110, 8))])
+    S['posE'] = Spl([(21.4, (-3.1, 24.9, 1.82)), (24.6, (-1.2, 25.5, 1.62)), (28.0, (.9, 26.1, 1.40))]); S['tgtE'] = Spl([(21.4, (-1.1, 34, 2.05)), (24.6, (-.1, 34, 2.35)), (28.0, (.9, 34, 2.85))]); return S
 def dist(t, v, t1, t2):
     """distance along the lane with a smooth stop between t1 and t2"""
     D = t2 - t1; u = min(max((t - t1) / D, 0), 1); return v * (min(t, t1) - 17 + D * (u - u ** 3 + u ** 4 / 2))
@@ -143,7 +143,7 @@ def update(S, shot, t):
         S['plan'] = []
         for o, x, y, d, v in S['cars']:
             pos = lambda D: (y + d * (D - v * 3 + 620)) % 1090 - 620
-            e = (18.4, 20.4); L_ = (22.0, 23.5); queued = d * (pos(dist(99, v, *e)) - 30) < 0; w = e if queued else L_; hide = 19 < pos(dist(99, v, *w)) < 42; S['plan'].append(w); o.hide_render = hide
+            e = (14.6, 17.0); L_ = (22.0, 23.5); queued = d * (pos(dist(99, v, *e)) - 30) < 0; w = e if queued else L_; hide = 19 < pos(dist(99, v, *w)) < 42; S['plan'].append(w); o.hide_render = hide
     for (o, x, y, d, v), w in zip(S['cars'], S['plan']): o.matrix_world = mat4(T(x, (y + d * (dist(t, v, *w) - v * 3 + 620)) % 1090 - 620, 0, 0 if d > 0 else PI))
     for o, hor, line, q, d, v in S['far']:
         a = (q + d * v * (t - 17) + 800) % 1600 - 800; o.matrix_world = mat4(T(a, line - d * 2.0, 0, -PI / 2 * d) if hor else T(line - d * 2.0, a, 0, 0 if d > 0 else PI))

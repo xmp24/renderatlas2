@@ -331,8 +331,8 @@ export const Travel: React.FC<{ctx: Ctx}> = ({ctx}) => {
     </svg>
     {k === 'mountain' && <Char c="CH" x={1200} y={730} r={130} f={f} e={exprOf(ctx, 'CH', 'angry')} look={-1} acc={['beanie']} />}
     {open && <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, zIndex: 5}}><g transform={`translate(${hx - 110},${hy - 20})`} opacity={clamp((f - open.at - 40) / 20)}><circle r={90 + 10 * Math.sin(f * 0.1)} fill="#ffe9a0" opacity={0.25} /><path d="M0,-40 L10,-10 40,0 10,10 0,40 -10,10 -40,0 -10,-10 Z" fill="#fff6c8" /></g></svg>}
-    <div style={{position: 'absolute', inset: 0, clipPath: k === 'river' && hsink > 0 ? `inset(0 0 ${1080 - (hy + 60 - hsink + 40)}px 0)` : undefined}}>
-      <Char c="HOOD" x={hx} y={hy + stepY + hsink} r={hr} f={f} rot={hrot} blanket={hblank || k === 'storm' || k === 'river'} still={false} />
+    <div style={{position: 'absolute', inset: 0, clipPath: k === 'river' && hsink > 0 ? `inset(0 0 ${1080 - 838}px 0)` : undefined}}>
+      <Char c="HOOD" x={hx} y={hy + stepY * (hsink > 0 ? 0.3 : 1) + hsink * 0.5} r={hr} f={f} rot={hrot} blanket={hblank || k === 'storm' || k === 'river'} still={false} />
     </div>
     {(k === 'storm' || k === 'river') && <Rain f={f} n={220} op={0.5} />}
     {flash > 0 && <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: flash * 0.75}} />}

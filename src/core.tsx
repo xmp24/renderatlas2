@@ -161,7 +161,7 @@ export const Hooded: React.FC<{r: number; f: number; pad: number; rot: number; b
       <path d={`M${-r * 1.02},${r * 0.1} Q${-r * 1.05},${-r * 1.25} 0,${-r * 1.3} Q${r * 1.05},${-r * 1.25} ${r * 1.02},${r * 0.1} Q${r * 0.75},${-r * 0.55} 0,${-r * 0.62} Q${-r * 0.75},${-r * 0.55} ${-r * 1.02},${r * 0.1} Z`} fill="#2c2a38" stroke={INK} strokeWidth={r * 0.05} />
       {blink ? [-0.22, 0.22].map((x) => <path key={x} d={`M${x * r - r * 0.1},${-r * 0.05} h${r * 0.2}`} stroke="#fff" strokeWidth={r * 0.06} strokeLinecap="round" />)
         : [-0.22, 0.22].map((x) => <ellipse key={x} cx={x * r} cy={-r * 0.06} rx={r * 0.12} ry={r * 0.15} fill="#fff" />)}
-      {blanket && <Blanket r={r} />}
+      {blanket && <g transform={`translate(0,${r * 0.2})`}><Blanket r={r} /></g>}
     </g>
   </svg>;
 };

@@ -1,0 +1,1 @@
+C2 load=0.3s render=58.2s threads=4 spp=24 960x540

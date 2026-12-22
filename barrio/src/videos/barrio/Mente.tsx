@@ -149,12 +149,13 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-export const MenteEp1: React.FC = () => {
+export const MenteEp1: React.FC<{ fps?: number }> = ({ fps }) => {
   const f = useCurrentFrame(), ip = getInputProps() as any;
   const [ready, setReady] = useState(false);
   const [h] = useState(() => delayRender("personajes y fuente", { timeoutInMilliseconds: 300000 }));
   useEffect(() => { Promise.all([loadCast(), loadSets(), document.fonts.load('400 104px "Archivo Black"').catch(() => null)]).then(() => { setReady(true); continueRender(h); }).catch((e) => { console.error(e); continueRender(h); }); }, [h]);
-  const t = ip.t !== undefined ? ip.t + f / FPS : f / FPS;
+  const fr = fps ?? FPS;   // [mundos] preview MenteEp1Preview a 30 fps: mismo tiempo de escena, la mitad de fotogramas
+  const t = ip.t !== undefined ? ip.t + f / fr : f / fr;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       {ready ? (

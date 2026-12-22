@@ -1,0 +1,20 @@
+name: sim116bench
+on: {push: {branches: [sim116b]}}
+permissions: {contents: write}
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {k: [cycles, three]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install -q bpy==4.5.18 "numpy<2"; sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          mkdir -p f/${{ matrix.k }}; nproc
+          if [ ${{ matrix.k }} = cycles ]; then timeout 1500 python scripts/bench_cycles.py f/cycles 2>&1 | grep -E "spp|moving|rror|line" || true
+          else npm init -y >/dev/null; npm i --silent three@0.170 puppeteer-core@23; for s in "E 1500" "K 2600"; do set -- $s; python scripts/export3.py $1 $2 $1 | tail -1 | tee -a f/three/three.txt; done; timeout 1500 node bench3.mjs f/three || true; fi
+          mkdir -p out/${{ matrix.k }}; openssl rand -hex 32 > k.txt; openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out out/${{ matrix.k }}/k.enc; tar cf s.bin f; openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in s.bin -out out/${{ matrix.k }}/seg.bin; echo ok > out/${{ matrix.k }}/log.txt
+          cd out && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm b
+          for t in 1 2 3 4 5; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-bench1-${{ matrix.k }} && exit 0; sleep $((t*6)); done; exit 1

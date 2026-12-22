@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM SPAIN, WHERE DO YOU LAND?",
+ "_fuentes": "Antípodas y distancias calculadas con Natural Earth 1:10m",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "es",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in New Zealand!",
+   "voz": "[confident] If I dig a hole, I land in New Zealand!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "fr",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "Sure! And I'm an astronaut!",
+   "voz": "[laughing] Sure! And I'm an astronaut!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "es",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Ay, ay, ay, so hot!",
+   "voz": "[screaming] Ay, ay, ay, so hot!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "Sheep! I told you so!",
+   "voz": "[triumphant] Sheep! I told you so!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Welcome to New Zealand, bro!",
+   "voz": "[cheerful] Welcome to New Zealand, bro!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "es",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "And now from Barcelona!",
+   "voz": "[confident] And now from Barcelona!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "es",
+   "cara": "duda",
+   "antes": 1.7,
+   "texto": "Water?! What happened here?",
+   "voz": "[shocked] Water?! What happened here?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "You missed land by 276 kilometers!",
+   "voz": "[laughing] You missed land by 276 kilometers!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "One more! From Galicia!",
+   "voz": "[determined] One more! From Galicia!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.6,
+   "texto": "Land again! Olé, olé!",
+   "voz": "[triumphant] Land again! Olé, olé!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.15,
+   "texto": "South Island! Mind the sheep, bro!",
+   "voz": "[laughing] South Island! Mind the sheep, bro!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "nz",
+   "cara": "feliz",
+   "antes": 0.25,
+   "texto": "Spain and New Zealand are almost exact opposites!",
+   "voz": "[amazed] Spain and New Zealand are almost exact opposites!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

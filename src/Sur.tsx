@@ -60,7 +60,7 @@ const hostPath = (D: Data) => {
 const shapeAt = (e: any, t: number) => {
   let u = 0; let pop = 1;
   if (t < e.tf) { pop = back(clamp((t - e.t) / 0.35)); u = 0; } else u = e.ez(clamp((t - e.tf) / Math.max(0.05, e.te - e.tf)));
-  const lift = Math.sin(Math.PI * u) * e.arc * Math.max(4, Math.min(30, (e.rb[2] - e.rb[0]) * 0.25));
+  const lift = Math.pow(Math.sin(Math.PI * u), 2) * e.arc * Math.max(4, Math.min(30, (e.rb[2] - e.rb[0]) * 0.25));
   const bob = t < e.tf ? Math.sin((t - e.t) * 5 + e.idx) * 0.6 : 0;
   const p = new Path2D(); const rcx = e.rc[0], rcy = e.rc[1];
   for (let qi = 0; qi < e.F.length; qi++) {

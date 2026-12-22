@@ -17,7 +17,8 @@ export type V3 = [number, number, number];
 export const T_EPISODIO = 195;            // la parte 3 empieza en el 3:15 del episodio
 export const T_END = 68.45;               // 68,2 = corte a negro; 0,25 s de negro final
 export const T_NEGRO = 68.2;
-export const T_S7 = 19.3, T_S8 = 48.6;    // inicio de las escenas 7 (cocina) y 8 (salón)
+export const T_S7 = 19.3, T_S8 = 48.6;
+const T_S7_ = 19.3;    // inicio de las escenas 7 (cocina) y 8 (salón)
 export const PREGUNTA = { t0: 65.2, t1: T_NEGRO, lines: ["¿Y TÚ QUERRÍAS", "LEER LA MENTE?"] };
 
 const cl = (x: number) => Math.max(0, Math.min(1, x));
@@ -71,15 +72,15 @@ const role = (r: Role) => { ROLES.push(r); return r; };
 // ESCENA 6 — DEMASIADAS MENTES (calle, 0 – 19,3)
 // =====================================================================================================================
 export const ACERA = -0.06, CESPED = -0.15;
-export const NP6 = P([[-1, 12.35, -19.6], [0, 12.35, -18.5], [9.5, 12.35, -7.2], [11.4, 12.35, -6.6], [16.3, 12.35, -6.6], [16.45, 12.35, -6.45],
-  [17.2, 12.35, -2.75], [17.45, 12.0, -1.85], [18.05, 9.3, -1.6], [18.45, 7.35, -1.6], [18.75, 6.05, -1.6]]);
+export const NP6 = P([[-1, 12.3, -19.6], [0, 12.3, -18.5], [9.5, 12.3, -7.2], [11.4, 12.3, -6.6], [16.3, 12.3, -6.6], [16.45, 12.3, -6.45],
+  [17.2, 12.3, -2.75], [17.45, 12.0, -1.85], [18.05, 9.3, -1.6], [18.45, 7.35, -1.6], [18.75, 6.05, -1.6]]);
 export const T_RUN = 16.3, DOOR_OPEN: [number, number] = [18.02, 18.3], DOOR_SLAM: [number, number] = [18.82, 18.92];
 /** puerta de Nico (INT_puerta_Nico, bisagra en Y 1,1): ángulo de apertura hacia dentro (rad) */
 export const doorAngle = (t: number) => (t < DOOR_OPEN[0] || t > DOOR_SLAM[1] + 0.3 ? 0 : t < DOOR_OPEN[1] ? 1.45 * sm((t - DOOR_OPEN[0]) / (DOOR_OPEN[1] - DOOR_OPEN[0])) : t < DOOR_SLAM[0] ? 1.45 : t < DOOR_SLAM[1] ? 1.45 * (1 - (t - DOOR_SLAM[0]) / (DOOR_SLAM[1] - DOOR_SLAM[0])) : -0.03 * Math.sin((t - DOOR_SLAM[1]) * 60) * Math.exp(-(t - DOOR_SLAM[1]) * 14));
 export const GROUND = { path: -0.13 };
-export const floorNico = (x: number) => (x > 11.6 ? ACERA : x > 7.05 ? GROUND.path : x > 6.62 ? -0.075 : 0);
+export const floorNico = (x: number) => (x > 11.35 ? ACERA : x > 7.05 ? GROUND.path : x > 6.62 ? -0.075 : 0);
 
-role({ id: "nico6", who: "Hermano", t0: 0, t1: 18.78, snap: true, pose: (t) => {
+role({ id: "nico6", who: "Hermano", t0: 0, t1: 18.95, snap: true, pose: (t) => {
   const p0 = NP6.at(t), lx = p0[0] - X0;
   const pos: V3 = [p0[0], floorNico(lx), p0[2]];
   const run = t > T_RUN ? 1 : 0;
@@ -93,7 +94,7 @@ role({ id: "nico6", who: "Hermano", t0: 0, t1: 18.78, snap: true, pose: (t) => {
   p = mix(p, { head: [0, -40 * win(t, 3.6, 5.2, 0.12, 0.25, "out") + 55 * win(t, 5.7, 8.5, 0.15, 0.25, "out"), 0] });
   // inundación (8,6–16,3): la cabeza salta de un pensamiento a otro (snap 5 f + hold)
   const fl = R(t, 8.6, 11.0) * (1 - R(t, 16.2, 16.4));
-  const jerk: [number, number][] = [[8.6, 0], [8.7, -35], [9.3, 30], [9.8, -15], [10.3, 45], [10.75, -40], [11.15, 20], [11.5, -50], [11.9, 35], [12.3, 0]];
+  const jerk: [number, number][] = [[8.6, 0], [8.7, 25], [9.3, -18], [9.8, 30], [10.3, -14], [10.75, 32], [11.15, -12], [11.5, 28], [11.9, -12], [12.3, 0]];
   let hy = 0; if (t > 8.6 && t < 13.5) { let i = 0; while (i + 1 < jerk.length && jerk[i + 1][0] <= t) i++; const prev = i > 0 ? jerk[i - 1][1] : 0; hy = prev + (jerk[i][1] - prev) * cl((t - jerk[i][0]) * 12); }
   p = mix(p, { head: [-4 * fl, hy, shake(t, 2.5 * fl, 7, 2)], lean: -4 * fl, side: shake(t, 1.6 * fl, 3, 1) });
   const ears = kf(t, [[13.4, 0], [13.6, 1, "gesto"], [16.05, 1], [16.25, 0, "out"]]);
@@ -119,8 +120,8 @@ role({ id: "nico6", who: "Hermano", t0: 0, t1: 18.78, snap: true, pose: (t) => {
 } });
 
 // --- TÍA: andar rapidísimo por la acera oeste hacia el sur; saluda y sigue
-export const TIA6 = P([[-1, 13.25, -5.4], [0, 13.25, -7.1], [9, 13.25, -22.4], [13, 13.25, -29.0]]);
-role({ id: "tia6", who: "Tia", t0: 0, t1: 13, snap: true, pose: (t) => {
+export const TIA6 = P([[-1, 12.92, -5.4], [0, 12.92, -7.1], [4.6, 12.92, -14.9], [5.4, 12.6, -16.3], [6.2, 12.6, -17.7], [7.0, 12.85, -19.0], [9, 12.85, -22.4], [13, 12.85, -29.0], [T_S7_, 12.85, -38.0]]);
+role({ id: "tia6", who: "Tia", t0: 0, t1: T_S7_, snap: true, pose: (t) => {
   const q = TIA6.at(t); const pos: V3 = [q[0], ACERA, q[2]];
   let p: Partial<Pose> = { pos, yaw: yawPath(TIA6, t, () => 180) };
   p = mix(p, walk("Tia", TIA6, t, 0.5)); p = mix(p, idle(t, 21, 0.8, 1, 2));
@@ -132,7 +133,7 @@ role({ id: "tia6", who: "Tia", t0: 0, t1: 13, snap: true, pose: (t) => {
 } });
 
 // --- PANADERO: en la puerta de su panadería, saluda con todo el brazo desde la otra acera
-const PAN_POS = h(23.55, ACERA, -14.3);
+const PAN_POS = h(23.55, ACERA, -14.05);
 role({ id: "panadero6", who: "Panadero", t0: 0, t1: T_S7, snap: true, pose: (t) => {
   let p: Partial<Pose> = { pos: PAN_POS, yaw: -90 + 25 * win(t, 5.4, 9.0, 0.3, 0.4, "sine") };
   p = mix(p, idle(t, 9, 1.3, 1.5, 2.5));
@@ -162,10 +163,10 @@ role({ id: "tio6", who: "Tio", t0: 0, t1: T_S7, snap: true, pose: (t) => {
 // ESCENA 7 — COCINA, LA VERDAD (19,3 – 48,6)
 // =====================================================================================================================
 export const NP7 = P([[T_S7 - 0.4, 2.85, 6.1], [T_S7, 2.8, 5.55], [20.5, 2.45, 4.2], [20.7, 2.45, 4.15]]);
-export const NICO7: V3 = h(2.45, 0, 4.15), MADRE7: V3 = h(1.0, 0, 2.55);
-export const AP7 = P([[32.9, 0.95, 6.05], [33.3, 1.35, 5.85], [33.75, 2.3, 5.35], [34.45, 3.75, 3.85], [34.6, 3.85, 3.72]]);
-export const ABU7: V3 = h(3.85, 0, 3.72);
-export const T_ABU_IN = 32.9;
+export const NICO7: V3 = h(2.45, 0, 4.15), MADRE7: V3 = h(1.3, 0, 2.55);
+export const AP7 = P([[33.4, 1.35, 5.85], [33.75, 2.3, 5.35], [34.45, 3.9, 3.9], [34.6, 4.0, 3.8]]);
+export const ABU7: V3 = h(4.0, 0, 3.8);
+export const T_ABU_IN = 33.4;
 role({ id: "nico7", who: "Hermano", t0: T_S7, t1: T_S8, snap: true, pose: (t) => {
   const pos = NP7.at(t);
   const rest = (u: number) => (u < 34.0 ? yawTo(NICO7, MADRE7) : yawTo(NICO7, MADRE7) + ((((yawTo(NICO7, ABU7) - yawTo(NICO7, MADRE7)) % 360) + 540) % 360 - 180) * R(u, 34.0, 34.6));
@@ -208,11 +209,11 @@ role({ id: "madre7", who: "Madre", t0: T_S7, t1: T_S8, snap: true, pose: (t) => 
   const yN = yawTo(MADRE7, NICO7), yA = yawTo(MADRE7, ABU7);
   let p: Partial<Pose> = { pos: MADRE7, yaw: -90 + (yN + 90) * turn + (yA - yN) * toAbu };
   p = mix(p, idle(t, 41, 1.8, 1.2, 1.8));
-  const wash = 1 - turn; p = mix(p, { armL: [-55 * wash, 8 * wash], armR: [-55 * wash, -8 * wash], foreL: [(-35 + 12 * Math.sin(t * 7)) * wash, 0], foreR: [(-35 - 12 * Math.sin(t * 7)) * wash, 0], lean: 12 * wash, head: [10 * wash, 0, 7 * Math.sin(t * 2.6) * wash] });
+  const wash = 1 - turn; p = mix(p, { armL: [-36 * wash, 8 * wash], armR: [-36 * wash, -8 * wash], foreL: [(-62 + 10 * Math.sin(t * 7)) * wash, 0], foreR: [(-62 - 10 * Math.sin(t * 7)) * wash, 0], lean: 5 * wash, head: [10 * wash, 0, 7 * Math.sin(t * 2.6) * wash] });
   const ask = win(t, 20.95, 22.6, 0.4, 0.3, "sine");
   p = mix(p, { head: [-4 * ask, 0, 12 * ask], armR: [-22 * ask, -16 * ask], foreR: [-50 * ask, 0], mouth: talk(t, 21.0, 22.4, 2) + talk(t, 26.0, 27.3, 5) });
   const aww = win(t, 25.95, 30.5, 0.5, 0.4, "sine");
-  p = mix(p, { armL: [-38 * aww, -32 * aww], armR: [-38 * aww, 32 * aww], foreL: [-78 * aww, 0], foreR: [-78 * aww, 0], head: [-6 * aww, 0, (10 + 5 * Math.sin(t * 2.2)) * aww], squash: 1 + 0.02 * aww * Math.sin(t * 4.4) });
+  p = mix(p, { armL: [-38 * aww, -18 * aww], armR: [-38 * aww, 18 * aww], foreL: [-70 * aww, 0], foreR: [-70 * aww, 0], head: [-6 * aww, 0, (10 + 5 * Math.sin(t * 2.2)) * aww], squash: 1 + 0.02 * aww * Math.sin(t * 4.4) });
   const kiss = kf(t, [[31.85, 0], [32.1, 1, "gesto"], [32.4, 1], [32.6, 2, "out"], [33.2, 2], [33.6, 0, "sine"]]);
   const k1 = Math.min(1, kiss), k2 = Math.max(0, kiss - 1);
   p = mix(p, { armR: [(-60 + 20 * k2) * k1, (-12 - 30 * k2) * k1], foreR: [(-100 + 90 * k2) * k1, 0], head: [-4 * k1, 0, 0] });
@@ -235,11 +236,11 @@ role({ id: "abuela7", who: "Abuela", t0: T_ABU_IN, t1: T_S8, snap: true, pose: (
   let p: Partial<Pose> = { pos, yaw: yawPath(AP7, t, rest, 0.3), hide: ["M_extra"] };
   p = mix(p, walkComic("Abuela", AP7, t, 9, 0.04)); p = mix(p, idle(t, 13, 2.0, 1.0, 1.5));
   const fist = kf(t, [[34.6, 0], [34.78, 1, "gesto"], [36.4, 1], [36.75, 0, "io"]]);
-  p = mix(p, { armR: [-40 * fist, -100 * fist], foreR: [(-60 + 14 * Math.sin(t * 18)) * fist, 0], handR: 40 * fist, armL: [-55 * fist, 12 * fist], foreL: [-10 * fist, 0], lean: 8 * fist, mouth: talk(t, 34.7, 36.5, 4) + talk(t, 42.8, 44.2, 6) });
+  p = mix(p, { armR: [-40 * fist, -100 * fist], foreR: [(-60 + 14 * Math.sin(t * 18)) * fist, 0], handR: 40 * fist, armL: [-10 * fist, 38 * fist], foreL: [-95 * fist, 0], lean: 8 * fist, mouth: talk(t, 34.7, 36.5, 4) + talk(t, 42.8, 44.2, 6) });
   const inn = win(t, 37.6, 40.5, 0.3, 0.3, "sine"); p = mix(p, { armL: [25 * inn, -10 * inn], armR: [25 * inn, 10 * inn], foreL: [-40 * inn, 0], foreR: [-40 * inn, 0], head: [-12 * inn, 14 * inn * Math.sin(t * 1.4), 0] });
   const shrug = win(t, 42.75, 44.4, 0.2, 0.3); p = mix(p, { armL: [-15 * shrug, 35 * shrug], armR: [-15 * shrug, -35 * shrug], foreL: [-55 * shrug, 0], foreR: [-55 * shrug, 0], head: [0, 0, 10 * shrug] });
   const shh = kf(t, [[45.95, 0], [46.25, 1, "sine"], [47.6, 1], [48.0, 0, "sine"]]);
-  p = mix(p, { armL: [-62 * shh, -40 * shh], foreL: [-108 * shh, 0], handL: 10 * shh, head: [4 * shh, 0, -6 * shh] });
+  p = mix(p, { armL: [-62 * shh, -40 * shh], foreL: [-108 * shh, 0], handL: 10 * shh, head: [4 * shh, -30 * win(t, 45.9, 47.3, 0.01, 0.01), -6 * shh] });   // cheat a cámara en el PP 717
   const bl = blinks(t, 13, 2.4, 3.8, [[39.0, true]], 2);
   const f = face(p, t, [
     [T_ABU_IN, { eyes: 0.9, brow: -0.012, browTilt: 26, mouth: 0 }],
@@ -260,17 +261,17 @@ role({ id: "nico8", who: "Hermano", t0: T_S8, t1: T_END, pose: (t) => {
   const u = cl((t - T_FLOP) / 0.32), fall = 1 - u;
   const lift = t < 48.92 ? 0.55 * (1 - u * u) : 0.04 * Math.max(0, Math.sin((t - 48.92) * 18)) * Math.exp(-(t - 48.92) * 6);
   let p: Partial<Pose> = { pos: NICO_SOFA, yaw: 0, lift, hide: ["M_extra"] };
-  p = mix(p, SIT);
+  p = mix(p, { legL: [-84, 4], legR: [-84, -4], kneeL: 22 + 6 * Math.sin(t * 1.3), kneeR: 22 - 6 * Math.sin(t * 1.3) });   // piernas estiradas fuera del cojín (como la Hermana en la parte 1)
   p = mix(p, { squash: 1 + kf(t, [[48.9, 0], [48.95, -0.1, "out"], [49.1, 0.04, "io"], [49.25, 0, "io"]]), legL: [30 * fall, 10 * fall], legR: [30 * fall, -10 * fall], armL: [-60 * fall, 50 * fall], armR: [-60 * fall, -50 * fall] });
   const slump = R(t, 48.95, 49.3) * (1 - R(t, 56.6, 56.72)) + R(t, 64.0, 64.6) * 0.8;
   p = mix(p, idle(t, 3, 2.2, 1.5, 1.5));
-  p = mix(p, { lean: -16 * slump, armL: [-6 * slump, 34 * slump], armR: [-6 * slump, -34 * slump], foreL: [-12 * slump, 0], foreR: [-12 * slump, 0], head: [-8 * slump, 0, 12 * slump] });
+  p = mix(p, { lean: -16 * slump, armL: [-38 * slump, 12 * slump], armR: [-38 * slump, -12 * slump], foreL: [-72 * slump, 0], foreR: [-72 * slump, 0], head: [-8 * slump, 0, 12 * slump] });
   p = mix(p, { mouth: talk(t, 50.1, 52.3, 1) + talk(t, 56.7, 57.8, 3) });
   const fh = win(t, 50.0, 52.5, 0.25, 0.3); p = mix(p, { armR: [-70 * fh, -26 * fh], foreR: [-105 * fh, 0], handR: 20 * fh });
   const up = kf(t, [[56.58, 0], [56.68, 1, "snap"], [58.6, 1], [59.0, 0.4, "io"], [63.9, 0.4], [64.3, 0, "io"]]);
   p = mix(p, { lean: 14 * up, armL: [-50 * up, 45 * up], armR: [-50 * up, -45 * up], foreL: [-40 * up, 0], foreR: [-40 * up, 0], head: [0, -30 * win(t, 56.6, 59.0, 0.08, 0.3), 0], squash: 1 + kf(t, [[56.58, 0], [56.64, 0.08, "out"], [56.78, -0.02, "io"], [56.9, 0]]) });
   const fp = kf(t, [[63.9, 0], [64.35, 1, "sine"]]);
-  p = mix(p, { head: [0, 32 * R(t, 60.3, 60.6) * (1 - fp * 0.6), 0], armL: [-75 * fp, -20 * fp], foreL: [-110 * fp, 0], handL: 15 * fp });
+  p = mix(p, { head: [12 * fp, 32 * R(t, 60.3, 60.6) * (1 - fp * 0.6), 0], armL: [-85 * fp, -38 * fp], foreL: [-125 * fp, 0], handL: 25 * fp });
   const bl = blinks(t, 33, 1.6, 3.2, [[53.5]]);
   return face(p, t, [
     [T_S8, { eyes: 1.3, brow: 0.012, browTilt: -8, mouth: 0.6 }],
@@ -298,8 +299,8 @@ role({ id: "hermana8", who: "Hermana", t0: 51.6, t1: T_END, snap: true, pose: (t
 } });
 
 // --- PADRE: entra feliz con las llaves en alto (worldP3 las pone en su mano izquierda)
-export const PP8 = P([[58.7, 3.6, 4.4], [59.3, 3.75, 5.3], [60.2, 4.55, 6.15], [60.55, 4.7, 6.95], [60.7, 4.7, 7.0]]);
-const PADRE8: V3 = h(4.7, 0, 7.0);
+export const PP8 = P([[58.7, 3.6, 4.4], [59.3, 4.3, 5.2], [60.0, 4.75, 6.0], [60.55, 4.75, 6.95], [60.7, 4.72, 7.0]]);
+const PADRE8: V3 = h(4.72, 0, 7.0);
 role({ id: "padre8", who: "Padre", t0: 58.7, t1: T_END, snap: true, pose: (t) => {
   const pos = PP8.at(t);
   let p: Partial<Pose> = { pos, yaw: yawPath(PP8, t, () => yawTo(PADRE8, NICO_SOFA) + 15, 0.3) };
@@ -314,7 +315,7 @@ role({ id: "padre8", who: "Padre", t0: 58.7, t1: T_END, snap: true, pose: (t) =>
 export const keysOnP3 = (t: number) => t >= 58.7;
 
 // --- ABUELO: dormita en su butaca (callback de la parte 1)
-const ABUELO_SEAT = h(5.13, -0.12, 8.6);
+const ABUELO_SEAT = h(5.13, -0.075, 8.6);
 role({ id: "abuelo8", who: "Abuelo", t0: T_S8, t1: T_END, pose: (t) => {
   let p: Partial<Pose> = { pos: ABUELO_SEAT, yaw: -90, hide: ["M_extra"], eyes: 0 };
   p = mix(p, SIT);
@@ -329,18 +330,18 @@ export const LINES: Line[] = [
   { t0: 2.25, t1: 3.4, who: "TÍA", text: "¡Hola, Nico, guapo!" },
   { t0: 3.5, t1: 5.3, who: "TÍA", think: true, text: "Qué alto está… ¿o estoy encogiendo yo?" },
   { t0: 5.6, t1: 6.9, who: "PANADERO", text: "¡Adiós, campeón!" },
-  { t0: 6.95, t1: 8.6, who: "PANADERO", think: true, text: "Mañana le vendo la barra de hoy." },
+  { t0: 6.95, t1: 8.6, who: "PANADERO", think: true, text: "Mañana le vendo la de hoy." },
   { t0: 14.0, t1: 15.6, who: "NICO", text: "¡Fuera de mi cabeza!" },
   { t0: 21.0, t1: 22.5, who: "MADRE", text: "¿Qué tal el día, cielo?" },
   { t0: 24.0, t1: 25.9, who: "NICO", text: "Mamá… ¿tú qué piensas de mí?" },
   { t0: 26.0, t1: 27.4, who: "MADRE", text: "Que eres mi cielo." },
   { t0: 27.5, t1: 30.4, who: "MADRE", think: true, text: "Te quiero muchísimo. Aunque dejes los calcetines en el sofá." },
   { t0: 34.7, t1: 36.6, who: "ABUELA", text: "¿¡Quién se ha comido mi última magdalena!?" },
-  { t0: 37.7, t1: 40.4, who: "ABUELA", think: true, text: "Que nadie sepa que me la he comido yo hace diez minutos." },
+  { t0: 37.7, t1: 40.4, who: "ABUELA", think: true, text: "Que nadie sepa que me la he comido yo." },
   { t0: 42.8, t1: 44.3, who: "ABUELA", text: "Habrá sido el gato." },
   { t0: 44.5, t1: 45.9, who: "NICO", text: "Pero si no tenemos gato." },
-  { t0: 50.1, t1: 52.4, who: "NICO", text: "Creo que prefiero no saber lo que piensa la gente." },
-  { t0: 53.7, t1: 56.6, who: "HERMANA", think: true, text: "Mañana le toca a él fregar los platos… aunque me toca a mí." },
+  { t0: 50.1, t1: 52.4, who: "NICO", text: "Prefiero no saber lo que piensa la gente." },
+  { t0: 53.7, t1: 56.6, who: "HERMANA", think: true, text: "Mañana le toca fregar a él… aunque me toca a mí." },
   { t0: 56.7, t1: 57.9, who: "NICO", text: "¡¿QUÉ?!" },
   { t0: 60.5, t1: 62.0, who: "PADRE", text: "¡Encontradas! Estaban… donde siempre." },
   { t0: 62.1, t1: 63.8, who: "PADRE", think: true, text: "Estaban en la nevera." },
@@ -429,6 +430,7 @@ export function fxAt(t: number, at: At, cam?: V3): Fx[] {
   if (t > 27.6 && t < 30.6) for (let i = 0; i < 4; i++) { const ph = ((t - 27.6) * 0.7 + i / 4) % 1; const hd = at("madre7", "cabeza", [0.25 * Math.cos(i * 1.7), 0.15 + ph * 0.45, 0.1]); if (hd) out.push({ k: "heart", pos: hd, size: 0.11 * popInK((t - 27.6) * 60 - i * 6), alpha: Math.sin(ph * Math.PI) }); }
   u = pop(32.55, 0.75); if (u >= 0) { const a = at("madre7", "mano_R", [0, -0.05, 0.05]), b = at("nico7", "cabeza", [0, 0.05, 0.15]); if (a && b) { const s = smq(u); out.push({ k: "heart", pos: [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s + Math.sin(u * Math.PI) * 0.25, a[2] + (b[2] - a[2]) * s], size: 0.14 + 0.06 * Math.sin(u * 20), rot: Math.sin(u * 12) * 0.3 }); } }
   u = pop(33.3, 0.6); if (u >= 0) { const b = at("nico7", "cabeza", [0, 0.05, 0.15]); if (b) out.push({ k: "spark", pos: b, size: 0.3 * (1 - u), alpha: 1 - u, add: true }); }
+  u = pop(22.6, 1.2); if (u >= 0) { const hd = at("nico7", "cabeza", [0.2, 0.1, 0.1]); if (hd) out.push({ k: "sweat", pos: [hd[0], hd[1] - u * 0.18, hd[2]], size: 0.09 }); }
   u = pop(34.7, 0.8); if (u >= 0) { const hd = at("nico7", "cabeza", [0, 0.36, 0]); if (hd) out.push({ k: "ex", pos: hd, size: 0.28 * Math.min(1, u * 5) }); }
   u = pop(48.92, 0.6); if (u >= 0) for (let i = 0; i < 4; i++) out.push({ k: "puff", pos: h(3.0 + (i - 1.5) * 0.28 * (0.6 + u), 0.55 + u * 0.15, 6.6 + 0.1 * Math.sin(i * 2)), size: 0.18 + 0.25 * u, alpha: 0.85 * (1 - u) });
   u = pop(56.65, 1.0); if (u >= 0) { const hd = at("nico8", "cabeza", [0, 0.36, 0]); if (hd) out.push({ k: "ex", pos: hd, size: 0.3 * Math.min(1, u * 5), rot: Math.sin(t * 30) * 0.1 }); }

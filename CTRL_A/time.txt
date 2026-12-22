@@ -1,0 +1,1 @@
+CTRL_A load=0.3s render=184.0s threads=4 spp=32 1280x720

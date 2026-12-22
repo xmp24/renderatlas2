@@ -1,0 +1,2 @@
+BUILD K 0.8s
+FRAME K 2480 update 0.00s render 30.87s

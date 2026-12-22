@@ -1,0 +1,3 @@
+BUILD H 1.2s
+FRAME H 2280 update 0.00s render 9.34s
+FRAME H 2470 update 0.00s render 11.54s

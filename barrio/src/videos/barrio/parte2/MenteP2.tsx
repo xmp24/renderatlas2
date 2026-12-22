@@ -144,7 +144,7 @@ export const MenteP2: React.FC<{ fps?: number }> = ({ fps }) => {
           <Inner t={t} />
         </ThreeCanvas>
       ) : null}
-      {ip.noq ? null : <Overlay t={t} />}
+      {ip.noq || !ready ? null : <Overlay t={t} />}
     </AbsoluteFill>
   );
 };

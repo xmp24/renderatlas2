@@ -4,7 +4,7 @@
 import sys, os, time, argparse; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'pynp')) if os.path.isdir(os.path.join(HERE, 'pynp')) else None
 import bpy, importlib
 SHOTS = {  # shot: (module, first frame, last frame+1)
- 'A': ('sc_globe', 0, 240), 'B': ('sc_globe', 240, 510), 'C': ('sc_globe', 510, 750), 'G': ('sc_globe', 750, 1050), 'D': ('sc_delhi', 1020, 1410), 'E': ('sc_delhi', 1410, 1554),
+ 'A': ('sc_globe', 0, 240), 'B': ('sc_globe', 240, 510), 'C': ('sc_globe', 510, 750), 'G': ('sc_globe', 750, 996), 'D': ('sc_delhi', 990, 1410), 'E': ('sc_delhi', 1410, 1554),
  'F': ('sc_port', 1554, 1704), 'P': ('sc_port', 1704, 1818), 'O': ('sc_petrol', 1818, 2058), 'Q': ('sc_petrol', 2058, 2274), 'H': ('sc_paris', 2274, 2478), 'K': ('sc_paris', 2478, 2676),
  'I': ('sc_globe', 2676, 3138), 'J': ('sc_globe', 3138, 3480), 'L': ('sc_globe', 3480, 3840)}
 def setup(a):

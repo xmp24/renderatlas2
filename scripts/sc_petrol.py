@@ -14,7 +14,7 @@ def station(rng):
     for x in (-8, 0, 8): m.merge(tx, T(x, -15.58, 6.36)); m.merge(tx, T(x, 15.58, 6.36, PI))
     return m
 def nostock():
-    m = MB(); m.box(0, 0, 0, 1.15, .06, .5, WHITE, bottom=True); m.merge(text_mb('NO FUEL', .24, lin('#c4161c'), FONT), T(0, -.05, .16)); return m
+    m = MB(); m.box(0, 0, 0, 1.15, .06, .5, WHITE, bottom=True); m.merge(text_mb('RATIONED', .21, lin('#c4161c'), FONT), T(0, -.05, .16)); return m
 def board():
     m = MB(); m.box(-1.6, 0, 0, .3, .3, 9.4, DARK); m.box(1.6, 0, 0, .3, .3, 9.4, DARK); m.box(0, 0, 4.2, 4.6, .5, 5.4, lin('#17407a', .6), bottom=True)
     for s in (0, PI): M = T(0, 0, 0, s); m.merge(text_mb('FUEL', 1.25, WHITE, FONT), M @ T(0, -.28, 8.2)); m.box(0, -.26, 6.35, 4.2, .06, 1.35, lin('#d42a1e', 0), M, bottom=True); m.merge(text_mb('5 L MAX', .82, WHITE, FONT), M @ T(0, -.32, 6.72)); m.merge(text_mb('PER VEHICLE', .5, WHITE, FONT), M @ T(0, -.28, 5.3))
@@ -60,7 +60,7 @@ def build(shot):
     pm.obj('poles'); S['anim'] = [Flags('fl', fl, 12), Flock('b', 40, rng, (20, -170, 42), 50, 8, size=1.6), Smoke('ex', [(5.2, -31, .4), (9.3, -47, .4), (13.2, -62, .4), (1.4, -76, .4)], 6, lin('#c9c5bd'), 2.6, .35, rng, (.5, .3), 3)]
     cm = [cloud(rng, 60).mesh(f'c{i}') for i in range(3)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]
     for i in range(30): a = PI + rng.uniform(-1, 1); q = rng.uniform(1500, 3200); o = inst(cm[i % 3], T(q * math.sin(a), q * math.cos(a), q * rng.uniform(.14, .32), a, rng.uniform(1, 2.2))); o.visible_shadow = False
-    if shot == 'Q': l = bpy.data.lights.new('can', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y, l.energy = 22, 28, 5200; l.color = (1, .95, .86); lo = bpy.data.objects.new('can', l); bpy.context.scene.collection.objects.link(lo); lo.location = (41, -18, 5.8)
+    if shot == 'Q': l = bpy.data.lights.new('can', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y, l.energy = 22, 28, 3000; l.color = (1, .95, .86); lo = bpy.data.objects.new('can', l); bpy.context.scene.collection.objects.link(lo); lo.location = (41, -18, 5.8)
     S['cam'] = camera(26, .1, 9000)
     S['posO'] = Spl([(30.3, (13.6, 1.5, 4.2)), (31.6, (14.6, 8, 8.6)), (33.0, (16.4, 20, 21)), (34.3, (18.5, 33, 38))]); S['tgtO'] = Spl([(30.3, (10.5, -30, 2.6)), (31.6, (9.5, -45, 1.5)), (33.0, (9, -80, 0)), (34.3, (10, -112, 0))])
     S['posQ'] = Spl([(34.3, (24.0, -28.5, 2.6)), (36.1, (24.9, -21.5, 2.25)), (37.9, (26.2, -14.4, 2.1))]); S['tgtQ'] = Spl([(34.3, (36, -17.5, 1.9)), (36.1, (37, -14.0, 2.0)), (37.9, (38, -10.2, 2.3))]); return S

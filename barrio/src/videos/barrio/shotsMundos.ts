@@ -56,12 +56,12 @@ export const SHOTS_MUNDOS: Shot[] = [
   { id: "39_nico_reaccion", t0: 55.2, t1: 56.3, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.01 }, escala: "PP", ver: ["nico_s"], nota: "reacción: Nico, ojos como platos, mira al Abuelo",
     a: (c) => encuadra({ p: H(c, "nico_s", 55.7), yaw: 14, pitch: 4, fov: 36, dist: 1.5, sx: -0.1, sy: 0.2 }) },
   { id: "40_nico_suficiente", t0: 56.3, t1: 58.4, tipo: "fijo", escala: "PM", ver: ["nico_s"], nota: "\"Creo que ya he visto suficiente.\" y echa a andar (57,2) con pasos cómicos de 12 f",
-    a: (c) => apunta(h(4.25, 1.55, 10.05), H(c, "nico_s", 56.9), 0.1, 0.1, 44) },   // punch-out en el eje desde 39 (PP → PM, RECETAS §1): Nico de cara al hablar; al irse se aleja de cámara
+    a: (c) => apunta(h(4.25, 1.55, 10.05), H(c, "nico_s", 56.9), -0.1, 0.1, 44) },   // punch-out en el eje desde 39 (PP → PM, RECETAS §1): Nico de cara al hablar; al irse se aleja de cámara
   { id: "41_nico_se_va", t0: 58.4, t1: 61.0, tipo: "paneo", m0: 59.2, mf: 34, escala: "PG", ver: ["hermana"], nota: "se va del salón: paneo 34 f que le sigue hacia la cocina; la Hermana en el sofá se queda (fin de la parte 1)",
-    a: (c) => apunta(h(3.75, 1.65, 10.5), H(c, "nico_s", 58.9), 0.05, 0.0, 46), b: (c) => apunta(h(3.75, 1.65, 10.5), H(c, "nico_s", 60.3), -0.1, 0.0, 46) },   // al ESTE del eje Nico–Hermana (como 30–31)
+    a: (c) => apunta(h(3.75, 1.65, 10.5), H(c, "nico_s", 58.4), 0.45, 0.03, 46)   /* continuidad 40→41: Nico en el mismo sitio de la pantalla (x ≈ 0,45) */, b: (c) => apunta(h(3.75, 1.65, 10.5), H(c, "nico_s", 60.3), -0.1, 0.0, 46) },   // al ESTE del eje Nico–Hermana (como 30–31)
 ];
 /** flash blanco 5 + 12 f al ENTRAR en la mente del Abuelo (la de la Hermana ya está en shotsMente: 37,3). Las salidas (42,3 y 53,5), cortes secos */
-export const EVENTS_MUNDOS: ShotEvent[] = [{ t: 47.5, tipo: "flash", on: 5, off: 12 }];
+export const EVENTS_MUNDOS: ShotEvent[] = [{ t: 47.5, tipo: "flash", on: 1, off: 12 }]   // 2 f de blanco (on 1 + primer fotograma del fundido) + 12 f de fundido (coordinador: nunca un fotograma entero en blanco plano al inicio del corte);
 /** cajas de vista de los mundos (VISTA_CAJAS de tools/configs/{dino,estadio}.json en coordenadas del motor: Blender (x, y, z) → (x, z, −y)) */
 export const CAJAS_MUNDOS: Box[] = [
   { nombre: "dino", min: d(-17, 0.8, 8.5), max: d(15, 5.5, 18) },

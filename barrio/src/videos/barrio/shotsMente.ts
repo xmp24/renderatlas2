@@ -112,7 +112,7 @@ export const SHOTS: Shot[] = [
     b: () => encuadra({ p: add(H("hermana", 37.0), [0, 0.05, 0]), yaw: 45, pitch: 8, fov: 24, dist: 0.9, sx: 0, sy: 0.25 }) },
 ];
 /** flash blanco 5 f + 12 f de fundido (RECETAS §3) solo al entrar en la mente de la Hermana: el resto, cortes secos */
-export const EVENTS: ShotEvent[] = [{ t: T_SHOTS, tipo: "flash", on: 5, off: 12 }];
+export const EVENTS: ShotEvent[] = [{ t: T_SHOTS, tipo: "flash", on: 1, off: 12 }];   // [mundos, coordinador] 2 f de blanco (on 1 + primer fotograma del fundido; antes 5: el primer fotograma del plano 26 salía blanco plano) + 12 f de fundido
 SHOTS.push(...SHOTS_MUNDOS); EVENTS.push(...EVENTS_MUNDOS); CAJAS.push(...CAJAS_MUNDOS); ALLOW_CLOSE.push(...ALLOW_MUNDOS);   // [mundos]
 export const SHOTLIST = new ShotList(SHOTS, headOf, EVENTS);
 

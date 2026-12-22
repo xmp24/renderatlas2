@@ -346,7 +346,7 @@ role({ id: "nico_s", who: "Hermano", t0: NICO_JUMP + 0.12, t1: 61, snap: true, p
   const kneel = R(t, 27.38, 27.72) * (1 - R(t, 45.2, 45.6));   // capa 5: se arrodilla cuando ya ha girado hacia ella
   p = mix(p, { lift: -0.33 * kneel, legL: [-80 * kneel, 8], kneeL: 80 * kneel, legR: [0, -8], kneeR: 90 * kneel, footR: 75 * kneel });   // rodilla dcha. y pie izq. apoyados (antes el pie atravesaba el suelo 12 cm)
   const say = (a: number, b: number) => talk(t, a, b);
-  p = mix(p, { mouth: say(27.8, 29.7) + say(31.1, 31.9) + say(33.9, 34.7) + say(42.4, 44.1) + say(56.2, 58.3) });
+  p = mix(p, { mouth: say(27.8, 29.7) + say(31.1, 31.9) + say(33.9, 34.7) + say(42.4, 44.1) + say(56.35, 58.05) });
   const dem = W(t, 27.8, 29.8); p = mix(p, { armR: [-70 * dem, -10], foreR: [-30 * dem, 0], head: [0, 0, 8 * dem] });           // "piensa en un número"
   const guess = W(t, 31.0, 32.0) + W(t, 33.8, 34.8); p = mix(p, { armL: [-80 * guess, 20], foreL: [-30 * guess, 0], eyes: guess > 0.5 ? 0.15 : undefined });  // lo adivina, chulito
   if (t > 30.0 && t < 31.0 || t > 32.9 && t < 33.9) p = mix(p, { head: [10, 0, -10], eyes: 0.6 });
@@ -413,7 +413,7 @@ export const LINES: Line[] = [
   { t0: 42.4, t1: 44.2, who: "NICO", at: NICO_S, text: "Pero… ¿qué te pasa a ti?" },
   { t0: 44.3, t1: 45.4, who: "HERMANA", at: HERM, text: "Nada." },
   { t0: 47.6, t1: 50.6, who: "ABUELO", at: a(0, 3.4, 0), think: true, text: "¡Y el campeón del mundo es… EL ABUELO!" },
-  { t0: 56.2, t1: 58.4, who: "NICO", at: NICO_S2, text: "Creo que ya he visto suficiente." },
+  { t0: 56.35, t1: 58.15, who: "NICO", at: NICO_S2, text: "Creo que ya he visto suficiente." },   // [mundos] empieza dentro del plano 40 (corte 56,3) y se va antes de que Nico salga de cuadro
 ];
 export const TITLE = { t0: 25.4, t1: 27.8, lines: ["¿Y SI PUDIERAS", "LEER LA MENTE?"] };
 /** quién está pensando ahora (para el brillo violeta en su cabeza) */

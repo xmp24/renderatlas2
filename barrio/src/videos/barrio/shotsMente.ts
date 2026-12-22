@@ -63,7 +63,7 @@ export const SHOTS: Shot[] = [
     a: () => encuadraDos({ a: H("nico_k", 6), b: H("abuela", 6), yaw: 100, pitch: 8, fov: 44, ancho: 0.8, sy: 0.12 }) },
   { id: "06_push_abuela_atrevete", t0: 7.1, t1: 8.72, tipo: "push", m0: 7.22, escala: "PP", ver: ["abuela"], nota: "\"Atrévete.\": push-in 46 f (0,41,0,26,0,67,0,99) y hold",
     a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }),
-    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, 0.14, 39); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)   // [MEJORAS capa 7] sy 0,3→0,14 y fov 37→39: al final del push se cortaba la coronilla
+    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, -0.06, 41); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)   // [MEJORAS capa 7] sy 0,3→−0,06 y fov 37→41: al final del push se cortaba la coronilla (el moño sube ~0,4 m sobre el punto de cabeza)
   { id: "07_inserto_mano", t0: 8.72, t1: 9.45, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.018 }, escala: "inserto", nota: "inserto: la mano temblando a 9 cm de la magdalena → la retira (9,0)",
     a: { pos: h(4.12, 1.14, 2.08), at: h(3.16, 0.84, 2.38), fov: 24 } },   // [QA capa 7] antes at (3.18,0.86,2.3) fov 28: media cara de Nico en la esquina sup. dcha.
   // ===== "¿Has dicho algo?" =====

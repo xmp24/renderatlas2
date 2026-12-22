@@ -32,10 +32,13 @@ jobs:
         run: |
           set -eo pipefail
           nproc; grep -m1 'model name' /proc/cpuinfo; F="${FR:-$A-$B}"; mkdir -p f out/$ID
-          if [ "$ENG" = Q ]; then python scripts/bench_q.py $SHOT $FR f 2>&1 | grep -E 'rror|File ' || true; cp f/t.txt out/$ID/log.txt; else
+          if [ "$ENG" = T ]; then cp scripts/globe3.mjs .; npm init -y >/dev/null; npm i --silent three@0.170 puppeteer-core@23
+            X=$A; Y=$B; [ -n "$FR" ] && { X=${FR%-*}; Y=${FR#*-}; }; python scripts/export_globe.py $SHOT $X $Y ex 2>&1 | grep -E "EXPORT|rror" | tee out/$ID/log.txt
+            for try in 1 2; do if [ -n "$FR" ]; then node globe3.mjs ex tex2 f 2>&1 | tee -a out/$ID/log.txt && break; else node globe3.mjs ex tex2 s.mp4 2>&1 | tee -a out/$ID/log.txt && break; fi; done
+          elif [ "$ENG" = Q ]; then python scripts/bench_q.py $SHOT $FR f 2>&1 | grep -E 'rror|File ' || true; cp f/t.txt out/$ID/log.txt; else
           for try in 1 2; do ${ENG:+xvfb-run -a} python scripts/render.py --shot $SHOT --frames $F --w ${W:-1920} --spp ${SPP:-8} ${ENG:+--engine $ENG} --out f 2>&1 | grep -E "BUILD|FRAME|rror|File " | tee -a out/$ID/log.txt && break; done; fi
           openssl rand -hex 32 > k.txt; openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out out/$ID/k.enc
-          if [ -n "$FR" ]; then tar cf s.bin f; else ffmpeg -v error -framerate 60 -start_number $A -i f/${SHOT}_%05d.png -c:v libx264 -preset medium -crf 11 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv s.mp4; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 s.mp4); [ "$n" = $((B-A+1)) ]; mv s.mp4 s.bin; fi
+          if [ -n "$FR" ]; then tar cf s.bin f; else [ -f s.mp4 ] || ffmpeg -v error -framerate 60 -start_number $A -i f/${SHOT}_%05d.png -c:v libx264 -preset medium -crf 11 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv s.mp4; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 s.mp4); [ "$n" = $((B-A+1)) ]; mv s.mp4 s.bin; fi
           openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in s.bin -out out/$ID/seg.bin; rm k.txt s.bin
       - run: |
           cd out && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm seg

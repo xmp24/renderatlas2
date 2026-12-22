@@ -47,7 +47,7 @@ export const motion = (style: string, t: number, amp: number, seed: number) => {
   const s = (f: number, ph = 0) => Math.sin(2 * Math.PI * f * t + seed * 6.28 + ph);
   let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1;
   switch (style) {
-    case 'tick': rot = 0.05 * Math.sign(s(1.4)); dy = -1.5 * Math.abs(s(1.4)); break;
+    case 'tick': rot = 0.05 * Math.tanh(4 * s(1.4)); dy = -1.5 * Math.abs(s(1.4)); break;
     case 'float': dy = 4 * s(0.45); rot = 0.035 * s(0.3, 1); break;
     case 'wobble': rot = 0.13 * s(2.1); dx = 2.5 * s(2.1, 0.5); break;
     case 'jump': dy = -10 * Math.abs(s(1.7)); sy = 1 + 0.07 * s(3.4); sx = 2 - sy; break;
@@ -102,6 +102,8 @@ const liftAmt = (iso: string, t: number) => {
   return eo(a);
 };
 const speakerAt = (t: number) => { for (const s of T.spk) if (t >= s.t0 - 0.05 && t <= s.t1 + 0.1) return s; return null; };
+// 0..1 talking weight with soft in/out so the country never jerks when it starts or stops speaking
+const talkAmt = (iso: string, t: number) => { let a = 0; for (const s of T.spk) if (s.iso === iso) { const u = clamp(Math.min((t - s.t0 + 0.25) / 0.3, (s.t1 + 0.4 - t) / 0.35)); a = Math.max(a, u * u * (3 - 2 * u)); } return a; };
 const mouthAt = (t: number) => {
   const s = speakerAt(t); if (!s) return 0; const m = T.mouth[s.i]; if (!m) return 0;
   const j = Math.floor((t - s.t0) * 60); if (j < 0 || j >= m.length) return 0; return parseInt(m[j], 10) / 9;
@@ -181,7 +183,7 @@ export const drawMap = (ctx: CanvasRenderingContext2D, t: number, v: View) => {
   for (const iso of lifted) {
     const L = liftAmt(iso, t); const i0 = MAIN[iso]; const c = CTRY[i0].lp; const s = cache[iso] || stateOf(iso, t);
     const talking = spk && spk.iso === iso;
-    const mv = motion(T.style[iso] || '', t, 0.35 + 0.65 * (talking ? 1 : 0.3), hash(iso));
+    const mv = motion(T.style[iso] || '', t, 0.35 + 0.65 * (0.3 + 0.7 * talkAmt(iso, t)), hash(iso));
     const k = 1 + 0.05 * L;
     const pieces = CTRY.map((cc, j) => (cc.iso === iso ? j : -1)).filter((j) => j >= 0);
     const tf = () => { ctx.translate(c[0] + mv.dx / z * L, c[1] + (mv.dy - 10 * L) / z); ctx.rotate(mv.rot * L * 0.5); ctx.scale(k * mv.sx, k * mv.sy); ctx.translate(-c[0], -c[1]); };
@@ -209,7 +211,7 @@ export const drawMap = (ctx: CanvasRenderingContext2D, t: number, v: View) => {
     const ft = faceT[iso]; const talking = !!(spk && spk.iso === iso);
     let R = Math.min(Math.max(c0.lr * 0.6, 2), 46) * z;
     if (ft) R = Math.max(R, 30 * ft.L + R * (1 - ft.L));
-    if (talking) R = Math.max(R, 36);
+    R = Math.max(R, R + (36 - R) * talkAmt(iso, t));
     R = Math.min(R, 70);
     if (R < 5) continue;
     let x = (c0.lp[0] - v[0]) * z + 960, y = (c0.lp[1] - v[1]) * z + 540;

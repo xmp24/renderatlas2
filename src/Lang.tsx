@@ -46,7 +46,7 @@ const MapCanvas: React.FC<{t: number; v: View}> = ({t, v}) => {
 // ---------------------------------------------------------------- overlays
 const HUD: React.FC<{t: number}> = ({t}) => {
   const h = T.hud.find((x: any) => t >= x[0] - 0.05 && t <= x[1] + 0.5); if (!h) return null;
-  const B = T.blocks[h[2]]; const a = win(t, h[0], h[1], 0.45, 0.45); const u = eo((t - h[0]) / 1.4);
+  const B = T.blocks[h[2]]; const a = win(t, h[0] - 0.05, h[1] + 0.47, 0.05, 0.05); const u = eo((t - h[0]) / 1.4);
   const x = -560 * (1 - back(Math.min((t - h[0]) / 0.5, 1))) - 560 * (1 - clamp((h[1] + 0.45 - t) / 0.45));
   const fl = B.flags.slice(0, 9); const more = B.flags.length - fl.length;
   const tile = (lab: string, val: string, i: number) => (

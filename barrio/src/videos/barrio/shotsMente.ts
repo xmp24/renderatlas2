@@ -56,12 +56,12 @@ export const SHOTS: Shot[] = [
   { id: "03_OTS_abuela_nico_lee", t0: 2.48, t1: 3.65, tipo: "fijo", escala: "OTS", ver: ["nico_k", "abuela"], nota: "resultado: Nico LEE la mente (¡!) por encima del hombro de la Abuela (ella piensa: en cuadro)",
     a: () => ots({ front: H("nico_k", 2.6), back: H("abuela", 2.6), side: 1, fov: 40, tras: 1.4, lado: 1.6, alto: 0.25, sx: 0.45 }), /* [capa 7 rev] OTS abierto: la Abuela de 3/4 en el borde (antes su nuca llenaba el 84 % del cuadro) */ sacudida: [{ t: 2.49, amp: 0.008, f: 10 }] },
   { id: "04_PP_abuela_amenaza", t0: 3.65, t1: 4.95, tipo: "deriva", deriva: { zoom: 0.014, pan: 0.018 }, escala: "PP", ver: ["abuela"], nota: "reacción en primer plano: la amenaza (se inclina despacio)",
-    a: () => encuadra({ p: H("abuela", 4.3), yaw: 138, pitch: 4, fov: 30, dist: 1.6, sx: -0.12, sy: -0.02 }) },   // [capa 7 rev] PP sin cortar gafas (antes 0,98 m: primerísimo plano extremo)
+    a: () => encuadra({ p: H("abuela", 4.3), yaw: 128, pitch: 4, fov: 38, dist: 1.25, sx: -0.12, sy: 0.3 }) },   // [capa 7 rev] PP sin cortar gafas (antes 0,98 m: primerísimo plano extremo)
   { id: "05_dos_este_ofrece", t0: 4.95, t1: 7.1, tipo: "fijo", escala: "PM", ver: ["abuela", "nico_k"], nota: "\"¿Quieres otra magdalena, cariño?\": la mano que ofrece y la de Nico congelada; traga saliva (6,2)",
     a: () => encuadraDos({ a: H("nico_k", 6), b: H("abuela", 6), yaw: 100, pitch: 8, fov: 44, ancho: 0.8, sy: 0.12 }) },
   { id: "06_push_abuela_atrevete", t0: 7.1, t1: 8.72, tipo: "push", m0: 7.22, escala: "PP", ver: ["abuela"], nota: "\"Atrévete.\": push-in 46 f (0,41,0,26,0,67,0,99) y hold",
-    a: () => encuadra({ p: H("abuela", 7.9), yaw: 128, pitch: 5, fov: 38, dist: 1.5, sx: -0.1, sy: -0.02 }),
-    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 128, pitch: 5, fov: 38, dist: 1.5, sx: -0.1, sy: -0.02 }); return apunta(c.pos, H("abuela", 7.9), -0.08, -0.04, 31); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)
+    a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }),
+    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, 0.3, 37); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)
   { id: "07_inserto_mano", t0: 8.72, t1: 9.45, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.018 }, escala: "inserto", nota: "inserto: la mano temblando a 9 cm de la magdalena → la retira (9,0)",
     a: { pos: h(4.12, 1.14, 2.08), at: h(3.18, 0.86, 2.3), fov: 28 } },
   // ===== "¿Has dicho algo?" =====
@@ -97,17 +97,17 @@ export const SHOTS: Shot[] = [
   { id: "20_dos_perfil_numero", t0: 27.8, t1: 29.9, tipo: "deriva", deriva: { zoom: -0.014, pan: -0.015 }, escala: "PM", ver: ["nico_s", "hermana"], nota: "\"Piensa en un número del uno al diez.\" (de perfil)",
     a: () => encuadraDos({ a: H("nico_s", 28.8), b: H("hermana", 28.8), yaw: 90, pitch: 6, fov: 40, ancho: 0.6, sy: 0.1 }) },
   { id: "21_PP_hermana_siete", t0: 29.9, t1: 31.1, tipo: "deriva", deriva: { zoom: 0.014, pan: 0.018 }, escala: "PP", ver: ["hermana"], nota: "piensa \"Siete.\"",
-    a: () => encuadra({ p: H("hermana", 30.5), yaw: 52, pitch: 6, fov: 30, dist: 1.5, sx: -0.1, sy: -0.05 }) },   // [capa 7 rev] PP (antes 1,0 m: extremo)
+    a: () => encuadra({ p: H("hermana", 30.5), yaw: 52, pitch: 6, fov: 30, dist: 1.5, sx: -0.1, sy: 0.3 }) },   // [capa 7 rev] PP (antes 1,0 m: extremo)
   { id: "22_OTS_hermana_nico_siete", t0: 31.1, t1: 32.0, tipo: "fijo", escala: "OTS", ver: ["nico_s", "hermana"], nota: "\"Siete.\" (chulito) por encima del hombro de la Hermana",
     a: () => ots({ front: H("nico_s", 31.5), back: H("hermana", 31.5), side: -1, fov: 40, tras: 1.0, lado: 1.6, alto: 0.1, sx: 0.15 }) },   // [capa 7 rev] al ESTE del eje (como 20/21/25; antes oeste, 58 %)
   { id: "23_crash_hermana", t0: 32.0, t1: 32.9, tipo: "zoomBrusco", m0: 32.02, escala: "PP", nota: "resultado: zoom brusco a la cara de la Hermana (¡!)",
-    a: () => encuadra({ p: H("hermana", 32.3), yaw: 45, pitch: 6, fov: 40, dist: 1.15, sx: -0.05, sy: 0.0 }),   // [capa 7 rev] al este del eje (antes −54: salto) y de 3/4 (cara entera)
-    b: () => { const c = encuadra({ p: H("hermana", 32.3), yaw: 45, pitch: 6, fov: 40, dist: 1.15, sx: -0.05, sy: 0.0 }); return apunta(c.pos, H("hermana", 32.3), 0.0, 0.0, 28); } },
+    a: () => encuadra({ p: H("hermana", 32.3), yaw: 45, pitch: 6, fov: 40, dist: 1.15, sx: -0.05, sy: 0.2 }),   // [capa 7 rev] al este del eje (antes −54: salto) y de 3/4 (cara entera)
+    b: () => { const c = encuadra({ p: H("hermana", 32.3), yaw: 45, pitch: 6, fov: 40, dist: 1.15, sx: -0.05, sy: 0.2 }); return apunta(c.pos, H("hermana", 32.3), 0.0, 0.3, 28); } },
   { id: "24_dos_cuatro", t0: 32.9, t1: 34.8, tipo: "paneo", m0: 33.78, mf: 34, escala: "PM", ver: ["hermana", "nico_s"], nota: "piensa \"Cuatro.\" → paneo 34 f (0,31,0,15,0,67,0,99) → \"Cuatro.\" (los dos siempre en cuadro)",
     a: () => apunta(dos24(), H("hermana", 33.4), 0.3, 0.12, 42), b: () => apunta(dos24(), H("nico_s", 34.3), -0.28, 0.12, 42) },
   { id: "25_PP_hermana_mente", t0: 34.8, t1: 37.3, tipo: "push", m0: 36.45, mf: 50, escala: "PP", ver: ["hermana"], nota: "sospecha → piensa el dinosaurio → push-in a su cabeza y FLASH blanco al corte (37,3)",
-    a: () => encuadra({ p: H("hermana", 35.5), yaw: 45, pitch: 6, fov: 32, dist: 1.3, sx: -0.08, sy: -0.04 }),   // [capa 7 rev] más de frente (yaw 62 → 55): el push acaba en su CARA, no en la mejilla
-    b: () => encuadra({ p: add(H("hermana", 37.0), [0, 0.05, 0]), yaw: 45, pitch: 8, fov: 24, dist: 0.9, sx: 0, sy: 0.0 }) },
+    a: () => encuadra({ p: H("hermana", 35.5), yaw: 45, pitch: 6, fov: 32, dist: 1.3, sx: -0.08, sy: 0.3 }),   // [capa 7 rev] más de frente (yaw 62 → 55): el push acaba en su CARA, no en la mejilla
+    b: () => encuadra({ p: add(H("hermana", 37.0), [0, 0.05, 0]), yaw: 45, pitch: 8, fov: 24, dist: 0.9, sx: 0, sy: 0.25 }) },
 ];
 /** flash blanco 5 f + 12 f de fundido (RECETAS §3) solo al entrar en la mente de la Hermana: el resto, cortes secos */
 export const EVENTS: ShotEvent[] = [{ t: T_SHOTS, tipo: "flash", on: 5, off: 12 }];

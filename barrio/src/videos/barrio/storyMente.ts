@@ -241,6 +241,9 @@ role({ id: "abuela", who: "Abuela", t0: 0, t1: 27.0, pose: (t) => {
   p = mix(p, { head: [0, -20 * win(t, 19.1, 20.4, 0.5, 0.5, "sine") - 20 * win(t, 21.5, 23.3, 0.5, 0.5, "sine"), 0] });
   // sonrisita final: tamborilea despacio con un dedo (pista del final)
   const knows = win(t, 23.85, 27.0, 0.6, 0.3, "sine"); p = mix(p, { head: [-5 * knows, 0, 9 * knows], armR: [-14 * knows, -4 * knows], handR: Math.max(0, Math.sin(t * 9)) * 18 * knows });
+  // [capa 7] "cheat" a cámara: en los PP de la amenaza (plano 04, 3,65–4,95) y de "Atrévete." (plano 06, 7,1–8,72) gira 22° hacia su
+  // derecha (cámara al NE): se le ven los dos ojos. El cambio cae en los cortes (en 03 y 07 no se le ve la cara)
+  if ((t >= 3.65 && t < 4.95) || (t >= 7.1 && t < 8.72)) p = mix(p, { head: [0, -22, 0] });
   return { ...p, eyes: (face.eyes ?? 0.55) * (1 - Math.max(bl, close)), brow: face.brow, browTilt: face.browTilt, mouth: Math.max(p.mouth ?? 0, face.mouth ?? 0), look } as Pose;
 } });
 
@@ -316,6 +319,8 @@ role({ id: "hermana", who: "Hermana", t0: 25.5, t1: 61, pose: (t) => {
   const sus = W(t, 34.6, 35.8); if (sus > 0) p = mix(p, { eyes: 0.35, browTilt: 20 * sus, head: [0, 20 * Math.sin(t * 2), 0] });
   if (t > 35.8 && t < 37.3) p = mix(p, { browTilt: 18, eyes: 0.4 });
   if (t > 44.2 && t < 46) p = mix(p, { mouth: talk(t, 44.3, 45.2), eyes: 0.15, browTilt: 22, head: [-6, 0, -10] });   // "nada" (malvada)
+  // [capa 7] "cheat" a cámara (al este) en sus PP: 21 (29,9–31,1), 23 (32,0–32,9) y 25 (34,8–37,3): se le ven los dos ojos; el cambio cae en los cortes
+  if ((t >= 29.9 && t < 31.1) || (t >= 32.0 && t < 32.9) || (t >= 34.8 && t < 37.3)) p = mix(p, { head: [0, 30, 0] });
   return p as Pose;
 } });
 // --- NICO en el salón: se arrodilla ante la hermana; luego mira al abuelo; se va

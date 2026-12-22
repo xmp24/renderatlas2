@@ -1,0 +1,105 @@
+name: blender
+run-name: blender ${{ inputs.tag }}
+# Render de control Cycles CPU: un job por camara, salida PNG cifrada (RSA+AES) en ramas out-TAG-CAM.
+on:
+  workflow_dispatch:
+    inputs:
+      blend: {required: true, description: 'rama:ruta del .blend(.enc) en el repo, o URL https'}
+      cams: {required: true, description: 'camaras separadas por comas, p. ej. C1,C6'}
+      samples: {default: '32'}
+      res: {default: '1280x720'}
+      tag: {required: true}
+      key: {default: '', description: 'clave AES de un solo uso si la escena va cifrada (.enc)'}
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      cams: ${{ steps.m.outputs.cams }}
+    steps:
+      - id: m
+        env: {CAMS: '${{ inputs.cams }}'}
+        run: echo "cams=$(echo "$CAMS" | jq -cR 'split(",") | map(gsub("^ +| +$";"")) | map(select(length>0))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        cam: ${{ fromJSON(needs.prep.outputs.cams) }}
+    steps:
+      - name: Mask key
+        env: {K: '${{ inputs.key }}'}
+        run: '[ -z "$K" ] || echo "::add-mask::$K"'
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-bpy-5.3.1-py313
+      - name: Install bpy
+        run: |
+          python -m pip install -q bpy==5.3.1
+          python -c "import bpy" 2>/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null; }
+          python -c "import bpy; print('bpy', bpy.app.version_string)"
+      - name: Get scene
+        env: {B: '${{ inputs.blend }}', K: '${{ inputs.key }}', REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}'}
+        run: |
+          set -e
+          mkdir -p scene && cd scene
+          case "$B" in
+            http*) curl -sSfL -o in.bin "$B"; f="${B##*/}";;
+            *) ref="${B%%:*}"; f="${B#*:}"; git init -q g
+               git -C g fetch -q --depth 1 "https://x-access-token:$TOKEN@github.com/$REPO" "$ref"
+               git -C g show "FETCH_HEAD:$f" > in.bin; rm -rf g;;
+          esac
+          case "$f" in
+            *.enc) openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in in.bin -out scene.blend; rm in.bin;;
+            *) mv in.bin scene.blend;;
+          esac
+          ls -la scene.blend
+      - name: Render
+        env: {CAM: '${{ matrix.cam }}', SPP: '${{ inputs.samples }}', RES: '${{ inputs.res }}'}
+        run: |
+          set -e
+          echo "nproc=$(nproc) $(grep -m1 'model name' /proc/cpuinfo)"
+          cat > r.py <<'EOF'
+          import bpy, os, time
+          t0 = time.time()
+          bpy.ops.wm.open_mainfile(filepath="scene/scene.blend")
+          s = bpy.context.scene
+          cam = os.environ["CAM"]; w, h = map(int, os.environ["RES"].lower().split("x"))
+          s.camera = bpy.data.objects[cam]
+          s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'
+          s.cycles.samples = int(os.environ["SPP"])
+          s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'
+          s.render.threads_mode = 'FIXED'; s.render.threads = os.cpu_count()
+          s.render.resolution_x, s.render.resolution_y = w, h; s.render.resolution_percentage = 100
+          s.render.image_settings.file_format = 'PNG'
+          s.render.filepath = os.path.abspath("render.png")
+          t1 = time.time()
+          bpy.ops.render.render(write_still=True)
+          t2 = time.time()
+          msg = f"{cam} load={t1-t0:.1f}s render={t2-t1:.1f}s threads={s.render.threads} spp={s.cycles.samples} {w}x{h}"
+          print("TIME", msg, flush=True)
+          open("time.txt", "w").write(msg + "\n")
+          EOF
+          python r.py 2>&1 | grep -v "Path Tracing Sample\|Synchronizing\|Updating" | tail -n 25
+          test -s render.png
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: barrio, path: repo}
+      - name: Encrypt and push
+        env: {CAM: '${{ matrix.cam }}', TAG: '${{ inputs.tag }}'}
+        run: |
+          set -e
+          mkdir -p out/$CAM
+          openssl rand -hex 32 > k.txt
+          openssl pkeyutl -encrypt -pubin -inkey repo/barrio/render_pub_barrio.pem -in k.txt -out out/$CAM/k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in render.png -out out/$CAM/render.bin
+          rm -f k.txt render.png; cp time.txt out/$CAM/
+          rm -rf scene
+          cd out && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm "render $CAM"
+          for t in 1 2 3 4 5 6 7 8 9 10; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-$TAG-$CAM && exit 0; sleep $(( 5 + RANDOM % 15 + t * 4 )); done; exit 1

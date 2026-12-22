@@ -3,41 +3,78 @@ import * as THREE from "three";
 import { buildEnv, Env, MOODS } from "./env";
 import { FxPool } from "./fx";
 import { Figure } from "./cast3d";
-import { buildHouse, buildDinoWorld, buildArena, makeMuffin, makeKeys, makeNewspaper, Dino, Arena, DINO } from "./house";
-import { ROLES, fxAt, keysOn, paperOn, paperFlip, dinoX, burgerAt, MOOD_AT, h } from "./storyMente";
+import { buildHouse, buildDinoWorld, buildArena, makeMuffin, makeKeys, makeNewspaper, Dino, Arena, DINO, HOUSE } from "./house";
+import { buildCocina, CocinaSet, COCINA_LUZ, prepEnv, applyEnv } from "./setCocina";
+import { ROLES, fxAt, keysOn, keysHeld, paperOn, paperFlip, dinoX, burgerAt, MOOD_AT, h } from "./storyMente";
 import { V3 } from "./cam";
+import { Air } from "./air";
 
+/** luz de los personajes en la cocina horneada (la exposición 5,66 de luz.json está pensada para los lightmaps): envMap del cielo y factor del sol
+ *  sobre ellos. Ajustable por inputProps (charEnv, charSun) — ver cocina/05_people/NOTAS.md */
+export const LOOK = { charEnv: 0.15, hemiK: 0.3, hemiSky: [1.0, 0.82, 0.6] as [number, number, number], hemiGround: [0.55, 0.4, 0.28] as [number, number, number] };
 export class WorldMente {
   root = new THREE.Group(); env: Env; fx: FxPool; figs = new Map<string, Figure>();
-  dino: Dino; arena: Arena; muffin = makeMuffin(); keys = makeKeys(); paper = makeNewspaper();
+  dino: Dino; arena: Arena; muffin: THREE.Object3D; keys = makeKeys(); paper = makeNewspaper();
+  /** cocina horneada (capa 5); null = casa procedural de house.ts */
+  /** capa 6 AIR: rayo de sol, polvo, vapor, brisa, migas (air.ts) */
+  air: Air | null = null; airOff = false;
+  set: CocinaSet | null; baked = false; private envReady = false; private charEnv: THREE.Texture | null | undefined = undefined;
   constructor() {
     this.env = buildEnv();
     this.root.add(this.env.sky, this.env.sun, this.env.sun.target, this.env.hemi, this.env.clouds);
-    buildHouse(this.root); this.dino = buildDinoWorld(this.root); this.arena = buildArena(this.root);
-    this.root.add(this.muffin, this.keys, this.paper);
-    this.muffin.position.set(...h(3.2, 0.83, 2.4));
+    this.set = buildCocina(this.root, HOUSE);
+    buildHouse(this.root, { kitchen: !this.set, salon: !this.set?.salonSet }); this.dino = buildDinoWorld(this.root); this.arena = buildArena(this.root);
+    if (this.set?.muffin) this.muffin = this.set.muffin;   // la magdalena horneada del set (plato en (3,2, 2,4), FICHA §4)
+    else { this.muffin = makeMuffin(); this.root.add(this.muffin); this.muffin.position.set(...h(3.2, 0.83, 2.4)); }
+    this.root.add(this.keys, this.paper);
     this.fx = new FxPool(this.root);
+    if (this.set) { this.air = new Air(this.set.root, this.env.sun); this.air.applyBreeze(this.set.root.children[0]); }
   }
   pose(t: number, scene: THREE.Scene, gl: THREE.WebGLRenderer, cam: THREE.PerspectiveCamera, focus: THREE.Vector3) {
     const imag = MOOD_AT(t) === "imag", inArena = t >= 47.5 && t < 53.5;
     this.env.apply(scene, gl, imag ? MOODS.noon : MOODS.interior, imag ? "noon" : "interior", focus, cam);
     if (inArena) { this.env.sun.intensity = 0.25; this.env.hemi.intensity = 0.35; }
+    // cocina horneada: luz de luz.json (sol dinámico, sin hemisférica ni IBL difuso en los estáticos: ya van en los lightmaps)
+    this.baked = !!this.set && !imag;
+    if (this.set && !this.envReady) { applyEnv(this.set, prepEnv(gl)); this.envReady = true; }
+    if (this.baked) {
+      const L = COCINA_LUZ, s = L.sol, oc = s.sombra.camara_orto, sun = this.env.sun;
+      scene.environment = null;
+      // hemisférica SOLO para personajes/calle (los estáticos la ignoran en su shader). Dentro de la cocina el ambiente que les llega es el
+      // rebote cálido de paredes mantequilla y suelo, no el cielo azul de luz.json (con el cielo las pieles salían grises): colores medidos
+      // del lightmap de paredes/suelo, intensidad LOOK.hemiK × la de luz.json.
+      const hm = L.hemisferica; this.env.hemi.color.setRGB(...LOOK.hemiSky, THREE.LinearSRGBColorSpace);
+      this.env.hemi.groundColor.setRGB(...LOOK.hemiGround, THREE.LinearSRGBColorSpace); this.env.hemi.intensity = hm.intensity * LOOK.hemiK;
+      sun.color.setRGB(s.color_lineal[0], s.color_lineal[1], s.color_lineal[2], THREE.LinearSRGBColorSpace); sun.intensity = s.intensity;   // (el sol sí es el de luz.json: la mancha de sol del set depende de él)
+      const c = new THREE.Vector3(oc.centro[0], oc.centro[1], oc.centro[2]).add(HOUSE), dsun = new THREE.Vector3(...(s.direccion_hacia_sol as [number, number, number])).normalize();
+      sun.target.position.copy(c); sun.position.copy(c).addScaledVector(dsun, 20); sun.target.updateMatrixWorld();
+      const sc = sun.shadow.camera as THREE.OrthographicCamera; sc.left = -oc.semi_ancho; sc.right = oc.semi_ancho; sc.top = oc.semi_ancho; sc.bottom = -oc.semi_ancho; sc.near = oc.near; sc.far = oc.far; sc.updateProjectionMatrix();
+      sun.shadow.bias = s.sombra.bias; sun.shadow.normalBias = s.sombra.normalBias; sun.shadow.radius = s.sombra.radius;
+      if (scene.fog) (scene.fog as THREE.FogExp2).density = 0;
+    }
     const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const v = new THREE.Vector3(); const live = new Set<string>();
     for (const r of ROLES) {
       if (t < r.t0 || t > r.t1) continue;
       const p = r.pose(t); v.set(p.pos[0], p.pos[1] + 1, p.pos[2]).sub(cam.position);
       if (v.length() > 60 || v.dot(fwd) < -2) continue;
-      let f = this.figs.get(r.id); if (!f) { f = new Figure(this.root, r.who, r.who === "Hermana" ? 1.6 : 1.65, r.clipY); this.figs.set(r.id, f); }
+      let f = this.figs.get(r.id); if (!f) { f = new Figure(this.root, r.who, r.who === "Hermana" ? 1.6 : 1.65, r.clipY); this.figs.set(r.id, f); this.charEnv = undefined; }
       f.show(p); live.add(r.id);
+      const sn = typeof r.snap === "function" ? r.snap(t) : r.snap, sw = sn === true ? 1 : +(sn || 0); if (sw > 0 && !((p.lift ?? 0) > 0.2)) f.groundTo(p.pos[1], sw);
     }
     for (const [id, f] of this.figs) if (!live.has(id)) f.hide();
+    // personajes: en la cocina horneada, reflejo + ambiente del cielo por material (envMap), como dice luz.json
+    const want = this.baked ? this.set!.envTex : null;
+    if (want !== this.charEnv) { this.charEnv = want; for (const f of this.figs.values()) f.body.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) { mt.envMap = want; mt.envMapIntensity = LOOK.charEnv; mt.needsUpdate = true; } }); }
     this.root.updateMatrixWorld(true);
     // llaves en el cinturón del padre
     const pf = this.figs.get("padre"); this.keys.visible = keysOn(t) && !!pf && pf.root.visible;
-    if (this.keys.visible && pf) { const n = pf.n["cadera"]; this.keys.position.copy(n.localToWorld(new THREE.Vector3(0.1, 0.055, 0.09))); this.keys.scale.setScalar(1.6); this.keys.rotation.set(0, (pf.root.rotation.y), Math.sin(t * 6) * 0.15); }
+    if (this.keys.visible && pf) {
+      if (keysHeld(t)) { this.keys.position.copy(pf.world("mano_L", [0, -0.075, 0.01])); this.keys.scale.setScalar(1.6); this.keys.rotation.set(0, pf.root.rotation.y, Math.sin(t * 9) * 0.35 * Math.exp(-Math.max(0, t - 20.3) * 1.5)); }   // las ha cogido: cuelgan de su mano y tintinean
+      else { const n = pf.n["cadera"]; this.keys.position.copy(n.localToWorld(new THREE.Vector3(0.1, 0.055, 0.09))); this.keys.scale.setScalar(1.6); this.keys.rotation.set(0, (pf.root.rotation.y), Math.sin(t * 6) * 0.15 + (t > 16 && t < 19 ? Math.sin(t * 19) * 0.3 : 0)); }   // tintinean con las palmadas
+    }
     // periódico del abuelo
     this.paper.visible = paperOn(t) && !(t >= 47.5 && t < 53.5);
-    this.paper.position.set(...h(4.72, 0.88, 8.6)); this.paper.rotation.set(0, Math.PI / 2, 0); this.paper.rotateX(-0.2);
+    this.paper.position.set(...h(4.76, 0.9, 8.6));   // capa 5: entre sus manos (medido: manos en x 4,78; antes flotaba 18 cm por delante) this.paper.rotation.set(0, Math.PI / 2, 0); this.paper.rotateX(-0.2);
     ((this.paper as any).flip as THREE.Object3D).rotation.y = Math.PI * paperFlip(t);
     // dinosaurio en bici disparando hamburguesas
     const dn = this.dino; const dx = dinoX(t);
@@ -59,6 +96,8 @@ export class WorldMente {
       ar.confetti.instanceMatrix.needsUpdate = true; ar.confetti.visible = t > 48.6;
     }
     const at = (id: string, node: string, off: V3 = [0, 0, 0]): V3 | null => { const f = this.figs.get(id); if (!f || !f.root.visible || !f.n[node]) return null; const w = f.world(node, off); return [w.x, w.y, w.z]; };
-    this.fx.begin(); for (const e of fxAt(t, at)) this.fx.put(e.k, e.pos, e.size, cam, { rot: e.rot, alpha: e.alpha, add: e.add }); this.fx.end();
+    this.fx.begin(); for (const e of fxAt(t, at, [cam.position.x, cam.position.y, cam.position.z])) this.fx.put(e.k, e.pos, e.size, cam, { rot: e.rot, alpha: e.alpha, add: e.add, tint: e.tint }); this.fx.end();
+    // capa 6 AIR: sólo en la casa horneada (en los mundos imaginarios no hay rayo ni tazas)
+    this.air?.update(t, cam, gl, this.baked && !this.airOff);
   }
 }

@@ -1,0 +1,550 @@
+{
+ "_nota": "Coordenadas motor = Blender (x, z, -y). Valores de cocina/03_luz y 04_color NOTAS.md; tone mapping AgX de three ≈ AgX base de Blender (sin look).",
+ "renderer": {
+  "toneMapping": "AgX",
+  "toneMappingExposure": 5.6569,
+  "exposicion_ev": 2.5,
+  "outputColorSpace": "srgb",
+  "look_blender": "AgX - Medium High Contrast",
+  "nota_look": "three no tiene el look 'Medium High Contrast': opcional curva S suave en post"
+ },
+ "sol": {
+  "tipo": "DirectionalLight",
+  "direccion_hacia_sol": [
+   0.93055,
+   0.34202,
+   0.13078
+  ],
+  "color_lineal": [
+   1.0,
+   0.800000011920929,
+   0.6200000047683716
+  ],
+  "intensity": 5.5,
+  "angulo_grados": 1.0,
+  "castShadow": true,
+  "sombra": {
+   "mapSize": 4096,
+   "type": "PCFSoftShadowMap",
+   "radius": 3,
+   "bias": -0.0004,
+   "normalBias": 0.02,
+   "camara_orto": {
+    "centro": [
+     3.2,
+     1.55,
+     2.5
+    ],
+    "semi_ancho": 4.4,
+    "near": 0.5,
+    "far": 60
+   }
+  },
+  "nota": "dinámico: los lightmaps NO llevan su directo (sí su rebote)"
+ },
+ "hemisferica": {
+  "skyColor_lineal": [
+   0.496,
+   0.678,
+   1.0
+  ],
+  "groundColor_lineal": [
+   0.27,
+   0.23,
+   0.17
+  ],
+  "intensity": 1.94,
+  "aplicar_a_estaticos": false,
+  "nota": "la indirecta de los estáticos ya va en sus lightmaps; usarla solo para objetos dinámicos (personajes): en three las luces afectan a todos, así que para personajes es mejor material.envMap = cielo (PMREM) con envMapIntensity ≈ 1"
+ },
+ "lightmaps": {
+  "canal_glb": "textura propia (JPEG sRGB) referenciada por materials[i].extras.barrio_lightmap (índice de textura)",
+  "uv": 0,
+  "uso": "material.lightMap = await gltf.parser.getDependency('texture', userData.barrio_lightmap); lightMap.colorSpace = SRGBColorSpace; lightMap.channel = 0; lightMap.flipY = false; material.lightMapIntensity = userData.barrio_lightmap_intensidad",
+  "contenido": "irradiancia/π de cielo + luces de área + rebotes (incluido el rebote del sol); sin el sol directo",
+  "por_atlas": {
+   "magdalena": 1.5071,
+   "salon_1": 1.9758,
+   "salon_2": 2.0172,
+   "suelo_1": 2.0893,
+   "suelo_2": 1.4742,
+   "paredes_1": 2.7044,
+   "paredes_2": 2.956,
+   "mesa": 1.4665,
+   "desayuno": 1.7457,
+   "muebles_1": 0.8249,
+   "muebles_2": 0.9388,
+   "atrezzo_1": 1.3384,
+   "atrezzo_2": 3.0839
+  }
+ },
+ "sin_luz": {
+  "materiales": "userData.barrio_sin_luz → MeshBasicMaterial(map, color = escala) (exterior: todo horneado)"
+ },
+ "vidrio": {
+  "material": "MeshPhysicalMaterial transmission 1, ior 1.5, roughness 0.04, thickness 0",
+  "castShadow": false
+ },
+ "dinamicas": [
+  "Sol_manana"
+ ],
+ "horneadas_no_anadir": [
+  "Portal_ventana_E",
+  "Ventana_salon_fria",
+  "Rebote_suelo_calido",
+  "Rebote_techo_calido",
+  "Relleno_magdalena"
+ ],
+ "nota_horneadas": "directo + indirecto ya en los lightmaps de los estáticos; para personajes añadirlas solo si no tocan a los estáticos (o envMap/lightprobe por material)",
+ "emisivos": "emissiveMap + KHR_materials_emissive_strength (bombillas, brasas, tubos): se ven encendidos pero no iluminan (su luz ya está horneada)",
+ "espejos": "userData.barrio_espejo → metálico liso: darle envMap (CubeCamera en su centro) o un Reflector",
+ "set": {
+  "nota": "",
+  "transform_mundo": null
+ },
+ "luces_blender": {
+  "Sol_manana": {
+   "tipo": "SUN",
+   "energia": 5.5,
+   "color": [
+    1.0,
+    0.800000011920929,
+    0.6200000047683716
+   ],
+   "pos": [
+    11.983285903930664,
+    -3.284679651260376,
+    3.65212082862854
+   ],
+   "dir_hacia_luz_blender": [
+    0.9305475354194641,
+    -0.13077999651432037,
+    0.34202027320861816
+   ],
+   "angulo": 0.01745329238474369,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    11.98329,
+    3.65212,
+    3.28468
+   ]
+  },
+  "Portal_ventana_E": {
+   "tipo": "AREA",
+   "energia": 10.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pos": [
+    6.409999847412109,
+    -2.5,
+    1.600000023841858
+   ],
+   "dir_hacia_luz_blender": [
+    1.0,
+    -7.549790126404332e-08,
+    7.549790126404332e-08
+   ],
+   "angulo": 0,
+   "size": 2.200000047683716,
+   "size_y": 1.2999999523162842,
+   "pos_motor": [
+    6.41,
+    1.6,
+    2.5
+   ]
+  },
+  "Ventana_salon_fria": {
+   "tipo": "AREA",
+   "energia": 10.0,
+   "color": [
+    0.800000011920929,
+    0.8799999952316284,
+    1.0
+   ],
+   "pos": [
+    6.360000133514404,
+    -8.300000190734863,
+    1.5499999523162842
+   ],
+   "dir_hacia_luz_blender": [
+    1.0,
+    -7.549790126404332e-08,
+    7.549790126404332e-08
+   ],
+   "angulo": 0,
+   "size": 2.0,
+   "size_y": 1.399999976158142,
+   "pos_motor": [
+    6.36,
+    1.55,
+    8.3
+   ]
+  },
+  "Rebote_suelo_calido": {
+   "tipo": "AREA",
+   "energia": 6.0,
+   "color": [
+    1.0,
+    0.800000011920929,
+    0.5799999833106995
+   ],
+   "pos": [
+    1.75,
+    -1.9500000476837158,
+    0.012000000104308128
+   ],
+   "dir_hacia_luz_blender": [
+    -8.742279078433057e-08,
+    -8.74227694680485e-08,
+    -1.0
+   ],
+   "angulo": 0,
+   "size": 1.399999976158142,
+   "size_y": 1.600000023841858,
+   "pos_motor": [
+    1.75,
+    0.012,
+    1.95
+   ]
+  },
+  "Rebote_techo_calido": {
+   "tipo": "AREA",
+   "energia": 5.0,
+   "color": [
+    1.0,
+    0.8600000143051147,
+    0.7200000286102295
+   ],
+   "pos": [
+    3.299999952316284,
+    -2.4000000953674316,
+    2.859999895095825
+   ],
+   "dir_hacia_luz_blender": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "angulo": 0,
+   "size": 2.5999999046325684,
+   "size_y": 2.0,
+   "pos_motor": [
+    3.3,
+    2.86,
+    2.4
+   ]
+  },
+  "Relleno_magdalena": {
+   "tipo": "AREA",
+   "energia": 1.2999999523162842,
+   "color": [
+    1.0,
+    0.8799999952316284,
+    0.7400000095367432
+   ],
+   "pos": [
+    2.7799999713897705,
+    -1.899999976158142,
+    1.2200000286102295
+   ],
+   "dir_hacia_luz_blender": [
+    -0.5668948888778687,
+    0.6748751997947693,
+    0.4724125564098358
+   ],
+   "angulo": 0,
+   "size": 0.3499999940395355,
+   "size_y": 0.25,
+   "pos_motor": [
+    2.78,
+    1.22,
+    1.9
+   ]
+  }
+ },
+ "fondo": {
+  "equirect": "cielo.png",
+  "intensidad": 3.20469
+ },
+ "camaras": {
+  "C1": {
+   "blender": {
+    "pos": [
+     3.2,
+     -1.98,
+     1.0
+    ],
+    "dir": [
+     0.0,
+     -0.95529,
+     -0.29568
+    ]
+   },
+   "pos": [
+    3.2,
+    1.0,
+    1.98
+   ],
+   "target": [
+    3.2,
+    0.70432,
+    2.93529
+   ],
+   "up": [
+    -0.0,
+    0.95529,
+    0.29568
+   ],
+   "fov_v": 30.0
+  },
+  "C2": {
+   "blender": {
+    "pos": [
+     4.2,
+     -1.0,
+     1.25
+    ],
+    "dir": [
+     -0.52541,
+     -0.84065,
+     -0.13135
+    ]
+   },
+   "pos": [
+    4.2,
+    1.25,
+    1.0
+   ],
+   "target": [
+    3.67459,
+    1.11865,
+    1.84065
+   ],
+   "up": [
+    -0.06962,
+    0.99134,
+    0.11139
+   ],
+   "fov_v": 44.0
+  },
+  "C3": {
+   "blender": {
+    "pos": [
+     3.9,
+     -1.5,
+     1.2
+    ],
+    "dir": [
+     -0.40065,
+     -0.91578,
+     -0.02862
+    ]
+   },
+   "pos": [
+    3.9,
+    1.2,
+    1.5
+   ],
+   "target": [
+    3.49935,
+    1.17138,
+    2.41578
+   ],
+   "up": [
+    -0.01147,
+    0.99959,
+    0.02622
+   ],
+   "fov_v": 34.0
+  },
+  "C4": {
+   "blender": {
+    "pos": [
+     3.9,
+     -2.5,
+     1.15
+    ],
+    "dir": [
+     -0.63505,
+     0.77114,
+     -0.04536
+    ]
+   },
+   "pos": [
+    3.9,
+    1.15,
+    2.5
+   ],
+   "target": [
+    3.26495,
+    1.10464,
+    1.72886
+   ],
+   "up": [
+    -0.02884,
+    0.99897,
+    -0.03502
+   ],
+   "fov_v": 32.0
+  },
+  "C5": {
+   "blender": {
+    "pos": [
+     5.6,
+     -0.8,
+     1.5
+    ],
+    "dir": [
+     -0.60718,
+     -0.78933,
+     -0.09108
+    ]
+   },
+   "pos": [
+    5.6,
+    1.5,
+    0.8
+   ],
+   "target": [
+    4.99282,
+    1.40892,
+    1.58933
+   ],
+   "up": [
+    -0.05553,
+    0.99584,
+    0.07219
+   ],
+   "fov_v": 48.0
+  },
+  "C6": {
+   "blender": {
+    "pos": [
+     2.2,
+     -2.4,
+     1.2
+    ],
+    "dir": [
+     0.93095,
+     0.35806,
+     -0.07161
+    ]
+   },
+   "pos": [
+    2.2,
+    1.2,
+    2.4
+   ],
+   "target": [
+    3.13095,
+    1.12839,
+    2.04194
+   ],
+   "up": [
+    0.06684,
+    0.99743,
+    -0.02571
+   ],
+   "fov_v": 42.0
+  },
+  "Planta": {
+   "blender": {
+    "pos": [
+     3.2,
+     -2.9,
+     30.0
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "pos": [
+    3.2,
+    30.0,
+    2.9
+   ],
+   "target": [
+    3.2,
+    29.0,
+    2.9
+   ],
+   "up": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "fov_v": 22.8952
+  },
+  "CTRL_A": {
+   "blender": {
+    "pos": [
+     0.75,
+     -0.35,
+     2.45
+    ],
+    "dir": [
+     0.82827,
+     -0.47463,
+     -0.29781
+    ]
+   },
+   "pos": [
+    0.75,
+    2.45,
+    0.35
+   ],
+   "target": [
+    1.57827,
+    2.15219,
+    0.82463
+   ],
+   "up": [
+    0.25839,
+    0.95463,
+    0.14807
+   ],
+   "fov_v": 58.0
+  },
+  "CTRL_B": {
+   "blender": {
+    "pos": [
+     6.05,
+     -1.15,
+     1.75
+    ],
+    "dir": [
+     -0.4969,
+     -0.85971,
+     -0.11831
+    ]
+   },
+   "pos": [
+    6.05,
+    1.75,
+    1.15
+   ],
+   "target": [
+    5.5531,
+    1.63169,
+    2.00971
+   ],
+   "up": [
+    -0.0592,
+    0.99298,
+    0.10243
+   ],
+   "fov_v": 58.0
+  }
+ },
+ "look": {
+  "contraste": 1.2,
+  "saturacion": 1.3,
+  "nota": "AgX + pow(c,contraste) + saturación tras la sigmoide; el motor lo aplica solo (inputProps.look lo sobreescribe)"
+ }
+}

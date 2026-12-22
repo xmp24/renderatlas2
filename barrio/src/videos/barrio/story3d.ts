@@ -1,6 +1,6 @@
 // "La última barra de pan" — 59.5 s, sin voz. Una sola cámara continua por la avenida, del café a la estación.
 import { Track, CKey, V3 } from "./cam";
-import { Path } from "./actors";
+import { Path, smoothYaw } from "./actors";
 import { Pose, gait, mix, Name } from "./cast3d";
 
 export const T_END = 59.5;
@@ -79,14 +79,15 @@ const CAM: CKey[] = [
 export const TRACK = new Track(CAM);
 
 // ------------------------------------------------------------------------------------------ reparto
-export type Role = { id: string; who: Name; t0: number; t1: number; clipY?: number; pose: (t: number) => Pose };
+export type Role = { id: string; who: Name; t0: number; t1: number; clipY?: number; pose: (t: number) => Pose;
+  /** pies pegados al suelo de pos.y (true o función del tiempo); no se aplica en saltos (lift > 0.2) */ snap?: boolean | ((t: number) => boolean | number) };
 export const ROLES: Role[] = [];
 const role = (r: Role) => { ROLES.push(r); return r; };
 const P = (k: [number, number, number, number?][]) => new Path(k.map(([t, x, z, y]) => [t, x, z, y ?? 0]) as any);
 
 // --- Hermano en monopatín (mira de lado, a -X, avanzando hacia +Z)
 export const HERMANO = P([
-  [9.0, 17.6, 262, Y_WALK], [10.6, 18.25, 300, Y_WALK], [11.8, 17.4, 314, Y_WALK], [12.6, 13.6, 324, 0],
+  [9.0, 18.7, 262, Y_WALK], [10.6, 18.25, 300, Y_WALK], [11.8, 17.0, 314, Y_WALK], /* esquiva las jardineras de x≈17.8 (antes las atravesaba) */ [12.6, 13.6, 324, 0],
   [13.6, 13.2, 333, 0], [14.0, 11.2, 338, 0], [14.6, 12.4, 344, 0], [15.6, 13.4, 354, 0], [18.9, 14.0, 386.5, 0],
   [21.0, 13.8, 407, 0], [23.55, 13.6, 431, 0], [24.4, 13.7, 439, 0], [29.0, 13.8, 490, 0], [34.4, 13.6, 555, 0],
   [37.8, 12.0, 592, 0], [40.0, 7.5, 640, 0], [41.3, 4.0, 690, 0], [42.1, 1.6, 707.5, PLAT], [42.9, 0.6, 709.1, PLAT],
@@ -94,9 +95,9 @@ export const HERMANO = P([
 const ollie = (t: number, a: number, b: number, h: number) => (t > a && t < b ? Math.sin(((t - a) / (b - a)) * Math.PI) * h : 0);
 export const boardLift = (t: number) => ollie(t, 18.55, 19.35, 1.05) + ollie(t, 41.3, 42.1, 0.9);
 export const skating = (t: number) => t < 42.9;
-role({ id: "hermano", who: "Hermano", t0: 8.9, t1: T_END, pose: (t) => {
+role({ id: "hermano", who: "Hermano", t0: 8.9, t1: T_END, snap: (t) => !skating(t), pose: (t) => {
   const pos = HERMANO.at(t); const s = 1.0;
-  let p: Partial<Pose> = { pos: [pos[0], pos[1] + (skating(t) ? 0.11 : 0), pos[2]], yaw: -90, hide: ["M_extra"], eyes: blink(t, 3) };
+  let p: Partial<Pose> = { pos: [pos[0], pos[1] + (skating(t) ? 0.11 : 0), pos[2]], yaw: -90 + 270 * R(t, 42.6, 43.2), hide: ["M_extra"], eyes: blink(t, 3) };
   if (skating(t)) {
     const push = Math.sin(t * 9) * 0.5 + 0.5, duck = R(t, 23.25, 23.45) * (1 - R(t, 23.75, 24.0)), tuck = ollie(t, 18.55, 19.35, 1) + ollie(t, 41.3, 42.1, 1);
     p = mix(p, { legL: [-12 - 30 * tuck - 25 * duck, 10], legR: [-12 - 30 * tuck - 25 * duck, -10], kneeL: 35 + 55 * tuck + 50 * duck, kneeR: 35 + 55 * tuck + 50 * duck,
@@ -122,9 +123,9 @@ export const handOf = { hermano: "mano_R" };
 
 // --- Panadero: sale del café, deja la barra, la admira; el robo; corre detrás agitando el puño
 const PAN_A = P([[3.0, 21.7, 300.2, Y_WALK], [5.4, 20.0, 300.05, Y_WALK], [9.0, 20.0, 300.05, Y_WALK], [9.4, 20.2, 300.6, Y_WALK], [11.0, 20.2, 300.6, Y_WALK], [13.0, 18.4, 318, Y_WALK]]);
-role({ id: "panadero", who: "Panadero", t0: 2.6, t1: 13.0, pose: (t) => {
+role({ id: "panadero", who: "Panadero", t0: 0, t1: 13.0, snap: true, pose: (t) => {   // ya está en la puerta desde el principio (antes aparecía de golpe en plano)
   const pos = PAN_A.at(t);
-  let p: Partial<Pose> = { pos, yaw: t < 11.2 ? (t < 9.0 ? -90 : -90 - 70 * R(t, 9.0, 9.5) + 70 * R(t, 10.3, 10.6)) : yawOf(PAN_A, t), hide: ["M_extra"], eyes: blink(t, 6) };
+  let p: Partial<Pose> = { pos, yaw: smoothYaw((u) => (u < 11.2 ? (u < 9.0 ? -90 : -90 - 70 * R(u, 9.0, 9.5) + 70 * R(u, 10.3, 10.6)) : yawOf(PAN_A, u)), t, 0.3), hide: ["M_extra"], eyes: blink(t, 6) };
   p = mix(p, walk("Panadero", PAN_A, t, 0.55));
   const place = R(t, 5.5, 6.0) * (1 - R(t, 6.6, 7.0)), proud = R(t, 6.9, 7.3) * (1 - R(t, 10.4, 10.6)), shock = R(t, 10.55, 10.7), chase = R(t, 11.2, 11.5);
   if (t < 5.5) p = mix(p, { armL: [-30, -12], armR: [-30, 12], foreL: [-35, 0], foreR: [-35, 0] });             // lleva la barra con las dos manos
@@ -136,7 +137,7 @@ role({ id: "panadero", who: "Panadero", t0: 2.6, t1: 13.0, pose: (t) => {
 } });
 
 // --- Padre: cruza la calle, intenta bloquear con los brazos abiertos, gira como una peonza y cae de culo
-role({ id: "padre", who: "Padre", t0: 12.0, t1: 17.0, pose: (t) => {
+role({ id: "padre", who: "Padre", t0: 0, t1: 17.0, snap: true, pose: (t) => {
   const block = R(t, 13.2, 13.5), spin = R(t, 13.95, 14.8), fall = R(t, 14.55, 14.85), stars = t > 14.9;
   let p: Partial<Pose> = { pos: [13.0 - 0.6 * fall, 0, 338.2], yaw: 180 + 540 * spin, eyes: blink(t, 4) };
   p = mix(p, breathe(t, 4));
@@ -149,7 +150,7 @@ role({ id: "padre", who: "Padre", t0: 12.0, t1: 17.0, pose: (t) => {
 
 // --- Abuelo: saca el bastón como una barrera; el Hermano lo salta; el Abuelo queda mareado
 export const ABUELO_POS: V3 = [14.9, 0, 386.6];
-role({ id: "abuelo", who: "Abuelo", t0: 16.0, t1: 21.5, pose: (t) => {
+role({ id: "abuelo", who: "Abuelo", t0: 0, t1: 21.5, snap: true, pose: (t) => {
   const bar = R(t, 17.9, 18.25) * (1 - R(t, 19.6, 20.0)), dizzy = R(t, 19.4, 19.6);
   let p: Partial<Pose> = { pos: ABUELO_POS, yaw: 180 + 25 * Math.sin((t - 19.5) * 6) * dizzy * (t < 21 ? 1 : 0), hide: ["M_extra"], eyes: blink(t, 5) };
   p = mix(p, breathe(t, 5));
@@ -158,10 +159,10 @@ role({ id: "abuelo", who: "Abuelo", t0: 16.0, t1: 21.5, pose: (t) => {
   return p as Pose;
 } });
 /** bastón (sale del puño izquierdo, horizontal hacia la calzada) */
-export const caneOn = (t: number) => t > 16 && t < 21.5;
+export const caneOn = (t: number) => t < 21.5;
 
 // --- Vecina: hace molinete con el bolso; el Hermano se agacha; el bolso le da al Tío
-role({ id: "vecina", who: "Vecina", t0: 21.0, t1: 26.0, pose: (t) => {
+role({ id: "vecina", who: "Vecina", t0: 0, t1: 26.0, snap: true, pose: (t) => {
   const wind = R(t, 22.6, 23.1), swing = t > 23.1 && t < 24.3 ? (t - 23.1) / 1.2 : t >= 24.3 ? 1 : 0;
   let p: Partial<Pose> = { pos: [14.95, 0, 436.4], yaw: -100, eyes: blink(t, 8) };
   p = mix(p, breathe(t, 8));
@@ -173,7 +174,7 @@ role({ id: "vecina", who: "Vecina", t0: 21.0, t1: 26.0, pose: (t) => {
 
 // --- Tío: persigue con la llave; recibe el bolsazo y cae de espaldas
 const TIO = P([[20.8, 14.6, 411, 0], [23.95, 14.25, 428.8, 0], [25.6, 14.25, 428.8, 0]]);
-role({ id: "tio", who: "Tio", t0: 20.8, t1: 26.0, pose: (t) => {
+role({ id: "tio", who: "Tio", t0: 0, t1: 26.0, snap: true, pose: (t) => {
   const hit = R(t, 23.95, 24.4);
   let p: Partial<Pose> = { pos: TIO.at(t), yaw: 0, eyes: blink(t, 9) };
   if (hit < 0.01) p = mix(p, walk("Tio", TIO, t, 0.6)), p = mix(p, { armL: [-130 + Math.sin(t * 18) * 15, 15], foreL: [-30, 0], mouth: 1, brow: -0.01 });
@@ -182,10 +183,10 @@ role({ id: "tio", who: "Tio", t0: 20.8, t1: 26.0, pose: (t) => {
 } });
 
 // --- Tía: corre en paralelo, casi la alcanza... y se come la farola
-const TIA = P([[25.8, 15.6, 462, 0], [27.5, 15.1, 476, 0], [29.0, 15.3, 489.6, 0], [29.55, 16.55, 492.6, 0], [31.0, 16.45, 492.6, 0]]);
-role({ id: "tia", who: "Tia", t0: 25.8, t1: 31.5, pose: (t) => {
+const TIA = P([[25.8, 15.6, 462, 0], [27.5, 15.1, 476, 0], [29.0, 15.3, 489.6, 0], [29.55, 16.55, 492.6, Y_WALK], [31.0, 16.45, 492.6, Y_WALK]]);   // sube al bordillo (antes se hundía 15 cm en la acera)
+role({ id: "tia", who: "Tia", t0: 0, t1: 31.5, snap: true, pose: (t) => {
   const reach = R(t, 28.3, 28.7) * (1 - R(t, 29.1, 29.3)), bonk = R(t, 29.5, 29.62), fall = R(t, 29.9, 30.4);
-  let p: Partial<Pose> = { pos: TIA.at(t), yaw: t < 29.5 ? yawOf(TIA, t) : 15, eyes: blink(t, 10) };
+  let p: Partial<Pose> = { pos: TIA.at(t), yaw: smoothYaw((u) => (u < 29.5 ? (TIA.speed(u) > 0.2 ? yawOf(TIA, u) : 0) : 15), t, 0.12), eyes: blink(t, 10) };
   if (bonk < 0.01) { p = mix(p, walk("Tia", TIA, t, 0.75)); p = mix(p, { armL: [-100 * reach, 40 * reach], foreL: [0, 0], head: [0, -40, 0], mouth: reach > 0.5 ? 1 : 0, brow: -0.008 }); }
   else p = mix(p, { squash: 1 - 0.25 * Math.sin(cl((t - 29.5) / 0.25) * Math.PI), eyes: 0.12, mouth: 1, pitch: -70 * fall, lift: 0.1 * Math.sin(fall * Math.PI), legL: [-40 * fall, 10], legR: [-55 * fall, -10], armL: [-120 * fall, 30], armR: [-110 * fall, -30] });
   return p as Pose;
@@ -193,7 +194,7 @@ role({ id: "tia", who: "Tia", t0: 25.8, t1: 31.5, pose: (t) => {
 export const LAMP_BONK: V3 = [16.8, 0, 493];
 
 // --- Madre: tomando café; el viento del monopatín la hace girar como una peonza... y sigue bebiendo
-role({ id: "madre", who: "Madre", t0: 32.0, t1: 37.0, pose: (t) => {
+role({ id: "madre", who: "Madre", t0: 0, t1: 37.0, snap: true, pose: (t) => {
   const spin = R(t, 34.35, 35.4), sip = R(t, 35.5, 35.8);
   let p: Partial<Pose> = { pos: [14.85, 0, 555.4], yaw: -90 + 720 * spin, eyes: blink(t, 11) };
   p = mix(p, breathe(t, 11));
@@ -228,7 +229,7 @@ const GROUP: Arr[] = [
 ];
 for (const g of GROUP) {
   const path = P([[50.0, g.from[0], g.from[2], PLAT], [g.arrive, g.to[0], g.to[2], PLAT]]);
-  role({ id: "fin_" + g.who, who: g.who, t0: 50.0, t1: T_END, pose: (t) => {
+  role({ id: "fin_" + g.who, who: g.who, t0: 50.0, t1: T_END, snap: true, pose: (t) => {
     const r = R(t, g.react, g.react + 0.25);
     let p: Partial<Pose> = { pos: path.at(t), yaw: t < g.arrive ? yawOf(path, t) : K(t, [[g.arrive, yawOf(path, g.arrive - 0.05)], [g.arrive + 0.3, 60]]), hide: g.who === "Abuelo" ? [] : ["M_extra"], eyes: blink(t, g.seed) };
     p = mix(p, walk(g.who, path, t, 0.6));

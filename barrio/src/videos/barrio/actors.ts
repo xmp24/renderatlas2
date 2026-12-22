@@ -81,6 +81,17 @@ const mixPose = (a: ArmPose, b: ArmPose, k: number): ArmPose => ({
 // --------------------------------------------------------------------------------- motion paths
 export type PK = [number, number, number, number?]; // t, x, z, y
 /** smooth position along timed keys (Hermite in time), plus the travelled distance (for the walk phase) */
+/** giro suave: media circular de la orientación objetivo en los últimos `win` s (sin estado; quita los giros de golpe al arrancar/parar) */
+export const smoothYaw = (target: (t: number) => number, t: number, win = 0.3) => {
+  let sx = 0, cy = 0; const N = 10;
+  for (let k = 0; k < N; k++) { const w = 1 - k / N, a = (target(t - (win * k) / N) * Math.PI) / 180; sx += Math.sin(a) * w; cy += Math.cos(a) * w; }
+  return (Math.atan2(sx, cy) * 180) / Math.PI;
+};
+/** orientación de un recorrido: hacia donde camina si se mueve, `rest` si está quieto, con giro suave */
+export const pathYaw = (p: Path, t: number, rest: number | ((t: number) => number), win = 0.3) => smoothYaw((u) => {
+  if (p.speed(u) > 0.2) { const [dx, dz] = p.dir(u); return (Math.atan2(dx, dz) * 180) / Math.PI; }
+  return typeof rest === "function" ? rest(u) : rest;
+}, t, win);
 export class Path {
   K: PK[];
   constructor(K: PK[]) { this.K = K; }

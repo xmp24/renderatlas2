@@ -262,7 +262,7 @@ function tree(b: Bucket, x: number, z: number, r: () => number, leaf: THREE.Mate
   }
 }
 function lamp(b: Bucket, x: number, z: number) {
-  push(b, M.green, (() => { const g = new THREE.CylinderGeometry(0.07, 0.14, 4.2, 8); g.translate(x, 2.1, z); return g; })());
+  push(b, M.green, (() => { const g = new THREE.CylinderGeometry(0.07, 0.14, 4.3, 8); g.translate(x, 2.15, z); return g; })());   // llega al farol (antes quedaba un hueco de 5 cm)
   push(b, M.green, (() => { const g = new THREE.CylinderGeometry(0.2, 0.26, 0.5, 8); g.translate(x, 0.25, z); return g; })());
   push(b, M.lampGlass, (() => { const g = new THREE.CylinderGeometry(0.28, 0.16, 0.6, 6); g.translate(x, 4.55, z); return g; })());
   push(b, M.green, (() => { const g = new THREE.ConeGeometry(0.36, 0.35, 6); g.translate(x, 5.0, z); return g; })());
@@ -275,7 +275,7 @@ function morris(b: Bucket, x: number, z: number, poster: THREE.Material) {
 function bench(b: Bucket, x: number, z: number, ry: number) {
   const m = new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z);
   const a = (g: THREE.BufferGeometry, mat: THREE.Material) => { g.applyMatrix4(m); push(b, mat, g); };
-  a(boxAt(1.8, 0.08, 0.5, 0, 0.45, 0), M.green); a(boxAt(1.8, 0.4, 0.06, 0, 0.75, -0.24), M.green);
+  a(boxAt(1.8, 0.08, 0.5, 0, 0.45, 0), M.green); a(boxAt(1.8, 0.46, 0.06, 0, 0.72, -0.24), M.green);   // respaldo apoyado en el asiento (antes flotaba 6 cm)
   for (const s of [-0.8, 0.8]) a(boxAt(0.08, 0.45, 0.5, s, 0.22, 0), M.iron);
 }
 

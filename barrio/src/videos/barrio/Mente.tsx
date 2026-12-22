@@ -5,15 +5,22 @@ import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFra
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
-import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect } from "postprocessing";
-import { WorldMente } from "./worldMente";
-import { camAt, CUTS, T_END, LINES, TITLE, Line } from "./storyMente";
+import { Effect, BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect } from "postprocessing";
+import { WorldMente, LOOK } from "./worldMente";
+import { T_END, LINES, TITLE, Line, h } from "./storyMente";
+// capa 7 CAMERA: cámara por planos con cortes secos (shotsMente.ts); desde 37,3 s, la cámara anterior
+import { camAtMente as camAt, FLASH_NEW, FLASH_OLD, anchorOf } from "./shotsMente";
 import { loadCast } from "./cast3d";
 import { MotionBlurEffect } from "./motionblur";
+import { SunShaftEffect, AIR } from "./air";
 import { AOEffect } from "./aofx";
+import { loadSets, COCINA_LUZ, LUZ_SETS } from "./setCocina";
+import { ExposureEffect, GradeEffect, GRADE_DEF, GRADE_OFF, EV_COCINA, AgXLookEffect, LOOK_COCINA, lookDe } from "./grade";
 import "@fontsource/archivo-black/latin-400.css";
 
 export const FPS = 60;
+// efecto vacío para apagar efectos por inputProps.fxoff (diagnóstico)
+const NOOP = new Effect("noop", "void mainImage(const in vec4 i, const in vec2 uv, out vec4 o){ o = i; }");
 export const MENTE_FRAMES = Math.round(T_END * FPS);
 let WORLD: WorldMente | null = null;
 const camOf = (t: number, ref: number) => { const c = camAt(t, ref); return { pos: c.pos, look: c.at, fov: c.fov, roll: c.roll }; };
@@ -23,30 +30,56 @@ const Inner: React.FC<{ t: number }> = ({ t }) => {
   const world = useMemo(() => (WORLD ??= new WorldMente()), []);
   const ip = getInputProps() as any;
   const fx = useMemo(() => ({
+    shaft: new SunShaftEffect(),
     ao: new AOEffect({ radius: 0.9, intensity: 1.6, bias: 0.15, samples: 12, tint: [0.25, 0.22, 0.32] }),
     mblur: new MotionBlurEffect({ taps: 10, maxPx: 22, gain: 0.5 }),
     bloom: new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.45, luminanceThreshold: 0.95, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.65 }),
+    expo: new ExposureEffect(1),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }),
+    agx: new AgXLookEffect(...LOOK_COCINA),
+    grade: new GradeEffect(GRADE_DEF),
     vig: new VignetteEffect({ offset: 0.32, darkness: 0.38 }),
   }), []);
   const cam = camera as THREE.PerspectiveCamera;
   const c = ip.cam ? { pos: ip.cam.pos, at: ip.cam.at, fov: ip.cam.fov, roll: 0 } : camAt(t);
-  cam.position.set(c.pos[0], c.pos[1], c.pos[2]); cam.fov = c.fov; cam.near = 0.05; cam.far = 6000; cam.up.set(0, 1, 0);
+  cam.position.set(c.pos[0], c.pos[1], c.pos[2]); cam.fov = c.fov; cam.near = 0.1; cam.far = 6000; cam.up.set(0, 1, 0);
   const focus = new THREE.Vector3(c.at[0], c.at[1], c.at[2]);
   cam.lookAt(focus); if (c.roll) cam.rotateZ(c.roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.NoToneMapping; gl.localClippingEnabled = true;
+  if (ip.charEnv !== undefined) LOOK.charEnv = ip.charEnv;
+  if (ip.hemiK !== undefined) LOOK.hemiK = ip.hemiK;
+  if (world.set?.calle) world.set.calle.visible = !ip.nocalle;
+  // capa 6 AIR: parámetros por inputProps.air = {shaft, mote, steam, breeze, hazeK…}; fxoff ["air"] lo quita todo (diagnóstico)
+  if (ip.air) Object.assign(AIR, ip.air);
+  const airOff = (ip.fxoff ?? []).includes("air"); world.airOff = airOff;
   world.pose(t, scene, gl, cam, focus);
+  // cocina horneada: AgX + exposición de luz.json + grading global (inputProps.grade = {sat, contrast, warm, lift}; grade:false = sin grading)
+  const baked = world.baked;
+  fx.expo.exposure = baked ? COCINA_LUZ.renderer.toneMappingExposure * Math.pow(2, ip.ev ?? EV_COCINA) : 1;
+  // cocina: AgX con look dentro de la curva ([QA export M01], inputProps.look = [P, S]); fuera: ACES como antes
+  // [MEJORAS capa 5] set del plano por la posición de la cámara (coordenadas de la casa): calle fuera de la fachada (x > 6,4),
+  // salón al sur del tabique (z > 5,0), si no cocina; inputProps.lookSet lo fuerza y inputProps.look = [P, S] lo sobreescribe todo
+  const o = h(0, 0, 0), lx = c.pos[0] - o[0], lz = c.pos[2] - o[2];
+  const lookSet: string = ip.lookSet ?? (lx > 6.4 ? "calle" : lz > 5.0 ? "salon" : "cocina");
+  fx.agx.look(...((ip.look ?? lookDe(LUZ_SETS[lookSet])) as [number, number]));   // [MEJORAS] look de luz.json del set
+  fx.grade.set(ip.grade === false ? GRADE_OFF : baked ? { ...GRADE_DEF, ...(ip.grade ?? {}) } : { ...GRADE_OFF, ...(ip.gradeImag ?? {}) });
+  fx.bloom.luminanceMaterial.threshold = baked ? 1.6 : 0.95;
+  (fx.ao as any).uniforms.get("uIntensity").value = baked ? 0.7 : 1.6;   // el lightmap ya lleva oclusión
   fx.ao.setCam(cam);
+  fx.shaft.setFrame(cam, world.air, world.baked && !airOff, t);
   fx.mblur.update2(cam, camOf(t - 1 / FPS, t), camOf(t + 1 / FPS, t));
   return (
     <>
       <primitive object={world.root} dispose={null} />
       {ip.nopost ? null : (
         <EffectComposer multisampling={4}>
-          <primitive object={fx.ao} dispose={null} />
-          <primitive object={fx.mblur} dispose={null} />
-          <primitive object={fx.bloom} dispose={null} />
-          <primitive object={fx.tone} dispose={null} />
+          <primitive object={(ip.fxoff ?? []).includes("ao") ? NOOP : fx.ao} dispose={null} />
+          <primitive object={airOff ? NOOP : fx.shaft} dispose={null} />
+          <primitive object={(ip.fxoff ?? []).includes("mblur") ? NOOP : fx.mblur} dispose={null} />
+          <primitive object={(ip.fxoff ?? []).includes("bloom") ? NOOP : fx.bloom} dispose={null} />
+          <primitive object={fx.expo} dispose={null} />
+          <primitive object={baked ? fx.agx : fx.tone} dispose={null} />
+          <primitive object={fx.grade} dispose={null} />
           <primitive object={fx.vig} dispose={null} />
         </EffectComposer>
       )}
@@ -72,7 +105,7 @@ const COL: Record<string, string> = { NICO: "#f2b51b", ABUELA: "#c8344f", PADRE:
 const LineView: React.FC<{ b: Line; t: number }> = ({ b, t }) => {
   if (t < b.t0 || t > b.t1) return null;
   const kin = Math.min(1, (t - b.t0) / 0.25), kout = Math.min(1, (b.t1 - t) / 0.15), s = 0.4 + 0.6 * ease(kin);
-  const a = project(t, b.at); if (!a.front) return null;
+  const a = project(t, anchorOf(b, t)); if (!a.front) return null;
   const Wd = Math.min(760, 260 + b.text.length * 15), x = Math.max(30 + Wd / 2, Math.min(1890 - Wd / 2, a.x)), y = Math.max(250, Math.min(820, a.y));
   const tailX = Math.max(-Wd / 2 + 50, Math.min(Wd / 2 - 50, a.x - x));
   const typed = Math.min(b.text.length, Math.ceil(((t - b.t0) / Math.max(0.5, Math.min(1.3, (b.t1 - b.t0) * 0.55))) * b.text.length));
@@ -98,9 +131,10 @@ const LineView: React.FC<{ b: Line; t: number }> = ({ b, t }) => {
 };
 const Overlay: React.FC<{ t: number }> = ({ t }) => {
   const kt = t > TITLE.t0 && t < TITLE.t1 ? Math.min(1, (t - TITLE.t0) / 0.3, (TITLE.t1 - t) / 0.25) : 0;
-  let flash = 0; for (const c of CUTS) { const u = t - c; if (u > -0.12 && u < 0.3) flash = Math.max(flash, u < 0 ? (u + 0.12) / 0.12 : 1 - u / 0.3); }
+  const white = FLASH_NEW(t); let flash = 0; for (const c of FLASH_OLD) { const u = t - c; if (u > -0.12 && u < 0.3) flash = Math.max(flash, u < 0 ? (u + 0.12) / 0.12 : 1 - u / 0.3); }
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {white > 0 ? <AbsoluteFill style={{ background: `rgba(255,255,255,${white})` }} /> : null}
       {flash > 0 ? <AbsoluteFill style={{ background: `radial-gradient(circle, rgba(255,255,255,${flash}) 0%, rgba(200,160,255,${flash * 0.9}) 70%)` }} /> : null}
       {LINES.map((b, i) => <LineView key={i} b={b} t={t} />)}
       {kt > 0 ? <BigText lines={TITLE.lines} k={kt} /> : null}
@@ -112,12 +146,12 @@ export const MenteEp1: React.FC = () => {
   const f = useCurrentFrame(), ip = getInputProps() as any;
   const [ready, setReady] = useState(false);
   const [h] = useState(() => delayRender("personajes y fuente", { timeoutInMilliseconds: 300000 }));
-  useEffect(() => { Promise.all([loadCast(), document.fonts.load('400 104px "Archivo Black"').catch(() => null)]).then(() => { setReady(true); continueRender(h); }).catch((e) => { console.error(e); continueRender(h); }); }, [h]);
+  useEffect(() => { Promise.all([loadCast(), loadSets(), document.fonts.load('400 104px "Archivo Black"').catch(() => null)]).then(() => { setReady(true); continueRender(h); }).catch((e) => { console.error(e); continueRender(h); }); }, [h]);
   const t = ip.t !== undefined ? ip.t + f / FPS : f / FPS;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       {ready ? (
-        <ThreeCanvas width={1920} height={1080} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 50, near: 0.05, far: 6000 }}>
+        <ThreeCanvas width={1920} height={1080} dpr={ip.dpr ?? 1} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 50, near: 0.05, far: 6000 }}>
           <Inner t={t} />
         </ThreeCanvas>
       ) : null}

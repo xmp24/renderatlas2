@@ -7,7 +7,7 @@ import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect } from "postprocessing";
 import { WorldIdiomas } from "./worldIdiomas";
-import { TRACK, T_END, BUBBLES, TITLE, QUESTION, Bubble } from "./storyIdiomas";
+import { TRACK, T_END, BUBBLES, TITLE, QUESTION, Bubble, bubbleAt } from "./storyIdiomas";
 import { loadCast } from "./cast3d";
 import { MotionBlurEffect } from "./motionblur";
 import { AOEffect } from "./aofx";
@@ -74,7 +74,7 @@ const Flag: React.FC<{ c: string[] }> = ({ c }) => (
 const BubbleView: React.FC<{ b: Bubble; t: number }> = ({ b, t }) => {
   if (t < b.t0 || t > b.t1) return null;
   const kin = Math.min(1, (t - b.t0) / 0.28), kout = Math.min(1, (b.t1 - t) / 0.18), s = 0.4 + 0.6 * ease(kin);
-  const a = project(t, b.at); if (!a.front) return null;
+  const a = project(t, bubbleAt(b, t)); if (!a.front) return null;
   const W = 820, x = Math.max(40 + W / 2, Math.min(1080 - 40 - W / 2, a.x)), y = Math.max(330, Math.min(1500, a.y));
   const tailX = Math.max(-W / 2 + 60, Math.min(W / 2 - 60, a.x - x));
   const typed = Math.min(b.es.length, Math.floor(((t - b.t0 - 0.35) / 1.1) * b.es.length));

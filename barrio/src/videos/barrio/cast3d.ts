@@ -24,6 +24,7 @@ export type Pose = {
   legL?: V2; legR?: V2; kneeL?: number; kneeR?: number; footL?: number; footR?: number;
   head?: V3;                            // [X (asentir), Y (girar), Z (ladear)]
   eyes?: number;                        // 1 normal, 0 cerrados, 1.4 sorpresa
+  look?: V2;                            // mirada de reojo: ojos desplazados en la cara [-1..1 a su izquierda (+X), -1..1 arriba] (capa 5)
   brow?: number;                        // subir cejas (m en el modelo)
   browTilt?: number;                    // grados: + enfado/sospecha, - tristeza/preocupación
   mouth?: number;                       // 0 sonrisa, 1 boca abierta
@@ -32,8 +33,42 @@ export type Pose = {
 };
 
 const D = THREE.MathUtils.degToRad;
-const OPEN_MOUTH = new THREE.MeshStandardMaterial({ color: "#3a0810", roughness: 0.3 });
-const TONGUE = new THREE.MeshStandardMaterial({ color: "#f07a86", roughness: 0.5 });
+/** desplazamiento máximo de los ojos al mirar de reojo (unidades del GLB, cabeza ≈ 0,18 de radio) */
+const LOOK_X = 0.013, LOOK_Y = 0.009;
+// QA capa 5: boca abierta cartoon en forma de D (antes: esfera roja brillante que sobresalía de la cara = "nariz de payaso")
+const MOUTH_IN = new THREE.MeshStandardMaterial({ color: "#3b1418", roughness: 0.9 });
+const MOUTH_RIM = new THREE.MeshStandardMaterial({ color: "#613838", roughness: 0.8 });
+const TONGUE = new THREE.MeshStandardMaterial({ color: "#e8737f", roughness: 0.7 });
+const TEETH = new THREE.MeshStandardMaterial({ color: "#fbf6ee", roughness: 0.5 });
+/** tope del agrandado de ojos (sorpresa): en primeros planos 1,5× se leía como "ojos enormes" */
+const EYE_MAX = 1.22;
+/** eje de menor varianza de una malla (normal de una calcomanía de la cara) + extensiones en el plano */
+function decalFrame(g: THREE.BufferGeometry) {
+  const pos = g.getAttribute("position"), n = pos.count, c = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) c.add(v.fromBufferAttribute(pos, i)); c.multiplyScalar(1 / n);
+  const C = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i).sub(c); const a = [v.x, v.y, v.z]; for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) C[r * 3 + q] += a[r] * a[q]; }
+  const tr = C[0] + C[4] + C[8]; const B = C.map((x, i) => (i % 4 === 0 ? tr : 0) - x);   // máximo de (tr·I − C) = mínimo de C
+  let e = new THREE.Vector3(0.3, 0.2, 1).normalize();
+  for (let k = 0; k < 60; k++) e = new THREE.Vector3(B[0] * e.x + B[1] * e.y + B[2] * e.z, B[3] * e.x + B[4] * e.y + B[5] * e.z, B[6] * e.x + B[7] * e.y + B[8] * e.z).normalize();
+  if (e.z < 0) e.negate();                                   // la cara mira a +Z
+  const up0 = new THREE.Vector3(0, 1, 0), right = new THREE.Vector3().crossVectors(up0, e).normalize(), up = new THREE.Vector3().crossVectors(e, right);
+  let w = 0, h = 0; for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i).sub(c); w = Math.max(w, Math.abs(v.dot(right))); h = Math.max(h, Math.abs(v.dot(up))); }
+  return { c, n: e, right, up, w, h };
+}
+/** forma de D (borde superior casi recto con leve sonrisa, abajo semicírculo), w = semiancho, hgt = alto */
+function dShape(w: number, hgt: number) {
+  const s = new THREE.Shape(); s.moveTo(-w, 0);
+  s.quadraticCurveTo(0, -hgt * 0.12, w, 0);                 // labio superior (leve curva)
+  s.bezierCurveTo(w, -hgt * 0.75, w * 0.55, -hgt, 0, -hgt); s.bezierCurveTo(-w * 0.55, -hgt, -w, -hgt * 0.75, -w, 0);
+  return s;
+}
+/** malla plana curvada sobre la cara (esfera de radio R) a una altura dz sobre la superficie */
+function faceDecal(shape: THREE.Shape, mat: THREE.Material, dz: number, R: number) {
+  const g = new THREE.ShapeGeometry(shape, 24), p = g.getAttribute("position");
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, dz - (x * x + y * y) / (2 * R)); }
+  g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+}
 
 export class Figure {
   root = new THREE.Group(); body: THREE.Object3D; n: Record<string, THREE.Object3D> = {};
@@ -56,11 +91,25 @@ export class Figure {
     this.root.add(this.body); this.root.scale.setScalar(scale);
     // boca abierta: óvalo oscuro con lengua, en el sitio de la sonrisa
     this.mouthO = new THREE.Group();
-    const b = this.n["Boca"];
-    if (b) {
-      const o = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), OPEN_MOUTH); o.scale.set(0.034, 0.03, 0.012);
-      const tg = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), TONGUE); tg.scale.set(0.02, 0.012, 0.008); tg.position.set(0, -0.014, 0.004);
-      this.mouthO.add(o, tg); this.mouthO.position.copy(b.position).add(new THREE.Vector3(0, -0.012, -0.004));
+    const b = this.n["Boca"] as THREE.Mesh;
+    if (b && b.isMesh) {
+      // QA capa 5: D oscura con contorno, lengua abajo y filo de dientes arriba, curvada sobre la cara y orientada con su normal
+      const f = decalFrame(b.geometry), w = Math.max(0.026, Math.min(0.04, f.w * 0.95)), hh = w * 1.15, R = 0.2;
+      const inner = new THREE.Group();
+      const rim = faceDecal(dShape(w * 1.12, hh * 1.12), MOUTH_RIM, 0.0016, R); rim.position.y = hh * 0.06;
+      const hole = faceDecal(dShape(w, hh), MOUTH_IN, 0.0024, R);
+      const tongueS = new THREE.Shape(); tongueS.absellipse(0, -hh * 0.78, w * 0.62, hh * 0.34, 0, Math.PI * 2, false, 0);
+      const tongue = faceDecal(tongueS, TONGUE, 0.0030, R);
+      const teethS = new THREE.Shape(); teethS.moveTo(-w * 0.86, -hh * 0.03); teethS.quadraticCurveTo(0, -hh * 0.15, w * 0.86, -hh * 0.03);
+      teethS.lineTo(w * 0.8, -hh * 0.16); teethS.quadraticCurveTo(0, -hh * 0.28, -w * 0.8, -hh * 0.16); teethS.lineTo(-w * 0.86, -hh * 0.03);
+      const teeth = faceDecal(teethS, TEETH, 0.0030, R);
+      for (const m of [rim, hole, tongue, teeth]) { m.castShadow = false; m.receiveShadow = true; }
+      inner.add(rim, hole, tongue, teeth);
+      // base: X = derecha de la cara, Y = arriba, Z = normal; el borde superior de la D en la línea de la sonrisa
+      const basis = new THREE.Matrix4().makeBasis(f.right, f.up, f.n);
+      this.mouthO.quaternion.setFromRotationMatrix(basis);
+      this.mouthO.position.copy(b.position).add(f.c).addScaledVector(f.up, f.h * 0.6).addScaledVector(f.n, -0.002);
+      this.mouthO.add(inner);
       b.parent!.add(this.mouthO); this.mouthO.visible = false;
     }
     if (clipY !== undefined) this.mouthO.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = (m.material as THREE.Material).clone(); (m.material as THREE.Material).clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -clipY)]; } });
@@ -83,15 +132,36 @@ export class Figure {
     this.rot("pierna_L", p.kneeL ?? 0); this.rot("pierna_R", p.kneeR ?? 0);
     this.rot("pie_L", p.footL ?? 0); this.rot("pie_R", p.footR ?? 0);
     // cara
-    const e = p.eyes ?? 1, ey = Math.max(0.06, e), ew = e > 1 ? e : 1;
+    const e0 = p.eyes ?? 1, e = e0 > 1 ? 1 + (Math.min(e0, 1.6) - 1) * (EYE_MAX - 1) / 0.6 : e0;   // QA capa 5: sorpresa 1,6 → 1,22
+    const ey = Math.max(0.06, e), ew = e > 1 ? e : 1;
     for (const k of ["Ojo_L", "Ojo_R", "Brillo_L", "Brillo_R"]) { const o = this.n[k]; if (o) o.scale.set(this.restS[k].x * ew, this.restS[k].y * ey, this.restS[k].z * ew); }
     for (const k of ["Brillo_L", "Brillo_R"]) { const o = this.n[k]; if (o) o.visible = e > 0.35; }
+    const lk = p.look ?? [0, 0];
+    for (const k of ["Ojo_L", "Ojo_R", "Brillo_L", "Brillo_R"]) { const o = this.n[k]; if (o) o.position.set(this.rest[k].x + lk[0] * LOOK_X, this.rest[k].y + lk[1] * LOOK_Y, this.rest[k].z); }
     for (const k of ["Ceja_L", "Ceja_R"]) { const o = this.n[k]; if (o) { o.position.copy(this.rest[k]).add(new THREE.Vector3(0, p.brow ?? 0, 0)); o.rotation.set(0, 0, D((p.browTilt ?? 0) * (k === "Ceja_L" ? 1 : -1))); } }
     const mo = p.mouth ?? 0; if (this.n["Boca"]) this.n["Boca"].visible = mo < 0.5; this.mouthO.visible = mo >= 0.5;
-    if (mo >= 0.5) this.mouthO.scale.setScalar(0.8 + 0.4 * Math.min(1, mo));
+    if (mo >= 0.5) { const k = Math.min(1, mo); this.mouthO.scale.set(0.85 + 0.15 * k, 0.7 + 0.35 * k, 1); }   // abre más en alto que en ancho
     for (const k of Object.keys(this.n)) if (k.startsWith("M_")) this.n[k].visible = !(p.hide ?? []).includes(k);
   }
   hide() { this.root.visible = false; }
+  // ---- pies pegados al suelo (regla anti "camina por encima / se hunde"): el punto más bajo del cuerpo visible se apoya en y
+  private lowPts: { o: THREE.Mesh; idx: number[] }[] | null = null;
+  lowestY() {
+    if (!this.lowPts) {
+      this.lowPts = [];
+      this.body.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; const pos = m.geometry.getAttribute("position"); const all = /pie|pierna/.test(m.name);
+        const step = all ? 1 : Math.max(1, Math.floor(pos.count / 64)); const idx: number[] = []; for (let i = 0; i < pos.count; i += step) idx.push(i); this.lowPts!.push({ o: m, idx }); });
+    }
+    this.root.updateMatrixWorld(true);
+    let low = Infinity; const v = new THREE.Vector3();
+    for (const { o, idx } of this.lowPts) {
+      let vis = true; for (let q: THREE.Object3D | null = o; q && q !== this.root; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
+      const pos = o.geometry.getAttribute("position"); for (const i of idx) { v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); if (v.y < low) low = v.y; }
+    }
+    return low;
+  }
+  /** apoya el cuerpo en el suelo y (sube si se hunde, baja si flota); devuelve la corrección aplicada */
+  groundTo(y: number, w = 1) { const d = (y - this.lowestY()) * w; if (Number.isFinite(d)) { this.root.position.y += d; this.root.updateMatrixWorld(true); } return d; }
   /** posición en el mundo de un nodo (p. ej. "mano_R") con un desplazamiento local */
   world(node: string, off: V3 = [0, 0, 0]) { const v = new THREE.Vector3(...off); this.n[node].updateWorldMatrix(true, false); return this.n[node].localToWorld(v); }
 }
@@ -132,6 +202,7 @@ export const mix = (a: Partial<Pose>, b: Partial<Pose>): Partial<Pose> => {
     const av = (a as any)[k];
     if (Array.isArray(v) && Array.isArray(av) && k !== "pos" && k !== "hide") o[k] = (v as number[]).map((x: number, i: number) => x + (av[i] ?? 0));
     else if (typeof v === "number" && typeof av === "number" && !["yaw", "eyes", "mouth", "squash"].includes(k)) o[k] = av + v;
+    else if (k === "look") o[k] = v;
     else o[k] = v;
   }
   return o;

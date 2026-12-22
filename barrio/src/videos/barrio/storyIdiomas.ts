@@ -1,6 +1,6 @@
 // "¿Y si un día entendieras TODOS los idiomas?" — 59.5 s, sin voz, bocadillos con traducción. Historia propia en el barrio.
 import { Track, CKey, V3 } from "./cam";
-import { Path } from "./actors";
+import { Path, pathYaw, smoothYaw } from "./actors";
 import { Pose, gait, mix, Name } from "./cast3d";
 
 export const T_END = 59.5;
@@ -17,12 +17,13 @@ const walk = (who: string, p: Path, t: number, stride: number): Partial<Pose> =>
 const talk = (t: number, a: number, b: number) => (t > a && t < b && Math.sin((t - a) * 23) > -0.1 ? 1 : 0);
 
 export const SW = 0.15;                       // acera
-export const SEAT: V3 = [19.3, -0.09, 300.62]; // el Hermano sentado (mira a -z, a la mesa)
+export const SEAT: V3 = [19.3, 0.02, 300.48]; // +11 cm y 14 cm hacia la mesa: antes atravesaba el asiento y el pecho se metía en el respaldo // el Hermano sentado (mira a -z, a la mesa)
 
 // ------------------------------------------------------------------------------------------ cámara
 const CAM: CKey[] = [
   { t: 0.0, pos: [4, 46, 236], at: [18, 2, 300], fov: 52 },
   { t: 2.2, pos: [14, 9, 286], at: [19.4, 1.2, 300.4], fov: 48 },
+  { t: 3.3, pos: [16.6, 2.2, 293.2], at: [19.3, 1.2, 300.4], fov: 46 },     // baja por fuera del toldo y entra por debajo (antes lo atravesaba)
   { t: 4.2, pos: [20.9, 1.55, 298.2], at: [19.2, 1.2, 300.6], fov: 42 },
   { t: 6.4, pos: [18.0, 1.6, 297.6], at: [19.6, 1.4, 300.3], fov: 46 },        // Panadero + Hermano (desde la calle)
   { t: 9.6, pos: [18.2, 1.5, 298.0], at: [19.5, 1.3, 300.4], fov: 42 },
@@ -51,18 +52,22 @@ const CAM: CKey[] = [
 export const TRACK = new Track(CAM);
 
 // ------------------------------------------------------------------------------------------ reparto
-export type Role = { id: string; who: Name; t0: number; t1: number; clipY?: number; pose: (t: number) => Pose };
+export type Role = { id: string; who: Name; t0: number; t1: number; clipY?: number; pose: (t: number) => Pose;
+  /** pies pegados al suelo de pos.y (true o función del tiempo); no se aplica en saltos (lift > 0.2) */ snap?: boolean | ((t: number) => boolean | number) };
 export const ROLES: Role[] = [];
 const role = (r: Role) => { ROLES.push(r); return r; };
 const P = (k: [number, number, number, number?][]) => new Path(k.map(([t, x, z, y]) => [t, x, z, y ?? SW]) as any);
 
 // --- Hermano: sentado en la terraza; se levanta y pasea por la acera
-const HER_WALK = P([[26.6, 19.0, 301.6], [27.3, 17.6, 302.6], [32.6, 17.7, 334.6], [37.0, 17.7, 334.6], [40.2, 17.8, 349.4], [55, 17.8, 349.4]]);
-role({ id: "hermano", who: "Hermano", t0: 0, t1: T_END, pose: (t) => {
+// sale de la silla sin saltar (antes se teletransportaba 1 m al levantarse) y no se va hasta acabar de gritarle al Tío
+const HER_WALK = P([[26.3, 19.3, 300.48], [26.8, 18.85, 300.6], [27.05, 18.9, 301.6], [27.4, 17.6, 302.6], [32.6, 17.7, 334.6], [38.7, 17.7, 334.6], [39.9, 18.45, 339.0], [41.6, 17.8, 349.4], [55, 17.8, 349.4]]);   // rodea al Tío arrodillado (antes le atravesaba la cabeza)
+export const herAt = (t: number) => HER_WALK.at(t);
+const seatedYaw = (t: number) => 180 - 30 * R(t, 15.0, 15.5) * (1 - R(t, 20.8, 21.3)) + 20 * R(t, 23.6, 24.0) * (1 - R(t, 25.6, 26));
+role({ id: "hermano", who: "Hermano", t0: 0, t1: T_END, snap: (t) => R(t, 25.8, 26.3), pose: (t) => {   // se apoya en la acera poco a poco al levantarse
   let p: Partial<Pose> = { hide: ["M_extra"], eyes: blink(t, 3) };
   if (t < 26.3) {
     const stand = R(t, 25.8, 26.3);
-    p.pos = [SEAT[0], SEAT[1] + 0.09 * stand + SW * stand * 0, SEAT[2]]; p.yaw = 180 - 30 * R(t, 15.0, 15.5) * (1 - R(t, 20.8, 21.3)) + 20 * R(t, 23.6, 24.0) * (1 - R(t, 25.6, 26));
+    p.pos = [SEAT[0], SEAT[1] + (SW - SEAT[1]) * stand, SEAT[2]]; p.yaw = seatedYaw(t);
     p = mix(p, breathe(t, 3));
     p = mix(p, { legL: [-88 * (1 - stand), 6], legR: [-88 * (1 - stand), -6], kneeL: 90 * (1 - stand), kneeR: 90 * (1 - stand), lift: 0.09 * stand,
       armL: [-55, 10], foreL: [-55, 0], armR: [-40, -10], foreR: [-70, 0] });
@@ -75,11 +80,11 @@ role({ id: "hermano", who: "Hermano", t0: 0, t1: T_END, pose: (t) => {
     // escucha a las cotillas (15.2-21) y se ahoga de risa (21-24)
     if (t > 16 && t < 21.2) p = mix(p, { head: [0, 10, -6], eyes: 0.6, brow: 0.01 });
     const lol = R(t, 21.1, 21.3) * (1 - R(t, 23.6, 24.0));
-    if (lol > 0) p = mix(p, { lean: -18 * lol + Math.sin(t * 22) * 6 * lol, head: [-20 * lol, 0, Math.sin(t * 18) * 8], eyes: 0.1, mouth: 1, armL: [-60, 20], foreL: [-90, 0], squash: 1 + 0.04 * Math.sin(t * 22) });
+    if (lol > 0) p = mix(p, { lean: -8 * lol + Math.sin(t * 22) * 4 * lol, head: [-20 * lol, 0, Math.sin(t * 18) * 8], eyes: 0.1, mouth: 1, armL: [-60, 20], foreL: [-90, 0], squash: 1 + 0.04 * Math.sin(t * 22) });
     if (t > 23.8 && t < 25.6) p = mix(p, { eyes: 1.3, head: [0, 20, 0], mouth: 0, brow: 0.012, lean: 8 });    // pillado por el Padre
     return p as Pose;
   }
-  p.pos = HER_WALK.at(t); p.yaw = HER_WALK.speed(t) > 0.2 ? yawOf(HER_WALK, t) : (t < 40 ? -110 : 40);
+  p.pos = HER_WALK.at(t); p.yaw = smoothYaw((u) => (u < 26.3 ? seatedYaw(u) : HER_WALK.speed(u) > 0.2 ? yawOf(HER_WALK, u) : u < 40 ? -110 : 40), t, 0.35);
   p = mix(p, walk("Hermano", HER_WALK, t, 0.6)); p = mix(p, breathe(t, 3));
   // le grita al Tío (36.3-39)
   const yell = R(t, 36.2, 36.4) * (1 - R(t, 38.8, 39.2));
@@ -93,8 +98,8 @@ role({ id: "hermano", who: "Hermano", t0: 0, t1: T_END, pose: (t) => {
 
 // --- Panadero: sale con su delantal, le sirve y murmura en francés; se queda flipando con la respuesta
 const PAN = P([[3.5, 21.7, 299.0], [6.0, 19.95, 299.75], [14.5, 19.95, 299.75], [15.8, 21.7, 299.2]]);
-role({ id: "panadero", who: "Panadero", t0: 3.4, t1: 16.0, pose: (t) => {
-  let p: Partial<Pose> = { pos: PAN.at(t), yaw: PAN.speed(t) > 0.2 ? yawOf(PAN, t) : -40, hide: ["M_extra"], eyes: blink(t, 6) };
+role({ id: "panadero", who: "Panadero", t0: 3.4, t1: 16.0, snap: true, pose: (t) => {
+  let p: Partial<Pose> = { pos: PAN.at(t), yaw: pathYaw(PAN, t, -40), hide: ["M_extra"], eyes: blink(t, 6) };
   p = mix(p, walk("Panadero", PAN, t, 0.55)); p = mix(p, breathe(t, 6));
   const mutter = R(t, 6.6, 6.9) * (1 - R(t, 10.4, 10.6)), shock = R(t, 10.8, 11.0);
   p = mix(p, { armL: [-20, 20 * mutter], foreL: [-100 * mutter, 0], armR: [-20, -20 * mutter], foreR: [-100 * mutter, 0], eyes: mutter > 0.5 ? 0.45 : undefined, brow: -0.01 * mutter, head: [0, -25 * mutter, 6 * mutter], mouth: talk(t, 6.8, 10.2) });
@@ -105,7 +110,7 @@ role({ id: "panadero", who: "Panadero", t0: 3.4, t1: 16.0, pose: (t) => {
 export const coinOn = (t: number) => t > 12.2 && t < 16;
 
 // --- Vecina y Tía: cotilleo en italiano
-role({ id: "vecina", who: "Vecina", t0: 14.0, t1: 27.0, pose: (t) => {
+role({ id: "vecina", who: "Vecina", t0: 14.0, t1: 33.0, snap: true, pose: (t) => {   // se queda cotilleando (antes desaparecía en plano a los 27 s)
   let p: Partial<Pose> = { pos: [17.2, SW, 311.6], yaw: 25 + 40 * R(t, 16.0, 16.3) * (1 - R(t, 21.0, 21.6)), eyes: blink(t, 8) };
   p = mix(p, breathe(t, 8));
   const g = R(t, 16.1, 16.4) * (1 - R(t, 19.4, 19.8));
@@ -113,7 +118,7 @@ role({ id: "vecina", who: "Vecina", t0: 14.0, t1: 27.0, pose: (t) => {
   if (t > 18.8 && t < 21.5) p = mix(p, { armL: [-60, 30], foreL: [-120, 0], eyes: 0.1, mouth: 1, lean: -8 + Math.sin(t * 20) * 4 });  // se ríe tapándose la boca
   return p as Pose;
 } });
-role({ id: "tia", who: "Tia", t0: 14.0, t1: 27.0, pose: (t) => {
+role({ id: "tia", who: "Tia", t0: 14.0, t1: 33.0, snap: true, pose: (t) => {
   let p: Partial<Pose> = { pos: [17.0, SW, 312.9], yaw: 175, eyes: blink(t, 10) };
   p = mix(p, breathe(t, 10));
   const g = R(t, 18.6, 18.9) * (1 - R(t, 21.4, 21.8));
@@ -124,9 +129,9 @@ role({ id: "tia", who: "Tia", t0: 14.0, t1: 27.0, pose: (t) => {
 } });
 
 // --- Padre: pasa con su bigote; mira mal al Hermano que se ríe
-const PAD = P([[17.6, 18.0, 323], [24.2, 18.1, 304.2], [25.6, 18.1, 304.2], [28.0, 18.3, 297.0]]);
-role({ id: "padre", who: "Padre", t0: 17.5, t1: 28.5, pose: (t) => {
-  let p: Partial<Pose> = { pos: PAD.at(t), yaw: PAD.speed(t) > 0.2 ? yawOf(PAD, t) : 120, eyes: blink(t, 4) };
+const PAD = P([[17.6, 18.45, 325], [21.0, 18.5, 314.0], [24.2, 18.1, 304.2], [25.6, 18.1, 304.2], [28.0, 18.3, 297.0]]);   // entre el poste de z=322 y la jardinera de z=313.5 (antes atravesaba la jardinera)
+role({ id: "padre", who: "Padre", t0: 0, t1: 28.5, snap: true, pose: (t) => {
+  let p: Partial<Pose> = { pos: PAD.at(t), yaw: pathYaw(PAD, t, (u) => (u < 20 ? 180 : 120)), eyes: blink(t, 4) };
   p = mix(p, walk("Padre", PAD, t, 0.5)); p = mix(p, breathe(t, 4));
   const glare = R(t, 23.9, 24.2) * (1 - R(t, 25.5, 25.8));
   p = mix(p, { head: [0, 40 * glare, 0], eyes: glare > 0.5 ? 0.45 : undefined, brow: -0.012 * glare, armL: [-20 * glare, 30 * glare], foreL: [-90 * glare, 0], armR: [-20 * glare, -30 * glare], foreR: [-90 * glare, 0] });
@@ -134,22 +139,22 @@ role({ id: "padre", who: "Padre", t0: 17.5, t1: 28.5, pose: (t) => {
 } });
 
 // --- Tío: arreglando la farola; se le cae el tornillo
-role({ id: "tio", who: "Tio", t0: 29.0, t1: 41.5, pose: (t) => {
-  let p: Partial<Pose> = { pos: [17.35, SW, 339.0], yaw: -90 + 70 * R(t, 35.4, 35.7) * (1 - R(t, 36.4, 36.8)) - 110 * R(t, 36.6, 36.9) * (1 - R(t, 39.6, 40)), eyes: blink(t, 9) };
+role({ id: "tio", who: "Tio", t0: 0, t1: 41.5, snap: true, pose: (t) => {
+  let p: Partial<Pose> = { pos: [17.55, SW, 339.0] /* 20 cm más lejos de la farola (antes metía brazos y pie dentro del poste) */, yaw: -90 + 70 * R(t, 35.4, 35.7) * (1 - R(t, 36.4, 36.8)) - 110 * R(t, 36.6, 36.9) * (1 - R(t, 39.6, 40)), eyes: blink(t, 9) };
   p = mix(p, breathe(t, 9));
   const kneel = 1 - R(t, 38.6, 39.2), look = R(t, 35.3, 35.6) * (1 - R(t, 36.5, 36.8));
-  p = mix(p, { lift: -0.32 * kneel, legL: [-80 * kneel, 8], kneeL: 100 * kneel, legR: [10 * kneel, -8], kneeR: 110 * kneel, lean: 18 * kneel,
+  p = mix(p, { lift: -0.32 * kneel, legL: [-92 * kneel, 8], kneeL: 92 * kneel, legR: [0, -8], kneeR: 90 * kneel, footR: 75 * kneel, lean: 18 * kneel,   // rodilla y pie en el suelo (antes el pie se hundía 16 cm en la acera)
     armL: [-75 * kneel + Math.sin(t * 9) * 8 * kneel * (t < 35 ? 1 : 0), 10], foreL: [-30 * kneel, 0], armR: [-60 * kneel, -10], foreR: [-40 * kneel, 0],
     mouth: talk(t, 32.8, 35.0), brow: -0.012, eyes: t > 32.8 && t < 35 ? 0.55 : undefined });
   if (look > 0) p = mix(p, { head: [25 * look, Math.sin(t * 9) * 40 * look, 0], eyes: 1.35, mouth: 1 });
   if (t > 39.2) p = mix(p, { armL: [-150 * R(t, 39.2, 39.5), 20], foreL: [-20, 0], eyes: 0.15, mouth: 1, brow: 0.01 });   // ¡lo encontró!
   return p as Pose;
 } });
-export const screwPos = (t: number): V3 | null => { if (t < 35.0 || t > 41.4) return null; const u = cl((t - 35.0) / 0.45); const bounce = t > 35.45 ? Math.abs(Math.sin((t - 35.45) * 14)) * 0.06 * Math.exp(-(t - 35.45) * 6) : 0; return [16.95 + 0.25 * u, 0.62 * (1 - u * u) + SW + 0.012 + bounce, 339.2 - 0.15 * u]; };
+export const screwPos = (t: number): V3 | null => { if (t < 35.0 || t > 41.4) return null; const u = cl((t - 35.0) / 0.45); const bounce = t > 35.45 ? Math.abs(Math.sin((t - 35.45) * 14)) * 0.06 * Math.exp(-(t - 35.45) * 6) : 0; return [17.15 + 0.25 * u, 0.62 * (1 - u * u) + SW + 0.012 + bounce, 339.2 - 0.15 * u]; };
 export const screwHidden = (t: number) => t > 35.6 && t < 38.9;     // tapado por la bota
 
 // --- Hermana con su osito (idioma bebé)
-role({ id: "hermana", who: "Hermana", t0: 40.5, t1: T_END, pose: (t) => {
+role({ id: "hermana", who: "Hermana", t0: 0, t1: T_END, snap: true, pose: (t) => {
   let p: Partial<Pose> = { pos: [17.45, SW, 353.0], yaw: -60 - 90 * R(t, 49.4, 49.8) * (1 - R(t, 52.6, 53)), eyes: blink(t, 12) };
   p = mix(p, breathe(t, 12));
   p = mix(p, { armL: [-30, -12], foreL: [-70, -45], armR: [-30, 12], foreR: [-70, 45] });
@@ -161,7 +166,8 @@ role({ id: "hermana", who: "Hermana", t0: 40.5, t1: T_END, pose: (t) => {
 } });
 
 // ------------------------------------------------------------------------------------------ bocadillos
-export type Bubble = { t0: number; t1: number; at: V3; lang: string; flag: string[]; orig: string; es: string };
+export type Bubble = { t0: number; t1: number; at: V3 | ((t: number) => V3); lang: string; flag: string[]; orig: string; es: string };
+export const bubbleAt = (b: Bubble, t: number): V3 => (typeof b.at === "function" ? b.at(t) : b.at);
 const FR = ["#1f3fa0", "#ffffff", "#e23a3a"], IT = ["#169a4a", "#ffffff", "#d8343c"], DE = ["#111111", "#d8262f", "#f5c518"], BB = ["#ffb6cf", "#fff1f6", "#9ad8f5"];
 export const BUBBLES: Bubble[] = [
   { t0: 6.8, t1: 10.5, at: [19.95, 2.45, 299.75], lang: "FRANCÉS", flag: FR, orig: "Ce gamin ne laisse jamais de pourboire…", es: "Este crío nunca deja propina…" },
@@ -169,7 +175,7 @@ export const BUBBLES: Bubble[] = [
   { t0: 16.2, t1: 18.75, at: [17.2, 2.35, 311.6], lang: "ITALIANO", flag: IT, orig: "Hai visto i baffi di quello?", es: "¿Has visto el bigote de ese?" },
   { t0: 18.7, t1: 21.6, at: [17.0, 2.4, 312.9], lang: "ITALIANO", flag: IT, orig: "Sembra che abbia un tricheco in faccia!", es: "¡Parece que lleva una morsa en la cara!" },
   { t0: 32.8, t1: 35.2, at: [17.35, 1.95, 339.0], lang: "ALEMÁN", flag: DE, orig: "Wenn ich diese Schraube verliere…", es: "Si pierdo este tornillo, estoy acabado…" },
-  { t0: 36.3, t1: 39.0, at: [17.7, 2.4, 334.6], lang: "ALEMÁN", flag: DE, orig: "Sie ist unter deinem Stiefel!", es: "¡Está debajo de tu bota!" },
+  { t0: 36.3, t1: 39.0, at: (t: number) => { const q = HER_WALK.at(t); return [q[0], 2.4, q[2]]; }, lang: "ALEMÁN", flag: DE, orig: "Sie ist unter deinem Stiefel!", es: "¡Está debajo de tu bota!" },
   { t0: 43.0, t1: 47.2, at: [17.45, 1.6, 353.0], lang: "BEBÉ", flag: BB, orig: "Agu, tata… bu-bu ¡gaaa!", es: "Fui yo quien rompió el jarrón. Que culpen a mi hermano." },
 ];
 export const TITLE = { t0: 0.35, t1: 4.0, lines: ["¿Y SI UN DÍA", "ENTENDIERAS", "TODOS LOS IDIOMAS?"] };

@@ -61,9 +61,10 @@ export class World3D {
       if (t < r.t0 || t > r.t1) continue;
       const p = r.pose(t);
       v.set(p.pos[0], p.pos[1] + 1, p.pos[2]).sub(cam.position);
-      if (v.length() > 160 || v.dot(fwd) < -3) continue;
+      if (v.length() > 450 || v.dot(fwd) < -3) continue;   // antes 160 m: la gente "aparecía" de golpe al entrar en ese radio
       let f = this.figs.get(r.id); if (!f) { f = new Figure(this.root, r.who, r.who === "Hermana" ? 1.6 : 1.65, r.clipY); this.figs.set(r.id, f); }
       f.show(p); live.add(r.id);
+      const sn = typeof r.snap === "function" ? r.snap(t) : r.snap, sw = sn === true ? 1 : +(sn || 0); if (sw > 0 && !((p.lift ?? 0) > 0.2)) f.groundTo(p.pos[1], sw);
     }
     for (const [id, f] of this.figs) if (!live.has(id)) f.hide();
     this.root.updateMatrixWorld(true);
@@ -76,7 +77,7 @@ export class World3D {
     // barra de pan
     const h = breadHold(t), q = new THREE.Quaternion();
     this.bread.visible = true; this.bread.scale.set(1, breadLen(t), 1);
-    if (h.kind === "table") { this.bread.position.set(TABLE[0] - 0.05, 1.0, TABLE[2] - 0.3); this.bread.rotation.set(Math.PI / 2, 0, 0); }
+    if (h.kind === "table") { this.bread.position.set(TABLE[0] - 0.05, 0.985, TABLE[2] + 0.3); /* tumbada SOBRE la mesa (antes medio en el aire por fuera del borde) */ this.bread.rotation.set(Math.PI / 2, 0, 0); }
     else if (h.kind === "hand") {
       const f = this.figs.get(h.role);
       if (!f || !f.root.visible) this.bread.visible = false;

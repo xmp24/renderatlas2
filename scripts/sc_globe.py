@@ -20,7 +20,7 @@ def hgt(lon, lat):
 def patch(name, b, nx, ny, mat, lift=0., sink=None):
     lo, la = np.meshgrid(np.linspace(b[0], b[1], nx + 1), np.linspace(b[2], b[3], ny + 1)); r = R + 2.6 * hgt(lo, la) ** 1.15 + lift
     if sink:
-        for s in sink: m = (lo > s[0] + .6) & (lo < s[1] - .6) & (la > s[2] + .6) & (la < s[3] - .6); r = np.where(m, r - .5, r)
+        for s in sink: m = (lo > s[0] + .6) & (lo < s[1] - .6) & (la > s[2] + .6) & (la < s[3] - .6); r = np.where(m, r - .12, r)
     v = sph(lo, la, 1.0) * r[..., None]; me = bpy.data.meshes.new(name); n = (nx + 1) * (ny + 1); me.vertices.add(n); me.vertices.foreach_set('co', v.reshape(-1, 3).astype(np.float32).ravel()); i = np.arange(ny)[:, None] * (nx + 1) + np.arange(nx)[None]; q = np.stack([i, i + 1, i + nx + 2, i + nx + 1], -1).reshape(-1, 4); me.loops.add(q.size); me.loops.foreach_set('vertex_index', q.ravel().astype(np.int32)); me.polygons.add(len(q)); me.polygons.foreach_set('loop_start', np.arange(0, q.size, 4, dtype=np.int32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(q), bool))
     uv = me.uv_layers.new(name='UV'); U0 = np.stack([(lo - b[0]) / (b[1] - b[0]), (la - b[2]) / (b[3] - b[2])], -1).reshape(-1, 2); uv.data.foreach_set('uv', U0[q.ravel()].astype(np.float32).ravel()); u2 = me.uv_layers.new(name='W'); U1 = np.stack([(lo + 180) / 360, (la + 90) / 180], -1).reshape(-1, 2); u2.data.foreach_set('uv', U1[q.ravel()].astype(np.float32).ravel()); me.materials.append(mat); return inst(me)
 def globe_mat(name, colimg, indimg=None):
@@ -140,7 +140,7 @@ def update(S, shot, t):
     # sun: night in A, sunrise in B, morning after
     base = np.degrees(np.arctan2(tgt[1], tgt[0])); az = dict(A=lambda: 150 + 3 * t, B=lambda: 165 - 95 * smooth(t, 4.0, 7.6), C=lambda: 118, G=lambda: 112, I=lambda: 88 - 5 * (t - 44.6), J=lambda: 96 - 14 * (t - 52.3), L=lambda: base + 62)[shot](); el = dict(A=12, B=16, C=30, G=26, I=24, J=20, L=30)[shot]; lon0 = az if shot in 'ABCGIJL' else 0
     d = sph(float(lon0), el, 1.0); S['sun'].rotation_quaternion = Vector(-d).to_track_quat('-Z', 'Y'); S['atm_sun'].default_value = tuple(d)
-    ang = 3.3 - 3.35 * smooth(t, .55, 3.7) if shot == 'A' else -1.; setu('wave', ang if ang > .02 else -1.); setu('amb', dict(A=.24, B=.30, L=.42).get(shot, .5)); nn = dict(A=1.0, B=1.0 - .75 * float(smooth(t, 4.6, 7.4)), C=.12, G=.1, I=.35, J=.75, L=.9)[shot]; setu('night', nn)
+    ang = 1.95 - 2.0 * smooth(t, .3, 3.3) if shot == 'A' else -1.; setu('wave', ang if ang > .02 else -1.); setu('amb', dict(A=.24, B=.30, L=.42).get(shot, .5)); nn = dict(A=1.0, B=1.0 - .75 * float(smooth(t, 4.6, 7.4)), C=.12, G=.1, I=.35, J=.75, L=.9)[shot]; setu('night', nn)
     setu('grey', dict(A=.55, B=.7, C=.7, G=.72 * (1 - .9 * float(smooth(t, 14.2, 15.8))), I=.5, J=.42, L=.45)[shot]); setu('itint', dict(A=.42, B=.42, C=.42, G=.42 * (1 - float(smooth(t, 13.8, 15.4))), I=.55, J=.6, L=.6)[shot]); setu('flash', .45 if shot == 'A' else 0)
     setu('settled', settled(year_at(t)) if shot in 'IJL' else 0.); setu('bord', dict(A=.35 * (1 - float(smooth(t, 1.2, 3.4))), C=.75 * (1 - float(smooth(t, 9.4, 11.6))) + .08).get(shot, .06)); setu('ind', 1.0 if shot != 'G' else 1 - float(smooth(t, 14.4, 15.6)))
     setu('atm', float(np.clip((h - 9) / 25, 0, 1))); S['atm'].hide_render = h < 9.5

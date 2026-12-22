@@ -88,9 +88,9 @@ const Inner: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const ease = (k: number) => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
-const BigText: React.FC<{ lines: string[]; k: number; accent?: number }> = ({ lines, k, accent = lines.length - 1 }) => (
+const BigText: React.FC<{ lines: string[]; k: number; accent?: number; dy?: number }> = ({ lines, k, accent = lines.length - 1, dy = 0 }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
-    <div style={{ transform: `scale(${0.6 + 0.4 * ease(k)})`, opacity: Math.min(1, k * 2), textAlign: "center", fontFamily: "Archivo Black", fontSize: 120, lineHeight: 1.05, color: "#fff",
+    <div style={{ transform: `translateY(${dy}px) scale(${0.6 + 0.4 * ease(k)})`, opacity: Math.min(1, k * 2), textAlign: "center", fontFamily: "Archivo Black", fontSize: 120, lineHeight: 1.05, color: "#fff",
       WebkitTextStroke: "12px #1a1020", paintOrder: "stroke fill", textShadow: "6px 9px 2px rgba(8,5,12,0.85)", padding: "0 50px" }}>
       {lines.map((l, i) => <div key={i} style={{ color: i === accent ? "#ffc93a" : "#fff" }}>{l}</div>)}
     </div>
@@ -106,7 +106,12 @@ const LineView: React.FC<{ b: Line; t: number }> = ({ b, t }) => {
   if (t < b.t0 || t > b.t1) return null;
   const kin = Math.min(1, (t - b.t0) / 0.25), kout = Math.min(1, (b.t1 - t) / 0.15), s = 0.4 + 0.6 * ease(kin);
   const a = project(t, anchorOf(b, t)); if (!a.front) return null;
-  const Wd = Math.min(760, 260 + b.text.length * 15), x = Math.max(30 + Wd / 2, Math.min(1890 - Wd / 2, a.x)), y = Math.max(250, Math.min(820, a.y));
+  const Wd = Math.min(760, 260 + b.text.length * 15), x = Math.max(30 + Wd / 2, Math.min(1890 - Wd / 2, a.x));
+  // [MEJORAS capa 7] margen seguro: el bocadillo COMPLETO (texto entero, no el tecleado) y su etiqueta quedan ≥ 4 % por debajo del borde de arriba
+  // (antes y ≥ 250 fijo: el de 3 líneas de la Abuela salía cortado por arriba y sin etiqueta). Alto estimado: borde + relleno + etiqueta + líneas.
+  const thk = !!b.think, fsz = thk ? 40 : 42, cpl = Math.max(8, Math.floor((Wd - (thk ? 80 : 64)) / (fsz * 0.58))), nl = Math.ceil((b.text.length * 1.05) / cpl);   // medido: 82 car. = 3 líneas, 32 car. = 2
+  const yMin = 1080 * 0.04 + (thk ? 70 : 44) + 12 + (thk ? 40 : 36) + 42 + nl * fsz * 1.12 + 8;
+  const y = Math.max(b.t0 < 37.3 ? Math.max(250, yMin) : 250, Math.min(820, a.y));   // ≥ 37,3 s (mundos) sin cambios
   const tailX = Math.max(-Wd / 2 + 50, Math.min(Wd / 2 - 50, a.x - x));
   const typed = Math.min(b.text.length, Math.ceil(((t - b.t0) / Math.max(0.5, Math.min(1.3, (b.t1 - b.t0) * 0.55))) * b.text.length));
   const th = !!b.think, ink = th ? "#3a1f7a" : "#1a1020", bg = th ? "#f1e9ff" : "#fffdf7";
@@ -137,7 +142,7 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
       {white > 0 ? <AbsoluteFill style={{ background: `rgba(255,255,255,${white})` }} /> : null}
       {flash > 0 ? <AbsoluteFill style={{ background: `radial-gradient(circle, rgba(255,255,255,${flash}) 0%, rgba(200,160,255,${flash * 0.9}) 70%)` }} /> : null}
       {LINES.map((b, i) => <LineView key={i} b={b} t={t} />)}
-      {kt > 0 ? <BigText lines={TITLE.lines} k={kt} /> : null}
+      {kt > 0 ? <BigText lines={TITLE.lines} k={kt} dy={t < 26.2 ? 300 : 0} /> : null}{/* [MEJORAS capa 7] plano 18 (25,4–26,2): título sobre el suelo vacío del tercio inferior (centrado tapaba el pecho del Padre); en el corte a 19 vuelve al centro */}
     </AbsoluteFill>
   );
 };

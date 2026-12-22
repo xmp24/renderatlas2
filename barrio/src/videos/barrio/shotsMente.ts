@@ -61,7 +61,7 @@ export const SHOTS: Shot[] = [
     a: () => encuadraDos({ a: H("nico_k", 6), b: H("abuela", 6), yaw: 100, pitch: 8, fov: 44, ancho: 0.8, sy: 0.12 }) },
   { id: "06_push_abuela_atrevete", t0: 7.1, t1: 8.72, tipo: "push", m0: 7.22, escala: "PP", ver: ["abuela"], nota: "\"Atrévete.\": push-in 46 f (0,41,0,26,0,67,0,99) y hold",
     a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }),
-    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, 0.3, 37); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)
+    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, 0.14, 39); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)   // [MEJORAS capa 7] sy 0,3→0,14 y fov 37→39: al final del push se cortaba la coronilla
   { id: "07_inserto_mano", t0: 8.72, t1: 9.45, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.018 }, escala: "inserto", nota: "inserto: la mano temblando a 9 cm de la magdalena → la retira (9,0)",
     a: { pos: h(4.12, 1.14, 2.08), at: h(3.16, 0.84, 2.38), fov: 24 } },   // [QA capa 7] antes at (3.18,0.86,2.3) fov 28: media cara de Nico en la esquina sup. dcha.
   // ===== "¿Has dicho algo?" =====
@@ -77,7 +77,7 @@ export const SHOTS: Shot[] = [
   { id: "12_padre_busca", t0: 17.25, t1: 19.0, tipo: "fijo", escala: "PM", ver: ["padre"], nota: "el Padre (piensa) se palpa, se agacha y se queda CONGELADO (hold 18,45–19,05 legible, hasta la cadera); Nico fuera de cuadro a la izquierda",
     a: () => encuadra({ p: H("padre", 18.7), yaw: -8, pitch: 4, fov: 46, dist: 2.2, sx: 0.15, sy: 0.25 }) },   // [capa 7 rev] desde el SUR (como 13–14, que le ven la cara; lado del eje Nico–Padre de 13–16), agachado hasta la cadera. Antes desde el norte: Nico de espaldas 48 % y salto de eje
   { id: "13_dos_senala", t0: 19.0, t1: 20.3, tipo: "fijo", escala: "PM", ver: ["nico_k", "padre"], nota: "\"Las tienes ahí.\": Nico señala; doble toma del Padre y coge las llaves",
-    a: () => apunta(h(4.1, 1.45, 3.6), mid(H("nico_k", 19.6), H("padre", 19.6)), 0, 0.08, 46) },
+    a: () => apunta(h(4.1, 1.45, 3.6), mid(H("nico_k", 19.6), H("padre", 19.6), 0.68), 0, 0.08, 50) },   // [MEJORAS capa 7] mira hacia el Padre (k 0,5→0,68) y fov 46→50: su cara quedaba pegada al borde derecho (ndc x 0,66)
   { id: "14_zoom_padre_llaves", t0: 20.3, t1: 21.65, tipo: "zoomBrusco", m0: 20.34, escala: "PMC", ver: ["padre"], nota: "zoom brusco 19 f a las llaves delante de su cara: \"¿Cómo sabías…?\"",
     a: () => encuadra({ p: H("padre", 20.6), yaw: -20, pitch: 4, fov: 46, dist: 1.55, sx: 0.05, sy: 0.0 }),
     b: () => { const c = encuadra({ p: H("padre", 20.6), yaw: -20, pitch: 4, fov: 46, dist: 1.55, sx: 0.05, sy: 0.0 }); return apunta(c.pos, mid(H("padre", 20.8), h(4.15, 0.84, 2.71), 0.3), 0.05, -0.08, 36); } },   // [capa 7 rev] el zoom acaba en cara + llaves (antes fov 22 en la cara: llaves fuera, ndc y −1,9)

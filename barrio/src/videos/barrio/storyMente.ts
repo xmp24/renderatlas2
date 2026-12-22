@@ -324,6 +324,8 @@ role({ id: "hermana", who: "Hermana", t0: 25.5, t1: 61, pose: (t) => {
   if (t > 44.2 && t < 46) p = mix(p, { mouth: talk(t, 44.3, 45.2), eyes: 0.15, browTilt: 22, head: [-6, 0, -10] });   // "nada" (malvada)
   // [capa 7] "cheat" a cámara (al este) en sus PP: 21 (29,9–31,1), 23 (32,0–32,9) y 25 (34,8–37,3): se le ven los dos ojos; el cambio cae en los cortes
   if ((t >= 29.9 && t < 31.1) || (t >= 32.0 && t < 32.9) || (t >= 34.8 && t < 37.3)) p = mix(p, { head: [0, 30, 0] });
+  // [MEJORAS capa 7] también en los planos a dos de perfil 20 (27,8–29,9) y 24 (32,9–34,8), cámara al este: 25° hacia cámara (antes la cara apenas se leía)
+  if ((t >= 27.8 && t < 29.9) || (t >= 32.9 && t < 34.8)) p = mix(p, { head: [0, 25, 0] });
   return p as Pose;
 } });
 // --- NICO en el salón: se arrodilla ante la hermana; luego mira al abuelo; se va
@@ -344,6 +346,8 @@ role({ id: "nico_s", who: "Hermano", t0: NICO_JUMP + 0.12, t1: 61, snap: true, p
   const dem = W(t, 27.8, 29.8); p = mix(p, { armR: [-70 * dem, -10], foreR: [-30 * dem, 0], head: [0, 0, 8 * dem] });           // "piensa en un número"
   const guess = W(t, 31.0, 32.0) + W(t, 33.8, 34.8); p = mix(p, { armL: [-80 * guess, 20], foreL: [-30 * guess, 0], eyes: guess > 0.5 ? 0.15 : undefined });  // lo adivina, chulito
   if (t > 30.0 && t < 31.0 || t > 32.9 && t < 33.9) p = mix(p, { head: [10, 0, -10], eyes: 0.6 });
+  // [MEJORAS capa 7] cheat a cámara (este) en los planos a dos 20 (27,8–29,9) y 24 (32,9–34,8): mira a −z, así que −25° gira la cara hacia +x; cambia en los cortes
+  if ((t >= 27.8 && t < 29.9) || (t >= 32.9 && t < 34.8)) p = mix(p, { head: [0, -25, 0] });
   if (t > 42.3 && t < 44.2) p = mix(p, { eyes: 1.35, browTilt: -14, brow: 0.012, armL: [-60, 40], armR: [-60, -40], foreL: [-60, 0], foreR: [-60, 0], lean: -10 });
   if (t > 45.8 && t < 47.5) p = mix(p, { head: [0, 15, 0], eyes: 0.6, brow: 0.008 });
   if (t > 53.5 && t < 56.2) p = mix(p, { eyes: 1.3, browTilt: -10, head: [0, 10, 0] });

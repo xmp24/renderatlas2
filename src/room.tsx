@@ -158,7 +158,7 @@ export const Room: React.FC<{ctx: Ctx}> = ({ctx}) => {
   if (lightsOff) { const u = eIO((f - lightsOff.at - 30) / 60); esCup = u > 0.5 ? null : esCup; }
   let liftY = 0; if (lift) { liftY = 0; esCup = 'up'; }
   const esZ = 10;
-  chars.push({c: 'ES', x: esX, y: esY + danceY, r: esR, e: hugcup ? 'cry' : eES, look: esLook, rot: esRot, cup: esCup, hop: hop('ES'), z: esZ});
+  if (!p.noES) chars.push({c: 'ES', x: esX, y: esY + danceY, r: esR, e: hugcup ? 'cry' : eES, look: esLook, rot: esRot, cup: esCup, hop: hop('ES'), z: esZ});
   // cup left on the floor after lights off
   const cupOnFloor = lightsOff && f - lightsOff.at > 60;
   // guest
@@ -202,7 +202,7 @@ export const Room: React.FC<{ctx: Ctx}> = ({ctx}) => {
     const pt = seated.findIndex((s) => s.c === 'PT');
     if (pt >= 0) seated.splice(pt, 1);
     chars.push({c: 'PT', x: 1150, y: 880, r: 135, e: 'laugh', look: -1, z: 9});
-    chars[0].x = 830;
+    const ei = chars.findIndex((c) => c.c === 'ES'); if (ei >= 0) chars[ei].x = 830;
   }
   const party2 = party || p.crowd;
   return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>

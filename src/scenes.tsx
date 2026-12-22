@@ -298,7 +298,7 @@ export const Travel: React.FC<{ctx: Ctx}> = ({ctx}) => {
   let hx = 900, hy = 820, hr = 110, hblank = false, hrot = 0, hsink = 0;
   const meet = cue(ctx, 'meet'); const open = cue(ctx, 'open'); const blanket = cue(ctx, 'blanket'); const go = cue(ctx, 'go'); const wade = cue(ctx, 'wade'); const th = cue(ctx, 'thunder');
   if (k === 'mountain') { hx = lerp(-150, 760, eIO(lf / 160)); hy = 760; if (blanket) hblank = f - blanket.at > 30; if (go) hx = lerp(760, 2200, eIO((f - go.at - 70) / 90)); }
-  if (k === 'river') { hx = 520; hy = 770; if (wade) { const u = eIO((f - wade.at - 150) / 200); hx = lerp(520, 1250, u); hsink = clamp(u * 3) * 70; } }
+  if (k === 'river') { hx = 520; hy = 770; if (wade) { const u = eIO((f - wade.at - (wade.end - wade.at) * 0.6) / 260); hx = lerp(520, 1250, u); hsink = clamp(u * 3) * 70; } }
   if (k === 'storm') { hx = 860; hrot = -8; }
   const stepY = (moving || (k === 'mountain' && lf < 160) || (wade && hsink > 0)) ? -Math.abs(Math.sin(f * 0.22)) * 18 : 0;
   const flash = th ? Math.max(0, 1 - Math.abs(f - th.at - 12) / 6) + Math.max(0, 1 - Math.abs(f - th.at - 30) / 5) * 0.7 : 0;

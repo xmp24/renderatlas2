@@ -41,8 +41,8 @@ const NG = { acera: -0.06, jardin: -0.13, escalon: -0.075, calzada: -0.17 };
 const NICO3 = path([[0, 6.35, 1.6, 0], [0.7, 6.35, 1.6, 0], [1.3, 7.4, 1.6, NG.jardin], [3.05, 7.4, 1.6, NG.jardin], [5.3, 11.0, 1.6, NG.jardin],
   [5.75, 11.95, 1.75, NG.acera], [6.35, 12.35, 2.45, NG.acera], [8.75, 12.3, 8.3, NG.acera], [9.15, 11.85, 8.6, NG.acera], [32.7, 11.85, 8.6, NG.acera], [33.4, 12.35, 9.3, NG.acera], [37.0, 12.35, 13.6, NG.acera],
   [38.3, 12.35, 14.1, NG.acera]]);
-const NICO_CRUZA = path([[38.3, 12.35, 14.1, NG.acera], [39.25, 12.9, 14.1, NG.acera], [39.45, 14.3, 14.1, NG.calzada], [40.75, 21.0, 14.1, NG.calzada], [41.0, 21.6, 14.1, NG.acera], [41.25, 22.4, 13.95, NG.acera], [41.6, 23.3, 14.2, NG.acera]]);
-const PANIN = path([[41.6, 23.3, 14.2, NG.acera], [42.3, 24.3, 14.3, 0], [43.0, 25.55, 14.6, 0], [44.3, 26.13, 18.0, 0], [44.6, 26.13, 18.2, 0], [79.6, 26.13, 18.2, 0], [80.5, 25.55, 16.2, 0], [81.4, 25.4, 14.5, 0], [81.9, 24.3, 14.4, 0],
+const NICO_CRUZA = path([[38.3, 12.35, 14.1, NG.acera], [39.25, 12.9, 14.1, NG.acera], [39.45, 14.3, 14.1, NG.calzada], [40.75, 21.0, 14.1, NG.calzada], [41.0, 21.6, 14.1, NG.acera], [41.25, 22.4, 14.0, NG.acera], [41.6, 23.3, 14.3, NG.acera]]);
+const PANIN = path([[41.6, 23.3, 14.3, NG.acera], [42.3, 24.3, 14.38, 0], [43.0, 25.55, 14.6, 0], [44.3, 26.13, 18.0, 0], [44.6, 26.13, 18.2, 0], [79.6, 26.13, 18.2, 0], [80.5, 25.55, 16.2, 0], [81.4, 25.4, 14.5, 0], [81.9, 24.3, 14.4, 0],
   [82.5, 23.3, 14.4, NG.acera], [83.1, 22.4, 14.9, NG.acera], [88.9, 22.4, 23.6, NG.acera], [89.7, 22.4, 24.4, NG.acera]]);
 export const BIKE0: V2 = [23.25, 25.6];
 const BIKE = path([[0, BIKE0[0], BIKE0[1], NG.acera], [101.8, BIKE0[0], BIKE0[1], NG.acera], [103.0, BIKE0[0], BIKE0[1] - 1.9, NG.acera], [103.35, BIKE0[0], BIKE0[1] - 2.15, NG.acera], [113.2, BIKE0[0], BIKE0[1] - 2.15, NG.acera],
@@ -131,7 +131,7 @@ role({ id: "nico", who: "Hermano", t0: 0, t1: T_END, snap: (t) => (t >= RIDE[0] 
   p = mix(p, { armL: [-40 * sq, -6 * sq], foreL: [-62 * sq, 0], armR: [-4 * sq, 8 * sq], handL: 30 * sqz, handR: 30 * sqz, squash: 1 - 0.03 * sqz, head: [8 * sqz, 0, 0] });
   const tap = kf(t, [[70.85, 0], [71.05, 1, "gesto"], [72.9, 1], [73.2, 0, "io"]]);
   p = mix(p, { armL: [-55 * tap, 14 * tap], foreL: [-40 * tap, 0], handL: 15 * tap, head: [0, 0, -8 * tap] });
-  const pay = kf(t, [[77.8, 0], [78.2, 1, "gesto"], [78.6, 1], [78.95, 0, "io"]]); p = mix(p, { armL: [-75 * pay, 4 * pay], foreL: [-8 * pay, 0], lean: 10 * pay });
+  const pay = kf(t, [[77.8, 0], [78.2, 1, "gesto"], [78.6, 1], [78.95, 0, "io"]]); p = mix(p, { armL: [-100 * pay, 4 * pay], foreL: [22 * pay, 0], lean: 6 * pay });
   const bite = win(t, 85.15, 85.9, 0.12, 0.2, "out"); p = mix(p, { armR: [-55 * bite, 18 * bite], foreR: [-62 * bite, 0], head: [-4 * bite, 0, 0] });
   const cross = win(t, 98.7, 99.85, 0.2, 0.25); p = mix(p, { armL: [-45 * cross, -25 * cross], armR: [-45 * cross, 25 * cross], foreL: [-90 * cross, 0], foreR: [-90 * cross, 0], head: [0, 0, 10 * cross] });
   const drop = win(t, 100.45, 101.05, 0.18, 0.15, "out"); p = mix(p, { armR: [-60 * drop, 0], foreR: [-25 * drop, 0], lean: 16 * drop });
@@ -151,7 +151,7 @@ role({ id: "nico", who: "Hermano", t0: 0, t1: T_END, snap: (t) => (t >= RIDE[0] 
 } });
 
 // ============================================================================================================== VECINA
-const VEC = C(10.45, 9.15, -0.15);
+const VEC = C(10.6, 8.75, -0.15);
 export const VEC_CAN = { riega: [5.0, 8.85] as V2, salpica: [9.05, 9.7] as V2, gnomo: [28.2, 29.6] as V2 };
 export const GNOMO = C(10.2, 7.65, 0.13);
 role({ id: "vecina", who: "Vecina", t0: 0, t1: 39.0, snap: true, pose: (t) => {
@@ -183,7 +183,7 @@ role({ id: "vecina", who: "Vecina", t0: 0, t1: 39.0, snap: true, pose: (t) => {
 
 // ============================================================================================================== PANADERO
 export const PAN_SPOT = P(5.3, -3.55);
-const PANADERO = new Path(([[41.4, 5.3, -3.55], [46.95, 5.3, -3.55], [47.3, 5.3, -3.9], [47.6, 5.3, -3.9], [47.95, 5.3, -3.55], [82.55, 5.3, -3.55], [82.9, 5.3, -3.95], [120, 5.3, -3.95]] as number[][]).map(([t, x, y]) => { const q = P(x, y); return [t, q[0], q[2], 0]; }) as any);
+const PANADERO = new Path(([[41.4, 5.3, -3.78], [46.95, 5.3, -3.78], [47.3, 5.3, -4.05], [47.6, 5.3, -4.05], [47.95, 5.3, -3.72], [48.7, 5.3, -3.78], [82.55, 5.3, -3.78], [82.9, 5.3, -4.0], [120, 5.3, -4.0]] as number[][]).map(([t, x, y]) => { const q = P(x, y); return [t, q[0], q[2], 0]; }) as any);
 role({ id: "panadero", who: "Panadero", t0: T_ESC.pan0 - 0.01, t1: 89.0, snap: true, pose: (t) => {
   const { face, close } = faceAt(t, [
     [0, { eyes: 0.6, brow: 0.004, browTilt: 0, mouth: 0 }],
@@ -204,7 +204,7 @@ role({ id: "panadero", who: "Panadero", t0: T_ESC.pan0 - 0.01, t1: 89.0, snap: t
   const yaw = E_ - 180 * kf(t, [[44.1, 0], [44.34, 1, "out"], [47.0, 1], [47.3, 0, "io"], [47.85, 0], [48.1, 1, "io"]]) + 25 * win(t, 82.6, 89, 0.3, 0.1);
   let p: Partial<Pose> = { pos: PANADERO.at(t), yaw };
   p = mix(p, idle(t, 17, 1.4, 1.2, 2)); p = mix(p, walkComic("Panadero", PANADERO, t));
-  const ord = win(t, 41.4, 44.1, 0.1, 0.2); p = mix(p, { armL: [-70 * ord + 10 * Math.sin(t * 7) * ord, 0], armR: [-70 * ord - 10 * Math.sin(t * 7) * ord, 0], foreL: [-40 * ord, 0], foreR: [-40 * ord, 0] });
+  const ord = win(t, 41.4, 43.95, 0.1, 0.2); p = mix(p, { armL: [-70 * ord + 10 * Math.sin(t * 7) * ord, 0], armR: [-70 * ord - 10 * Math.sin(t * 7) * ord, 0], foreL: [-40 * ord, 0], foreR: [-40 * ord, 0] });
   const big = kf(t, [[44.1, 0], [44.4, 1, "gesto"], [46.7, 1], [47.0, 0, "io"]]);
   p = mix(p, { armL: [-30 * big, 75 * big], armR: [-30 * big, -75 * big], foreL: [-30 * big, 0], foreR: [-30 * big, 0], lean: -6 * big, squash: 1 + 0.03 * big, mouth: talk5(t, 44.6, 46.9, 7) });
   const reach = win(t, 47.3, 47.7, 0.12, 0.12, "out"); p = mix(p, { armR: [-80 * reach, 0], foreR: [-10 * reach, 0] });
@@ -270,7 +270,7 @@ role({ id: "tio", who: "Tio", t0: 89.0, t1: T_END, snap: true, pose: (t) => {
 } });
 
 // ============================================================================================================== FONDO (113–134)
-const TIA = path([[113.0, 22.1, 13.5, NG.acera], [125.5, 22.1, 27.1, NG.acera], [134, 22.1, 31.6, NG.acera]]);
+const TIA = path([[113.0, 22.1, 13.5, NG.acera], [125.5, 22.1, 26.0, NG.acera], [134, 22.1, 29.0, NG.acera]]);
 role({ id: "tia", who: "Tia", t0: 113.0, t1: T_END, snap: true, pose: (t) => {
   const { face, close } = faceAt(t, [[0, { eyes: 0.9, brow: 0.006, browTilt: -10, mouth: 0 }], [119.3, { eyes: 1.25, brow: 0.014, browTilt: -14 }, "pop"]]);
   let p: Partial<Pose> = { pos: TIA.at(t), yaw: yawPath(TIA, () => S_, t) };

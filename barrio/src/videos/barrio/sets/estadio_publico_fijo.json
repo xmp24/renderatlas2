@@ -1,0 +1,61 @@
+{
+ "_nota": "[MEJORAS mundos] Personas del público SIN grada debajo en estadio.glb (el recorte VISTA_CAJAS quitó la cara del asiento porque ellas mismas la tapan desde todas las cámaras). Si saltan (Δy = max(0, sin(t·9+i·0,7))·0,25), se vería el hueco: NO aplicarles el salto. Posición = pies (motor local ARENA); casar con la traslación de la instancia a < 0,15 m.",
+ "personas": [
+  {
+   "glb": "M_es_publico_proto_01.067",
+   "pies": [
+    1.15,
+    6.16,
+    -18.62
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_04.051",
+   "pies": [
+    12.46,
+    6.16,
+    -13.89
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_05.079",
+   "pies": [
+    16.12,
+    6.16,
+    -9.52
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_05.080",
+   "pies": [
+    15.18,
+    6.16,
+    -10.96
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_06.059",
+   "pies": [
+    15.76,
+    6.16,
+    -9.99
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_11.065",
+   "pies": [
+    15.44,
+    6.16,
+    -10.47
+   ]
+  },
+  {
+   "glb": "M_es_publico_proto_13.061",
+   "pies": [
+    12.08,
+    6.16,
+    -14.3
+   ]
+  }
+ ]
+}

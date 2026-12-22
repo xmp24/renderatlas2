@@ -1,0 +1,1124 @@
+{
+ "_nota": "Coordenadas motor = Blender (x, z, -y). Valores de cocina/03_luz y 04_color NOTAS.md; tone mapping AgX de three ≈ AgX base de Blender (sin look).",
+ "look": {
+  "contraste": 1.15,
+  "saturacion": 1.25,
+  "nota": "AgX de three + pow(c, contraste) + saturación tras la sigmoide (equivale al look Medium High Contrast de Blender medido por set)"
+ },
+ "renderer": {
+  "toneMapping": "AgX",
+  "toneMappingExposure": 0.8123,
+  "exposicion_ev": -0.30000001192092896,
+  "outputColorSpace": "srgb",
+  "look_blender": "AgX - Medium High Contrast",
+  "nota_look": "three no tiene el look 'Medium High Contrast': opcional curva S suave en post"
+ },
+ "sol": {
+  "tipo": "DirectionalLight",
+  "direccion_hacia_sol": [
+   0.0,
+   1.0,
+   -0.0
+  ],
+  "color_lineal": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "intensity": 0.0,
+  "angulo_grados": 0.526,
+  "castShadow": false,
+  "sombra": {
+   "mapSize": 4096,
+   "type": "PCFSoftShadowMap",
+   "radius": 3,
+   "bias": -0.0004,
+   "normalBias": 0.02,
+   "camara_orto": {
+    "centro": [
+     0.0,
+     8.1,
+     6.5
+    ],
+    "semi_ancho": 12.0,
+    "near": 0.5,
+    "far": 60
+   }
+  },
+  "nota": "sin soles dinámicos: todo horneado · [QA mundos] castShadow false: sol nulo (0 W); la única sombra dinámica es la del foco cenital sobre la lona (INTEGRAR.md)."
+ },
+ "hemisferica": {
+  "skyColor_lineal": [
+   0.496,
+   0.678,
+   1.0
+  ],
+  "groundColor_lineal": [
+   0.27,
+   0.23,
+   0.17
+  ],
+  "intensity": 1.94,
+  "aplicar_a_estaticos": false,
+  "nota": "la indirecta de los estáticos ya va en sus lightmaps; usarla solo para objetos dinámicos (personajes): en three las luces afectan a todos, así que para personajes es mejor material.envMap = cielo (PMREM) con envMapIntensity ≈ 1"
+ },
+ "lightmaps": {
+  "canal_glb": "textura propia (JPEG sRGB) referenciada por materials[i].extras.barrio_lightmap (índice de textura)",
+  "uv": 0,
+  "uso": "material.lightMap = await gltf.parser.getDependency('texture', userData.barrio_lightmap); lightMap.colorSpace = SRGBColorSpace; lightMap.channel = 0; lightMap.flipY = false; material.lightMapIntensity = userData.barrio_lightmap_intensidad",
+  "contenido": "irradiancia/π de cielo + luces de área + rebotes (incluido el rebote del sol); sin el sol directo",
+  "por_atlas": {
+   "led_1": 6.1819,
+   "led_2": 7.4736,
+   "ring_1": 1.7594,
+   "ring_2": 1.3222,
+   "vallas": 0.0833,
+   "asientos": 0.161,
+   "gradas_1": 0.049,
+   "gradas_2": 0.2376,
+   "techo": 0.5503,
+   "resto": 0.0168,
+   "inst_publico": null
+  }
+ },
+ "sin_luz": {
+  "materiales": "userData.barrio_sin_luz → MeshBasicMaterial(map, color = escala) (exterior: todo horneado)"
+ },
+ "vidrio": {
+  "material": "MeshPhysicalMaterial transmission 1, ior 1.5, roughness 0.04, thickness 0",
+  "castShadow": false
+ },
+ "dinamicas": [],
+ "horneadas_no_anadir": [
+  "Foco_calido_1",
+  "Foco_calido_2",
+  "Foco_calido_3",
+  "Foco_calido_4",
+  "Foco_calido_5",
+  "Foco_calido_6",
+  "Foco_calido_7",
+  "Foco_calido_8",
+  "Contra_magenta",
+  "Contra_cian",
+  "Contra_violeta",
+  "Contra_ambar",
+  "Grada_banyo_1",
+  "Grada_banyo_2",
+  "Grada_banyo_3",
+  "Grada_banyo_4",
+  "Sol_nulo"
+ ],
+ "nota_horneadas": "directo + indirecto ya en los lightmaps de los estáticos; para personajes añadirlas solo si no tocan a los estáticos (o envMap/lightprobe por material)",
+ "emisivos": "emissiveMap + KHR_materials_emissive_strength (bombillas, brasas, tubos): se ven encendidos pero no iluminan (su luz ya está horneada)",
+ "espejos": "userData.barrio_espejo → metálico liso: darle envMap (CubeCamera en su centro) o un Reflector",
+ "set": {
+  "nota": "Estadio: group.position = ARENA (house.ts), sin rotación. Luz de espectáculo horneada; luces dinámicas (solo Abuelo, cinturón, público, confeti) en luz.json -> luces_dinamicas_motor. Ver estudio/estadio/INTEGRAR.md.",
+  "transform_mundo": null
+ },
+ "luces_blender": {
+  "Foco_calido_1": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    -4.367457389831543,
+    -1.8988945484161377,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    -0.4650851786136627,
+    -0.20221078395843506,
+    0.8618622422218323
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -4.36746,
+    7.61907,
+    1.89889
+   ]
+  },
+  "Foco_calido_2": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    -4.367457389831543,
+    1.8988945484161377,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    -0.46508505940437317,
+    0.20221109688282013,
+    0.8618622422218323
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -4.36746,
+    7.61907,
+    -1.89889
+   ]
+  },
+  "Foco_calido_3": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    4.367457389831543,
+    -1.8988945484161377,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    0.4650851786136627,
+    -0.20221078395843506,
+    0.8618622422218323
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    4.36746,
+    7.61907,
+    1.89889
+   ]
+  },
+  "Foco_calido_4": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    4.367457389831543,
+    1.8988945484161377,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    0.46508505940437317,
+    0.20221109688282013,
+    0.8618622422218323
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    4.36746,
+    7.61907,
+    -1.89889
+   ]
+  },
+  "Foco_calido_5": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    -1.8988945484161377,
+    -4.367457389831543,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    -0.20221105217933655,
+    -0.4650851786136627,
+    0.8618621826171875
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -1.89889,
+    7.61907,
+    4.36746
+   ]
+  },
+  "Foco_calido_6": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    1.8988945484161377,
+    -4.367457389831543,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    0.20221105217933655,
+    -0.4650851786136627,
+    0.8618621826171875
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    1.89889,
+    7.61907,
+    4.36746
+   ]
+  },
+  "Foco_calido_7": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    -1.8988945484161377,
+    4.367457389831543,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    -0.20221081376075745,
+    0.4650849997997284,
+    0.8618623614311218
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -1.89889,
+    7.61907,
+    -4.36746
+   ]
+  },
+  "Foco_calido_8": {
+   "tipo": "SPOT",
+   "energia": 650.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6399999856948853
+   ],
+   "pos": [
+    1.8988945484161377,
+    4.367457389831543,
+    7.6190690994262695
+   ],
+   "dir_hacia_luz_blender": [
+    0.20221081376075745,
+    0.4650849997997284,
+    0.8618623614311218
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    1.89889,
+    7.61907,
+    -4.36746
+   ]
+  },
+  "Contra_magenta": {
+   "tipo": "SPOT",
+   "energia": 1400.0,
+   "color": [
+    1.0,
+    0.2199999988079071,
+    0.7200000286102295
+   ],
+   "pos": [
+    11.667262077331543,
+    11.667262077331543,
+    11.5
+   ],
+   "dir_hacia_luz_blender": [
+    0.6127945780754089,
+    0.6127946376800537,
+    0.49896445870399475
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    11.66726,
+    11.5,
+    -11.66726
+   ]
+  },
+  "Contra_cian": {
+   "tipo": "SPOT",
+   "energia": 1400.0,
+   "color": [
+    0.20000000298023224,
+    0.7200000286102295,
+    1.0
+   ],
+   "pos": [
+    -11.667262077331543,
+    11.667262077331543,
+    11.5
+   ],
+   "dir_hacia_luz_blender": [
+    -0.6127945780754089,
+    0.6127946376800537,
+    0.49896445870399475
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -11.66726,
+    11.5,
+    -11.66726
+   ]
+  },
+  "Contra_violeta": {
+   "tipo": "SPOT",
+   "energia": 1400.0,
+   "color": [
+    0.550000011920929,
+    0.30000001192092896,
+    1.0
+   ],
+   "pos": [
+    -11.667262077331543,
+    -11.667262077331543,
+    11.5
+   ],
+   "dir_hacia_luz_blender": [
+    -0.612794816493988,
+    -0.6127945780754089,
+    0.49896425008773804
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -11.66726,
+    11.5,
+    11.66726
+   ]
+  },
+  "Contra_ambar": {
+   "tipo": "SPOT",
+   "energia": 1400.0,
+   "color": [
+    1.0,
+    0.5799999833106995,
+    0.18000000715255737
+   ],
+   "pos": [
+    11.667262077331543,
+    -11.667262077331543,
+    11.5
+   ],
+   "dir_hacia_luz_blender": [
+    0.612794816493988,
+    -0.6127945780754089,
+    0.49896425008773804
+   ],
+   "angulo": 0,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    11.66726,
+    11.5,
+    11.66726
+   ]
+  },
+  "Grada_banyo_1": {
+   "tipo": "AREA",
+   "energia": 400.0,
+   "color": [
+    0.44999998807907104,
+    0.30000001192092896,
+    1.0
+   ],
+   "pos": [
+    12.5,
+    0.0,
+    13.0
+   ],
+   "dir_hacia_luz_blender": [
+    -0.514495849609375,
+    -1.954906103662779e-08,
+    0.8574928641319275
+   ],
+   "angulo": 0,
+   "size": 9.0,
+   "size_y": 0.25,
+   "pos_motor": [
+    12.5,
+    13.0,
+    -0.0
+   ]
+  },
+  "Grada_banyo_2": {
+   "tipo": "AREA",
+   "energia": 400.0,
+   "color": [
+    1.0,
+    0.30000001192092896,
+    0.699999988079071
+   ],
+   "pos": [
+    7.654042233087258e-16,
+    12.5,
+    13.0
+   ],
+   "dir_hacia_luz_blender": [
+    -3.150379236018025e-17,
+    -0.514495849609375,
+    0.8574928641319275
+   ],
+   "angulo": 0,
+   "size": 9.0,
+   "size_y": 0.25,
+   "pos_motor": [
+    0.0,
+    13.0,
+    -12.5
+   ]
+  },
+  "Grada_banyo_3": {
+   "tipo": "AREA",
+   "energia": 400.0,
+   "color": [
+    0.30000001192092896,
+    0.6000000238418579,
+    1.0
+   ],
+   "pos": [
+    -12.5,
+    1.5308084466174516e-15,
+    13.0
+   ],
+   "dir_hacia_luz_blender": [
+    0.514495849609375,
+    -1.954906103662779e-08,
+    0.8574928641319275
+   ],
+   "angulo": 0,
+   "size": 9.0,
+   "size_y": 0.25,
+   "pos_motor": [
+    -12.5,
+    13.0,
+    -0.0
+   ]
+  },
+  "Grada_banyo_4": {
+   "tipo": "AREA",
+   "energia": 400.0,
+   "color": [
+    0.699999988079071,
+    0.3499999940395355,
+    1.0
+   ],
+   "pos": [
+    -2.2962127228657366e-15,
+    -12.5,
+    13.0
+   ],
+   "dir_hacia_luz_blender": [
+    -3.91178431868866e-08,
+    0.514495849609375,
+    0.8574928641319275
+   ],
+   "angulo": 0,
+   "size": 9.0,
+   "size_y": 0.25,
+   "pos_motor": [
+    -0.0,
+    13.0,
+    12.5
+   ]
+  },
+  "Sol_nulo": {
+   "tipo": "SUN",
+   "energia": 0.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "dir_hacia_luz_blender": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "angulo": 0.009180432185530663,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    0.0,
+    30.0,
+    -0.0
+   ]
+  }
+ },
+ "fondo": {
+  "equirect": "cielo.png",
+  "intensidad": 0.0011
+ },
+ "camaras": {
+  "C1": {
+   "blender": {
+    "pos": [
+     0.0,
+     -16.0,
+     14.0
+    ],
+    "dir": [
+     0.0,
+     0.8,
+     -0.6
+    ]
+   },
+   "pos": [
+    0.0,
+    14.0,
+    16.0
+   ],
+   "target": [
+    0.0,
+    13.4,
+    15.2
+   ],
+   "up": [
+    0.0,
+    0.8,
+    -0.6
+   ],
+   "fov_v": 40.0
+  },
+  "C2": {
+   "blender": {
+    "pos": [
+     -4.0,
+     -9.0,
+     4.0
+    ],
+    "dir": [
+     0.4021,
+     0.90472,
+     -0.14073
+    ]
+   },
+   "pos": [
+    -4.0,
+    4.0,
+    9.0
+   ],
+   "target": [
+    -3.5979,
+    3.85927,
+    8.09528
+   ],
+   "up": [
+    0.05716,
+    0.99005,
+    -0.1286
+   ],
+   "fov_v": 44.0
+  },
+  "C3": {
+   "blender": {
+    "pos": [
+     2.2,
+     -4.2,
+     2.7
+    ],
+    "dir": [
+     -0.46236,
+     0.8827,
+     -0.08407
+    ]
+   },
+   "pos": [
+    2.2,
+    2.7,
+    4.2
+   ],
+   "target": [
+    1.73764,
+    2.61593,
+    3.3173
+   ],
+   "up": [
+    -0.03901,
+    0.99646,
+    -0.07447
+   ],
+   "fov_v": 36.0
+  },
+  "C4": {
+   "blender": {
+    "pos": [
+     2.3,
+     -1.9,
+     2.5
+    ],
+    "dir": [
+     -0.77053,
+     0.63652,
+     -0.0335
+    ]
+   },
+   "pos": [
+    2.3,
+    2.5,
+    1.9
+   ],
+   "target": [
+    1.52947,
+    2.4665,
+    1.26348
+   ],
+   "up": [
+    -0.02583,
+    0.99944,
+    -0.02134
+   ],
+   "fov_v": 30.0
+  },
+  "CTRL_CINTURON": {
+   "blender": {
+    "pos": [
+     0.75,
+     -1.55,
+     2.85
+    ],
+    "dir": [
+     -0.43538,
+     0.89978,
+     0.02903
+    ]
+   },
+   "pos": [
+    0.75,
+    2.85,
+    1.55
+   ],
+   "target": [
+    0.31462,
+    2.87903,
+    0.65022
+   ],
+   "up": [
+    0.01264,
+    0.99958,
+    0.02613
+   ],
+   "fov_v": 34.0
+  }
+ },
+ "luces_dinamicas_motor": {
+  "nota": "Luces del set convertidas a three para iluminar SOLO dinámicos (Abuelo, cinturón, público, confeti). Los estáticos (barrio_sin_luz) ya las llevan horneadas y no les afectan. Multiplicar intensity por K = renderer.toneMappingExposure del set / el de la cocina si el motor usa una sola exposición. Ver estudio/estadio/INTEGRAR.md.",
+  "luces": [
+   {
+    "nombre": "Foco_calido_1",
+    "tipo": "SpotLight",
+    "posicion": [
+     -4.36746,
+     7.61907,
+     1.89889
+    ],
+    "apunta_a": [
+     -0.647,
+     0.724,
+     0.281
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_2",
+    "tipo": "SpotLight",
+    "posicion": [
+     -4.36746,
+     7.61907,
+     -1.89889
+    ],
+    "apunta_a": [
+     -0.647,
+     0.724,
+     -0.281
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_3",
+    "tipo": "SpotLight",
+    "posicion": [
+     4.36746,
+     7.61907,
+     1.89889
+    ],
+    "apunta_a": [
+     0.647,
+     0.724,
+     0.281
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_4",
+    "tipo": "SpotLight",
+    "posicion": [
+     4.36746,
+     7.61907,
+     -1.89889
+    ],
+    "apunta_a": [
+     0.647,
+     0.724,
+     -0.281
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_5",
+    "tipo": "SpotLight",
+    "posicion": [
+     -1.89889,
+     7.61907,
+     4.36746
+    ],
+    "apunta_a": [
+     -0.281,
+     0.724,
+     0.647
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_6",
+    "tipo": "SpotLight",
+    "posicion": [
+     1.89889,
+     7.61907,
+     4.36746
+    ],
+    "apunta_a": [
+     0.281,
+     0.724,
+     0.647
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_7",
+    "tipo": "SpotLight",
+    "posicion": [
+     -1.89889,
+     7.61907,
+     -4.36746
+    ],
+    "apunta_a": [
+     -0.281,
+     0.724,
+     -0.647
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Foco_calido_8",
+    "tipo": "SpotLight",
+    "posicion": [
+     1.89889,
+     7.61907,
+     -4.36746
+    ],
+    "apunta_a": [
+     0.281,
+     0.724,
+     -0.647
+    ],
+    "color_lineal": [
+     1.0,
+     0.84,
+     0.64
+    ],
+    "intensity": 51.725,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.2967,
+    "penumbra": 0.45
+   },
+   {
+    "nombre": "Contra_magenta",
+    "tipo": "SpotLight",
+    "posicion": [
+     11.66726,
+     11.5,
+     -11.66726
+    ],
+    "apunta_a": [
+     6.765,
+     7.508,
+     -6.765
+    ],
+    "color_lineal": [
+     1.0,
+     0.22,
+     0.72
+    ],
+    "intensity": 111.408,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.192,
+    "penumbra": 0.5
+   },
+   {
+    "nombre": "Contra_cian",
+    "tipo": "SpotLight",
+    "posicion": [
+     -11.66726,
+     11.5,
+     -11.66726
+    ],
+    "apunta_a": [
+     -6.765,
+     7.508,
+     -6.765
+    ],
+    "color_lineal": [
+     0.2,
+     0.72,
+     1.0
+    ],
+    "intensity": 111.408,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.192,
+    "penumbra": 0.5
+   },
+   {
+    "nombre": "Contra_violeta",
+    "tipo": "SpotLight",
+    "posicion": [
+     -11.66726,
+     11.5,
+     11.66726
+    ],
+    "apunta_a": [
+     -6.765,
+     7.508,
+     6.765
+    ],
+    "color_lineal": [
+     0.55,
+     0.3,
+     1.0
+    ],
+    "intensity": 111.408,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.192,
+    "penumbra": 0.5
+   },
+   {
+    "nombre": "Contra_ambar",
+    "tipo": "SpotLight",
+    "posicion": [
+     11.66726,
+     11.5,
+     11.66726
+    ],
+    "apunta_a": [
+     6.765,
+     7.508,
+     6.765
+    ],
+    "color_lineal": [
+     1.0,
+     0.58,
+     0.18
+    ],
+    "intensity": 111.408,
+    "decay": 2,
+    "distance": 0,
+    "angle": 0.192,
+    "penumbra": 0.5
+   },
+   {
+    "nombre": "Grada_banyo_1",
+    "tipo": "RectAreaLight→usar SpotLight ancho",
+    "posicion": [
+     12.5,
+     13.0,
+     -0.0
+    ],
+    "apunta_a": [
+     16.616,
+     6.14,
+     -0.0
+    ],
+    "color_lineal": [
+     0.45,
+     0.3,
+     1.0
+    ],
+    "intensity": 31.831,
+    "decay": 2,
+    "distance": 0,
+    "angle": 1.0472,
+    "penumbra": 1.0
+   },
+   {
+    "nombre": "Grada_banyo_2",
+    "tipo": "RectAreaLight→usar SpotLight ancho",
+    "posicion": [
+     0.0,
+     13.0,
+     -12.5
+    ],
+    "apunta_a": [
+     0.0,
+     6.14,
+     -16.616
+    ],
+    "color_lineal": [
+     1.0,
+     0.3,
+     0.7
+    ],
+    "intensity": 31.831,
+    "decay": 2,
+    "distance": 0,
+    "angle": 1.0472,
+    "penumbra": 1.0
+   },
+   {
+    "nombre": "Grada_banyo_3",
+    "tipo": "RectAreaLight→usar SpotLight ancho",
+    "posicion": [
+     -12.5,
+     13.0,
+     -0.0
+    ],
+    "apunta_a": [
+     -16.616,
+     6.14,
+     -0.0
+    ],
+    "color_lineal": [
+     0.3,
+     0.6,
+     1.0
+    ],
+    "intensity": 31.831,
+    "decay": 2,
+    "distance": 0,
+    "angle": 1.0472,
+    "penumbra": 1.0
+   },
+   {
+    "nombre": "Grada_banyo_4",
+    "tipo": "RectAreaLight→usar SpotLight ancho",
+    "posicion": [
+     -0.0,
+     13.0,
+     12.5
+    ],
+    "apunta_a": [
+     0.0,
+     6.14,
+     16.616
+    ],
+    "color_lineal": [
+     0.7,
+     0.35,
+     1.0
+    ],
+    "intensity": 31.831,
+    "decay": 2,
+    "distance": 0,
+    "angle": 1.0472,
+    "penumbra": 1.0
+   }
+  ]
+ }
+}

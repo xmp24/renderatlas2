@@ -8,13 +8,18 @@ import { buildCocina, CocinaSet, COCINA_LUZ, prepEnv, applyEnv } from "./setCoci
 import { ROLES, fxAt, keysOn, keysHeld, paperOn, paperFlip, dinoX, burgerAt, MOOD_AT, h } from "./storyMente";
 import { V3 } from "./cam";
 import { Air } from "./air";
+// [mundos 37,3–61] sets imaginarios horneados (mundos.ts) y la cámara por planos (para apuntar las hamburguesas)
+import { buildDinoSet, buildArenaSet, poseDino, poseArena, luzMundo, mundoAt, DinoSet, ArenaSet, MundoK } from "./mundos";
+import { camAtMente } from "./shotsMente";
 
 /** luz de los personajes en la cocina horneada (la exposición 5,66 de luz.json está pensada para los lightmaps): envMap del cielo y factor del sol
  *  sobre ellos. Ajustable por inputProps (charEnv, charSun) — ver cocina/05_people/NOTAS.md */
 export const LOOK = { charEnv: 0.15, hemiK: 0.3, hemiSky: [1.0, 0.82, 0.6] as [number, number, number], hemiGround: [0.55, 0.4, 0.28] as [number, number, number] };
 export class WorldMente {
   root = new THREE.Group(); env: Env; fx: FxPool; figs = new Map<string, Figure>();
-  dino: Dino; arena: Arena; muffin: THREE.Object3D; keys = makeKeys(); paper = makeNewspaper();
+  dino: Dino | null = null; arena: Arena | null = null; muffin: THREE.Object3D; keys = makeKeys(); paper = makeNewspaper();
+  /** [mundos] sets horneados (null = de reserva, los procedurales de house.ts); mundo = el del fotograma (Mente.tsx elige exposición y look) */
+  dinoSet: DinoSet | null = null; arenaSet: ArenaSet | null = null; mundo: MundoK = null;
   /** cocina horneada (capa 5); null = casa procedural de house.ts */
   /** capa 6 AIR: rayo de sol, polvo, vapor, brisa, migas (air.ts) */
   air: Air | null = null; airOff = false;
@@ -23,7 +28,8 @@ export class WorldMente {
     this.env = buildEnv();
     this.root.add(this.env.sky, this.env.sun, this.env.sun.target, this.env.hemi, this.env.clouds);
     this.set = buildCocina(this.root, HOUSE);
-    buildHouse(this.root, { kitchen: !this.set, salon: !this.set?.salonSet }); this.dino = buildDinoWorld(this.root); this.arena = buildArena(this.root);
+    buildHouse(this.root, { kitchen: !this.set, salon: !this.set?.salonSet }); this.dinoSet = buildDinoSet(this.root); if (!this.dinoSet) this.dino = buildDinoWorld(this.root);
+    this.arenaSet = buildArenaSet(this.root); if (!this.arenaSet) this.arena = buildArena(this.root);
     if (this.set?.muffin) this.muffin = this.set.muffin;   // la magdalena horneada del set (plato en (3,2, 2,4), FICHA §4)
     else { this.muffin = makeMuffin(); this.root.add(this.muffin); this.muffin.position.set(...h(3.2, 0.83, 2.4)); }
     this.root.add(this.keys, this.paper);
@@ -34,6 +40,9 @@ export class WorldMente {
     const imag = MOOD_AT(t) === "imag", inArena = t >= 47.5 && t < 53.5;
     this.env.apply(scene, gl, imag ? MOODS.noon : MOODS.interior, imag ? "noon" : "interior", focus, cam);
     if (inArena) { this.env.sun.intensity = 0.25; this.env.hemi.intensity = 0.35; }
+    // [mundos] cielo equirect, sin niebla, sol del dino / luces del estadio (fuera de los mundos lo deja todo como estaba)
+    this.mundo = (mundoAt(t) === "dino" && this.dinoSet) || (mundoAt(t) === "estadio" && this.arenaSet) ? mundoAt(t) : null;
+    luzMundo(this.mundo, scene, gl, this.env, this.dinoSet, this.arenaSet);
     // cocina horneada: luz de luz.json (sol dinámico, sin hemisférica ni IBL difuso en los estáticos: ya van en los lightmaps)
     this.baked = !!this.set && !imag;
     if (this.set && !this.envReady) { applyEnv(this.set, prepEnv(gl)); this.envReady = true; }
@@ -74,19 +83,22 @@ export class WorldMente {
     }
     // periódico del abuelo
     this.paper.visible = paperOn(t) && !(t >= 47.5 && t < 53.5);
-    this.paper.position.set(...h(4.76, 0.9, 8.6));   // capa 5: entre sus manos (medido: manos en x 4,78; antes flotaba 18 cm por delante) this.paper.rotation.set(0, Math.PI / 2, 0); this.paper.rotateX(-0.2);
+    this.paper.position.set(...h(4.76, 0.95, 8.6));   // [mundos] +5 cm con el Abuelo (asiento −0,12)
+      // capa 5: entre sus manos (medido: manos en x 4,78; antes flotaba 18 cm por delante) this.paper.rotation.set(0, Math.PI / 2, 0); this.paper.rotateX(-0.2);
     ((this.paper as any).flip as THREE.Object3D).rotation.y = Math.PI * paperFlip(t);
-    // dinosaurio en bici disparando hamburguesas
-    const dn = this.dino; const dx = dinoX(t);
+    // dinosaurio en bici disparando hamburguesas — [mundos] set horneado + rig (mundos.ts); de reserva, el procedural
+    if (this.dinoSet) poseDino(this.dinoSet, t, (tt) => camAtMente(tt));
+    else if (this.dino) { const dn = this.dino; const dx = dinoX(t);
     dn.rider.position.set(dx, 0, 6); dn.rider.rotation.set(0, Math.PI / 2, Math.sin(t * 6) * 0.05);
     for (const w of dn.wheels) w.rotation.x = -t * 8;
     dn.legs.forEach((l, i) => (l.rotation.x = Math.sin(t * 8 + i * Math.PI) * 0.7));
     dn.cannon.rotation.y = -0.9 + Math.sin(t * 3) * 0.2;
-    dn.burgers.forEach((b, i) => { const s = burgerAt(t, i); b.visible = !!s; if (s) { b.position.set(...s.pos); b.rotation.set(s.rot, s.rot * 0.7, 0); } });
+    dn.burgers.forEach((b, i) => { const s = burgerAt(t, i); b.visible = !!s; if (s) { b.position.set(...s.pos); b.rotation.set(s.rot, s.rot * 0.7, 0); } }); }
     void DINO;
-    // arena: focos, público que salta, cinturón entre las manos, confeti
+    // arena: focos, público que salta, cinturón entre las manos, confeti — [mundos] estadio horneado (mundos.ts)
+    if (this.arenaSet) { const af = this.figs.get("abuelo_arena"); poseArena(this.arenaSet, t, cam, af && af.root.visible && t >= 47.5 && t < 53.5 ? [af.world("mano_L", [0, -0.09, 0]), af.world("mano_R", [0, -0.09, 0])] : null); }
     const ar = this.arena; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), p3 = new THREE.Vector3();
-    if (t > 47 && t < 54) {
+    if (ar && t > 47 && t < 54) {
       ar.beams.forEach((b, i) => { const ang = t * 0.8 + i * 1.05; b.position.set(ar.root.position.x + Math.cos(ang) * 3, 7, ar.root.position.z + Math.sin(ang) * 3); b.lookAt(ar.root.position.x, 0, ar.root.position.z); b.rotateX(-Math.PI / 2); b.position.y = 7; });
       for (let i = 0; i < ar.crowd.count; i++) { const row = i % 12, ang = (Math.floor(i / 12) / (ar.crowd.count / 12)) * Math.PI * 2, r = 9 + row * 0.9; p3.set(Math.cos(ang) * r, 0.5 + row * 0.55 + Math.max(0, Math.sin(t * 9 + i * 0.7)) * 0.25, Math.sin(ang) * r); m4.compose(p3, q, sc); ar.crowd.setMatrixAt(i, m4); }
       ar.crowd.instanceMatrix.needsUpdate = true;

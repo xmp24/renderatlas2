@@ -1,0 +1,109 @@
+{
+ "_nota": "Focos del estadio (coordenadas MOTOR locales del mundo ARENA): posición de la lente y punto al que apuntan. Conos de estadio_conos.glb: nodo INT_cono_<i> con origen en la lente.",
+ "focos": [
+  {
+   "id": 1,
+   "lente": [
+    -4.6,
+    8.05,
+    2.0
+   ],
+   "apunta": [
+    -0.828,
+    1.06,
+    0.36
+   ]
+  },
+  {
+   "id": 2,
+   "lente": [
+    -4.6,
+    8.05,
+    -2.0
+   ],
+   "apunta": [
+    -0.828,
+    1.06,
+    -0.36
+   ]
+  },
+  {
+   "id": 3,
+   "lente": [
+    4.6,
+    8.05,
+    2.0
+   ],
+   "apunta": [
+    0.828,
+    1.06,
+    0.36
+   ]
+  },
+  {
+   "id": 4,
+   "lente": [
+    4.6,
+    8.05,
+    -2.0
+   ],
+   "apunta": [
+    0.828,
+    1.06,
+    -0.36
+   ]
+  },
+  {
+   "id": 5,
+   "lente": [
+    -2.0,
+    8.05,
+    4.6
+   ],
+   "apunta": [
+    -0.36,
+    1.06,
+    0.828
+   ]
+  },
+  {
+   "id": 6,
+   "lente": [
+    2.0,
+    8.05,
+    4.6
+   ],
+   "apunta": [
+    0.36,
+    1.06,
+    0.828
+   ]
+  },
+  {
+   "id": 7,
+   "lente": [
+    -2.0,
+    8.05,
+    -4.6
+   ],
+   "apunta": [
+    -0.36,
+    1.06,
+    -0.828
+   ]
+  },
+  {
+   "id": 8,
+   "lente": [
+    2.0,
+    8.05,
+    -4.6
+   ],
+   "apunta": [
+    0.36,
+    1.06,
+    -0.828
+   ]
+  }
+ ]
+}

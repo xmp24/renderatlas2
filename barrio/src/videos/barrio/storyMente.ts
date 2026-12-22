@@ -16,6 +16,10 @@ const breathe = (t: number, s: number): Partial<Pose> => ({ lean: Math.sin(t * 2
 const talk = (t: number, a: number, b: number) => (t > a && t < b && Math.sin((t - a) * 23) > -0.1 ? 1 : 0);
 const yawOf = (p: Path, t: number) => { const [dx, dz] = p.dir(t); return (Math.atan2(dx, dz) * 180) / Math.PI; };
 const walk = (who: string, p: Path, t: number, stride: number): Partial<Pose> => { const sp = p.speed(t), amt = cl(sp / 0.5), run = cl((sp - 1.8) / 3); return gait(who, (p.dist(t) / (stride * (1 + run * 0.6))) * Math.PI, amt, run); };
+// [mundos] andar cómico (RECETAS §4, desde 37,3 s): 1 paso cada 12 f60 sea cual sea la velocidad, rebote del 6 % de la altura (baja 5 f, abajo 2 f,
+// sube 5 f) hecho con squash para que los pies sigan en el suelo (snap); el contacto (f 6 del paso) cae en el fondo del rebote
+const bob12 = (f: number) => { const q = ((f % 12) + 12) % 12; return q < 5 ? q / 5 : q < 7 ? 1 : 1 - (q - 7) / 5; };
+const walkComic = (who: string, p: Path, t: number): Partial<Pose> => { const amt = cl(p.speed(t) / 0.5), f = t * 60; return { ...gait(who, (f / 12) * Math.PI, amt, 0), lift: 0, squash: 1 - 0.06 * amt * bob12(f) }; };
 const sit = (k = 1): Partial<Pose> => ({ legL: [-88 * k, 6], legR: [-88 * k, -6], kneeL: 90 * k, kneeR: 90 * k });
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export const h = (x: number, y: number, z: number): V3 => [HOUSE.x + x, HOUSE.y + y, HOUSE.z + z];
@@ -333,12 +337,12 @@ role({ id: "hermana", who: "Hermana", t0: 25.5, t1: 61, pose: (t) => {
 // junto a la mesa baja (antes se subía encima) y se va rodeando otra vez el sofá
 // sale de la silla por su derecha (−X), rodea la mesa por el pasillo oeste (x≈1,95, entre encimera y silla extra), cruza el paso y rodea el sofá
 const NICO2 = new Path([[NICO_JUMP + 0.12, X0 + 2.8, Z0 + 1.58, 0], [25.85, X0 + 2.1, Z0 + 1.45, 0], [26.15, X0 + 1.6, Z0 + 3.6, 0], [26.4, X0 + 2.8, Z0 + 5.4, 0], [26.62, X0 + 4.7, Z0 + 5.42, 0], [26.95, X0 + 4.85, Z0 + 7.4, 0], [27.3, X0 + 3.0, Z0 + 7.57, 0], [45.5, X0 + 3.0, Z0 + 7.57, 0],   /* capa 5: hueco sofá–mesa baja del salón horneado = 1,0 m: de rodillas en z 7,57 con la pierna de delante menos adelantada */ [46.3, X0 + 3.8, Z0 + 7.7, 0],
-  [57.2, X0 + 3.8, Z0 + 7.7, 0], [57.8, X0 + 4.6, Z0 + 7.35, 0], [58.4, X0 + 4.8, Z0 + 6.6, 0], [59.4, X0 + 4.6, Z0 + 5.4, 0], [61, X0 + 3.2, Z0 + 4.3, 0]] as any);
+  [57.2, X0 + 3.8, Z0 + 7.7, 0], [57.8, X0 + 4.72, Z0 + 7.35, 0], [58.4, X0 + 4.92, Z0 + 6.6, 0], [59.4, X0 + 4.6, Z0 + 5.4, 0], [61, X0 + 3.2, Z0 + 4.3, 0]] as any);
 export const nicoSalon = (t: number) => NICO2.at(t);
 role({ id: "nico_s", who: "Hermano", t0: NICO_JUMP + 0.12, t1: 61, snap: true, pose: (t) => {
   const pos = NICO2.at(t);
   let p: Partial<Pose> = { pos, yaw: pathYaw(NICO2, t, (u) => (u < 26.0 ? -60 : u < 45.6 ? 180 : 58), 0.35), hide: ["M_extra"], eyes: blink(t, 3) };
-  p = mix(p, walk("Hermano", NICO2, t, 0.6)); p = mix(p, breathe(t, 3));
+  p = mix(p, t < 37.3 ? walk("Hermano", NICO2, t, 0.6) : walkComic("Hermano", NICO2, t)); p = mix(p, breathe(t, 3));   // [mundos] andar cómico desde 37,3
   const kneel = R(t, 27.38, 27.72) * (1 - R(t, 45.2, 45.6));   // capa 5: se arrodilla cuando ya ha girado hacia ella
   p = mix(p, { lift: -0.33 * kneel, legL: [-80 * kneel, 8], kneeL: 80 * kneel, legR: [0, -8], kneeR: 90 * kneel, footR: 75 * kneel });   // rodilla dcha. y pie izq. apoyados (antes el pie atravesaba el suelo 12 cm)
   const say = (a: number, b: number) => talk(t, a, b);
@@ -355,7 +359,8 @@ role({ id: "nico_s", who: "Hermano", t0: NICO_JUMP + 0.12, t1: 61, snap: true, p
   return p as Pose;
 } });
 // --- ABUELO en su sillón con el periódico
-const ABUELO_SEAT = h(5.13, -0.17, 8.6);   // capa 5: butaca del salón horneado 12 cm más adelante (antes x 5,25)   // +3 cm: no se hunde en el cojín
+const ABUELO_SEAT = h(5.13, -0.12, 8.6);   // [mundos] +5 cm: el auditor le veía la cadera 9 cm dentro del cojín (umbral 5)
+//   // capa 5: butaca del salón horneado 12 cm más adelante (antes x 5,25)   // +3 cm: no se hunde en el cojín
 export const paperFlip = (t: number) => R(t, 54.2, 55.0);
 role({ id: "abuelo", who: "Abuelo", t0: 44.0, t1: 61, pose: (t) => {
   let p: Partial<Pose> = { pos: ABUELO_SEAT, yaw: -90, hide: ["M_extra"], eyes: blink(t, 5, 0.7) };

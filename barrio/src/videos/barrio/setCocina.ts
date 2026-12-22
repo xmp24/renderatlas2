@@ -13,6 +13,9 @@ import SALON_LUZ from "./sets/salon_luz.json";
 import CALLE_LUZ from "./sets/calle_luz.json";
 import { staticFile } from "remotion";
 import LUZ from "./sets/cocina_luz.json";
+// [mundos 37,3–61] sets imaginarios horneados (estudio/dino, estadio): misma carga; su exposición y look los pone Mente.tsx (mundos.ts)
+import DINO_LUZ from "./sets/dino_luz.json";
+import ESTADIO_LUZ from "./sets/estadio_luz.json";
 
 // salón DEFINITIVO (salon/05_export, Draco): en el navegador con DRACOLoader; el auditor (Node, sin Draco) lee una copia sin comprimir con la misma geometría
 const BROWSER = typeof (globalThis as any).Image === "function";
@@ -25,7 +28,11 @@ export const SALON_LM_K = (SALON_LUZ as any).renderer.toneMappingExposure / (LUZ
 export const CALLE_LM_K = (CALLE_LUZ as any).renderer.toneMappingExposure / (LUZ as any).renderer.toneMappingExposure;
 export const COCINA_LUZ: any = LUZ;
 /** [MEJORAS] luz.json por set (el look de cada set va en luz.look; Mente usa inputProps.lookSet = "cocina" | "salon" | "calle") */
-export const LUZ_SETS: Record<string, any> = { cocina: LUZ, salon: SALON_LUZ, calle: CALLE_LUZ };
+export const LUZ_SETS: Record<string, any> = { cocina: LUZ, salon: SALON_LUZ, calle: CALLE_LUZ, dino: DINO_LUZ, estadio: ESTADIO_LUZ };
+/** [mundos] GLB de los mundos imaginarios (set + atrezzo animado) y sus cielos equirect */
+export const MUNDO_FILES: Record<string, string> = { dino: F("dino"), dino_dinosaurio: F("dino_dinosaurio"), dino_bici: F("dino_bici"), dino_hamburguesa: F("dino_hamburguesa"),
+  estadio: F("estadio"), estadio_cinturon: F("estadio_cinturon"), estadio_conos: F("estadio_conos") };
+export const MUNDO_CIELOS: Record<string, THREE.Texture> = {};
 type Loaded = { scene: THREE.Object3D; parser?: any };
 const SETS = new Map<string, Loaded>();
 let CIELO: THREE.Texture | null = null;
@@ -37,8 +44,13 @@ const load = (k: string, url: string) => new Promise<void>((res) => loader().loa
 export const loadSets = () => (loading ??= Promise.all([
   load("cocina", SET_FILES.cocina).then(() => (SETS.has("cocina") ? processCocina(SETS.get("cocina")!) : undefined)), load("calle", SET_FILES.calle).then(() => (SETS.has("calle") ? processCocina(SETS.get("calle")!, CALLE_LM_K) : undefined)), load("salon", SET_FILES.salon).then(() => (SETS.has("salon") ? processCocina(SETS.get("salon")!, SALON_LM_K) : undefined)),
   typeof (globalThis as any).Image === "function" ? new THREE.TextureLoader().loadAsync(staticFile(SET_FILES.cielo)).then((t) => { CIELO = t; }).catch(() => null) : Promise.resolve(),
+  // [mundos] sets imaginarios (lmK 1: la exposición propia de cada set va en el post de Mente.tsx) y cielos
+  ...Object.entries(MUNDO_FILES).map(([k, u]) => load(k, u).then(() => (SETS.has(k) ? processCocina(SETS.get(k)!) : undefined))),
+  ...(BROWSER ? ["dino", "estadio"].map((k) => new THREE.TextureLoader().loadAsync(staticFile(`barrio/sets/${k}_cielo.png`)).then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; MUNDO_CIELOS[k] = t; }).catch(() => null)) : []),
 ]).then(() => undefined));
 export const hasCocina = () => SETS.has("cocina");
+/** [mundos] GLB cargado (escena + parser) o undefined */
+export const getSet = (k: string) => SETS.get(k);
 
 /** [QA export M02] divisor de la oclusión especular (qa/export/REVISION.md: 3) */
 export const SPEC_OCC = 3;

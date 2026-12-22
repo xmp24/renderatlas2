@@ -1,0 +1,317 @@
+{
+ "_nota": "Coordenadas motor = Blender (x, z, -y). Valores de cocina/03_luz y 04_color NOTAS.md; tone mapping AgX de three ≈ AgX base de Blender (sin look).",
+ "look": {
+  "contraste": 1.15,
+  "saturacion": 1.2,
+  "nota": "AgX de three + pow(c, contraste) + saturación tras la sigmoide (equivale al look Medium High Contrast de Blender medido por set)"
+ },
+ "renderer": {
+  "toneMapping": "AgX",
+  "toneMappingExposure": 1.0,
+  "exposicion_ev": 0.0,
+  "outputColorSpace": "srgb",
+  "look_blender": "AgX - Medium High Contrast",
+  "nota_look": "three no tiene el look 'Medium High Contrast': opcional curva S suave en post"
+ },
+ "sol": {
+  "tipo": "DirectionalLight",
+  "direccion_hacia_sol": [
+   -0.41941,
+   0.69902,
+   0.57919
+  ],
+  "color_lineal": [
+   1.0,
+   0.8799999952316284,
+   0.7599999904632568
+  ],
+  "intensity": 4.199999809265137,
+  "angulo_grados": 3.0,
+  "castShadow": true,
+  "sombra": {
+   "mapSize": 4096,
+   "type": "PCFSoftShadowMap",
+   "radius": 3,
+   "bias": -0.0004,
+   "normalBias": 0.02,
+   "camara_orto": {
+    "centro": [
+     -1.0,
+     3.15,
+     13.25
+    ],
+    "semi_ancho": 17.5,
+    "near": 0.5,
+    "far": 60
+   }
+  },
+  "nota": "dinámico: los lightmaps NO llevan su directo (sí su rebote)"
+ },
+ "hemisferica": {
+  "skyColor_lineal": [
+   0.496,
+   0.678,
+   1.0
+  ],
+  "groundColor_lineal": [
+   0.27,
+   0.23,
+   0.17
+  ],
+  "intensity": 1.94,
+  "aplicar_a_estaticos": false,
+  "nota": "la indirecta de los estáticos ya va en sus lightmaps; usarla solo para objetos dinámicos (personajes): en three las luces afectan a todos, así que para personajes es mejor material.envMap = cielo (PMREM) con envMapIntensity ≈ 1"
+ },
+ "lightmaps": {
+  "canal_glb": "textura propia (JPEG sRGB) referenciada por materials[i].extras.barrio_lightmap (índice de textura)",
+  "uv": 0,
+  "uso": "material.lightMap = await gltf.parser.getDependency('texture', userData.barrio_lightmap); lightMap.colorSpace = SRGBColorSpace; lightMap.channel = 0; lightMap.flipY = false; material.lightMapIntensity = userData.barrio_lightmap_intensidad",
+  "contenido": "irradiancia/π de cielo + luces de área + rebotes (incluido el rebote del sol); sin el sol directo",
+  "por_atlas": {
+   "camino_1": 1.239,
+   "camino_2": 1.9453,
+   "suelo_ruta": 0.6891,
+   "cerca_1": 1.9299,
+   "cerca_2": 1.8447,
+   "cerca_3": 2.0566,
+   "medio_1": 2.0117,
+   "medio_2": 1.9754,
+   "medio_3": 1.9786,
+   "lejos_1": 1.6515,
+   "lejos_2": 2.115
+  }
+ },
+ "sin_luz": {
+  "materiales": "userData.barrio_sin_luz → MeshBasicMaterial(map, color = escala) (exterior: todo horneado)"
+ },
+ "vidrio": {
+  "material": "MeshPhysicalMaterial transmission 1, ior 1.5, roughness 0.04, thickness 0",
+  "castShadow": false
+ },
+ "dinamicas": [
+  "Sol_dino"
+ ],
+ "horneadas_no_anadir": [],
+ "nota_horneadas": "directo + indirecto ya en los lightmaps de los estáticos; para personajes añadirlas solo si no tocan a los estáticos (o envMap/lightprobe por material)",
+ "emisivos": "emissiveMap + KHR_materials_emissive_strength (bombillas, brasas, tubos): se ven encendidos pero no iluminan (su luz ya está horneada)",
+ "espejos": "userData.barrio_espejo → metálico liso: darle envMap (CubeCamera en su centro) o un Reflector",
+ "set": {
+  "nota": "Mundo del dino: group.position = DINO (house.ts), sin rotación. Exterior de fantasía todo horneado (sin_luz). Sol_dino = luz dinámica SOLO para dino/bici/hamburguesas (+ plano ShadowMaterial para su sombra). Ver estudio/dino/INTEGRAR.md.",
+  "transform_mundo": null
+ },
+ "luces_blender": {
+  "Sol_dino": {
+   "tipo": "SUN",
+   "energia": 4.199999809265137,
+   "color": [
+    1.0,
+    0.8799999952316284,
+    0.7599999904632568
+   ],
+   "pos": [
+    -12.582396507263184,
+    -17.375690460205078,
+    20.970661163330078
+   ],
+   "dir_hacia_luz_blender": [
+    -0.4194132089614868,
+    -0.5791897177696228,
+    0.6990220546722412
+   ],
+   "angulo": 0.05235987901687622,
+   "size": 0,
+   "size_y": 0,
+   "pos_motor": [
+    -12.5824,
+    20.97066,
+    17.37569
+   ]
+  }
+ },
+ "fondo": {
+  "equirect": "cielo.png",
+  "intensidad": 1.0
+ },
+ "camaras": {
+  "C1": {
+   "blender": {
+    "pos": [
+     -9.5,
+     -16.0,
+     4.6
+    ],
+    "dir": [
+     0.27413,
+     0.93988,
+     -0.20364
+    ]
+   },
+   "pos": [
+    -9.5,
+    4.6,
+    16.0
+   ],
+   "target": [
+    -9.22587,
+    4.39636,
+    15.06012
+   ],
+   "up": [
+    0.05702,
+    0.97905,
+    -0.1955
+   ],
+   "fov_v": 30.0
+  },
+  "C2": {
+   "blender": {
+    "pos": [
+     -2.0,
+     -12.0,
+     2.2
+    ],
+    "dir": [
+     -0.16404,
+     0.98427,
+     -0.06562
+    ]
+   },
+   "pos": [
+    -2.0,
+    2.2,
+    12.0
+   ],
+   "target": [
+    -2.16404,
+    2.13438,
+    11.01573
+   ],
+   "up": [
+    -0.01079,
+    0.99784,
+    -0.06472
+   ],
+   "fov_v": 42.0
+  },
+  "C3": {
+   "blender": {
+    "pos": [
+     2.0,
+     -9.5,
+     1.6
+    ],
+    "dir": [
+     -0.27379,
+     0.95827,
+     0.08214
+    ]
+   },
+   "pos": [
+    2.0,
+    1.6,
+    9.5
+   ],
+   "target": [
+    1.72621,
+    1.68214,
+    8.54173
+   ],
+   "up": [
+    0.02256,
+    0.99662,
+    0.07898
+   ],
+   "fov_v": 46.0
+  },
+  "C4": {
+   "blender": {
+    "pos": [
+     6.0,
+     -13.0,
+     1.8
+    ],
+    "dir": [
+     -0.14142,
+     0.98995,
+     0.0
+    ]
+   },
+   "pos": [
+    6.0,
+    1.8,
+    13.0
+   ],
+   "target": [
+    5.85858,
+    1.8,
+    12.01005
+   ],
+   "up": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "fov_v": 40.0
+  },
+  "C5": {
+   "blender": {
+    "pos": [
+     8.0,
+     -12.0,
+     1.6
+    ],
+    "dir": [
+     -0.1642,
+     0.9852,
+     0.04926
+    ]
+   },
+   "pos": [
+    8.0,
+    1.6,
+    12.0
+   ],
+   "target": [
+    7.8358,
+    1.64926,
+    11.0148
+   ],
+   "up": [
+    0.0081,
+    0.99879,
+    0.04859
+   ],
+   "fov_v": 34.0
+  },
+  "CTRL_DINO": {
+   "blender": {
+    "pos": [
+     1.1,
+     -9.4,
+     2.0
+    ],
+    "dir": [
+     -0.61857,
+     0.77894,
+     -0.10309
+    ]
+   },
+   "pos": [
+    1.1,
+    2.0,
+    9.4
+   ],
+   "target": [
+    0.48143,
+    1.89691,
+    8.62106
+   ],
+   "up": [
+    -0.06411,
+    0.99467,
+    -0.08073
+   ],
+   "fov_v": 36.0
+  }
+ }
+}

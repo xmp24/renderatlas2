@@ -15,6 +15,7 @@ import { MotionBlurEffect } from "./motionblur";
 import { SunShaftEffect, AIR } from "./air";
 import { AOEffect } from "./aofx";
 import { loadSets, COCINA_LUZ, LUZ_SETS } from "./setCocina";
+import { MUNDO_POST } from "./mundos";
 import { ExposureEffect, GradeEffect, GRADE_DEF, GRADE_OFF, EV_COCINA, AgXLookEffect, LOOK_COCINA, lookDe } from "./grade";
 import "@fontsource/archivo-black/latin-400.css";
 
@@ -54,13 +55,14 @@ const Inner: React.FC<{ t: number }> = ({ t }) => {
   const airOff = (ip.fxoff ?? []).includes("air"); world.airOff = airOff;
   world.pose(t, scene, gl, cam, focus);
   // cocina horneada: AgX + exposición de luz.json + grading global (inputProps.grade = {sat, contrast, warm, lift}; grade:false = sin grading)
-  const baked = world.baked;
-  fx.expo.exposure = baked ? COCINA_LUZ.renderer.toneMappingExposure * Math.pow(2, ip.ev ?? EV_COCINA) : 1;
+  // [mundos 37,3–61] los mundos imaginarios también van horneados: AgX + SU exposición (dino 2^0, estadio 2^−0,3; la cocina, interior, 2^2,5) + su look + el mismo grading global
+  const mw = world.mundo, baked = world.baked || !!mw;
+  fx.expo.exposure = mw ? MUNDO_POST(mw).exp * Math.pow(2, ip.evMundo ?? 0) : baked ? COCINA_LUZ.renderer.toneMappingExposure * Math.pow(2, ip.ev ?? EV_COCINA) : 1;
   // cocina: AgX con look dentro de la curva ([QA export M01], inputProps.look = [P, S]); fuera: ACES como antes
   // [MEJORAS capa 5] set del plano por la posición de la cámara (coordenadas de la casa): calle fuera de la fachada (x > 6,4),
   // salón al sur del tabique (z > 5,0), si no cocina; inputProps.lookSet lo fuerza y inputProps.look = [P, S] lo sobreescribe todo
   const o = h(0, 0, 0), lx = c.pos[0] - o[0], lz = c.pos[2] - o[2];
-  const lookSet: string = ip.lookSet ?? (lx > 6.4 ? "calle" : lz > 5.0 ? "salon" : "cocina");
+  const lookSet: string = ip.lookSet ?? mw ?? (lx > 6.4 ? "calle" : lz > 5.0 ? "salon" : "cocina");
   fx.agx.look(...((ip.look ?? lookDe(LUZ_SETS[lookSet])) as [number, number]));   // [MEJORAS] look de luz.json del set
   fx.grade.set(ip.grade === false ? GRADE_OFF : baked ? { ...GRADE_DEF, ...(ip.grade ?? {}) } : { ...GRADE_OFF, ...(ip.gradeImag ?? {}) });
   fx.bloom.luminanceMaterial.threshold = baked ? 1.6 : 0.95;

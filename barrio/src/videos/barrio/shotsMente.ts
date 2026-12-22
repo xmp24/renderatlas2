@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { Figure } from "./cast3d";
 import { ROLES, LINES, ROLE_OF, Line, lineAt, h, camAt as camAtLegacy, CUTS as CUTS_LEGACY, FLASH_CUTS as FLASH_LEGACY } from "./storyMente";
 import { ShotList, Shot, ShotEvent, V3, Box, HeadFn, encuadra, encuadraDos, ots, apunta, add } from "./shots";
+// [mundos] planos de 37,3–61 s (mundos imaginarios + salón final): se AÑADEN a SHOTS/EVENTS/CAJAS/ALLOW_CLOSE (solo entradas ≥ 37,3)
+import { SHOTS_MUNDOS, EVENTS_MUNDOS, CAJAS_MUNDOS, ALLOW_MUNDOS } from "./shotsMundos";
 
 // ------------------------------------------------------------------------------------------ cabezas reales (figuras "fantasma")
 // Para encuadrar y seguir a un personaje la cámara necesita su cabeza en t SIN depender del fotograma anterior (Remotion renderiza
@@ -111,25 +113,26 @@ export const SHOTS: Shot[] = [
 ];
 /** flash blanco 5 f + 12 f de fundido (RECETAS §3) solo al entrar en la mente de la Hermana: el resto, cortes secos */
 export const EVENTS: ShotEvent[] = [{ t: T_SHOTS, tipo: "flash", on: 5, off: 12 }];
+SHOTS.push(...SHOTS_MUNDOS); EVENTS.push(...EVENTS_MUNDOS); CAJAS.push(...CAJAS_MUNDOS); ALLOW_CLOSE.push(...ALLOW_MUNDOS);   // [mundos]
 export const SHOTLIST = new ShotList(SHOTS, headOf, EVENTS);
 
 // ------------------------------------------------------------------------------------------ cámara del episodio
 export type CamM = { pos: V3; at: V3; fov: number; roll: number; cutIndex: number; shot: Shot | null; tipo: string; moving: boolean };
 /** cámara en t (ref = fotograma al que pertenece: el motion blur evalúa t ± 1/60 DENTRO del plano de ref) */
 export const camAtMente = (t: number, ref = t): CamM => {
-  if (ref < T_SHOTS) { try { return SHOTLIST.at(t, ref); } catch { /* reparto aún sin cargar (overlay antes de loadCast): cámara anterior, sin memorizar */ } }
+  if (ref < SHOTLIST.t1) { try { return SHOTLIST.at(t, ref); } catch { /* reparto aún sin cargar (overlay antes de loadCast): cámara anterior, sin memorizar */ } }
   const c = camAtLegacy(t, ref); return { pos: c.pos, at: c.at, fov: c.fov, roll: c.roll, cutIndex: SHOTS.length + CUTS_LEGACY.filter((x) => x <= ref && x > T_SHOTS).length, shot: null, tipo: "legacy", moving: false };
 };
 /** todos los cortes del episodio (planos nuevos + los antiguos desde 37,3) */
-export const CUTS_MENTE = [...SHOTLIST.cuts(), T_SHOTS, ...CUTS_LEGACY.filter((c) => c > T_SHOTS + 1e-6)];
+export const CUTS_MENTE = [...SHOTLIST.cuts(), ...CUTS_LEGACY.filter((c) => c > SHOTLIST.t1 + 1e-6)];   // [mundos] 37,3 ya es un corte de SHOTLIST (inicio del plano 26)
 /** flash: los nuevos (blanco 5+12 f) y, después de 37,3, los antiguos de "entrar/salir de una mente" */
 export const FLASH_NEW = (t: number) => SHOTLIST.flash(t);
-export const FLASH_OLD = FLASH_LEGACY.filter((c) => c > T_SHOTS + 1e-6);
+export const FLASH_OLD = FLASH_LEGACY.filter((c) => c > SHOTLIST.t1 + 1e-6);   // [mundos] ya no queda ninguno (antes 42,3 / 47,5 / 53,5)
 /** ancla del bocadillo: 0,36 m por encima de la cabeza REAL de quien habla/piensa (antes el del Padre estaba fijo en su marca,
  *  0,78–0,90 m por encima, y no le seguía al agacharse). Desde 37,3 s, las anclas de LINES como antes. */
 export const BUBBLE_UP = 0.36;
 export const anchorOf = (l: Line, t: number): V3 => {
-  if (t < T_SHOTS) { const hd = headOf(ROLE_OF[l.who]?.(t) ?? "", t); if (hd) return [hd[0], hd[1] + BUBBLE_UP, hd[2]]; }
+  { const hd = headOf(ROLE_OF[l.who]?.(t) ?? "", t); if (hd) return [hd[0], hd[1] + BUBBLE_UP, hd[2]]; }
   return lineAt(l, t);
 };
 void LINES;

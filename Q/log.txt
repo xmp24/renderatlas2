@@ -1,0 +1,3 @@
+BUILD Q 2.5s
+FRAME Q 2070 update 0.04s render 14.24s
+FRAME Q 2260 update 0.03s render 13.74s

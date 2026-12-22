@@ -1,0 +1,1 @@
+CTRL_DINO load=0.1s render=113.3s threads=4 spp=32 1280x720

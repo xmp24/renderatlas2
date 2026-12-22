@@ -178,7 +178,7 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number,
     let X = fx, Y = fy - fr * 1.6;
     if (b.ev >= 0) { const d = drawn.find((q) => q.e.idx === b.ev); const e = D.EV[b.ev]; const sh = d ? d.sh : {cx: e.fc[0], cy: e.fc[1]}; const p = S(sh.cx, sh.cy); X = p[0]; Y = p[1] - clamp(e.es * z, 4, 22) - 8; }
     const u = back(clamp((t - b.t0) / 0.3)); const o = 1 - clamp((t - b.t1 + 0.25) / 0.25);
-    drawBubble(ctx, X, Y, b.txt, u, o, b.ev < 0);
+    if (b.side) { const er = b.ev < 0 ? fr * 1.6 : clamp(D.EV[b.ev].es * z, 4, 22); drawSide(ctx, X, b.ev < 0 ? Y + er : Y + er + 8, er, b.txt, u, o, b.ev < 0, b.side); } else drawBubble(ctx, X, Y, b.txt, u, o, b.ev < 0);
   }
 };
 const drawBubble = (ctx: CanvasRenderingContext2D, X: number, Y: number, txt: string, u: number, o: number, host: boolean) => {
@@ -201,6 +201,19 @@ const drawBubble = (ctx: CanvasRenderingContext2D, X: number, Y: number, txt: st
   ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   lines.forEach((l, i) => ctx.fillText(l, bx + bw / 2, by + 13 + 20 + i * 40));
   ctx.restore();
+};
+// bubble placed beside the country (used when there is no room above it)
+const drawSide = (ctx: CanvasRenderingContext2D, X: number, CY: number, er: number, txt: string, u: number, o: number, host: boolean, side: string) => {
+  ctx.save(); ctx.font = '700 34px Fredoka'; const lines: string[] = []; let cur = '';
+  for (const w of txt.split(' ')) { const s = cur ? cur + ' ' + w : w; if (ctx.measureText(s).width > 420 && cur) { lines.push(cur); cur = w; } else cur = s; } if (cur) lines.push(cur);
+  const bw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 44, bh = lines.length * 40 + 26, d = er * 1.9 + 44; const R = side === 'r';
+  const bx = clamp(R ? X + d : X - d - bw, 20, W - bw - 20), by = clamp(CY - bh / 2, 96, H - bh - 140);
+  const ex = R ? bx : bx + bw, tipX = X + (R ? 1 : -1) * (er * 1.9 + 6), my = clamp(CY, by + 30, by + bh - 30);
+  ctx.globalAlpha = o; ctx.translate(ex, my); ctx.scale(u, u); ctx.translate(-ex, -my);
+  const box = new Path2D(); box.roundRect(bx, by, bw, bh, 22); const tail = new Path2D(); tail.moveTo(ex + (R ? 3 : -3), my - 13); tail.lineTo(tipX, CY); tail.lineTo(ex + (R ? 3 : -3), my + 13); tail.closePath();
+  ctx.save(); ctx.translate(0, 6); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fill(box); ctx.restore();
+  const bg = host ? '#fff3c4' : '#ffffff'; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#111'; ctx.stroke(tail); ctx.fillStyle = bg; ctx.fill(box); ctx.lineWidth = 5; ctx.stroke(box); ctx.fillStyle = bg; ctx.fill(tail);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, bx + bw / 2, by + 33 + i * 40)); ctx.restore();
 };
 const MapCanvas: React.FC<{D: Data; f: number; t: number; TH?: any}> = ({D, f, t, TH}) => { const ref = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const c = ref.current; if (c) drawWorld(c.getContext('2d')!, D, f, t, TH); }); return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />; };
 
@@ -316,7 +329,7 @@ const Cards: React.FC<{D: Data; t: number}> = ({D, t}) => {
   for (const c of D.CALL as any[]) {
     if (t < c.t0 || t >= c.t1) continue; const u = back(clamp((t - c.t0) / 0.3)); const o = 1 - clamp((t - c.t1 + 0.3) / 0.3);
     const bg = c.col === 'g' ? '#7be07b' : c.col === 'o' ? '#ffb74d' : '#ffd23f';
-    out.push(<div key={'c' + c.t0} style={{position: 'absolute', top: 132, left: '50%', opacity: o, transform: `translateX(-50%) rotate(-1.5deg) scale(${u})`, padding: '10px 28px', borderRadius: 14, background: bg, border: '4px solid #111', boxShadow: '0 6px 0 #111', ...F, fontSize: 46, color: '#111', whiteSpace: 'nowrap'}}>{c.txt}</div>);
+    out.push(<div key={'c' + c.t0} style={{position: 'absolute', top: c.bot ? 934 : 132, left: '50%', opacity: o, transform: `translateX(-50%) rotate(-1.5deg) scale(${u})`, padding: '10px 28px', borderRadius: 14, background: bg, border: '4px solid #111', boxShadow: '0 6px 0 #111', ...F, fontSize: 46, color: '#111', whiteSpace: 'nowrap'}}>{c.txt}</div>);
   }
   return <AbsoluteFill>{out}</AbsoluteFill>;
 };

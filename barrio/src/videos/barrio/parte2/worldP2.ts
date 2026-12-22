@@ -96,7 +96,7 @@ export class WorldP2 {
     // estadio sin ring + escenario
     const es = getSetP2("estadio");
     if (es) {
-      const g = new THREE.Group(); g.name = "mundo_estadio"; g.position.copy(ARENA); const s = es.scene.clone(true); s.traverse((o) => { if (/^Z_ring|^Z_led/.test(o.name)) o.visible = false; });   // sin ring ni letreros LED del Abuelo ("CAMPEÓN ¡ABUELO!") g.add(s); g.add(makeStage()); this.set.root.add(g); this.estadio = g;
+      const g = new THREE.Group(); g.name = "mundo_estadio"; g.position.copy(ARENA); const s = es.scene.clone(true); s.traverse((o) => { if (/^Z_ring|^Z_led/.test(o.name)) o.visible = false; }); /* sin ring ni letreros LED del Abuelo */ g.add(s); g.add(makeStage()); this.set.root.add(g); this.estadio = g;
       s.updateMatrixWorld(true);
       const fijos = (FIJO as any).personas.map((p: any) => new THREE.Vector3(...p.pies)); let i0 = 0; const tmp = new THREE.Matrix4(), pp = new THREE.Vector3();
       s.traverse((o: any) => { if (!o.isInstancedMesh) return; const base: THREE.Matrix4[] = [], fijo: boolean[] = []; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, tmp); base.push(tmp.clone()); pp.setFromMatrixPosition(tmp.clone().premultiply(o.matrixWorld)); fijo.push(fijos.some((f: THREE.Vector3) => f.distanceTo(pp) < 0.15)); } o.castShadow = false; o.frustumCulled = false; this.crowd.push({ mesh: o, base, fijo, i0 }); i0 += o.count; });
@@ -281,7 +281,7 @@ function fxP2(t: number, at: (id: string, node: string, off?: V3) => V3 | null, 
   // estadio: destellos y nubes de harina
   if (t > T_ESC.imag0 && t < T_ESC.imag1) {
     for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1; out.push({ k: "spark", pos: A(Math.cos(i * 1.1) * 3, 6 - ph * 4, Math.sin(i * 1.1) * 3), size: 0.3 * Math.sin(ph * Math.PI), add: true }); }
-    const u = t - 62.4; if (u > 0 && u < 1.2) for (let i = 0; i < 8; i++) { const a = i * 0.785; out.push({ k: "puff", pos: A(Math.cos(a) * (0.4 + u * 2), STAGE_Y + 1.2 + u * 0.8, 0.6 + Math.sin(a) * (0.4 + u * 2)), size: 0.5 + u * 1.2, alpha: Math.max(0, 1 - u / 1.2) * 0.9 }); }
+    const u = t - 62.4; if (u > 0 && u < 1.2) for (let i = 0; i < 8; i++) { const a = i * 0.785; out.push({ k: "puff", pos: A(Math.cos(a) * (0.4 + u * 2), STAGE_Y + 1.2 + u * 0.8, 0.6 + Math.sin(a) * (0.4 + u * 2)), size: 0.22 + u * 0.45, alpha: Math.max(0, 1 - u / 1.2) * 0.75 }); }
     const r = t - 65.55; if (r > 0 && r < 0.7) for (let i = 0; i < 6; i++) { const a = i * 1.05; out.push({ k: "puff", pos: A(Math.cos(a) * (0.3 + r * 1.4), STAGE_Y + 0.15, 0.4 + Math.sin(a) * (0.3 + r * 1.4)), size: 0.3 + r * 0.6, alpha: 1 - r / 0.7 }); }
   }
   return out;

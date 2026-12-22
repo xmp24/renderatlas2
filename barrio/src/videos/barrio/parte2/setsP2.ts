@@ -28,7 +28,7 @@ export const CIELOS: Record<string, THREE.Texture> = {};
 let loading: Promise<void> | null = null;
 let DRACO: DRACOLoader | null = null;
 const loader = () => { const l = new GLTFLoader(); if (BROWSER && (l as any).setDRACOLoader) { DRACO ??= new DRACOLoader().setDecoderPath(staticFile("barrio/draco/")); l.setDRACOLoader(DRACO); } return l; };
-const load = (k: string, url: string) => new Promise<void>((res) => loader().load(staticFile(url), (g: any) => { SETS.set(k, g); res(); }, undefined, (e: any) => { console.warn("set no cargado", url, e); res(); }));
+const load = (k: string, url: string) => new Promise<void>((res) => loader().load(staticFile(url), (g: any) => { SETS.set(k, g); res(); }, undefined, (e: any) => { console.error("set no cargado", url, String(e)); res(); }));
 export const loadSetsP2 = () => (loading ??= Promise.all([
   ...(["calle", "panaderia", "estadio", "estadio_conos"] as const).map((k) => load(k, F(k)).then(() => (SETS.has(k) ? prep(SETS.get(k)!) : undefined))),
   ...(BROWSER ? ["calle", "panaderia", "estadio"].map((k) => new THREE.TextureLoader().loadAsync(staticFile(`barrio/sets/${k}_cielo.png`)).then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; CIELOS[k] = t; }).catch(() => null)) : []),

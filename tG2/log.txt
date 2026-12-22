@@ -1,0 +1,8 @@
+EXPORT G 1030 1035 stride 4101
+page Failed to load resource: the server responded with a status of 404 (Not Found)
+FRAME G 1030 update 0.0s render 10.19s
+FRAME G 1031 update 0.0s render 5.02s
+FRAME G 1032 update 0.0s render 4.92s
+FRAME G 1033 update 0.0s render 4.07s
+FRAME G 1034 update 0.0s render 4.05s
+FRAME G 1035 update 0.0s render 4.05s

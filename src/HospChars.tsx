@@ -272,6 +272,18 @@ const Acc: React.FC<{a: string; r: number; t: number}> = ({a, r, t}) => {
     <path d={`M${-0.46 * r},${0.04 * r} Q${-0.46 * r},${-0.44 * r} 0,${-0.46 * r} Q${0.46 * r},${-0.44 * r} ${0.46 * r},${0.04 * r} Z`} fill="#f7ecd0" stroke={INK} strokeWidth={sw} />
     <path d={`M${-0.46 * r},${-0.06 * r} Q0,${0.0 * r} ${0.46 * r},${-0.06 * r}`} stroke="#1b1430" strokeWidth={sw * 2.2} fill="none" />
   </g>;
+  if (a === 'scarfes') return <g>
+    <path d={`M${-0.78 * r},${0.5 * r} Q0,${0.82 * r} ${0.78 * r},${0.5 * r} L${0.74 * r},${0.68 * r} Q0,${1.0 * r} ${-0.74 * r},${0.68 * r} Z`} fill="#c60b1e" stroke={INK} strokeWidth={sw} />
+    {[-0.5, -0.2, 0.1, 0.4].map((x) => <path key={x} d={`M${x * r},${0.62 * r} v${0.22 * r}`} stroke="#ffc400" strokeWidth={sw * 2.4} />)}
+    <path d={`M${0.42 * r},${0.7 * r} q${0.12 * r},${0.32 * r} ${0.02 * r + Math.sin(t * 0.12) * 0.06 * r},${0.62 * r} l${0.2 * r},${-0.04 * r} q${-0.02 * r},${-0.32 * r} ${-0.06 * r},${-0.6 * r} Z`} fill="#c60b1e" stroke={INK} strokeWidth={sw} />
+    <path d={`M${0.47 * r},${1.18 * r} l${0.2 * r},${-0.04 * r}`} stroke="#ffc400" strokeWidth={sw * 2} />
+  </g>;
+  if (a === 'vueltiao') return <g transform={`translate(0,${-0.8 * r}) rotate(${-6 + Math.sin(t * 0.05) * 3})`}>
+    <ellipse cx={0} cy={0.06 * r} rx={1.15 * r} ry={0.24 * r} fill="#f1e3c0" stroke={INK} strokeWidth={sw} />
+    <ellipse cx={0} cy={0.06 * r} rx={0.95 * r} ry={0.17 * r} fill="none" stroke="#1b1430" strokeWidth={sw * 1.4} strokeDasharray={`${0.12 * r} ${0.07 * r}`} />
+    <path d={`M${-0.45 * r},${0.04 * r} Q${-0.42 * r},${-0.55 * r} 0,${-0.58 * r} Q${0.42 * r},${-0.55 * r} ${0.45 * r},${0.04 * r} Z`} fill="#f1e3c0" stroke={INK} strokeWidth={sw} />
+    {[-0.3, -0.15, 0.0, 0.15, 0.3].map((y, i) => <path key={i} d={`M${-0.43 * r + Math.abs(y) * 0.1 * r},${y * r - 0.12 * r} Q0,${y * r - 0.08 * r} ${0.43 * r - Math.abs(y) * 0.1 * r},${y * r - 0.12 * r}`} stroke="#1b1430" strokeWidth={sw * 0.9} fill="none" strokeDasharray={`${0.05 * r} ${0.04 * r}`} />)}
+  </g>;
   if (a === 'scarfar') return <g>
     <path d={`M${-0.78 * r},${0.5 * r} Q0,${0.82 * r} ${0.78 * r},${0.5 * r} L${0.74 * r},${0.68 * r} Q0,${1.0 * r} ${-0.74 * r},${0.68 * r} Z`} fill="#74ACDF" stroke={INK} strokeWidth={sw} />
     {[-0.5, -0.2, 0.1, 0.4].map((x) => <path key={x} d={`M${x * r},${0.6 * r} v${0.24 * r}`} stroke="#fff" strokeWidth={sw * 2.4} />)}

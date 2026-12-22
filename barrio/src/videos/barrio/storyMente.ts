@@ -257,7 +257,7 @@ export const PADRE_MARK = h(4.55, 0, 2.45);
 export const keysHeld = (t: number) => t > 20.05;
 // manos del padre (IK con la geometría real): coger las llaves del cinturón / alzarlas delante de la cara
 const GRAB = { armL: [30, -56] as V2, foreL: [-110, 0] as V2, handL: 40 }, SHOW = { armL: [-36, -31] as V2, foreL: [-44, 0] as V2, handL: 0 };
-role({ id: "padre", who: "Padre", t0: 10.9, t1: 27.0, snap: true, pose: (t) => {
+role({ id: "padre", who: "Padre", t0: 12.15, t1: 27.0,   /* [capa 7] entra en escena en el corte 12,15 (antes 10,9: aparecía en mitad del plano 08, en su borde) */ snap: true, pose: (t) => {
   const { face, close } = faceAt(t, [
     [0, { eyes: 1.05, brow: 0.006, browTilt: -6, mouth: 0 }],
     [13.88, { eyes: 1.5, brow: 0.016, browTilt: -10, mouth: 0.8 }, "pop"],      // ¡tropieza!
@@ -305,7 +305,7 @@ role({ id: "padre", who: "Padre", t0: 10.9, t1: 27.0, snap: true, pose: (t) => {
   return { ...p, eyes: (face.eyes ?? 1) * (1 - Math.max(bl, close)), brow: (face.brow ?? 0) + (p.brow ?? 0), browTilt: face.browTilt, mouth: Math.max(p.mouth ?? 0, face.mouth ?? 0),
     look: lookAt(t, [[11, [0, 0]], [16.1, [-0.8, -0.3]], [16.5, [0.8, -0.3]], [17.3, [0, -0.9]], [18.0, [0, 0]], [19.3, [0.7, 0]], [19.5, [0, -0.9]], [19.75, [0.7, 0]], [19.9, [0, -0.9]], [20.3, [0.4, 0.5]], [22.9, [0.6, 0]]]) } as Pose;
 } });
-export const keysOn = (t: number) => t > 10.9 && t < 27;
+export const keysOn = (t: number) => t >= 12.15 && t < 27;   // [capa 7] con el Padre (corte 12,15)
 
 // --- HERMANA en el sofá con su osito (escena 2)
 const HERM_SEAT = h(3.0, 0.149, 6.705);   // capa 5: asiento medido en el salón horneado (salon/ MEJORAS); antes (3,0, 0,21, 6,62)   // +18 cm: antes estaba sentada DENTRO del cojín (13-20 cm por debajo de su superficie)

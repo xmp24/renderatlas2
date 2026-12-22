@@ -67,9 +67,9 @@ function makeStage() {   // tarima del concierto en el centro del estadio (sin r
   const trim = new THREE.Mesh(new THREE.BoxGeometry(7.32, 0.08, 0.06), new THREE.MeshStandardMaterial({ color: "#ffcf5a", emissive: "#ffb020", emissiveIntensity: 1.2 })); trim.position.set(0, STAGE_Y - 0.06, 2.55); g.add(trim);
   for (const s of [-1, 1]) { for (let k = 0; k < 2; k++) { const amp = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.75, 0.6), std("#111114", 0.6)); amp.position.set(s * 2.6, STAGE_Y + 0.38 + k * 0.76, -1.6); g.add(amp);
     const grill = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.6), std("#33303a", 0.9)); grill.position.set(s * 2.6, STAGE_Y + 0.38 + k * 0.76, -1.295); g.add(grill); } }
-  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 6), std("#888", 0.3, 0.9)); stand.position.set(0.9, STAGE_Y + 0.75, 1.3); g.add(stand);
-  const mic = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), std("#333", 0.3, 0.6)); mic.position.set(0.9, STAGE_Y + 1.52, 1.3); g.add(mic);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 12), std("#333", 0.4, 0.5)); base.position.set(0.9, STAGE_Y + 0.01, 1.3); g.add(base);
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 6), std("#888", 0.3, 0.9)); stand.position.set(-1.5, STAGE_Y + 0.75, 1.6); g.add(stand);
+  const mic = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), std("#333", 0.3, 0.6)); mic.position.set(-1.5, STAGE_Y + 1.52, 1.6); g.add(mic);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 12), std("#333", 0.4, 0.5)); base.position.set(-1.5, STAGE_Y + 0.01, 1.6); g.add(base);
   return cast(g);
 }
 
@@ -96,11 +96,11 @@ export class WorldP2 {
     // estadio sin ring + escenario
     const es = getSetP2("estadio");
     if (es) {
-      const g = new THREE.Group(); g.name = "mundo_estadio"; g.position.copy(ARENA); const s = es.scene.clone(true); s.traverse((o) => { if (/^Z_ring/.test(o.name)) o.visible = false; }); g.add(s); g.add(makeStage()); this.set.root.add(g); this.estadio = g;
+      const g = new THREE.Group(); g.name = "mundo_estadio"; g.position.copy(ARENA); const s = es.scene.clone(true); s.traverse((o) => { if (/^Z_ring|^Z_led/.test(o.name)) o.visible = false; });   // sin ring ni letreros LED del Abuelo ("CAMPEÓN ¡ABUELO!") g.add(s); g.add(makeStage()); this.set.root.add(g); this.estadio = g;
       s.updateMatrixWorld(true);
       const fijos = (FIJO as any).personas.map((p: any) => new THREE.Vector3(...p.pies)); let i0 = 0; const tmp = new THREE.Matrix4(), pp = new THREE.Vector3();
       s.traverse((o: any) => { if (!o.isInstancedMesh) return; const base: THREE.Matrix4[] = [], fijo: boolean[] = []; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, tmp); base.push(tmp.clone()); pp.setFromMatrixPosition(tmp.clone().premultiply(o.matrixWorld)); fijo.push(fijos.some((f: THREE.Vector3) => f.distanceTo(pp) < 0.15)); } o.castShadow = false; o.frustumCulled = false; this.crowd.push({ mesh: o, base, fijo, i0 }); i0 += o.count; });
-      const co = getSetP2("estadio_conos");
+      const co = null as any;   // conos de luz fuera: tapaban y lavaban la imagen del escenario (sustituidos por focos + destellos)
       if (co) { const bm = new THREE.MeshBasicMaterial({ color: "#fff0c8", transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }); const cc = co.scene.clone(true);
         for (let i = 1; i <= 8; i++) { const c = cc.getObjectByName("INT_cono_" + i); if (!c) continue; c.traverse((m: any) => { if (m.isMesh) { m.material = bm; m.castShadow = false; m.renderOrder = 5; } }); g.add(c); this.beams.push(c); } }
       const key = new THREE.SpotLight(new THREE.Color(1, 0.86, 0.7), 420, 0, 0.32, 0.5, 2); key.position.set(0, 9, 3); key.target.position.set(0, STAGE_Y + 1, 0.4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; g.add(key, key.target);
@@ -109,7 +109,7 @@ export class WorldP2 {
       const rimB = new THREE.SpotLight(new THREE.Color(0.3, 0.6, 1), 260, 0, 0.35, 0.6, 2); rimB.position.set(4, 7, -4); rimB.target.position.set(0, STAGE_Y + 1, 0.4); g.add(rimB, rimB.target);
       const hemi = new THREE.HemisphereLight(new THREE.Color(0.45, 0.3, 1.0), new THREE.Color(0.08, 0.04, 0.15), 0.6); g.add(hemi);
       this.luces = [key, fill, rimA, rimB, hemi];
-      const flour = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.035, 0), new THREE.MeshStandardMaterial({ color: "#fffaf0", roughness: 1, emissive: "#fff6e0", emissiveIntensity: 0.25 }), 500); flour.frustumCulled = false; flour.castShadow = false; g.add(flour); this.flour = flour;
+      const flour = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.022, 1), new THREE.MeshStandardMaterial({ color: "#fffaf0", roughness: 1, emissive: "#fff6e0", emissiveIntensity: 0.25 }), 500); flour.frustumCulled = false; flour.castShadow = false; g.add(flour); this.flour = flour;
     } else this.flour = new THREE.InstancedMesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), new THREE.MeshBasicMaterial(), 1);
     this.root.add(this.bread, this.bread2, this.can, this.bike.g, this.guitar, this.coins);
     for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.003, 14), std("#e6b84a", 0.3, 0.9)); c.castShadow = true; this.coins.add(c); }

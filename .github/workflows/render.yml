@@ -104,7 +104,7 @@ jobs:
           [ "$n" = "$(( E - S + 1 ))" ] || { echo "::error::el tramo tiene $n fotogramas"; exit 1; }
           # compresión final aquí mismo (2 pasadas) para que el vídeo llegue listo
           if [ "${VB#crf}" != "$VB" ]; then
-            npx remotion ffmpeg -v error -y -i seg.mp4 -c:v libx264 -preset slow -crf ${VB#crf} -maxrate 5000k -bufsize 7500k -pix_fmt yuv420p -an seg2.mp4
+            npx remotion ffmpeg -v error -y -i seg.mp4 -c:v libx264 -preset slow -crf ${VB#crf} -maxrate 5600k -bufsize 11200k -pix_fmt yuv420p -an seg2.mp4
             n2=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 seg2.mp4 | tr -d '\r')
             [ "$n2" = "$n" ] || { echo "::error::recompresión con $n2 fotogramas"; exit 1; }
             mv seg2.mp4 seg.mp4

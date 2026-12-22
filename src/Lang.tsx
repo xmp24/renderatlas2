@@ -97,7 +97,7 @@ const Pins: React.FC<{t: number; v: View}> = ({t, v}) => (<>{T.pins.filter((p: a
     <div key={i} style={{position: 'absolute', left: x, top: y, opacity: a}}>
       <div style={{position: 'absolute', left: -9, top: -9, width: 18, height: 18, borderRadius: 9, background: p.col, border: `4px solid ${INK}`, transform: `scale(${s})`}} />
       <div style={{position: 'absolute', left: -9, top: -9, width: 18, height: 18, borderRadius: 9, border: `3px solid ${p.col}`, transform: `scale(${1 + 2.5 * ((t - p.t0) % 1.2)})`, opacity: 1 - ((t - p.t0) % 1.2) / 1.2}} />
-      <div style={{position: 'absolute', left: 16, top: -50, transform: `scale(${s})`, transformOrigin: '0% 100%', font: '30px Lilita', color: INK, background: p.col, padding: '2px 14px', borderRadius: 10, whiteSpace: 'nowrap', boxShadow: `0 0 0 3px ${INK}, 0 5px 0 rgba(0,0,0,0.3)`}}>{p.label}</div>
+      <div style={{position: 'absolute', ...(p.left ? {right: 16} : p.down ? {left: 0} : {left: 16}), top: p.down ? 44 : -50, transform: p.down ? `translateX(-50%) scale(${s})` : `scale(${s})`, transformOrigin: p.down ? '50% 0%' : p.left ? '100% 100%' : '0% 100%', font: '30px Lilita', color: INK, background: p.col, padding: '2px 14px', borderRadius: 10, whiteSpace: 'nowrap', boxShadow: `0 0 0 3px ${INK}, 0 5px 0 rgba(0,0,0,0.3)`}}>{p.label}</div>
     </div>);
 })}</>);
 const Tags: React.FC<{t: number; v: View}> = ({t, v}) => (<>{T.tags.filter((p: any) => t >= p.t0 - 0.05 && t <= p.t1 + 0.3).map((p: any, i: number) => {
@@ -112,31 +112,32 @@ const RegionLabels: React.FC<{t: number; v: View}> = ({t, v}) => (<>{T.regions.f
 }))}</>);
 // speech bubbles
 const Bubble: React.FC<{t: number; v: View}> = ({t, v}) => {
-  const s = T.spk.find((x: any) => t >= x.t0 - 0.15 && t <= x.t1 + 0.35); if (!s) return null;
-  const c = CTRY[MAIN[s.iso]]; const [fx, fy] = w2s(v, c.lp[0], c.lp[1]);
+  const ref = useRef<HTMLDivElement>(null);
+  const s = T.spk.find((x: any) => t >= x.t0 - 0.15 && t <= x.t1 + 0.35);
+  useLayoutEffect(() => { const e = ref.current; if (e && s && e.scrollHeight > s.box[3] + 1) console.log('OVERFLOW ' + s.i + ' ' + e.scrollHeight + ' ' + s.box[3]); });
+  if (!s) return null;
+  const c = CTRY[MAIN[s.iso]]; const [fx, fy0] = w2s(v, c.lp[0], c.lp[1]); const fy = fy0 - 8;
   const text: string = T.text[s.i]; const a = win(t, s.t0 - 0.15, s.t1 + 0.35, 0.15, 0.2);
   const n = Math.floor(clamp((t - s.t0 + 0.05) / Math.max(0.4, (s.t1 - s.t0) * 0.75)) * text.length);
-  const W = Math.min(620, Math.max(300, text.length * 15));
-  const sp = T.lspk[s.i]; const B = T.blocks[Object.keys(T.blocks).find((k) => T.blocks[k].name === undefined) || 'EN'];
-  let bx = fx + 70, by = fy - 210;
-  if (bx + W > 1880) bx = fx - 70 - W;
-  bx = Math.max(30, Math.min(1890 - W, bx)); by = Math.max(150, Math.min(760, by));
-  if (bx < 580 && by < 330) by = 340;
-  if (T.cards.some((c: any) => c.kind === 'vs' && t >= c.t0 && t <= c.t1)) by = Math.max(by, 660);
-  const tx = Math.max(bx + 40, Math.min(bx + W - 40, fx));
-  const col = '#FFD23F';
+  const [dx, dy, W, H] = s.box; const bx = fx + dx, by = fy + dy;
+  const R = Math.min(70, Math.max(36, Math.min(Math.max(c.lr * 0.6, 2), 46) * v[2]));
+  // tail: from the box edge to the rim of the speaker's face
+  const lx = -dx, ly = -dy; const qx = Math.max(46, Math.min(W - 46, lx)), qy = Math.max(34, Math.min(H - 34, ly));
+  const inX = lx > 46 && lx < W - 46; const ex = inX ? qx : lx < 0 ? 0 : W, ey = inX ? (ly < 0 ? 0 : H) : Math.max(34, Math.min(H - 34, ly));
+  const ax = inX ? ex : lx < 0 ? 24 : W - 24, ay = inX ? (ly < 0 ? 24 : H - 24) : ey;
+  const d = Math.hypot(lx - ax, ly - ay) || 1, ux = (lx - ax) / d, uy = (ly - ay) / d; const tipx = lx - ux * (R + 8), tipy = ly - uy * (R + 8);
+  const hw = 20;
   return (
-    <div style={{position: 'absolute', left: bx, top: by, width: W, opacity: a, transform: `scale(${back((t - s.t0 + 0.15) / 0.3)})`, transformOrigin: `${tx - bx}px 120%`}}>
-      <div style={{position: 'relative', background: '#fff', borderRadius: 26, padding: '30px 26px 20px', boxShadow: `0 0 0 5px ${INK}, 0 10px 0 rgba(0,0,0,0.25)`}}>
-        <div style={{position: 'absolute', left: 18, top: -24, display: 'flex', alignItems: 'center', gap: 10, background: col, padding: '4px 14px 4px 8px', borderRadius: 999, boxShadow: `0 0 0 4px ${INK}`}}>
-          <Flag c={T.spflag[s.i]} h={26} /><span style={{font: '26px Lilita', color: INK}}>{T.spname[s.i]}</span>
-        </div>
-        <div style={{font: '700 36px Fredoka', color: INK, lineHeight: 1.18}}>{text.slice(0, n)}<span style={{opacity: 0}}>{text.slice(n)}</span></div>
-      </div>
-      <svg style={{position: 'absolute', left: tx - bx - 30, top: '100%', marginTop: -4, overflow: 'visible'}} width={60} height={60}>
-        <path d={`M8 0 L${30 + (fx - tx) * 0.35} ${Math.min(80, Math.max(30, fy - by - 140))} L52 0 Z`} fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        <rect x={10} y={-6} width={40} height={8} fill="#fff" />
+    <div style={{position: 'absolute', left: bx, top: by, width: W, height: H, opacity: a, transform: `scale(${back((t - s.t0 + 0.15) / 0.3)})`, transformOrigin: `${lx}px ${ly}px`}}>
+      <div style={{position: 'absolute', inset: 0, background: '#fff', borderRadius: 26, boxShadow: `0 0 0 5px ${INK}, 0 10px 0 rgba(0,0,0,0.25)`}} />
+      <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={W} height={H}>
+        <path d={`M${ax - uy * hw} ${ay + ux * hw} L${tipx} ${tipy} L${ax + uy * hw} ${ay - ux * hw}`} fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <rect x={2} y={2} width={W - 4} height={H - 4} rx={24} fill="#fff" />
       </svg>
+      <div style={{position: 'absolute', left: 18, top: -24, display: 'flex', alignItems: 'center', gap: 10, background: '#FFD23F', padding: '4px 14px 4px 8px', borderRadius: 999, boxShadow: `0 0 0 4px ${INK}`}}>
+        <Flag c={T.spflag[s.i]} h={26} /><span style={{font: '26px Lilita', color: INK}}>{T.spname[s.i]}</span>
+      </div>
+      <div ref={ref} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, boxSizing: 'border-box', padding: '30px 26px 14px', font: '700 36px Fredoka', color: INK, lineHeight: 1.18}}>{text.slice(0, n)}<span style={{opacity: 0}}>{text.slice(n)}</span></div>
     </div>);
 };
 // narrator captions (karaoke style)

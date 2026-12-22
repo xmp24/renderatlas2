@@ -39,9 +39,9 @@ const evalKey = (i: number, t: number): View => {
 for (let i = 0; i < KEYS.length; i++) FROM[i] = i === 0 ? [KEYS[0][1], KEYS[0][2], KEYS[0][3]] : evalKey(i - 1, KEYS[i][0]);
 // global drift: smooth for all t (screen px + log-zoom breathing)
 const drift = (v: View, t: number): View => {
-  const dxs = 26 * Math.sin(0.29 * t + 1.1) + 9 * Math.sin(0.61 * t + 0.3);
-  const dys = 15 * Math.sin(0.23 * t + 2.3) + 6 * Math.sin(0.53 * t + 4.0);
-  const lz = 0.03 * Math.sin(0.17 * t + 0.7) + 0.012 * Math.sin(0.41 * t);
+  // elliptical drift: screen speed stays between ~0.3 and ~0.5 px/frame, never zero
+  const w = 0.62; const dxs = 46 * Math.cos(w * t + 1.1), dys = 30 * Math.sin(w * t + 1.1);
+  const lz = 0.02 * Math.sin(0.11 * t + 0.7);
   return [v[0] + dxs / v[2], v[1] + dys / v[2], v[2] * Math.exp(lz)];
 };
 export const camRaw = (t: number): View => {

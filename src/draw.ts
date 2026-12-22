@@ -215,7 +215,7 @@ export const drawMap = (ctx: CanvasRenderingContext2D, t: number, v: View) => {
     let x = (c0.lp[0] - v[0]) * z + 960, y = (c0.lp[1] - v[1]) * z + 540;
     if (x < -80 || x > 2000 || y < -80 || y > 1160) continue;
     const seed = hash(iso);
-    const mv = ft ? ft.mv : motion('', t, 0.6, seed);
+    const mv = ft ? ft.mv : {dx: 0, dy: 0, rot: 0.03 * Math.sin(t * 0.8 + seed * 6), sx: 1, sy: 1};
     x += mv.dx * (ft ? ft.L : 1); y += mv.dy * (ft ? 1 : 0.6) - (ft ? 10 * ft.L : 0);
     // blink every few seconds
     const per = 2.6 + 2.4 * seed; const ph = (t + seed * 7) % per; const blink = ph < 0.13 ? Math.sin((ph / 0.13) * Math.PI) : 0;

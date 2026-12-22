@@ -15,6 +15,19 @@ import { camAtMente } from "./shotsMente";
 /** luz de los personajes en la cocina horneada (la exposición 5,66 de luz.json está pensada para los lightmaps): envMap del cielo y factor del sol
  *  sobre ellos. Ajustable por inputProps (charEnv, charSun) — ver cocina/05_people/NOTAS.md */
 export const LOOK = { charEnv: 0.15, hemiK: 0.3, hemiSky: [1.0, 0.82, 0.6] as [number, number, number], hemiGround: [0.55, 0.4, 0.28] as [number, number, number] };
+/** [cierre cocina] salón 20–25 (27,8–37,3): la sombra de las lamas de la persiana y del ficus (fundidas en los atlas) dejaba manchas en caras y pelo.
+ *  Solo en los materiales mates de los personajes (piel, pelo, ropa; no ojos, brillos, boca ni zapatillas) la sombra del sol se multiplica por
+ *  CHAR_SOMBRA (0,4 ahí, 1 fuera = sin cambios). Fondos, suelo y ojos igual. Solo este módulo (Mente.tsx); las partes 2/3 no lo usan. */
+const CHAR_SOMBRA = { value: 1 };
+const sombraSuave = (mt: THREE.Material) => {
+  const m = mt as THREE.MeshStandardMaterial;
+  if (m.userData.charSombra || !m.name || (m.roughness ?? 0) < 0.35 || /^(Ojo|BlancoBrillo|BocaLinea|Oro)/.test(m.name)) return;
+  m.userData.charSombra = true; const prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); sh.uniforms.uCharSombra = CHAR_SOMBRA;
+    sh.fragmentShader = "uniform float uCharSombra;\n" + sh.fragmentShader.replace("#include <lights_fragment_begin>",
+      THREE.ShaderChunk.lights_fragment_begin.replace("directionalLightShadow.shadowIntensity,", "directionalLightShadow.shadowIntensity * uCharSombra,")); };
+  const key = m.customProgramCacheKey.bind(m); m.customProgramCacheKey = () => key() + "|charSombra"; m.needsUpdate = true;
+};
 export class WorldMente {
   root = new THREE.Group(); env: Env; fx: FxPool; figs = new Map<string, Figure>();
   dino: Dino | null = null; arena: Arena | null = null; muffin: THREE.Object3D; keys = makeKeys(); paper = makeNewspaper();
@@ -71,6 +84,8 @@ export class WorldMente {
       const sn = typeof r.snap === "function" ? r.snap(t) : r.snap, sw = sn === true ? 1 : +(sn || 0); if (sw > 0 && !((p.lift ?? 0) > 0.2)) f.groundTo(p.pos[1], sw);
     }
     for (const [id, f] of this.figs) if (!live.has(id)) f.hide();
+    CHAR_SOMBRA.value = t >= 27.8 && t < 37.3 ? 0.4 : 1;   // [cierre cocina] ver sombraSuave
+    for (const f of this.figs.values()) if (!(f as any).__charSombra) { (f as any).__charSombra = true; f.body.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) for (const mt of (Array.isArray(m.material) ? m.material : [m.material])) sombraSuave(mt); }); }
     // personajes: en la cocina horneada, reflejo + ambiente del cielo por material (envMap), como dice luz.json
     const want = this.baked ? this.set!.envTex : null;
     if (want !== this.charEnv) { this.charEnv = want; for (const f of this.figs.values()) f.body.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) { mt.envMap = want; mt.envMapIntensity = LOOK.charEnv; mt.needsUpdate = true; } }); }

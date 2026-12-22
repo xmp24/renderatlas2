@@ -99,8 +99,8 @@ const roundCov = (D: Data, t: number) => {
   return {r, cnt, km, cur};
 };
 
-const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number) => {
-  const cam = camAt(D, f); const z = cam.z; const ox = W / 2 - cam.cx * z, oy = H / 2 - cam.cy * z;
+const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number, TH?: any) => {
+  const cam = TH ? {cx: TH.cx, cy: TH.cy, z: TH.z} : camAt(D, f); const EYE = TH ? TH.eye : 1; const z = cam.z; const ox = W / 2 - cam.cx * z, oy = H / 2 - cam.cy * z;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5fb0e6'); g.addColorStop(1, '#3f93d4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(z, 0, 0, z, ox, oy);
@@ -144,7 +144,7 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const S = (x: number, y: number) => [x * z + ox, y * z + oy];
   // host face
-  const [fx, fy] = S(D.face[0], D.face[1]); const fr = clamp(z * 7, 14, 40);
+  const [fx, fy] = S(D.face[0], D.face[1]); const fr = TH ? TH.face : clamp(z * 7, 14, 40);
   const pct = st.km / D.ringL; const scared = pct > 0.75 ? 1 : 0;
   const look = st.cur ? (() => { const [qx, qy] = S(st.cur.rc[0], st.cur.rc[1]); const d = Math.hypot(qx - fx, qy - fy) || 1; return [(qx - fx) / d, (qy - fy) / d]; })() : [0, 0];
   ctx.fillStyle = 'rgba(255,110,140,0.45)'; for (const sgn of [-1, 1]) { ctx.beginPath(); ctx.ellipse(fx + sgn * fr * 1.9, fy + fr * 1.0, fr * 0.45, fr * 0.25, 0, 0, Math.PI * 2); ctx.fill(); }
@@ -154,11 +154,11 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number)
   else { ctx.beginPath(); ctx.arc(fx, fy + fr * 1.05, fr * 0.4, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
   // eyes + labels on countries
   for (const {e, sh, a} of drawn) {
-    const [X, Y] = S(sh.cx, sh.cy); const er = clamp(e.es * z * (sh.zs || 1), 0, 22);
+    const [X, Y] = S(sh.cx, sh.cy); const er = clamp(e.es * z * (sh.zs || 1) * EYE, 0, 22 * EYE);
     ctx.globalAlpha = a;
     if (er >= 3.5) drawEyes(ctx, X, Y, er, t, hash(e.idx), (fx - X) / (Math.hypot(fx - X, fy - Y) || 1), (fy - Y) / (Math.hypot(fx - X, fy - Y) || 1));
     // label while staged / flying and a moment after landing
-    if (e.r === r && t < e.te + 1.1) {
+    if (!TH && e.r === r && t < e.te + 1.1) {
       const lo = t < e.te + 0.6 ? 1 : 1 - (t - e.te - 0.6) / 0.5; const pu = back(clamp((t - e.t) / 0.3));
       const by = (sh.bx[3] - sh.bx[1]) * z * 0.5 * (sh.zs || 1);
       const LY = Y + Math.min(260, Math.max(er * 1.6 + 16, by * 0.55)) + 18;
@@ -173,6 +173,7 @@ const drawWorld = (ctx: CanvasRenderingContext2D, D: Data, f: number, t: number)
   }
   // speech bubbles anchored to the map
   for (const b of D.BUB) {
+    if (TH) break;
     if (t < b.t0 || t >= b.t1) continue;
     let X = fx, Y = fy - fr * 1.6;
     if (b.ev >= 0) { const d = drawn.find((q) => q.e.idx === b.ev); const e = D.EV[b.ev]; const sh = d ? d.sh : {cx: e.fc[0], cy: e.fc[1]}; const p = S(sh.cx, sh.cy); X = p[0]; Y = p[1] - clamp(e.es * z, 4, 22) - 8; }
@@ -201,7 +202,7 @@ const drawBubble = (ctx: CanvasRenderingContext2D, X: number, Y: number, txt: st
   lines.forEach((l, i) => ctx.fillText(l, bx + bw / 2, by + 13 + 20 + i * 40));
   ctx.restore();
 };
-const MapCanvas: React.FC<{D: Data; f: number; t: number}> = ({D, f, t}) => { const ref = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const c = ref.current; if (c) drawWorld(c.getContext('2d')!, D, f, t); }); return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />; };
+const MapCanvas: React.FC<{D: Data; f: number; t: number; TH?: any}> = ({D, f, t, TH}) => { const ref = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const c = ref.current; if (c) drawWorld(c.getContext('2d')!, D, f, t, TH); }); return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />; };
 
 // ---------- HUD ----------
 const box = {borderRadius: 14, background: '#fff', border: '4px solid #111', boxShadow: '0 5px 0 #111'} as const;
@@ -322,5 +323,6 @@ const Cards: React.FC<{D: Data; t: number}> = ({D, t}) => {
 const Sur: React.FC<{D: Data}> = ({D}) => { const f = useCurrentFrame(); const t = f / 60; prep(D);
   return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas D={D} f={f} t={t} /><Hud D={D} t={t} /><Cards D={D} t={t} /></AbsoluteFill>); };
 export const SurIndia: React.FC = () => <Sur D={DIN as any} />;
+export const SurThumb: React.FC<{k: string; t: number; cx: number; cy: number; z: number; eye: number; face: number}> = (p) => { const D = prep((p.k === 'in' ? DIN : DID) as any); return (<AbsoluteFill style={{background: '#4fa3df'}}><MapCanvas D={D} f={0} t={p.t} TH={p} /></AbsoluteFill>); };
 export const SurIndo: React.FC = () => <Sur D={DID as any} />;
 export const surFrames = (k: 'in' | 'id') => Math.round(((k === 'in' ? DIN : DID) as any).dur * 60);

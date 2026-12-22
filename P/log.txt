@@ -1,0 +1,3 @@
+BUILD P 0.9s
+FRAME P 1704 update 0.02s render 14.73s
+FRAME P 1800 update 0.02s render 13.88s

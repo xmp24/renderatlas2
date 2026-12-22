@@ -1,0 +1,3 @@
+BUILD O 2.9s
+FRAME O 1830 update 0.04s render 13.62s
+FRAME O 2050 update 0.03s render 14.24s

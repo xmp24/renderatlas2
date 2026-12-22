@@ -1,0 +1,80 @@
+name: bake
+run-name: bake ${{ inputs.tag }}
+# Horneado Cycles CPU de atlas (lightmap + albedo + normal + ORM) para la exportación Blender -> GLB de El Barrio.
+# Un job por fragmento (--shard i/n). Entrada: paquete cifrado (prep.blend + plan.json + export_set.py) en una rama.
+# Salida: tar cifrado (RSA+AES, misma clave publica que blender.yml) en ramas out-TAG-<i>.
+on:
+  workflow_dispatch:
+    inputs:
+      pkg: {required: true, description: 'rama:ruta del paquete .tar.enc'}
+      shards: {required: true, description: 'numero de fragmentos (jobs en paralelo)'}
+      tag: {required: true}
+      key: {required: true, description: 'clave AES de un solo uso del paquete'}
+      args: {default: '', description: 'opciones extra para export_set.py (p. ej. --lm-spp 128)'}
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env: {N: '${{ inputs.shards }}'}
+        run: echo "idx=$(seq 0 $((N-1)) | jq -cs .)" >> "$GITHUB_OUTPUT"
+  bake:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        i: ${{ fromJSON(needs.prep.outputs.idx) }}
+    steps:
+      - name: Mask key
+        env: {K: '${{ inputs.key }}'}
+        run: echo "::add-mask::$K"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-bpy-5.3.1-py313
+      - name: Install bpy
+        run: |
+          python -m pip install -q bpy==5.3.1
+          python -c "import bpy" 2>/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null; }
+          python -c "import bpy; print('bpy', bpy.app.version_string)"
+      - name: Get package
+        env: {P: '${{ inputs.pkg }}', K: '${{ inputs.key }}', REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}'}
+        run: |
+          set -e
+          ref="${P%%:*}"; f="${P#*:}"; git init -q g
+          git -C g fetch -q --depth 1 "https://x-access-token:$TOKEN@github.com/$REPO" "$ref"
+          git -C g show "FETCH_HEAD:$f" > pkg.enc; rm -rf g
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:K -in pkg.enc -out pkg.tar; rm pkg.enc
+          mkdir -p job/out/work && tar -xf pkg.tar -C job && rm pkg.tar
+          mv job/prep.blend job/plan.json job/out/work/ && ls -la job job/out/work
+      - name: Bake
+        env: {I: '${{ matrix.i }}', N: '${{ inputs.shards }}', ARGS: '${{ inputs.args }}'}
+        run: |
+          set -e
+          echo "nproc=$(nproc) $(grep -m1 'model name' /proc/cpuinfo)"
+          cd job
+          python -I export_set.py - out --stage bake --shard "$I/$N" $ARGS 2>&1 | grep -v "Path Tracing\|Synchroniz\|Updating\|Baking\|Bake:" | tail -n 60
+          ls out/work/bake
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: barrio, path: repo}
+      - name: Encrypt and push
+        env: {I: '${{ matrix.i }}', TAG: '${{ inputs.tag }}'}
+        run: |
+          set -e
+          mkdir -p o/$I
+          tar -C job/out/work -cf bake.tar bake
+          openssl rand -hex 32 > k.txt
+          openssl pkeyutl -encrypt -pubin -inkey repo/barrio/render_pub_barrio.pem -in k.txt -out o/$I/k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in bake.tar -out o/$I/bake.bin
+          rm -f k.txt bake.tar; rm -rf job
+          cd o && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm "bake $I"
+          for t in 1 2 3 4 5 6 7 8 9 10; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-$TAG-$I && exit 0; sleep $(( 5 + RANDOM % 15 + t * 4 )); done; exit 1

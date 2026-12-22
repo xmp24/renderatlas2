@@ -57,7 +57,7 @@ def build(shot):
     for i, (x, y) in enumerate(hero): pp.append(dict(x=x, y=y, z=.22, yaw=rng.uniform(1.2, 2.6) if i % 2 else rng.uniform(.4, 1.6), turn=.7, phone=1 if i % 3 == 0 else 0, call=1 if i % 5 == 1 else 0))
     S['crowd'] = Crowd('queue', pp, rng); pm = MB(); fl = []
     for x, y in ((24.4, 12), (24.4, 16)): pm.cyl(x, y, 0, .07, 9, WHITE, 6); fl.append((x, y, 8.8, 2.4, 1.6, .6, [lin('#f07f1a')] * 2 + [WHITE] * 2 + [lin('#17407a')] * 2))
-    pm.obj('poles'); S['anim'] = [Flags('fl', fl, 12), Flock('b', 40, rng, (20, -170, 42), 50, 8, size=1.6), Smoke('ex', [(5.2, -31, .4), (9.3, -47, .4), (13.2, -62, .4), (1.4, -76, .4)], 6, lin('#c9c5bd'), 2.6, .35, rng, (.5, .3), 3)]
+    pm.obj('poles'); S['anim'] = [Flags('fl', fl, 12), Flock('b', 40, rng, (20, -170, 42), 50, 8, size=1.6)]
     cm = [cloud(rng, 60).mesh(f'c{i}') for i in range(3)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]
     for i in range(30): a = rng.uniform(-1, 1); q = rng.uniform(1500, 3200); o = inst(cm[i % 3], T(q * math.sin(a), q * math.cos(a), q * rng.uniform(.14, .32), a, rng.uniform(1, 2.2))); o.visible_shadow = False
     if shot == 'O': l = bpy.data.lights.new('can', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y, l.energy = 22, 28, 3000; l.color = (1, .95, .86); lo = bpy.data.objects.new('can', l); bpy.context.scene.collection.objects.link(lo); lo.location = (41, -18, 5.8)

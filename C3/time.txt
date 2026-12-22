@@ -1,0 +1,1 @@
+C3 load=0.4s render=81.3s threads=4 spp=24 960x540

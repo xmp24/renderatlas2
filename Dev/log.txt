@@ -1,0 +1,2 @@
+BUILD D 5.1s
+FRAME D 1330 update 0.06s render 160.75s

@@ -211,12 +211,13 @@ const Cards: React.FC<{t: number}> = ({t}) => (<>{T.cards.filter((c: any) => t >
   return null;
 })}</>);
 const Vignette = () => <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(4,20,34,0.42) 100%)', pointerEvents: 'none'}} />;
-export const Lang: React.FC = () => {
+export const Lang: React.FC<{mapOnly?: boolean}> = ({mapOnly}) => {
   const f = useCurrentFrame(); const t = f / 60; const v = camAt(t);
   return (
     <AbsoluteFill style={{background: '#0b3a55'}}>
       <style>{FONTS}</style>
       <MapCanvas t={t} v={v} />
+      {mapOnly ? null : <>
       <Vignette />
       <RegionLabels t={t} v={v} />
       <Tags t={t} v={v} />
@@ -226,6 +227,7 @@ export const Lang: React.FC = () => {
       <Cards t={t} />
       <Bubble t={t} v={v} />
       <Captions t={t} />
+      </>}
     </AbsoluteFill>);
 };
 export const LANG_FRAMES: number = T.total;

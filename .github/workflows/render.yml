@@ -88,7 +88,7 @@ jobs:
             f=parts/p$(printf %06d $p).mp4
             ok=0
             for try in 1 2 3; do
-              if npx remotion render build $COMP $f --frames=$p-$q --scale=$SCALE --muted --concurrency=4 --crf=18 --x264-preset=veryfast --jpeg-quality=92 --log=error; then
+              if npx remotion render build $COMP $f --frames=$p-$q --scale=$SCALE --muted --concurrency=4 --crf=12 --x264-preset=veryfast --jpeg-quality=92 --log=error; then
                 n=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $f | tr -d '\r')
                 if [ "$n" = "$(( q - p + 1 ))" ]; then ok=1; break; fi
                 echo "::warning::$f tiene $n fotogramas, se repite"
@@ -103,7 +103,12 @@ jobs:
           n=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 seg.mp4 | tr -d '\r')
           [ "$n" = "$(( E - S + 1 ))" ] || { echo "::error::el tramo tiene $n fotogramas"; exit 1; }
           # compresión final aquí mismo (2 pasadas) para que el vídeo llegue listo
-          if [ -n "$VB" ]; then
+          if [ "${VB#crf}" != "$VB" ]; then
+            npx remotion ffmpeg -v error -y -i seg.mp4 -c:v libx264 -preset slow -crf ${VB#crf} -maxrate 5600k -bufsize 11200k -pix_fmt yuv420p -an seg2.mp4
+            n2=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 seg2.mp4 | tr -d '\r')
+            [ "$n2" = "$n" ] || { echo "::error::recompresión con $n2 fotogramas"; exit 1; }
+            mv seg2.mp4 seg.mp4
+          elif [ -n "$VB" ]; then
             npx remotion ffmpeg -v error -y -i seg.mp4 -c:v libx264 -preset medium -b:v ${VB}k -pass 1 -passlogfile p2 -an -f mp4 /dev/null
             npx remotion ffmpeg -v error -y -i seg.mp4 -c:v libx264 -preset medium -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*4))k -pass 2 -passlogfile p2 -an seg2.mp4
             n2=$(npx remotion ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 seg2.mp4 | tr -d '\r')

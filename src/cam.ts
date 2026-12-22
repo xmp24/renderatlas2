@@ -49,7 +49,12 @@ export const camRaw = (t: number): View => {
   while (i + 1 < KEYS.length && KEYS[i + 1][0] <= t) i++;
   return evalKey(i, Math.max(t, KEYS[0][0]));
 };
-export const camAt = (t: number): View => drift(camRaw(t), t);
+const CF: number[][] = (T as any).camf;
+export const camAt = (t: number): View => {
+  const x = Math.max(0, Math.min(CF.length - 1.000001, t * 60)); const i = Math.floor(x), u = x - i;
+  const a = CF[i], b = CF[Math.min(CF.length - 1, i + 1)];
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] * Math.pow(b[2] / a[2], u)];
+};
 export const w2s = (v: View, x: number, y: number) => [(x - v[0]) * v[2] + 960, (y - v[1]) * v[2] + 540];
 // screen-space speed (px per frame at 60 fps) of the view, for motion blur
 export const camSpeed = (t: number) => {

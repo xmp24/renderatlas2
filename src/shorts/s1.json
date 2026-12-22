@@ -1,0 +1,136 @@
+{
+ "titulo": "IF YOU DIG FROM THE USA, WHERE DO YOU LAND?",
+ "_fuentes": "Antipodes (kit antipoda, Natural Earth map): New York 40.71N 74.0W -> 40.71S 106.0E sea; Los Angeles -> 34.05S 61.76E sea; Chicago -> 41.88S 92.37E sea; Kansas 38.5N 98.5W -> 38.5S 81.5E sea; Miami -> 25.76S 99.81E sea; Seattle -> 47.6S 57.67E sea; Houston -> sea; Toronto 43.65N 79.38W -> 43.65S 100.62E sea (Indian Ocean, SW of Australia). Honolulu 21.31N 157.86W -> 21.31S 22.14E Botswana; Hilo -> Botswana; Kauai -> Botswana (20.5E, next to Namibia border).",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "us",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in China!",
+   "voz": "[excited, confident] If I dig a hole, I land in China!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "h2",
+   "quien": "ca",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "China? Not even close, buddy!",
+   "voz": "[mocking, laughing] China? Not even close, buddy!",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "a1",
+   "quien": "us",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Hot, hot, hooot!",
+   "voz": "[screaming, burning] Hot, hot, hooot!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "a2",
+   "quien": "us",
+   "cara": "grito",
+   "antes": 1.0,
+   "texto": "Water?! Where's China?",
+   "voz": "[shocked, shouting] Water?! Where's China?",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "a3",
+   "quien": "au",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "G'day! That's the Indian Ocean, mate!",
+   "voz": "[cheerful, laughing] G'day! That's the Indian Ocean, mate!",
+   "estab": 0.5,
+   "voz_de": "au"
+  },
+  {
+   "id": "b1",
+   "quien": "us",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Fine! From Hawaii, then!",
+   "voz": "[determined] Fine! From Hawaii, then!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "b2",
+   "quien": "us",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Uh… why are there elephants?",
+   "voz": "[confused, nervous] Uh... why are there elephants?",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "b3",
+   "quien": "bw",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Botswana! Right below Hawaii.",
+   "voz": "[proud, cheerful] Botswana! Right below Hawaii.",
+   "estab": 0.5,
+   "voz_de": "bw"
+  },
+  {
+   "id": "c1",
+   "quien": "ca",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Move over, buddy! My turn!",
+   "voz": "[confident, teasing] Move over, buddy! My turn!",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "c2",
+   "quien": "ca",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "Only water! Only wateeer!",
+   "voz": "[panicking, shouting] Only water! Only wateeer!",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "c3",
+   "quien": "au",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Welcome to the club, mate.",
+   "voz": "[relaxed, amused] Welcome to the club, mate.",
+   "estab": 0.5,
+   "voz_de": "au"
+  },
+  {
+   "id": "d1",
+   "quien": "au",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Almost all of the USA lands in the ocean!",
+   "voz": "[amused, explaining] Almost all of the USA lands in the ocean!",
+   "estab": 0.5,
+   "voz_de": "au"
+  },
+  {
+   "id": "e1",
+   "quien": "us",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[excited, curious] And you? Where would you land?",
+   "estab": 0.5,
+   "voz_de": "us"
+  }
+ ]
+}

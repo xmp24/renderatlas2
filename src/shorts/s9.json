@@ -1,0 +1,156 @@
+{
+ "titulo": "HOW MANY DAYS TO WALK ACROSS THE USA?",
+ "_fuentes": "Walking New York City -> Los Angeles: ~2,800 miles (WorldAtlas \"How long it takes to walk across America\": 2,800 mi is the commonly quoted working figure; 2,800 mi at 25 mi/day = 112 days). Route NYC-Harrisburg-Pittsburgh-Columbus-Indianapolis-St. Louis-Tulsa-Oklahoma City-Amarillo-Albuquerque-Flagstaff-Kingman-Barstow-Los Angeles (approx. road miles, scaled to 2,800). Day 7 = 175 mi (Pennsylvania, 6 %); St. Louis ~975 mi = day 39; Albuquerque ~2,010 mi = day 80; mile 2,500 (Kingman area, Mojave Desert) = day 100. Grand Canyon is ~80 mi north of Flagstaff. Equator 24,901 mi / 25 = 996 days.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "us",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "I'll walk across America in one week!",
+   "voz": "[excited, confident] I'll walk across America in one week!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "h2",
+   "quien": "ca",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "One week? Sorry, buddy… no way!",
+   "voz": "[mocking, laughing] One week? Sorry, buddy... no way!",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "a1",
+   "quien": "us",
+   "cara": "nervioso",
+   "antes": 0.45,
+   "texto": "Day seven… is this California?",
+   "voz": "[tired, hopeful] Day seven... is this California?",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "a2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "Six percent. Still Pennsylvania.",
+   "voz": "[fast, deadpan narrator] Six percent. Still Pennsylvania.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "a3",
+   "quien": "us",
+   "cara": "triste",
+   "antes": 0.6,
+   "texto": "Day thirty-nine… so hungry!",
+   "voz": "[exhausted, whining] Day thirty-nine... so hungry!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "b1",
+   "quien": "mx",
+   "cara": "chulo",
+   "antes": 0.12,
+   "texto": "Tacos, amigo? Fresh tacos!",
+   "voz": "[friendly, tempting] Tacos, amigo? Fresh tacos!",
+   "estab": 0.5,
+   "voz_de": "mx"
+  },
+  {
+   "id": "b2",
+   "quien": "us",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "Okay… just one! Or ten!",
+   "voz": "[giving in, laughing] Okay... just one! Or ten!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "c1",
+   "quien": "us",
+   "cara": "feliz",
+   "antes": 0.8,
+   "texto": "Day eighty. Albuquerque!",
+   "voz": "[excited, out of breath] Day eighty. Albuquerque!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "c2",
+   "quien": "us",
+   "cara": "triste",
+   "antes": 0.5,
+   "texto": "Day one hundred. The desert… my feet!",
+   "voz": "[exhausted, in pain] Day one hundred. The desert... my feet!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "d1",
+   "quien": "us",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "A hundred twelve days! I made it!",
+   "voz": "[triumphant, shouting] A hundred twelve days! I made it!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "d2",
+   "quien": "ca",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "And the Grand Canyon? You missed it!",
+   "voz": "[teasing, laughing] And the Grand Canyon? You missed it!",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "d3",
+   "quien": "us",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Next time, by plane!",
+   "voz": "[laughing, relieved] Next time, by plane!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "e0",
+   "quien": "ca",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "And across the whole world?",
+   "voz": "[curious] And across the whole world?",
+   "estab": 0.5,
+   "voz_de": "ca"
+  },
+  {
+   "id": "e0b",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "About one thousand days.",
+   "voz": "[fast, deadpan narrator] About one thousand days.",
+   "estab": 0.5,
+   "voz_de": "nar"
+  },
+  {
+   "id": "e1",
+   "quien": "mx",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And me? How long would I take?",
+   "voz": "[excited, curious] And me? How long would I take?",
+   "estab": 0.5,
+   "voz_de": "mx"
+  }
+ ]
+}

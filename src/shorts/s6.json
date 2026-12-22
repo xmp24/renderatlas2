@@ -1,0 +1,141 @@
+{
+ "titulo": "HOW MANY DAYS TO WALK ACROSS INDIA?",
+ "_fuentes": "NH44 Srinagar-Kanyakumari 3.745 km (la autopista más larga de India). Ritmo como el vídeo de México: 40 km al día (unas 8 h a 5 km/h). 3.745/40 = 93,6 -> 94 días. Rusia: más de 9.000 km por carretera de oeste a este -> más de 200 días.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "in",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "I'll walk across India in one week!",
+   "voz": "[excited, confident] I'll walk across India in one week!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "np",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "One week? No way, my friend!",
+   "voz": "[mocking, laughing] One week? No way, my friend!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "in",
+   "cara": "nervioso",
+   "antes": 0.55,
+   "texto": "Day seven… am I almost there?",
+   "voz": "[tired, hopeful] Day seven... am I almost there?",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "You're at seven percent.",
+   "voz": "[fast, deadpan narrator] You're at seven percent.",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "in",
+   "cara": "feliz",
+   "antes": 0.75,
+   "texto": "Look, the Taj Mahal!",
+   "voz": "[amazed, excited] Look, the Taj Mahal!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "lk",
+   "cara": "chulo",
+   "antes": 0.12,
+   "texto": "Need a tuk-tuk ride, friend?",
+   "voz": "[friendly, tempting] Need a tuk-tuk ride, friend?",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "in",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "No, I'm walking. No cheating!",
+   "voz": "[stubborn, firm] No, I'm walking. No cheating!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "in",
+   "cara": "feliz",
+   "antes": 0.75,
+   "texto": "Day forty-six. The center of India!",
+   "voz": "[excited, out of breath] Day forty-six. The center of India!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "in",
+   "cara": "triste",
+   "antes": 0.6,
+   "texto": "Day seventy-three… my feet!",
+   "voz": "[exhausted, in pain] Day seventy-three... my feet!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "in",
+   "cara": "risa",
+   "antes": 0.65,
+   "texto": "Ninety-four days! I made it!",
+   "voz": "[triumphant, shouting] Ninety-four days! I made it!",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "np",
+   "cara": "duda",
+   "antes": 0.12,
+   "texto": "And the way back? Walking too?",
+   "voz": "[teasing, laughing] And the way back? Walking too?",
+   "estab": 0.5
+  },
+  {
+   "id": "d3",
+   "quien": "in",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "No way. By plane!",
+   "voz": "[laughing, relieved] No way. By plane!",
+   "estab": 0.5
+  },
+  {
+   "id": "e0",
+   "quien": "np",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "And Russia?",
+   "voz": "[curious] And Russia?",
+   "estab": 0.5
+  },
+  {
+   "id": "e0b",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "Over two hundred days.",
+   "voz": "[fast, deadpan narrator] Over two hundred days.",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And me? How long would I take?",
+   "voz": "[excited, curious] And me? How long would I take?",
+   "estab": 0.5
+  }
+ ]
+}

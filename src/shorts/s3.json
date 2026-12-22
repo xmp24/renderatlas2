@@ -1,0 +1,141 @@
+{
+ "titulo": "HOW MANY DAYS TO WALK ACROSS INDONESIA?",
+ "_fuentes": "",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "I'll walk across Indonesia in one week!",
+   "voz": "[excited, confident] I'll walk across Indonesia in one week!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "One week? Bro, you're all islands!",
+   "voz": "[mocking, laughing] One week? Bro, you're all islands!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "id",
+   "cara": "nervioso",
+   "antes": 0.55,
+   "texto": "Day seven… still in Sumatra?",
+   "voz": "[tired, hopeful] Day seven... still in Sumatra?",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "Seven percent. Still Sumatra.",
+   "voz": "[fast, deadpan narrator] Seven percent. Still Sumatra.",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.75,
+   "texto": "Whoa! Lake Toba! It's huge!",
+   "voz": "[amazed, excited] Whoa! Lake Toba! It's huge!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "au",
+   "cara": "chulo",
+   "antes": 0.75,
+   "texto": "Sea ahead! Need a ferry, mate?",
+   "voz": "[friendly, tempting] Sea ahead! Need a ferry, mate?",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "Only for the sea. No cheating!",
+   "voz": "[stubborn, firm] Only for the sea. No cheating!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 1.0,
+   "texto": "Day sixty-eight. Jakarta!",
+   "voz": "[excited, out of breath] Day sixty-eight. Jakarta!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "id",
+   "cara": "triste",
+   "antes": 0.6,
+   "texto": "Day eighty-nine… my feet!",
+   "voz": "[exhausted, in pain] Day eighty-nine... my feet!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.65,
+   "texto": "Ninety-eight days! I made it!",
+   "voz": "[triumphant, shouting] Ninety-eight days! I made it!",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.12,
+   "texto": "And Bali? It's right there!",
+   "voz": "[teasing, laughing] And Bali? It's right there!",
+   "estab": 0.5
+  },
+  {
+   "id": "d3",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Next time, by plane!",
+   "voz": "[laughing, relieved] Next time, by plane!",
+   "estab": 0.5
+  },
+  {
+   "id": "e0",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "And Sabang to Merauke?",
+   "voz": "[curious] And Sabang to Merauke?",
+   "estab": 0.5
+  },
+  {
+   "id": "e0b",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.03,
+   "texto": "You'd need a lot of boats.",
+   "voz": "[fast, deadpan narrator] You'd need a lot of boats.",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "jp",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And me? How long would I take?",
+   "voz": "[excited, curious] And me? How long would I take?",
+   "estab": 0.5
+  }
+ ]
+}

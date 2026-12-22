@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN INDONESIA?",
+ "_fuentes": "Indonesia 1,904,569 km² total (Wikipedia, Geography of Indonesia; land 1,811,569); EEZ 6,159,032 km²; east-west 5,120 km. London-Moscow 2,500 km. Uruguay 176,215; Germany 357,588; Italy 302,073; Spain 505,990; Japan 377,975; Greece 131,957. Sum 97.2 %. kit mapa: Uruguay fits 100 %, Germany 78 %, Italy 70 %.",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Ahh, I won't fit! I won't fit!",
+   "voz": "[screaming, panicking, falling] Ahh, I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "uy"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Oh… actually, I fit!",
+   "voz": "[surprised, relieved] Oh... actually, I fit!",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Uruguay! Who's next?",
+   "voz": "[laughing, excited] All of Uruguay! Who's next?",
+   "estab": 0.5,
+   "voz_de": "id"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me, me! Wunderbar!",
+   "voz": "[very excited, shouting] Me, me! Wunderbar!",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Ach! My feet, in the water!",
+   "voz": "[panicking] Ach! My feet, in the water!",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Here I come, mamma mia!",
+   "voz": "[shouting, excited] Here I come, mamma mia!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Move that boot!",
+   "voz": "[angry, shouting] Hey! Move that boot!",
+   "estab": 0.5,
+   "voz_de": "uy"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Order! Everyone in pieces!",
+   "voz": "[shouting, firm] Order! Everyone in pieces!",
+   "estab": 0.5,
+   "voz_de": "es"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "In what?!",
+   "voz": "[shocked] In what?!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "That's four now! And that gap?",
+   "voz": "[excited, amused] That's four now! And that gap?",
+   "estab": 0.5,
+   "voz_de": "id"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Sumimasen, sumimasen…",
+   "voz": "[calm, polite] Sumimasen, sumimasen...",
+   "estab": 0.5,
+   "voz_de": "jp"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "My turn! Opa!",
+   "voz": "[cheerful, excited] My turn! Opa!",
+   "estab": 0.5,
+   "voz_de": "gr"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Six countries! Still not full!",
+   "voz": "[laughing, proud] Six countries! Still not full!",
+   "estab": 0.5,
+   "voz_de": "id"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And the Vatican?",
+   "voz": "[curious] And the Vatican?",
+   "estab": 0.5,
+   "voz_de": "de"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Almost four million of those!",
+   "voz": "[smug, excited] Almost four million of those!",
+   "estab": 0.5,
+   "voz_de": "id"
+  },
+  {
+   "id": "e1",
+   "quien": "in",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[excited, cheerful] And me? How many fit?",
+   "estab": 0.5,
+   "voz_de": "in"
+  }
+ ]
+}

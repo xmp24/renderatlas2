@@ -1,0 +1,11 @@
+{
+ "tipo": "agujero",
+ "fx": "audio_agujero_gen.py",
+ "mares": [
+  0,
+  0,
+  1
+ ],
+ "animal": "vaca",
+ "salpica": true
+}

@@ -1,0 +1,30 @@
+// Banderas y adornos extra para los Shorts de India (in, np, bd, lk, cn) y piezas del mapa (moái, panda).
+import React from 'react';
+const O = '#1d1410';
+const franjas = (cs: string[]) => (R: number) => <g>{cs.map((c, k) => <rect key={k} x={-R} y={-R + (k * 2 * R) / cs.length} width={2 * R} height={(2 * R) / cs.length + 0.5} fill={c} />)}</g>;
+const estrella = (x: number, y: number, r: number, g = 0) => 'M' + Array.from({length: 10}, (_, k) => {const a = ((-90 + g + k * 36) * Math.PI) / 180, q = k % 2 ? r * 0.39 : r; return `${(x + Math.cos(a) * q).toFixed(1)},${(y + Math.sin(a) * q).toFixed(1)}`;}).join('L') + 'Z';
+export const INF = (R: number) => <g>{franjas(['#ff9933', '#fbfbf7', '#138808'])(R)}<circle r={R * 0.25} fill="none" stroke="#1f3f9a" strokeWidth={R * 0.045} />{Array.from({length: 12}, (_, k) => {const a = (k / 12) * Math.PI; return <line key={k} x1={Math.cos(a) * R * 0.24} y1={Math.sin(a) * R * 0.24} x2={-Math.cos(a) * R * 0.24} y2={-Math.sin(a) * R * 0.24} stroke="#1f3f9a" strokeWidth={R * 0.018} />;})}<circle r={R * 0.05} fill="#1f3f9a" /></g>;
+export const NPF = (R: number) => <g><rect x={-R} y={-R} width={2 * R} height={2 * R} fill="#003893" />
+  <path d={`M${-R * 0.78},${-R * 0.98}L${R * 0.62},${-R * 0.06}L${-R * 0.12},${-R * 0.06}L${R * 0.68},${R * 0.98}L${-R * 0.78},${R * 0.98}Z`} fill="#dc143c" stroke="#fff" strokeWidth={R * 0.02} />
+  <path d={`M${-R * 0.58},${-R * 0.42}a${R * 0.2},${R * 0.2} 0 0 0 ${R * 0.4},0a${R * 0.22},${R * 0.14} 0 0 1 ${-R * 0.4},0Z`} fill="#fff" /><circle cx={-R * 0.38} cy={-R * 0.3} r={R * 0.07} fill="#fff" />
+  <path d={estrella(-R * 0.36, R * 0.55, R * 0.2)} fill="#fff" /><circle cx={-R * 0.36} cy={R * 0.55} r={R * 0.11} fill="#fff" /></g>;
+export const BDF = (R: number) => <g><rect x={-R} y={-R} width={2 * R} height={2 * R} fill="#006a4e" /><circle cx={-R * 0.1} r={R * 0.46} fill="#f42a41" /></g>;
+export const LKF = (R: number) => <g><rect x={-R} y={-R} width={2 * R} height={2 * R} fill="#ffbe29" /><rect x={-R * 0.88} y={-R} width={R * 0.3} height={2 * R} fill="#00534e" /><rect x={-R * 0.55} y={-R} width={R * 0.3} height={2 * R} fill="#eb7400" /><rect x={-R * 0.17} y={-R * 0.86} width={R * 1.1} height={R * 1.72} fill="#8d153a" /><path d={`M${R * 0.05},${R * 0.35}q${R * 0.2},${-R * 0.6} ${R * 0.6},${-R * 0.35}`} fill="none" stroke="#ffbe29" strokeWidth={R * 0.12} strokeLinecap="round" /><circle cx={R * 0.55} cy={-R * 0.25} r={R * 0.12} fill="#ffbe29" /></g>;
+export const CLF = (R: number) => <g><rect x={-R} y={-R} width={2 * R} height={R} fill="#fbfbf7" /><rect x={-R} y={0} width={2 * R} height={R} fill="#d52b1e" /><rect x={-R} y={-R} width={R * 0.8} height={R} fill="#0039a6" /><path d={estrella(-R * 0.6, -R * 0.5, R * 0.22)} fill="#fff" /></g>;
+// sombreros: turbante (India) y topi (Nepal)
+export const Turbante: React.FC<{R: number}> = ({R}) => <g stroke={O} strokeWidth={R * 0.06} strokeLinejoin="round"><path d={`M${-R * 0.78},${-R * 0.62}Q${-R * 0.9},${-R * 1.35} 0,${-R * 1.42}Q${R * 0.9},${-R * 1.35} ${R * 0.78},${-R * 0.62}Q0,${-R * 0.86} ${-R * 0.78},${-R * 0.62}Z`} fill="#f08a1d" /><path d={`M${-R * 0.7},${-R * 0.8}Q0,${-R * 1.25} ${R * 0.55},${-R * 1.2}`} fill="none" stroke="#c4600e" strokeWidth={R * 0.05} /><path d={`M${-R * 0.55},${-R * 1.05}Q0,${-R * 1.4} ${R * 0.7},${-R * 0.85}`} fill="none" stroke="#c4600e" strokeWidth={R * 0.05} /><circle cx={0} cy={-R * 1.06} r={R * 0.1} fill="#ffd84a" /></g>;
+export const Topi: React.FC<{R: number}> = ({R}) => <g stroke={O} strokeWidth={R * 0.06} strokeLinejoin="round"><path d={`M${-R * 0.55},${-R * 0.78}L${-R * 0.42},${-R * 1.3}L${R * 0.48},${-R * 1.22}L${R * 0.58},${-R * 0.8}Q0,${-R * 0.9} ${-R * 0.55},${-R * 0.78}Z`} fill="#f4eadb" />{[[-0.3, -1.05, '#dc143c'], [0, -1.12, '#1f3f9a'], [0.28, -1.0, '#1f9d55'], [-0.12, -0.92, '#ffb81f'], [0.16, -0.9, '#dc143c']].map(([x, y, c], k) => <circle key={k} cx={(x as number) * R} cy={(y as number) * R} r={R * 0.06} fill={c as string} strokeWidth={R * 0.02} />)}</g>;
+// moái de la Isla de Pascua
+export const Moai: React.FC<{t: number; s: number; k: number}> = ({t, s, k}) => {const m = Math.sin(t * 1.3 + k) * 2; return <g transform={`scale(${s}) rotate(${m * 0.3})`} stroke={O} strokeWidth={5} strokeLinejoin="round">
+  <rect x={-46} y={-8} width={92} height={22} rx={6} fill="#8d8478" />
+  <path d="M-30,-8L-34,-120Q-34,-150 0,-152Q34,-150 34,-120L30,-8Z" fill="#9b9286" />
+  <path d="M-34,-112L34,-112" strokeWidth={7} /><path d="M-6,-110L-12,-62Q0,-56 12,-62L6,-110" fill="#8a8175" strokeWidth={4} />
+  <path d="M-20,-46H20" strokeWidth={6} strokeLinecap="round" /><path d="M-30,-130Q0,-140 30,-130" fill="none" strokeWidth={4} />
+  <ellipse cx={-38} cy={-90} rx={6} ry={18} fill="#8a8175" /><ellipse cx={38} cy={-90} rx={6} ry={18} fill="#8a8175" /></g>;};
+// panda (China)
+export const Panda: React.FC<{t: number; s: number; d?: number; k: number}> = ({t, s, d = 1, k}) => {const b = Math.abs(Math.sin(t * 4 + k * 1.7)) * 6, c = Math.sin(t * 3 + k) * 6; return <g transform={`scale(${s * d} ${s}) translate(0 ${-b})`} stroke={O} strokeWidth={4} strokeLinejoin="round">
+  <ellipse cx={0} cy={-26} rx={34} ry={28} fill="#fbfbf7" /><ellipse cx={-26} cy={-14} rx={11} ry={16} fill="#222" transform={`rotate(${c} -26 -24)`} /><ellipse cx={26} cy={-14} rx={11} ry={16} fill="#222" transform={`rotate(${-c} 26 -24)`} />
+  <ellipse cx={-14} cy={2} rx={10} ry={8} fill="#222" /><ellipse cx={14} cy={2} rx={10} ry={8} fill="#222" />
+  <circle cx={-20} cy={-82} r={10} fill="#222" /><circle cx={20} cy={-82} r={10} fill="#222" /><circle cx={0} cy={-64} r={26} fill="#fbfbf7" />
+  <ellipse cx={-10} cy={-66} rx={7} ry={9} fill="#222" transform="rotate(25 -10 -66)" /><ellipse cx={10} cy={-66} rx={7} ry={9} fill="#222" transform="rotate(-25 10 -66)" /><circle cx={-9} cy={-67} r={2.6} fill="#fff" stroke="none" /><circle cx={9} cy={-67} r={2.6} fill="#fff" stroke="none" />
+  <ellipse cx={0} cy={-54} rx={5} ry={3.5} fill="#222" /><path d={`M30,-30L52,${-52 + c}`} stroke="#3c9a3c" strokeWidth={6} strokeLinecap="round" /><path d={`M46,${-48 + c}l12,-4M44,${-40 + c}l12,2`} stroke="#3c9a3c" strokeWidth={4} /></g>;};

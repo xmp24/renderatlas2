@@ -1,0 +1,166 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN INDIA?",
+ "_fuentes": "km²: India 3.287.263 (Censo de India); Colombia 1.141.748 (DANE); Italia 302.073 (ISTAT); Cuba 109.884 (ONEI); Francia 551.695 (metropolitana, IGN); Venezuela 916.445; Ecuador 256.370. Suma 3.278.215 = 99,7 %",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Ahh, I won't fit! I won't fit!",
+   "voz": "[screaming, panicking, falling] Ahh, I won't fit! I won't fit!",
+   "estab": 0.0,
+   "voz_de": "co"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Oh… wait. I actually fit!",
+   "voz": "[surprised, relieved] Oh... wait. I actually fit!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Colombia! Who's next?",
+   "voz": "[laughing, excited] All of Colombia! Who's next?",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me, me! Mamma mia!",
+   "voz": "[very excited, shouting] Me, me! Mamma mia!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Ah! My boot, in the water!",
+   "voz": "[panicking] Ah! My boot, in the water!",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Here I come, coming through!",
+   "voz": "[shouting, excited] Here I come, coming through!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Move that crocodile!",
+   "voz": "[angry, shouting] Hey! Move that crocodile!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Order! Everyone in pieces!",
+   "voz": "[shouting, firm] Order! Everyone in pieces!",
+   "estab": 0.5,
+   "voz_de": "fr"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "In what?!",
+   "voz": "[shocked] In what?!",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "That's four now! And that gap?",
+   "voz": "[excited, amused] That's four now! And that gap?",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Excuse me, excuse me…",
+   "voz": "[calm, polite] Excuse me, excuse me...",
+   "estab": 0.5,
+   "voz_de": "co"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "My turn! Small but mighty!",
+   "voz": "[cheerful, excited] My turn! Small but mighty!",
+   "estab": 0.5,
+   "voz_de": "ec"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Six countries! I'm totally full!",
+   "voz": "[laughing, proud] Six countries! I'm totally full!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And the Vatican?",
+   "voz": "[curious] And the Vatican?",
+   "estab": 0.5,
+   "voz_de": "it"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Of those? Almost seven million!",
+   "voz": "[smug, excited] Of those? Almost seven million!",
+   "estab": 0.5,
+   "voz_de": "us"
+  },
+  {
+   "id": "e1",
+   "quien": "cn",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[excited, cheerful] And me? How many fit?",
+   "estab": 0.5,
+   "voz_de": "jp"
+  }
+ ]
+}

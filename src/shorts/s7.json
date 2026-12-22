@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM INDONESIA, WHERE DO YOU LAND?",
+ "_fuentes": "",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in Brazil!",
+   "voz": "[excited, confident] If I dig a hole, I land in Brazil!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.0,
+   "texto": "Brazil? No way, bro!",
+   "voz": "[mocking, laughing] Brazil? No way, bro!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Hot, hot, hooot!",
+   "voz": "[screaming, burning] Hot, hot, hooot!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 1.0,
+   "texto": "Wait… this isn't Brazil!",
+   "voz": "[shocked, confused] Wait... this isn't Brazil!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "co",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Colombia! Right below Jakarta!",
+   "voz": "[cheerful, proud] Colombia! Right below Jakarta!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Fine! From Bali, then!",
+   "voz": "[determined] Fine! From Bali, then!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Huh? Where am I now?",
+   "voz": "[confused, nervous] Huh? Where am I now?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "ve",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Venezuela! Right below Bali.",
+   "voz": "[proud, cheerful] Venezuela! Right below Bali.",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Last try! From Papua!",
+   "voz": "[determined, shouting] Last try! From Papua!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "Only water! Only wateeer!",
+   "voz": "[panicking, shouting] Only water! Only wateeer!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "br",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Welcome to the Atlantic, friend!",
+   "voz": "[laughing, relaxed] Welcome to the Atlantic, friend!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "co",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Most of Indonesia lands in South America!",
+   "voz": "[amused, explaining] Most of Indonesia lands in South America!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[excited, curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

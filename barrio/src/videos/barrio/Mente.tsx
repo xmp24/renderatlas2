@@ -145,7 +145,7 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
       {white > 0 ? <AbsoluteFill style={{ background: `rgba(255,255,255,${white})` }} /> : null}
       {flash > 0 ? <AbsoluteFill style={{ background: `radial-gradient(circle, rgba(255,255,255,${flash}) 0%, rgba(200,160,255,${flash * 0.9}) 70%)` }} /> : null}
       {LINES.map((b, i) => <LineView key={i} b={b} t={t} />)}
-      {kt > 0 ? <BigText lines={TITLE.lines} k={kt} dy={t < 26.2 ? 300 : 0} /> : null}{/* [MEJORAS capa 7] plano 18 (25,4–26,2): título sobre el suelo vacío del tercio inferior (centrado tapaba el pecho del Padre); en el corte a 19 vuelve al centro */}
+      {kt > 0 ? <BigText lines={TITLE.lines} k={kt} dy={t < 26.2 ? 360 : 0} /> : null}{/* [MEJORAS capa 7] plano 18 (25,4–26,2): título sobre el suelo vacío del tercio inferior, por debajo de los pies del Padre ([cierre cocina] 300→360: a 300 pisaba sus piernas; borde de abajo a 54 px); en el corte a 19 vuelve al centro */}
     </AbsoluteFill>
   );
 };

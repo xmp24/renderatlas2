@@ -46,9 +46,6 @@ export class WorldMente {
     // cocina horneada: luz de luz.json (sol dinámico, sin hemisférica ni IBL difuso en los estáticos: ya van en los lightmaps)
     this.baked = !!this.set && !imag;
     if (this.set && !this.envReady) { applyEnv(this.set, prepEnv(gl)); this.envReady = true; }
-    // [cierre cocina] planos cerrados del salón 20–25 (27,8–37,3): la sombra de las lamas de la persiana y del ficus dejaba manchas en caras y pelo
-    // (están fundidas en los atlas, no se pueden quitar por objeto). Se suaviza la sombra del sol solo ahí; el general 19 (franjas del suelo) y ≥ 37,3 igual.
-    this.env.sun.shadow.intensity = this.baked && t >= 27.8 && t < 37.3 ? 0.35 : 1;
     if (this.baked) {
       const L = COCINA_LUZ, s = L.sol, oc = s.sombra.camara_orto, sun = this.env.sun;
       scene.environment = null;

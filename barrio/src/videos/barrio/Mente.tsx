@@ -108,7 +108,8 @@ const LineView: React.FC<{ b: Line; t: number }> = ({ b, t }) => {
   if (t < b.t0 || t > b.t1) return null;
   const kin = Math.min(1, (t - b.t0) / 0.25), kout = Math.min(1, (b.t1 - t) / 0.15), s = 0.4 + 0.6 * ease(kin);
   const a = project(t, anchorOf(b, t)); if (!a.front) return null;
-  const Wd = Math.min(760, 260 + b.text.length * 15), x = Math.max(30 + Wd / 2, Math.min(1890 - Wd / 2, a.x));
+  const mx = b.t0 < 37.3 ? 1920 * 0.04 + 10 : 30;   // [cierre cocina] ≥ 4 % (+ sombra de 7 px) también a los lados en 0–37; ≥ 37,3 s sin cambios
+  const Wd = Math.min(760, 260 + b.text.length * 15), x = Math.max(mx + Wd / 2, Math.min(1920 - mx - Wd / 2, a.x));
   // [MEJORAS capa 7] margen seguro: el bocadillo COMPLETO (texto entero, no el tecleado) y su etiqueta quedan ≥ 4 % por debajo del borde de arriba
   // (antes y ≥ 250 fijo: el de 3 líneas de la Abuela salía cortado por arriba y sin etiqueta). Alto estimado: borde + relleno + etiqueta + líneas.
   const thk = !!b.think, fsz = thk ? 40 : 42, cpl = Math.max(8, Math.floor((Wd - (thk ? 80 : 64)) / (fsz * 0.58))), nl = Math.ceil((b.text.length * 1.05) / cpl);   // medido: 82 car. = 3 líneas, 32 car. = 2

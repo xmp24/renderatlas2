@@ -62,8 +62,8 @@ export const SHOTS: Shot[] = [
   { id: "05_dos_este_ofrece", t0: 4.95, t1: 7.1, tipo: "fijo", escala: "PM", ver: ["abuela", "nico_k"], nota: "\"¿Quieres otra magdalena, cariño?\": la mano que ofrece y la de Nico congelada; traga saliva (6,2)",
     a: () => encuadraDos({ a: H("nico_k", 6), b: H("abuela", 6), yaw: 100, pitch: 8, fov: 44, ancho: 0.8, sy: 0.12 }) },
   { id: "06_push_abuela_atrevete", t0: 7.1, t1: 8.72, tipo: "push", m0: 7.22, escala: "PP", ver: ["abuela"], nota: "\"Atrévete.\": push-in 46 f (0,41,0,26,0,67,0,99) y hold",
-    a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }),
-    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, -0.06, 41); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)   // [MEJORAS capa 7] sy 0,3→−0,06 y fov 37→41: al final del push se cortaba la coronilla (el moño sube ~0,4 m sobre el punto de cabeza)
+    a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.7, sx: 0.05, sy: 0.1 }),
+    b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.7, sx: -0.1, sy: 0.1 }); return apunta(c.pos, H("abuela", 7.9), -0.08, -0.15, 36); } },   // [cierre cocina] cámara 1,2→1,7 m, inicio sy 0,3→0,1, final sy −0,15 y fov 36 (push 44→36): a 1,2 m el moño y la horquilla se salían por arriba al inicio y al final   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)   // [MEJORAS capa 7] sy 0,3→−0,06 y fov 37→41: al final del push se cortaba la coronilla (el moño sube ~0,4 m sobre el punto de cabeza)
   { id: "07_inserto_mano", t0: 8.72, t1: 9.45, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.018 }, escala: "inserto", nota: "inserto: la mano temblando a 9 cm de la magdalena → la retira (9,0)",
     a: { pos: h(4.12, 1.14, 2.08), at: h(3.16, 0.84, 2.38), fov: 24 } },   // [QA capa 7] antes at (3.18,0.86,2.3) fov 28: media cara de Nico en la esquina sup. dcha.
   // ===== "¿Has dicho algo?" =====

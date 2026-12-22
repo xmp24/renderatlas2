@@ -81,6 +81,7 @@ const Pops: React.FC<{t: number}> = ({t}) => (<>{T.pops.filter((p: any) => t >= 
   const rot = p.kind === 'stamp' ? -7 : (Math.sin((t - p.t0) * 3) * 1.5);
   return (
     <div key={i} style={{position: 'absolute', left: p.x * 1920, top: p.y * 1080, transform: `translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`, opacity: a, textAlign: 'center', whiteSpace: 'nowrap'}}>
+      {p.pre ? <div><div style={{display: 'inline-block', marginBottom: 16, font: '46px Lilita', color: '#fff', background: p.col, padding: '4px 26px', borderRadius: 999, boxShadow: '0 0 0 4px #fff, 0 6px 0 rgba(0,0,0,0.25)', letterSpacing: 1}}>{p.pre}</div></div> : null}
       {p.kind === 'trophy' ? (
         <div style={{display: 'flex', alignItems: 'center', gap: 14, justifyContent: 'center'}}>
           {Array.from({length: Math.min(parseInt(p.txt, 10), 7)}).map((_, j) => <div key={j} style={{transform: `scale(${back((t - p.t0 - 0.12 * j) / 0.3)}) translateY(${-6 * Math.abs(Math.sin((t - p.t0) * 4 + j))}px)`}}><Trophy s={78} /></div>)}

@@ -33,9 +33,9 @@
     "centro": [
      3.2,
      1.55,
-     2.5
+     5.2
     ],
-    "semi_ancho": 4.4,
+    "semi_ancho": 6.8,
     "near": 0.5,
     "far": 60
    }

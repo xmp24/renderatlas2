@@ -63,7 +63,7 @@ export const SHOTS: Shot[] = [
     a: () => encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }),
     b: () => { const c = encuadra({ p: H("abuela", 7.9), yaw: 135, pitch: 5, fov: 44, dist: 1.2, sx: -0.1, sy: 0.3 }); return apunta(c.pos, H("abuela", 7.9), -0.08, 0.3, 37); } },   // [capa 7 rev] el push acaba en PP (antes fov 23 a 1,2 m: cara cortada)
   { id: "07_inserto_mano", t0: 8.72, t1: 9.45, tipo: "deriva", deriva: { zoom: 0.014, pan: -0.018 }, escala: "inserto", nota: "inserto: la mano temblando a 9 cm de la magdalena → la retira (9,0)",
-    a: { pos: h(4.12, 1.14, 2.08), at: h(3.18, 0.86, 2.3), fov: 28 } },
+    a: { pos: h(4.12, 1.14, 2.08), at: h(3.16, 0.84, 2.38), fov: 24 } },   // [QA capa 7] antes at (3.18,0.86,2.3) fov 28: media cara de Nico en la esquina sup. dcha.
   // ===== "¿Has dicho algo?" =====
   { id: "08_dos_oeste_pregunta", t0: 9.45, t1: 12.15, tipo: "deriva", deriva: { zoom: -0.014, pan: 0.012 }, escala: "PM", ver: ["nico_k", "abuela"], nota: "Nico mira a los lados y pregunta; la Abuela silba mirando al techo (contraluz de la ventana)",
     a: () => encuadraDos({ a: H("nico_k", 11), b: H("abuela", 11), yaw: 75, pitch: 18, fov: 52, ancho: 0.62, sy: 0.1 }) },   // [capa 7 rev] más abierto que 05. Al ESTE del eje Nico–Abuela (antes desde el oeste: salto de eje con 05/09)

@@ -291,6 +291,9 @@ role({ id: "padre", who: "Padre", t0: 12.15, t1: 27.0,   /* [capa 7] entra en es
   p = mix(p, { armL: [(8 + 14 * ph) * pat, (22 + 8 * ph) * pat], foreL: [(-55 - 25 * Math.max(0, ph)) * pat, 0], armR: [(8 - 14 * ph) * pat, (-22 - 8 * ph) * pat], foreR: [(-55 - 25 * Math.max(0, -ph)) * pat, 0] });
   p = mix(p, { head: [12 * pat + 20 * win(t, 17.3, 17.95, 0.1, 0.12), kf(t, [[16.05, 0], [16.13, -35, "out"], [16.5, -35], [16.58, 30, "out"], [16.95, 30], [17.03, 0, "out"]]) * pat, 0],
     lean: 26 * win(t, 17.3, 17.95, 0.1, 0.12), browTilt: 0 });
+  // [QA capa 7] "cheat" a cámara en el plano 12 (17,25–19,0, cámara al sur): gira la cabeza 34° hacia su izquierda (sur) y la ladea;
+  // así se le ve la cara al palparse y en el hold congelado (antes solo la silueta). El cambio cae en los cortes 17,25 y 19,0.
+  if (t >= 17.25 && t < 19.0) p = mix(p, { head: [-6, 34, 6] });
   // se queda congelado a mitad de palmada cuando Nico habla (19,05), gira la cabeza a Nico, mira el cinturón, doble toma
   const toN = kf(t, [[19.05, 0], [19.3, 1, "out"], [19.45, 1], [19.5, 0.2, "out"], [19.72, 0.2], [19.78, 0.9, "out"], [19.86, 0.9], [19.92, 0.2, "out"], [20.3, 0.2], [20.5, 0.8, "io"]]);
   const down = kf(t, [[19.42, 0], [19.5, 1, "out"], [19.72, 1], [19.78, 0, "out"], [19.86, 0], [19.92, 1, "out"], [20.15, 1], [20.4, 0, "io"]]);

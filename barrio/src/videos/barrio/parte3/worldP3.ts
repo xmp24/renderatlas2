@@ -79,7 +79,7 @@ export class WorldP3 {
     if (this.keys.visible && pf) { this.keys.position.copy(pf.world("mano_L", [0, -0.075, 0.01])); this.keys.scale.setScalar(1.6); this.keys.rotation.set(0, pf.root.rotation.y, Math.sin(t * 9) * 0.35); }
     // migas en la barbilla de la Abuela
     const af = this.figs.get("abuela7"); this.crumbs.visible = !!af && af.root.visible;
-    if (this.crumbs.visible && af) this.crumbs.children.forEach((m, i) => { m.position.copy(af.world("cabeza", [(i - 2.5) * 0.02, 0.035 - (i % 3) * 0.012, 0.172 - Math.abs(i - 2.5) * 0.008])); m.scale.setScalar(0.007 + (i % 3) * 0.002); m.rotation.set(i, i * 2, 0); });
+    if (this.crumbs.visible && af) this.crumbs.children.forEach((m, i) => { m.position.copy(af.world("cabeza", [(i - 2.5) * 0.02, 0.07 - (i % 3) * 0.01, 0.168 - Math.abs(i - 2.5) * 0.008])); m.scale.setScalar(0.0055 + (i % 3) * 0.0015); m.rotation.set(i, i * 2, 0); });
     const at = (id: string, node: string, off: V3 = [0, 0, 0]): V3 | null => { const f = this.figs.get(id); if (!f || !f.root.visible || !f.n[node]) return null; const w = f.world(node, off); return [w.x, w.y, w.z]; };
     this.fx.begin(); for (const e of fxAt(t, at, [cam.position.x, cam.position.y, cam.position.z])) this.fx.put(e.k, e.pos, e.size, cam, { rot: e.rot, alpha: e.alpha, add: e.add, tint: e.tint }); this.fx.end();
     // aire (rayo de sol, polvo, vapor) solo en la cocina; fuera del tramo de la estela de la parte 1 (t + 100): migas posadas, sin estela

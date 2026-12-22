@@ -102,7 +102,7 @@ const LineView: React.FC<{ b: Line; t: number }> = ({ b, t }) => {
   const typed = Math.min(b.text.length, Math.ceil(((t - b.t0) / Math.max(0.5, Math.min(1.3, (b.t1 - b.t0) * 0.55))) * b.text.length));
   const ink = th ? "#3a1f7a" : "#1a1020", bg = th ? "#f1e9ff" : "#fffdf7";
   return (
-    <div style={{ position: "absolute", left: x - Wd / 2, top: y, width: Wd, transform: `translateY(-100%) translateY(-${th ? 70 : 44}px) scale(${s})`, transformOrigin: `${Wd / 2 + tailX}px 115%`, opacity: kout }}>
+    <div style={{ position: "absolute", zIndex: 5, left: x - Wd / 2, top: y, width: Wd, transform: `translateY(-100%) translateY(-${th ? 70 : 44}px) scale(${s})`, transformOrigin: `${Wd / 2 + tailX}px 115%`, opacity: kout }}>
       <div style={{ background: bg, border: `6px solid ${ink}`, borderRadius: th ? 60 : 30, padding: th ? "18px 34px 22px" : "16px 26px 20px", boxShadow: th ? "0 0 40px rgba(150,90,255,0.65), 7px 10px 0 rgba(20,8,40,0.45)" : "7px 10px 0 rgba(10,6,16,0.5)", position: "relative" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
           <div style={{ fontFamily: "Archivo Black", fontSize: 24, color: "#fff", background: COL[b.who] ?? "#333", padding: "3px 12px", borderRadius: 9, border: `3px solid ${ink}` }}>{b.who}</div>
@@ -128,13 +128,15 @@ const MurmurView: React.FC<{ m: Murmur; t: number; i: number }> = ({ m, t, i }) 
   else { px = m.sx! * 1920; py = m.sy! * 1080; }
   const f = (t - m.t0) * 60, fo = (t1 - t) * 60;
   const sc = (f < 4 ? 0.3 + 0.7 * f / 4 : f < 7 ? 1 + 0.12 * (f - 4) / 3 : f < 10 ? 1.12 - 0.12 * (f - 7) / 3 : 1) * (fo < 6 ? Math.max(0.2, fo / 6) : 1);
-  const W = 120 + m.text.length * 15, Hh = 86;
+  const W = 64 + m.text.length * 19, Hh = 86, OV = 1.13;   // ancho medido (Archivo Black 30 px ≈ 19 px/carácter + relleno); OV = rebote del pop
   px += Math.sin(t * 2.3 + i) * 10; py += Math.cos(t * 1.9 + i * 2) * 6;
-  const x = Math.max(MX + W / 2, Math.min(1920 - MX - W / 2, px)), y = Math.max(MY + Hh / 2, Math.min(1080 - MY - Hh / 2, py));
+  const x = Math.max(MX + (W * OV) / 2 + 6, Math.min(1920 - MX - (W * OV) / 2 - 6, px)), y = Math.max(MY + (Hh * OV) / 2 + 6, Math.min(1080 - MY - (Hh * OV) / 2 - 6, py));
+  // el bocadillo de Nico («¡Fuera de mi cabeza!», franja superior central) va encima y legible: las nubes que caen debajo se apartan y se atenúan
+  const nico = t > 13.95 && t < 15.65, under = nico && Math.abs(x - 960) < 360 + W / 2 && y < 330 + Hh / 2;
   return (
-    <div style={{ position: "absolute", left: x - W / 2, top: y - Hh / 2, width: W, height: Hh, transform: `scale(${sc}) rotate(${Math.sin(i * 1.7) * 3}deg)`, opacity: Math.min(1, f / 3, Math.max(0, fo) / 4) * 0.97,
+    <div style={{ position: "absolute", left: x - W / 2, top: y - Hh / 2, width: W, height: Hh, transform: `scale(${sc}) rotate(${Math.sin(i * 1.7) * 3}deg)`, opacity: Math.min(1, f / 3, Math.max(0, fo) / 4) * (under ? 0.25 : 0.97), zIndex: 1,
       background: "#f1e9ff", border: "5px solid #3a1f7a", borderRadius: 46, boxShadow: "0 0 26px rgba(150,90,255,0.6), 5px 7px 0 rgba(20,8,40,0.4)", display: "flex", alignItems: "center", justifyContent: "center",
-      fontFamily: "Archivo Black", fontSize: 30, color: "#3a1f7a", whiteSpace: "nowrap" }}>{m.text}</div>
+      fontFamily: "Archivo Black", fontSize: 30, color: "#3a1f7a", whiteSpace: "nowrap", overflow: "hidden" }}>{m.text}</div>
   );
 };
 const BigText: React.FC<{ lines: string[]; k: number }> = ({ lines, k }) => (

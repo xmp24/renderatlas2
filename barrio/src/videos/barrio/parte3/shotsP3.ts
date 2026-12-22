@@ -83,7 +83,7 @@ export const SHOTS: Shot[] = [
     a: () => encuadra({ p: H("abuela7", 39.0), yaw: 165, pitch: 4, fov: 32, dist: 1.85, sy: 0.08 }) }),
   S({ id: "713_zoom_migas", t0: 40.4, t1: 41.4, tipo: "zoomBrusco", m0: 40.42, escala: "PPP", nota: "zoom brusco a las migas de la barbilla",
     a: () => encuadra({ p: H("abuela7", 40.8), yaw: 178, pitch: -4, fov: 34, dist: 1.35, sy: 0.15 }),
-    b: () => { const c = encuadra({ p: H("abuela7", 40.8), yaw: 178, pitch: -4, fov: 34, dist: 1.35, sy: 0.15 }); return apunta(c.pos, add(H("abuela7", 40.8), [0, -0.13, 0.05]), 0, 0, 13); } }),
+    b: () => { const c = encuadra({ p: H("abuela7", 40.8), yaw: 178, pitch: -4, fov: 34, dist: 1.35, sy: 0.15 }); return apunta(c.pos, add(H("abuela7", 40.8), [0, -0.06, 0]), 0, -0.12, 22); } }),
   S({ id: "714_PP_nico_poker", t0: 41.4, t1: 42.7, tipo: "deriva", deriva: { zoom: 0.014 }, escala: "PP", ver: ["nico7"], nota: "Nico la mira, cara de póker",
     a: () => encuadra({ p: H("nico7", 42.0), yaw: 60, pitch: 2, fov: 30, dist: 1.3, sy: 0.2 }) }),
   S({ id: "715_OTS_abuela_gato", t0: 42.7, t1: 44.4, tipo: "fijo", escala: "OTS", ver: ["abuela7"], nota: "\"Habrá sido el gato.\"",

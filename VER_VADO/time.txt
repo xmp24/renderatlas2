@@ -1,0 +1,1 @@
+VER_VADO load=0.6s render=121.8s threads=4 spp=32 1280x720

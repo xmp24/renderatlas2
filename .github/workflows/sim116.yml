@@ -1,0 +1,41 @@
+name: sim116
+run-name: sim116
+on: {push: {branches: [sim116]}}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: '${{ steps.p.outputs.m }}', tag: '${{ steps.p.outputs.tag }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - id: p
+        run: |
+          echo "m=$(jq -c .jobs plan.json)" >> $GITHUB_OUTPUT; echo "tag=$(jq -r .tag plan.json)" >> $GITHUB_OUTPUT
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {j: '${{ fromJSON(needs.plan.outputs.m) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/pip, key: pip-bpy-4.5.18}
+      - run: |
+          pip install -q bpy==4.5.18 "numpy<2"
+          sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 xvfb libgl1-mesa-dri >/dev/null
+      - name: Render
+        env: {SHOT: '${{ matrix.j.shot }}', A: '${{ matrix.j.a }}', B: '${{ matrix.j.b }}', FR: '${{ matrix.j.frames }}', SPP: '${{ matrix.j.spp }}', W: '${{ matrix.j.w }}', ENG: '${{ matrix.j.engine }}', ID: '${{ matrix.j.id }}'}
+        run: |
+          set -eo pipefail
+          nproc; grep -m1 'model name' /proc/cpuinfo; F="${FR:-$A-$B}"; mkdir -p f out/$ID
+          for try in 1 2; do ${ENG:+xvfb-run -a} python scripts/render.py --shot $SHOT --frames $F --w ${W:-1280} --spp ${SPP:-12} ${ENG:+--engine $ENG} --out f 2>&1 | grep -E "BUILD|FRAME|rror|File " | tee -a out/$ID/log.txt && break; done
+          openssl rand -hex 32 > k.txt; openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out out/$ID/k.enc
+          if [ -n "$FR" ]; then tar cf s.bin f; else ffmpeg -v error -framerate 60 -start_number $A -i f/${SHOT}_%05d.png -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv s.mp4; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 s.mp4); [ "$n" = $((B-A+1)) ]; mv s.mp4 s.bin; fi
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in s.bin -out out/$ID/seg.bin; rm k.txt s.bin
+      - run: |
+          cd out && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm seg
+          for t in 1 2 3 4 5 6 7 8; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out-${{ needs.plan.outputs.tag }}-${{ matrix.j.id }} && exit 0; sleep $((t*6+RANDOM%10)); done; exit 1

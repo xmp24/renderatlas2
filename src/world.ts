@@ -1,4 +1,5 @@
-import {G, ST, BY, NBR, St, View, clamp, ss, hash, outAt, lineAt} from './data';
+import {T, G, ST, BY, NBR, St, View, clamp, ss, hash, outAt, lineAt} from './data';
+export type Simp = boolean | number;
 export type Dem = {h: Float32Array; gw: number; gh: number; g: number; shade: HTMLImageElement};
 export const DEM: Record<string, Dem> = {};
 // 8 warm land colours, assigned greedily so that neighbours differ (no blues: blue is always water)
@@ -21,7 +22,7 @@ const ocean = (ctx: CanvasRenderingContext2D, w: number, h: number, v: View, t: 
     ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 9, y - 8, x + 18, y); ctx.quadraticCurveTo(x + 27, y + 8, x + 36, y); ctx.stroke(); }
 };
 // draws one projected world (us / ak / hi) in ctx (size w x h) with the sea at `ft` feet
-export const drawWorld = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: number, v: View, t: number, ft: number, simple = false) => {
+export const drawWorld = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: number, v: View, t: number, ft: number, simple: Simp = false) => {
   const d = DEM[wid], W = G.worlds[wid], z = v[2], b = buf(wid, w, h); const ox = w / 2 - v[0] * z, oy = h / 2 - v[1] * z;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ocean(ctx, w, h, v, t);
   const L = b.land.getContext('2d')!; L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.globalAlpha = 1; L.clearRect(0, 0, w, h); L.setTransform(z, 0, 0, z, ox, oy);
@@ -67,27 +68,27 @@ const motion = (st: string, t: number, sd: number) => { const s = (f: number, p 
   switch (st) { case 'tick': return [0, -1.5 * Math.abs(s(1.1)), 0.05 * Math.tanh(4 * s(1.1))]; case 'wobble': return [2 * s(1.3, 0.5), 0, 0.1 * s(1.3)]; case 'jump': return [0, -8 * Math.abs(s(1.5)), 0.04 * s(0.75)]; case 'heavy': return [0, 2 * s(0.4), 0.04 * s(0.4)];
     case 'sway': return [3 * s(0.6), 0, 0.07 * s(0.6)]; case 'bounce': return [0, -5 * Math.abs(s(1.9)), 0.03 * s(0.9)]; case 'groove': return [4 * s(0.9), -2 * Math.abs(s(1.8)), 0.06 * s(1.8)]; case 'samba': return [3 * s(1.2), -4 * Math.abs(s(2.4)), 0.06 * s(1.2)]; case 'swagger': return [5 * s(0.7), 0, 0.08 * s(0.7)]; }
   return [0, 3 * s(0.4), 0.03 * s(0.3)]; };
-export const faceAt = (s: St, v: View, w: number, h: number, t: number, ft: number, simple: boolean) => {
+export const faceAt = (s: St, v: View, w: number, h: number, t: number, ft: number, simple: Simp) => {
   const z = v[2]; const sp = lineAt(t); const talk = !!(sp && sp.st === s.k); const r = ft / s.ft; const q = ss(r, 0.3, 0.92); // the face retreats to the last dry land: the summit
   const x = (s.lp[0] + (s.pk[0] - s.lp[0]) * q - v[0]) * z + w / 2, y = (s.lp[1] + (s.pk[1] - s.lp[1]) * q - v[1]) * z + h / 2;
-  let R = Math.min(s.lr * 0.52, 46) * z * (simple ? 2.1 : 1); R = Math.min(R, 62); R = R + (Math.min(R, 26) - R) * q * 0.8;
+  let R = Math.min(s.lr * 0.52, 46) * z * (typeof simple === 'number' ? simple : simple ? 2.1 : 1); R = Math.min(R, 62); const big = t > T.smp ? clamp(z / 1.45, 1, 1.75) * ss(t, T.smp, T.smp + 1) + 1 - ss(t, T.smp, T.smp + 1) : 1; const tg = Math.max(Math.min(R, 26 * big), t > T.smp ? 13 * big : 0); R = R + (tg - R) * q * 0.8;
   if (talk) { const a = clamp(Math.min((t - sp.t0 + 0.05) / 0.22, (sp.t1 + 0.1 - t) / 0.22)); R += (Math.max(R, 40) - R) * a; }
   return {x, y, R, r, q, talk, sp};
 };
-const drawFaces = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: number, v: View, t: number, ft: number, simple: boolean) => {
+const drawFaces = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: number, v: View, t: number, ft: number, simple: Simp) => {
   ctx.setTransform(1, 0, 0, 1, 0, 0); const sp = lineAt(t); let sx = 0, sy = 0, has = false; if (sp && BY[sp.st].w === wid) { const f = faceAt(BY[sp.st], v, w, h, t, ft, simple); sx = f.x; sy = f.y; has = true; }
   const list = ST.filter((s) => s.w === wid).sort((a, b) => (sp && sp.st === a.k ? 1 : sp && sp.st === b.k ? -1 : b.lr - a.lr));
   for (const s of list) {
     const f = faceAt(s, v, w, h, t, ft, simple); let {x, y, R} = f; const o = outAt[s.k]; if (R < 5.5 || x < -90 || x > w + 90 || y < -90 || y > h + 90) continue;
     const sd = hash(s.k); const m = motion(ST_MOVE[s.k] || KINDS[Math.floor(sd * 7)], t, sd), am = clamp(R / 30) * (f.talk ? 1 : 0.55); const panic = ss(f.r, 0.8, 1), worry = ss(f.r, 0.4, 0.8);
     x += m[0] * am + panic * 1.6 * Math.sin(t * 43 + sd * 9); y += m[1] * am + panic * 1.2 * Math.sin(t * 37 + sd * 5); let al = 1;
-    if (o !== undefined && t >= o) { const u = t - o; if (u > 1.5) continue; y += 16 * u + 26 * u * u; al = clamp((1.5 - u) / 0.9); ctx.strokeStyle = `rgba(230,250,255,${0.8 * (1 - u / 1.5)})`; ctx.lineWidth = 4; for (const e of [0, 0.35]) if (u > e) { ctx.beginPath(); ctx.ellipse(f.x, f.y + 12, (u - e) * 90 + R * 0.6, (u - e) * 34 + R * 0.25, 0, 0, 6.2832); ctx.stroke(); }
-      for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(f.x + Math.sin(i * 2.4 + u * 5) * R * 0.8, f.y + 20 - u * (26 + 9 * i), 3 + (i % 3) * 2, 0, 6.2832); ctx.stroke(); } }
+    if (o !== undefined && t >= o) { const u = t - o; if (f.talk) { al = 0.9; } else { if (u > 1.5) continue; y += 16 * u + 26 * u * u; al = clamp((1.5 - u) / 0.9); }  if (u <= 1.5) { ctx.strokeStyle = `rgba(230,250,255,${0.8 * (1 - u / 1.5)})`; ctx.lineWidth = 4; for (const e of [0, 0.35]) if (u > e) { ctx.beginPath(); ctx.ellipse(f.x, f.y + 12, (u - e) * 90 + R * 0.6, (u - e) * 34 + R * 0.25, 0, 0, 6.2832); ctx.stroke(); }
+      for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(f.x + Math.sin(i * 2.4 + u * 5) * R * 0.8, f.y + 20 - u * (26 + 9 * i), 3 + (i % 3) * 2, 0, 6.2832); ctx.stroke(); } } }
     const per = 2.4 + 2.6 * sd, ph = (t + sd * 7) % per, bl = ph < 0.14 ? Math.sin((ph / 0.14) * Math.PI) : 0;
     let lk = [Math.sin(t * 0.7 + sd * 9) * 0.5, 0.25 + Math.sin(t * 0.5 + sd * 5) * 0.4]; if (has && !f.talk) { const dx = sx - x, dy = sy - y, e = Math.hypot(dx, dy) || 1; lk = [dx / e, dy / e]; }
     ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.rotate(m[2] * am);
     if (f.q > 0.55) { ctx.beginPath(); ctx.arc(0, 0, R * 1.12, 0, 6.2832); ctx.globalAlpha = al * ss(f.q, 0.55, 0.9); ctx.fillStyle = COL[s.k]; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, R * 0.12); ctx.stroke(); ctx.globalAlpha = al; } // tiny island ball
-    face(ctx, R, lk, bl, f.talk ? (parseInt(f.sp.mouth[Math.floor((t - f.sp.t0) * 60)] || '0', 10) / 9) : 0, f.talk, worry, panic, o !== undefined && t >= o); ctx.restore();
+    face(ctx, R, lk, bl, f.talk ? (parseInt(f.sp.mouth[Math.floor((t - f.sp.t0) * 60)] || '0', 10) / 9) : 0, f.talk, worry, panic, o !== undefined && t >= o && !f.talk); ctx.restore();
     if (panic > 0.3 && !(o !== undefined && t >= o)) { for (const g of [-1, 1]) { const u = (t * 1.6 + (g > 0 ? 0.5 : 0)) % 1; ctx.fillStyle = `rgba(150,225,255,${1 - u})`; ctx.beginPath(); ctx.arc(x + g * R * (0.9 + u * 0.7), y - R * (0.7 + u * 0.5) + u * u * R, Math.max(2, R * 0.13), 0, 6.2832); ctx.fill(); } }
   }
 };

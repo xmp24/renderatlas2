@@ -1,3 +1,4 @@
 # shots after the first 85 s. id: (module, scene, first frame, last+1, offset) - scene time starts at 0 in every shot. Frame numbers follow guion_20min.md
-def S_(mod, sn, a, b): return (mod, sn, round(a * 60), round(b * 60), a)
-SHOTS8 = {'n03': S_('sc_new', 'airport', 104, 114), 'n09': S_('sc_new', 'farm', 163, 173), 'n14': S_('sc_new', 'dam', 216, 226), 'n15': S_('sc_paris', 'W', 226, 237), 'n22': S_('sc_new', 'colony', 295, 306), 'n27': S_('sc_new', 'solar', 347, 358)}
+B8 = [85, 95, 104, 114, 123, 132, 142, 153, 163, 173, 185, 195, 206, 216, 226, 237, 246, 257, 266, 275, 286, 295, 306, 316, 326, 337, 347, 358, 368, 380, 391, 402, 413, 424, 434, 445, 455, 466, 473, 480]
+SC8 = 'c:home m:cables n:airport m:turn c:hospital c:market m:fuel c:bikes c:farm m:gulf c:convoy c:rig m:year1 n:dam p:W m:nightw c:maproom m:rule c:queue c:leave m:first n:colony c:school m:y10 c:baby c:kitchen n:solar m:grid m:y50 c:city m:y100 c:videocall c:quarant m:delay c:assembly m:y154 c:comms m:red c:phone'.split()
+SHOTS8 = {f'n{i + 1:02d}': (dict(c='sc_ch', m='sc_map8', n='sc_new', p='sc_paris')[s[0]], s[2:], B8[i] * 60, B8[i + 1] * 60, B8[i]) for i, s in enumerate(SC8)}

@@ -1,7 +1,7 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
 import {AbsoluteFill, useCurrentFrame, staticFile, delayRender, continueRender} from 'remotion';
 import {T, G, LO, View, camAt, clamp, ss, yearAt, lostNow} from './data';
-import {IMG, drawMap, drawInset, lostFace} from './map';
+import {IMG, drawThumb, drawMap, drawInset, lostFace} from './map';
 import {Cards, INK, YEL, RED, back, win, stroke} from './Cards';
 const loadImg = (s: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = staticFile(s); });
 let loaded = false; const useImgs = () => { const [ok, set] = useState(loaded); const [h] = useState(() => (loaded ? null : delayRender('img', {timeoutInMilliseconds: 120000}))); useLayoutEffect(() => { if (loaded) { if (h !== null) continueRender(h); return; } (async () => { for (const k of ['us', 'ak', 'hi']) IMG[k] = await loadImg(`shade_${k}.jpg`); loaded = true; set(true); if (h !== null) continueRender(h); })(); }, []); return ok; };
@@ -33,3 +33,6 @@ export const Main: React.FC = () => { const f = useCurrentFrame(), t = f / 60, v
     <Pins t={t} v={v} /><Insets t={t} /><Glitch t={t} /><Rewind t={t} /><HUD t={t} /><Cards t={t} /><Bubble t={t} v={v} /><Captions t={t} />
     {t >= q ? <div style={{position: 'absolute', left: 340, right: 20, bottom: 60, textAlign: 'center', transform: `scale(${back((t - q) / 0.35)})`}}><span style={{font: '86px Lilita', whiteSpace: 'nowrap', color: '#fff', textShadow: stroke(6) + ', 0 10px 0 rgba(0,0,0,0.35)'}}>WHICH ONE WOULD <span style={{color: YEL}}>YOU</span> BRING BACK?</span></div> : null}
     <div style={{position: 'absolute', right: 26, bottom: 16, font: '600 20px Fredoka', color: 'rgba(255,255,255,0.8)', textShadow: '0 2px 3px rgba(0,0,0,0.6)', opacity: win(t, T.cases[0].a, q)}}>Historical borders are approximate</div></AbsoluteFill>; };
+
+export const Thumbs: React.FC = () => { const n = useCurrentFrame(); return <AbsoluteFill><Cv w={1920} h={1080} draw={(c) => drawThumb(c, n)} /><AbsoluteFill style={{background: 'linear-gradient(rgba(4,16,30,0.62), rgba(4,16,30,0) 34%)'}} />
+  {n === 2 ? <div style={{position: 'absolute', left: 1080, top: 560, width: 760, transform: 'rotate(-6deg)', background: '#1F5FA8', borderRadius: 44, boxShadow: `0 0 0 14px ${INK}, 0 30px 0 10px rgba(0,0,0,0.35)`, textAlign: 'center', padding: 22}}><div style={{border: '9px solid #fff', borderRadius: 30, padding: '20px 0 30px', position: 'relative'}}>{[[26, 24], [26, 254], [674, 24], [674, 254]].map(([x, y], i) => <div key={i} style={{position: 'absolute', left: x, top: y, width: 26, height: 26, borderRadius: 13, background: INK}} />)}<div style={{font: '64px Lilita', color: '#fff'}}>1939</div><div style={{font: '150px Lilita', color: YEL, lineHeight: 1, textShadow: stroke(5)}}>ABSAROKA</div></div></div> : null}</AbsoluteFill>; };

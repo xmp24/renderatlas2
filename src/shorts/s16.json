@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Lempar botol dari Bali! Hup!",
+   "voz": "Lempar botol dari Bali! Hup!"
+  },
+  {
+   "id": "l2",
+   "quien": "au",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Pasti sampai ke rumahku!",
+   "voz": "Pasti sampai ke rumahku!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.4,
+   "texto": "Lho, kok belok ke barat?",
+   "voz": "Lho, kok belok ke barat?"
+  },
+  {
+   "id": "l4",
+   "quien": "my",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Kebawa arus Samudra Hindia!",
+   "voz": "Kebawa arus Samudra Hindia!"
+  },
+  {
+   "id": "l5",
+   "quien": "id",
+   "cara": "triste",
+   "antes": 0.4,
+   "texto": "Berbulan-bulan, cuma air!",
+   "voz": "Berbulan-bulan, cuma air!"
+  },
+  {
+   "id": "l6",
+   "quien": "my",
+   "cara": "grito",
+   "antes": 0.3,
+   "texto": "Awas, badai! Botolnya muter-muter!",
+   "voz": "Awas, badai! Botolnya muter-muter!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Eh, ada pulau! Itu apa?",
+   "voz": "Eh, ada pulau! Itu apa?"
+  },
+  {
+   "id": "l8",
+   "quien": "mg",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Madagaskar! Ini botol siapa?",
+   "voz": "Madagaskar! Ini botol siapa?"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.1,
+   "texto": "Punyaku! Ada suratnya!",
+   "voz": "Punyaku! Ada suratnya!"
+  },
+  {
+   "id": "l10",
+   "quien": "mg",
+   "cara": "duda",
+   "antes": 0.3,
+   "texto": "Tulisannya… balikin sandalku?",
+   "voz": "Tulisannya… balikin sandalku?"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.2,
+   "texto": "Ini simulasi, tapi arusnya nyata!",
+   "voz": "Ini simulasi, tapi arusnya nyata!"
+  },
+  {
+   "id": "l12",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.2,
+   "texto": "Batu Krakatau pernah sampai Afrika!",
+   "voz": "Batu Krakatau pernah sampai Afrika!"
+  },
+  {
+   "id": "l13",
+   "quien": "mg",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kamu mau tulis pesan apa?",
+   "voz": "Kamu mau tulis pesan apa?"
+  }
+ ]
+}

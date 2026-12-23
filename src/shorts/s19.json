@@ -1,0 +1,100 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "us",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Salju? Di bulan Juni?",
+   "voz": "Salju? Di bulan Juni?"
+  },
+  {
+   "id": "l2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Tahun 1816. Musim panas hilang.",
+   "voz": "Tahun 1816. Musim panas hilang."
+  },
+  {
+   "id": "l3",
+   "quien": "fr",
+   "cara": "triste",
+   "antes": 0.3,
+   "texto": "Panen kami gagal semua!",
+   "voz": "Panen kami gagal semua!"
+  },
+  {
+   "id": "l4",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Penyebabnya? Jauh di Sumbawa.",
+   "voz": "Penyebabnya? Jauh di Sumbawa."
+  },
+  {
+   "id": "l5",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.4,
+   "texto": "Gunung Tambora, April 1815.",
+   "voz": "Gunung Tambora, April 1815."
+  },
+  {
+   "id": "l6",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.6,
+   "texto": "Letusan terbesar yang pernah tercatat.",
+   "voz": "Letusan terbesar yang pernah tercatat."
+  },
+  {
+   "id": "l7",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Puncaknya hilang seribu empat ratus meter!",
+   "voz": "Puncaknya hilang seribu empat ratus meter!"
+  },
+  {
+   "id": "l8",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Debunya menutupi langit dunia.",
+   "voz": "Debunya menutupi langit dunia."
+  },
+  {
+   "id": "l9",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Bumi mendingin sekitar setengah derajat.",
+   "voz": "Bumi mendingin sekitar setengah derajat."
+  },
+  {
+   "id": "l10",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.4,
+   "texto": "Puluhan ribu orang meninggal.",
+   "voz": "Puluhan ribu orang meninggal."
+  },
+  {
+   "id": "l11",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.4,
+   "texto": "Satu gunung, mengubah seluruh dunia.",
+   "voz": "Satu gunung, mengubah seluruh dunia."
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "neutral",
+   "antes": 0.4,
+   "texto": "Kamu sudah tahu cerita Tambora?",
+   "voz": "Kamu sudah tahu cerita Tambora?"
+  }
+ ]
+}

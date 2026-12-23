@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Sabang ke Merauke! Siap, mulai!",
+   "voz": "Sabang ke Merauke! Siap, mulai!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Aku naik kereta cepat!",
+   "voz": "Aku naik kereta cepat!"
+  },
+  {
+   "id": "l3",
+   "quien": "sg",
+   "cara": "chulo",
+   "antes": 0.15,
+   "texto": "Pesawat, dong! Lebih gampang!",
+   "voz": "Pesawat, dong! Lebih gampang!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.15,
+   "texto": "Aku teriak saja! Meraukeee!",
+   "voz": "Aku teriak saja! Meraukeee!"
+  },
+  {
+   "id": "l5",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Hah? Teriakanmu ikut lomba?",
+   "voz": "Hah? Teriakanmu ikut lomba?"
+  },
+  {
+   "id": "l6",
+   "quien": "ast",
+   "cara": "pasota",
+   "antes": 0.2,
+   "texto": "Stasiun luar angkasa, permisi!",
+   "voz": "Stasiun luar angkasa, permisi!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.2,
+   "texto": "Sebelas menit? Curang!",
+   "voz": "Sebelas menit? Curang!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.5,
+   "texto": "Teriakanku sampai! Empat jam!",
+   "voz": "Teriakanku sampai! Empat jam!"
+  },
+  {
+   "id": "l9",
+   "quien": "sg",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Pesawat, enam jam sepuluh menit!",
+   "voz": "Pesawat, enam jam sepuluh menit!"
+  },
+  {
+   "id": "l10",
+   "quien": "my",
+   "cara": "triste",
+   "antes": 0.15,
+   "texto": "Keretaku masih di Kalimantan!",
+   "voz": "Keretaku masih di Kalimantan!"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Kereta cepat, lima belas jam!",
+   "voz": "Kereta cepat, lima belas jam!"
+  },
+  {
+   "id": "l12",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Itu pun kalau relnya ada!",
+   "voz": "Itu pun kalau relnya ada!"
+  },
+  {
+   "id": "l13",
+   "quien": "au",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kamu pilih naik apa?",
+   "voz": "Kamu pilih naik apa?"
+  }
+ ]
+}

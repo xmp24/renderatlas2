@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Ke Kalimantan, jalan kaki saja!",
+   "voz": "Ke Kalimantan, jalan kaki saja!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.3,
+   "texto": "Lewat laut? Basah, dong!",
+   "voz": "Lewat laut? Basah, dong!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Mundur dulu, dua puluh ribu tahun!",
+   "voz": "Mundur dulu, dua puluh ribu tahun!"
+  },
+  {
+   "id": "l4",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.6,
+   "texto": "Lho, lautnya surut!",
+   "voz": "Lho, lautnya surut!"
+  },
+  {
+   "id": "l5",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Seratus dua puluh meter lebih rendah!",
+   "voz": "Seratus dua puluh meter lebih rendah!"
+  },
+  {
+   "id": "l6",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Ini daratan semua?",
+   "voz": "Ini daratan semua?"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Namanya Sundaland!",
+   "voz": "Namanya Sundaland!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Hai, gajah! Permisi, ya!",
+   "voz": "Hai, gajah! Permisi, ya!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.4,
+   "texto": "Dua belas hari, sampai Banjarmasin!",
+   "voz": "Dua belas hari, sampai Banjarmasin!"
+  },
+  {
+   "id": "l10",
+   "quien": "my",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Aku juga nyambung ke Sumatra!",
+   "voz": "Aku juga nyambung ke Sumatra!"
+  },
+  {
+   "id": "l11",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Eh, es mencair! Airnya naik!",
+   "voz": "Eh, es mencair! Airnya naik!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.2,
+   "texto": "Cepat pulang! Banjir!",
+   "voz": "Cepat pulang! Banjir!"
+  },
+  {
+   "id": "l13",
+   "quien": "th",
+   "cara": "feliz",
+   "antes": 0.6,
+   "texto": "Kalau masih nyambung, mau ke mana?",
+   "voz": "Kalau masih nyambung, mau ke mana?"
+  }
+ ]
+}

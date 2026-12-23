@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Semua pulau, kumpul!",
+   "voz": "Semua pulau, kumpul!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Hah? Pulaunya jalan sendiri!",
+   "voz": "Hah? Pulaunya jalan sendiri!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Sumatra, geser! Jawa, masuk!",
+   "voz": "Sumatra, geser! Jawa, masuk!"
+  },
+  {
+   "id": "l4",
+   "quien": "my",
+   "cara": "enfado",
+   "antes": 0.4,
+   "texto": "Aduh! Kapalku nyangkut!",
+   "voz": "Aduh! Kapalku nyangkut!"
+  },
+  {
+   "id": "l5",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Kalimantan di tengah! Klik!",
+   "voz": "Kalimantan di tengah! Klik!"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.4,
+   "texto": "Papua, kunci terakhir!",
+   "voz": "Papua, kunci terakhir!"
+  },
+  {
+   "id": "l7",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.6,
+   "texto": "Jadi satu pulau raksasa!",
+   "voz": "Jadi satu pulau raksasa!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Hampir seluas Meksiko!",
+   "voz": "Hampir seluas Meksiko!"
+  },
+  {
+   "id": "l9",
+   "quien": "mx",
+   "cara": "duda",
+   "antes": 0.4,
+   "texto": "Eh, tetangga baru?",
+   "voz": "Eh, tetangga baru?"
+  },
+  {
+   "id": "l10",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Terus, lautnya ke mana?",
+   "voz": "Terus, lautnya ke mana?"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Aduh, ikan-ikanku protes!",
+   "voz": "Aduh, ikan-ikanku protes!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.3,
+   "texto": "Oke, balikin lagi!",
+   "voz": "Oke, balikin lagi!"
+  },
+  {
+   "id": "l13",
+   "quien": "ph",
+   "cara": "feliz",
+   "antes": 0.6,
+   "texto": "Enaknya dikasih nama apa?",
+   "voz": "Enaknya dikasih nama apa?"
+  }
+ ]
+}

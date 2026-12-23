@@ -1,0 +1,100 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0,
+   "texto": "Suara paling keras yang pernah tercatat!",
+   "voz": "Suara paling keras yang pernah tercatat!"
+  },
+  {
+   "id": "l2",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Krakatau, Agustus 1883.",
+   "voz": "Krakatau, Agustus 1883."
+  },
+  {
+   "id": "l3",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.8,
+   "texto": "Gelombang suaranya menyebar ke segala arah.",
+   "voz": "Gelombang suaranya menyebar ke segala arah."
+  },
+  {
+   "id": "l4",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Seratus enam puluh kilometer, masih seratus delapan puluh desibel!",
+   "voz": "Seratus enam puluh kilometer, masih seratus delapan puluh desibel!"
+  },
+  {
+   "id": "l5",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Tiga ribu kilometer, terdengar sampai Perth!",
+   "voz": "Tiga ribu kilometer, terdengar sampai Perth!"
+  },
+  {
+   "id": "l6",
+   "quien": "au",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Hah? Itu suara meriam?",
+   "voz": "Hah? Itu suara meriam?"
+  },
+  {
+   "id": "l7",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Bahkan sampai Pulau Rodrigues!",
+   "voz": "Bahkan sampai Pulau Rodrigues!"
+  },
+  {
+   "id": "l8",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.2,
+   "texto": "Hampir lima ribu kilometer jauhnya!",
+   "voz": "Hampir lima ribu kilometer jauhnya!"
+  },
+  {
+   "id": "l9",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Suaranya baru tiba empat jam kemudian.",
+   "voz": "Suaranya baru tiba empat jam kemudian."
+  },
+  {
+   "id": "l10",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.5,
+   "texto": "Lebih dari tiga puluh enam ribu orang meninggal.",
+   "voz": "Lebih dari tiga puluh enam ribu orang meninggal."
+  },
+  {
+   "id": "l11",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.3,
+   "texto": "Kita kenang mereka.",
+   "voz": "Kita kenang mereka."
+  },
+  {
+   "id": "l12",
+   "quien": "nar",
+   "cara": "neutral",
+   "antes": 0.5,
+   "texto": "Kamu pernah dengar cerita ini?",
+   "voz": "Kamu pernah dengar cerita ini?"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "cl",
+   "cara": "chulo",
+   "antes": 0,
+   "texto": "Aku negara terpanjang di dunia!",
+   "voz": "Aku negara terpanjang di dunia!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.3,
+   "texto": "Yakin? Sebentar, aku berdiri dulu!",
+   "voz": "Yakin? Sebentar, aku berdiri dulu!"
+  },
+  {
+   "id": "l3",
+   "quien": "cl",
+   "cara": "miedo",
+   "antes": 0.6,
+   "texto": "Negara kok bisa berdiri?!",
+   "voz": "Negara kok bisa berdiri?!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Aceh di atas, Papua di bawah!",
+   "voz": "Aceh di atas, Papua di bawah!"
+  },
+  {
+   "id": "l5",
+   "quien": "cl",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Empat ribu dua ratus tujuh puluh!",
+   "voz": "Empat ribu dua ratus tujuh puluh!"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.2,
+   "texto": "Aku? Lima ribu seratus dua puluh!",
+   "voz": "Aku? Lima ribu seratus dua puluh!"
+  },
+  {
+   "id": "l7",
+   "quien": "cl",
+   "cara": "enfado",
+   "antes": 0.3,
+   "texto": "Curang! Kamu banyak lautnya!",
+   "voz": "Curang! Kamu banyak lautnya!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Laut juga rumahku, Bro!",
+   "voz": "Laut juga rumahku, Bro!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.2,
+   "texto": "Sekarang tiduran di Amerika!",
+   "voz": "Sekarang tiduran di Amerika!"
+  },
+  {
+   "id": "l10",
+   "quien": "us",
+   "cara": "miedo",
+   "antes": 0.6,
+   "texto": "Hei! Dari pantai ke pantai!",
+   "voz": "Hei! Dari pantai ke pantai!"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Masih kelebihan, tuh!",
+   "voz": "Masih kelebihan, tuh!"
+  },
+  {
+   "id": "l12",
+   "quien": "cl",
+   "cara": "triste",
+   "antes": 0.3,
+   "texto": "Oke, kamu menang. Panjang banget!",
+   "voz": "Oke, kamu menang. Panjang banget!"
+  },
+  {
+   "id": "l13",
+   "quien": "ar",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Siapa lagi yang mau adu panjang?",
+   "voz": "Siapa lagi yang mau adu panjang?"
+  }
+ ]
+}

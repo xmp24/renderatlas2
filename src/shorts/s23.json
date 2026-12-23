@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "triste",
+   "antes": 0,
+   "texto": "Laper! Nasi buat semuanya!",
+   "voz": "Laper! Nasi buat semuanya!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Semuanya? Se-Indonesia?",
+   "voz": "Semuanya? Se-Indonesia?"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Iya! Buat sehari saja!",
+   "voz": "Iya! Buat sehari saja!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.4,
+   "texto": "Delapan puluh lima ribu ton beras!",
+   "voz": "Delapan puluh lima ribu ton beras!"
+  },
+  {
+   "id": "l5",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Itu berapa truk?",
+   "voz": "Itu berapa truk?"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Delapan ribu lima ratus truk!",
+   "voz": "Delapan ribu lima ratus truk!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.3,
+   "texto": "Antre yang rapi, ya!",
+   "voz": "Antre yang rapi, ya!"
+  },
+  {
+   "id": "l8",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Antreannya seratus kilometer!",
+   "voz": "Antreannya seratus kilometer!"
+  },
+  {
+   "id": "l9",
+   "quien": "jp",
+   "cara": "feliz",
+   "antes": 0.3,
+   "texto": "Boleh minta sepiring?",
+   "voz": "Boleh minta sepiring?"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Boleh! Lauknya apa?",
+   "voz": "Boleh! Lauknya apa?"
+  },
+  {
+   "id": "l11",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Besok ulang lagi dari awal?",
+   "voz": "Besok ulang lagi dari awal?"
+  },
+  {
+   "id": "l12",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Terus, siapa yang cuci piring?",
+   "voz": "Terus, siapa yang cuci piring?"
+  },
+  {
+   "id": "l13",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kamu makan nasi berapa kali sehari?",
+   "voz": "Kamu makan nasi berapa kali sehari?"
+  }
+ ]
+}

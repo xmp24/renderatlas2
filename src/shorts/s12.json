@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Satu hari, satu pulau! Berangkat!",
+   "voz": "Satu hari, satu pulau! Berangkat!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Semua pulau Indonesia? Serius?",
+   "voz": "Semua pulau Indonesia? Serius?"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Umurku baru dua puluh. Santai!",
+   "voz": "Umurku baru dua puluh. Santai!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.3,
+   "texto": "Bali! Lombok! Komodo!",
+   "voz": "Bali! Lombok! Komodo!"
+  },
+  {
+   "id": "l5",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.3,
+   "texto": "Sudah setahun. Berapa pulau?",
+   "voz": "Sudah setahun. Berapa pulau?"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Tiga ratus enam puluh lima!",
+   "voz": "Tiga ratus enam puluh lima!"
+  },
+  {
+   "id": "l7",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.1,
+   "texto": "Masih tujuh belas ribu lagi!",
+   "voz": "Masih tujuh belas ribu lagi!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "triste",
+   "antes": 0.4,
+   "texto": "Umur empat puluh… lututku!",
+   "voz": "Umur empat puluh… lututku!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.4,
+   "texto": "Umur enam puluh… mana kacamataku?",
+   "voz": "Umur enam puluh… mana kacamataku?"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.5,
+   "texto": "Pulau terakhir! Umur enam puluh tujuh!",
+   "voz": "Pulau terakhir! Umur enam puluh tujuh!"
+  },
+  {
+   "id": "l11",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.2,
+   "texto": "Hampir empat puluh delapan tahun!",
+   "voz": "Hampir empat puluh delapan tahun!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.2,
+   "texto": "Eh, aku lupa bawa kamera!",
+   "voz": "Eh, aku lupa bawa kamera!"
+  },
+  {
+   "id": "l13",
+   "quien": "ph",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kamu mau mulai dari pulau mana?",
+   "voz": "Kamu mau mulai dari pulau mana?"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "ec",
+   "cara": "chulo",
+   "antes": 0,
+   "texto": "Namaku Ekuador! Akulah raja khatulistiwa!",
+   "voz": "Namaku Ekuador! Akulah raja khatulistiwa!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.3,
+   "texto": "Yakin? Ayo kita ukur!",
+   "voz": "Yakin? Ayo kita ukur!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.2,
+   "texto": "Kereta khatulistiwa, berangkat!",
+   "voz": "Kereta khatulistiwa, berangkat!"
+  },
+  {
+   "id": "l4",
+   "quien": "ec",
+   "cara": "feliz",
+   "antes": 0.5,
+   "texto": "Lima ratus lima puluh kilometer!",
+   "voz": "Lima ratus lima puluh kilometer!"
+  },
+  {
+   "id": "l5",
+   "quien": "br",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Cuma segitu? Minggir!",
+   "voz": "Cuma segitu? Minggir!"
+  },
+  {
+   "id": "l6",
+   "quien": "br",
+   "cara": "grito",
+   "antes": 0.4,
+   "texto": "Dua ribu seratus delapan puluh!",
+   "voz": "Dua ribu seratus delapan puluh!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Lanjut ke Afrika! Tut tut!",
+   "voz": "Lanjut ke Afrika! Tut tut!"
+  },
+  {
+   "id": "l8",
+   "quien": "cd",
+   "cara": "decidido",
+   "antes": 0.5,
+   "texto": "Kongo, seribu tiga ratus tiga puluh!",
+   "voz": "Kongo, seribu tiga ratus tiga puluh!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.6,
+   "texto": "Pontianak! Seribu empat ratus empat puluh!",
+   "voz": "Pontianak! Seribu empat ratus empat puluh!"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.4,
+   "texto": "Brasil emas, Indonesia perak!",
+   "voz": "Brasil emas, Indonesia perak!"
+  },
+  {
+   "id": "l11",
+   "quien": "ec",
+   "cara": "triste",
+   "antes": 0.2,
+   "texto": "Yah, aku cuma menang nama!",
+   "voz": "Yah, aku cuma menang nama!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Eh, kalau lautku dihitung?",
+   "voz": "Eh, kalau lautku dihitung?"
+  },
+  {
+   "id": "l13",
+   "quien": "ke",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kamu pernah berdiri di garis nol?",
+   "voz": "Kamu pernah berdiri di garis nol?"
+  }
+ ]
+}

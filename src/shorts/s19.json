@@ -1,0 +1,150 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN NORWAY?",
+ "_fuentes": "Wikipedia, List of countries and dependencies by area (total area)",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Aaah! Fjords! So many fjords!",
+   "voz": "[screaming] Aaah! Fjords! So many fjords!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Wait… I finally have a coast!",
+   "voz": "[relieved] Wait... I finally have a coast!",
+   "estab": 0.5
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "All of Hungary! Who's next?",
+   "voz": "[laughing] All of Hungary! Who's next?",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me! Make some noise!",
+   "voz": "[excited] Me! Make some noise!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "My shoes! Straight in the fjord!",
+   "voz": "[panicking] My shoes! Straight in the fjord!",
+   "estab": 0.5
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Who turned off the sun?!",
+   "voz": "[shouting] Who turned off the sun?!",
+   "estab": 0.5
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! That's my lake!",
+   "voz": "[angry] Hey! That's my lake!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Enough! Everyone into flat pieces!",
+   "voz": "[shouting] Enough! Everyone into flat pieces!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Flat what?!",
+   "voz": "[shocked] Flat what?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Four in! But I'm long!",
+   "voz": "[excited] Four in! But I'm long!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "My eagle found a spot.",
+   "voz": "[calm] My eagle found a spot.",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Luxembourg, jump! We're both tiny!",
+   "voz": "[cheerful] Luxembourg, jump! We're both tiny!",
+   "estab": 0.5
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Seven countries! And I'm full!",
+   "voz": "[proud] Seven countries! And I'm full!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And Barbados?",
+   "voz": "[curious] And Barbados?",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Seven hundred fifty of those!",
+   "voz": "[excited] Seven hundred fifty of those!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "is",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[cheerful] And me? How many fit?",
+   "estab": 0.5
+  }
+ ]
+}

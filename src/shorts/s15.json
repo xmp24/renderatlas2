@@ -1,0 +1,150 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN NETHERLANDS?",
+ "_fuentes": "Wikipedia, List of countries and dependencies by area (total area)",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "A mountain on the Netherlands! Heeelp!",
+   "voz": "[screaming] A mountain on the Netherlands! Heeelp!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Oh… it holds! I fit!",
+   "voz": "[relieved] Oh... it holds! I fit!",
+   "estab": 0.5
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "Finally, I own a mountain!",
+   "voz": "[laughing] Finally, I own a mountain!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me next! Is it sunny?",
+   "voz": "[excited] Me next! Is it sunny?",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Nope! Rain and cold water!",
+   "voz": "[panicking] Nope! Rain and cold water!",
+   "estab": 0.5
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Careful, I'm an entire island!",
+   "voz": "[shouting] Careful, I'm an entire island!",
+   "estab": 0.5
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hey! Get off my peaks!",
+   "voz": "[angry] Hey! Get off my peaks!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Order! Everyone into tiny pieces!",
+   "voz": "[shouting] Order! Everyone into tiny pieces!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Tinier than this?!",
+   "voz": "[shocked] Tinier than this?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Four already! And I'm tiny!",
+   "voz": "[excited] Four already! And I'm tiny!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Long flight… any seat left?",
+   "voz": "[tired] Long flight... any seat left?",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "One dodo-sized spot? Mine!",
+   "voz": "[cheerful] One dodo-sized spot? Mine!",
+   "estab": 0.5
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Six countries! And still biking!",
+   "voz": "[proud] Six countries! And still biking!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And the Vatican?",
+   "voz": "[curious] And the Vatican?",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Ninety-five thousand of those!",
+   "voz": "[excited] Ninety-five thousand of those!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "gb",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[cheerful] And me? How many fit?",
+   "estab": 0.5
+  }
+ ]
+}

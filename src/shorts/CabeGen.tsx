@@ -282,10 +282,11 @@ const Comp: React.FC = () => {
   const esc = escZ(c.z);
   const lejos = 1 + 0.45 * (1 - suave((c.z - 0.33) / 0.45)); // en el plano general, los protagonistas más grandes
   const items: {o: number; n: React.ReactNode}[] = [];
-  const poner = (p: Quien, g0: {X: number; Y: number; h?: number}, r: number, cara: Cara, o: {rot?: number; mirar?: number; salto?: number; agua?: boolean; extra?: (R: number) => React.ReactNode; z?: number; pais?: string} = {}) => {
+  const poner = (p: Quien, g0: {X: number; Y: number; h?: number}, r: number, cara: Cara, o: {rot?: number; mirar?: number; salto?: number; agua?: boolean; extra?: (R: number) => React.ReactNode; z?: number; pais?: string; espera?: boolean} = {}) => {
     const rp = o.pais ?? REAL[p] ?? p;
     const {X, Y} = g0, h = g0.h ?? 0, g = pr(X, Y, 0), q = pr(X, Y, h); if (!g || !q || !dentro(q, 420)) return;
-    const R = r * q.e * esc, habla = hab?.quien === p, paso = o.salto ? Math.abs(Math.sin(t * 8)) * R * 0.22 * o.salto : 0, som = Math.max(0.3, 1 - h / 700);
+    const banda = o.espera ? cl(Math.max(Math.abs(q.x - 540) / 90 - 5.2, Math.abs(q.y - 1490) / 60 - 2.6)) : 1; if (banda <= 0.02) return;
+    const R = r * q.e * esc * suave(banda), habla = hab?.quien === p, paso = o.salto ? Math.abs(Math.sin(t * 8)) * R * 0.22 * o.salto : 0, som = Math.max(0.3, 1 - h / 700);
     items.push({o: g.y + (o.z ?? 0), n: <React.Fragment key={p}>
       <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={10} height={10}><ellipse cx={g.x} cy={g.y} rx={R * 0.95 * som} ry={R * 0.35 * som} fill="#1a1208" opacity={0.34} /></svg>
       <Bola t={t} x={q.x} y={q.y - R * 0.92 - paso} R={R} p={RB[rp] ? 'es' : (rp as Pais)} relleno={RB[rp]} cara={cara} habla={habla} boca={habla ? boca : 0} mirar={o.mirar ?? Math.sin(t * 1.4 + X) * 0.4} semilla={p.charCodeAt(0) % 7} rot={o.rot ?? Math.sin(t * 2.2 + X * 0.01) * 2.5} sudor={cara === 'nervioso' || cara === 'miedo' ? 1 : 0} manos={h > 60 ? 1.1 : habla ? 0.75 : 0.35} delante={(rr) => <>
@@ -295,7 +296,7 @@ const Comp: React.FC = () => {
       </>} />
     </React.Fragment>});
   };
-  PUBLICO.forEach(([p, lo, la, r], i) => {const g = G(lo, la); poner('pub' + p, g, r, t > PUM - 0.5 && t < m1.t0 ? 'grito' : (['neutral', 'feliz', 'duda'] as Cara[])[(i + Math.floor(t / 2.3)) % 3], {mirar: cl((AX - g.X) / 500, -1, 1), pais: p});});
+  PUBLICO.forEach(([p, lo, la, r], i) => {const g = G(lo, la); poner('pub' + p, g, r, t > PUM - 0.5 && t < m1.t0 ? 'grito' : (['neutral', 'feliz', 'duda'] as Cara[])[(i + Math.floor(t / 2.3)) % 3], {mirar: cl((AX - g.X) / 500, -1, 1), pais: p, espera: true});});
   if (t > e1.t0 - 0.75 && t < FIN - 0.1) poner(cfg.preg, BR0, 92 * back((t - e1.t0 + 0.75) / 0.4) * (1 - suave((t - FIN + 0.42) / 0.3)), t < e1.t0 - 0.1 ? 'neutral' : 'feliz', {salto: t > e1.t0 ? 1 : 0, pais: cfg.preg});
   poner('es', MX0, (62) * lejos, tm < PUM - 0.1 ? 'grito' : t < m1.t0 - 0.1 ? 'duda' : t < a2.t0 ? 'risa' : t < b1.t0 ? 'feliz' : t < ROMPE ? 'duda' : t < c4.t0 - 0.1 ? 'feliz' : t < d1.t0 ? 'risa' : 'chulo', {agua: !cfg.seco, salto: (t > m1.t0 && t < m1.t1) || (t > c1.t0 && t < c1.t1) || (t > c4.t0 && t < c4.t1) ? 1.2 : 0, mirar: t < m1.t0 ? -1 : undefined});
   const caras: Record<Id, Cara> = {
@@ -304,7 +305,7 @@ const Comp: React.FC = () => {
     cu: t < IDA.cu[0] ? 'neutral' : t < IDA.cu[1] ? 'decidido' : t < b1.t0 ? 'feliz' : t < b2.t0 ? 'duda' : t < c1.t0 ? 'miedo' : 'neutral',
     ch: t < b1.t0 - 0.6 ? 'neutral' : t < b1.t1 ? 'enfado' : t < c1.t0 ? 'decidido' : 'feliz',
     be: t < c2.t0 - 0.2 ? 'neutral' : 'pasota', cr: t < c3.t0 - 0.3 ? 'neutral' : 'feliz'};
-  IDS.forEach((id) => {if ((id === 'cr' || id[0] === 'x') && tm < m1.t0) return; const g = dBola(id, t); if (g.u === 0 && GEO.lejos?.includes(id)) return; const vuela = (g.u > 0 && g.u < 1) || (id === 'uy' && tm < PUM); poner(id, g, mez(mez(cfg.TAM[id], 60, g.u), 40, g.v) * lejos * (cfg.bola ?? 1), caras[id], {z: 4, rot: vuela ? Math.sin(t * 8) * 9 : g.v > 0 && g.v < 1 ? g.v * 360 : undefined, salto: (id === 'ch' && t > b1.t0 && t < b1.t1) || (hab?.quien === id && g.u >= 1) ? 0.6 : 0,
+  IDS.forEach((id) => {if ((id === 'cr' || id[0] === 'x') && tm < m1.t0) return; const g = dBola(id, t); if (g.u === 0 && GEO.lejos?.includes(id)) return; const vuela = (g.u > 0 && g.u < 1) || (id === 'uy' && tm < PUM); poner(id, g, mez(mez(cfg.TAM[id], 60, g.u), 40, g.v) * lejos * (cfg.bola ?? 1), caras[id], {z: 4, espera: g.u === 0, rot: vuela ? Math.sin(t * 8) * 9 : g.v > 0 && g.v < 1 ? g.v * 360 : undefined, salto: (id === 'ch' && t > b1.t0 && t < b1.t1) || (hab?.quien === id && g.u >= 1) ? 0.6 : 0,
     extra: id === 'pt' && !cfg.secoPt && t > IDA.pt[1] && t < ROMPE + 0.3 ? (rr) => <g>{[-1, 0, 1].map((k) => {const f = (t * 1.5 + k * 0.3 + 1) % 1; return <circle key={k} cx={k * rr * 0.9 * (0.6 + f)} cy={rr * (0.9 - Math.sin(Math.PI * f) * 0.7)} r={rr * 0.11 * (1 - f * 0.5)} fill="#bfe6ff" stroke={O} strokeWidth={rr * 0.03} />;})}</g> : undefined});});
   items.sort((a, b) => a.o - b.o);
   const cartel = (id: Id, desde: number, hasta: number, dy: number, dx = 0) => {

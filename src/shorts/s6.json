@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM GERMANY, WHERE DO YOU LAND?",
+ "_fuentes": "Antípodas y distancias calculadas con Natural Earth 1:10m",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "de",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in Australia!",
+   "voz": "[excited] If I dig a hole, I land in Australia!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "at",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "Australia? Nein! Not even close!",
+   "voz": "[laughing] Australia? Nein! Not even close!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "de",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Hot, hot, hooot!",
+   "voz": "[screaming] Hot, hot, hooot!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "de",
+   "cara": "miedo",
+   "antes": 1.0,
+   "texto": "Water?! Where are the kangaroos?",
+   "voz": "[shocked] Water?! Where are the kangaroos?",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Nearest land? Over a thousand kilometers, mate!",
+   "voz": "[cheerful] Nearest land? Over a thousand kilometers, mate!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "de",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Fine! From Mallorca, then!",
+   "voz": "[determined] Fine! From Mallorca, then!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "de",
+   "cara": "duda",
+   "antes": 1.7,
+   "texto": "More water?! On my vacation?",
+   "voz": "[shocked] More water?! On my vacation?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "That's MY island, by the way.",
+   "voz": "[laughing] That's MY island, by the way.",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "de",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Last try! From Munich!",
+   "voz": "[determined] Last try! From Munich!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "de",
+   "cara": "grito",
+   "antes": 1.6,
+   "texto": "Nooo! My lederhosen are soaked!",
+   "voz": "[panicking] Nooo! My lederhosen are soaked!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.15,
+   "texto": "Relax! Seven hundred kilometers to land.",
+   "voz": "[laughing] Relax! Seven hundred kilometers to land.",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "nz",
+   "cara": "feliz",
+   "antes": 0.25,
+   "texto": "The Space Station gets closer than any land!",
+   "voz": "[amazed] The Space Station gets closer than any land!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "de",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

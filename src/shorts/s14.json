@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM ITALY, WHERE DO YOU LAND?",
+ "_fuentes": "Antípodas y distancias calculadas con Natural Earth 1:10m",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "it",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in Australia!",
+   "voz": "[confident] If I dig a hole, I land in Australia!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "fr",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "Australia? Bring a snorkel, mon ami!",
+   "voz": "[laughing] Australia? Bring a snorkel, mon ami!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "it",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Mamma mia, what an oven!",
+   "voz": "[screaming] Mamma mia, what an oven!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "it",
+   "cara": "miedo",
+   "antes": 1.0,
+   "texto": "Water?! Who ordered soup?",
+   "voz": "[shocked] Water?! Who ordered soup?",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Nearest land? 735 kilometers, mate!",
+   "voz": "[cheerful] Nearest land? 735 kilometers, mate!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "it",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Easy! Etna already has a hole!",
+   "voz": "[mischievous] Easy! Etna already has a hole!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "it",
+   "cara": "duda",
+   "antes": 1.7,
+   "texto": "Same ocean! Plus sharks!",
+   "voz": "[shocked] Same ocean! Plus sharks!",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "You jumped into a volcano?!",
+   "voz": "[laughing] You jumped into a volcano?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "sm",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "San Marino's turn! Tiny country, tiny hole!",
+   "voz": "[confident] San Marino's turn! Tiny country, tiny hole!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "sm",
+   "cara": "grito",
+   "antes": 1.6,
+   "texto": "Too much water! I'm too small!",
+   "voz": "[panicking] Too much water! I'm too small!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "it",
+   "cara": "risa",
+   "antes": 0.15,
+   "texto": "Finally, San Marino has a sea!",
+   "voz": "[laughing] Finally, San Marino has a sea!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "it",
+   "cara": "feliz",
+   "antes": 0.25,
+   "texto": "Every bit of Italy lands in the Pacific!",
+   "voz": "[amazed] Every bit of Italy lands in the Pacific!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "it",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

@@ -62,7 +62,9 @@ const LA = GEO.rect as number[] | undefined;
 const laea = (lo: number, la: number) => {const q = Math.PI / 180, l = (lo - GEO.C[0]) * q, f = la * q, f0 = GEO.C[1] * q, k = Math.sqrt(2 / Math.max(0.02, 1 + Math.sin(f0) * Math.sin(f) + Math.cos(f0) * Math.cos(f) * Math.cos(l))) * 6371;
   return {X: (k * Math.cos(f) * Math.sin(l) - LA![0]) * GEO.E, Y: (-k * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f) * Math.cos(l)) - LA![2]) * GEO.E};};
 const G = (lo: number, la: number) => (LA ? laea(lo, la) : {X: wx(lo), Y: wy(la)});
-const CASA = (id: Id) => (LA ? {X: GEO.casa[id][0] as number, Y: GEO.casa[id][1] as number} : G(...cfg.CTR[id]));
+// países de fuera del mapa: esperan en mar abierto dentro del mapa, lejos de los bordes
+const MARPT = ({s5: [563, 1620], s11: [1848, 2357], s15: [2056, 962], s19: [473, 2230], s21: [2700, 1900], s23: [520, 1923]} as Record<string, [number, number]>)[cfg.SN as string];
+const CASA = (id: Id) => (id === 'pt' && MARPT ? {X: MARPT[0], Y: MARPT[1]} : LA ? {X: GEO.casa[id][0] as number, Y: GEO.casa[id][1] as number} : G(...cfg.CTR[id]));
 type Pieza = {r: number[][][]; pos: number[]; cen: number[]; casa: number[]; band: [string, [number, string][]]; caja: number[]};
 const PZ = GEO.p as unknown as Record<Id, Pieza>, TI = GEO.t as unknown as Record<Id, [number, number, number, number, string][]>, KM2 = GEO.km as Record<string, number>;
 const [AX, AY] = GEO.anc, IDS: Id[] = (['uy', 'pt', 'cu', 'ch', 'be', 'cr', 'x1', 'x2', 'x3', 'x4'] as Id[]).filter((i) => PZ[i]), ULT: Id = IDS[IDS.length - 1], EXT = IDS.slice(6);
@@ -73,7 +75,7 @@ const PUM = h1.t1 + 0.06; // Francia choca contra México
 const IDA = {uy: [-2, -1], pt: [a2.t1 - 0.1, a3.t0 + 0.45], cu: [a3.t1 - 0.6, W('a4', 3) + 0.25], ch: [b1.t0 - 0.5, b1.t0 + 0.2], be: [c2.t0 - 0.35, c2.t0 + 0.6], cr: [c3.t0 - 0.2, c3.t0 + 0.7]} as Record<Id, [number, number]>;
 EXT.forEach((id, k) => {IDA[id] = [c3.t0 + 0.12 + k * 0.12, c3.t0 + 0.92 + k * 0.12];});
 const ROMPE = b2.t1 - 0.02;
-const PTL = !!(GEO as any).lejos?.includes('pt'), VEPT = a2.t0 - 0.7; // 2º país con casa fuera del mapa: se ve flotando en el mar mientras habla
+const PTL = !!(GEO as any).lejos?.includes('pt'), VEPT = m1.t0; // 2º país con casa fuera del mapa: se ve flotando en el mar mientras habla
 
 const CORTA = {uy: ROMPE, pt: ROMPE + 0.16, ch: ROMPE + 0.32, cu: ROMPE + 0.48, be: c2.t1 - 0.02, cr: c3.t0 + 0.95} as Record<Id, number>;
 EXT.forEach((id, k) => {CORTA[id] = c3.t0 + 1.1 + k * 0.14;});

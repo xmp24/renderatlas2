@@ -1,0 +1,10 @@
+EXPORT G 612 765 stride 4101
+page Failed to load resource: the server responded with a status of 404 (Not Found)
+FRAME G 612 update 0.0s render 8.32s
+FRAME G 632 update 0.0s render 3.42s
+FRAME G 652 update 0.0s render 3.46s
+FRAME G 672 update 0.0s render 3.39s
+FRAME G 692 update 0.0s render 3.59s
+FRAME G 712 update 0.0s render 3.45s
+FRAME G 732 update 0.0s render 3.41s
+FRAME G 752 update 0.0s render 3.27s

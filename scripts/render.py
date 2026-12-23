@@ -4,6 +4,7 @@
 import sys, os, time, argparse; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'pynp')) if os.path.isdir(os.path.join(HERE, 'pynp')) else None
 import bpy, importlib
 from timeline import SHOTS
+from timeline8 import SHOTS8; SHOTS = {**SHOTS, **SHOTS8}
 def setup(a):
     s = bpy.context.scene; r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = a.w, a.w * 9 // 16, a.scale, 60; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 5; r.image_settings.color_mode = 'RGB'
     s.view_settings.view_transform = 'Standard'; s.view_settings.look = 'None'; r.use_motion_blur = False; s.display_settings.display_device = 'sRGB'

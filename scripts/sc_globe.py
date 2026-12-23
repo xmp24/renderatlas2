@@ -18,7 +18,7 @@ def hgt(lon, lat):
 def patch(name, b, nx, ny, mat, lift=0., sink=None):
     lo, la = np.meshgrid(np.linspace(b[0], b[1], nx + 1), np.linspace(b[2], b[3], ny + 1)); r = R + 2.6 * hgt(lo, la) ** 1.15 + lift
     if sink:
-        for s in sink: m = (lo > s[0] + .6) & (lo < s[1] - .6) & (la > s[2] + .6) & (la < s[3] - .6); r = np.where(m, r - .12, r)
+        for s in sink: m = (lo > s[0] + .6) & (lo < s[1] - .6) & (la > s[2] + .6) & (la < s[3] - .6); r = np.where(m, r - (.04 if s[1] - s[0] < 20 else .12), r)
     v = sph(lo, la, 1.0) * r[..., None]; me = bpy.data.meshes.new(name); n = (nx + 1) * (ny + 1); me.vertices.add(n); me.vertices.foreach_set('co', v.reshape(-1, 3).astype(np.float32).ravel()); i = np.arange(ny)[:, None] * (nx + 1) + np.arange(nx)[None]; q = np.stack([i, i + 1, i + nx + 2, i + nx + 1], -1).reshape(-1, 4); me.loops.add(q.size); me.loops.foreach_set('vertex_index', q.ravel().astype(np.int32)); me.polygons.add(len(q)); me.polygons.foreach_set('loop_start', np.arange(0, q.size, 4, dtype=np.int32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(q), bool))
     uv = me.uv_layers.new(name='UV'); U0 = np.stack([(lo - b[0]) / (b[1] - b[0]), (la - b[2]) / (b[3] - b[2])], -1).reshape(-1, 2); uv.data.foreach_set('uv', U0[q.ravel()].astype(np.float32).ravel()); u2 = me.uv_layers.new(name='W'); U1 = np.stack([(lo + 180) / 360, (la + 90) / 180], -1).reshape(-1, 2); u2.data.foreach_set('uv', U1[q.ravel()].astype(np.float32).ravel()); me.materials.append(mat); return inst(me)
 def globe_mat(name, colimg, indimg=None):

@@ -1,0 +1,125 @@
+{
+ "titulo": "SEMUA ORANG INDONESIA GANDENGAN TANGAN, SAMPAI KE BULAN?",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Kita bisa sampai ke Bulan!",
+   "voz": "Kita bisa sampai ke Bulan!"
+  },
+  {
+   "id": "h2",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "Naik apa? Roket?",
+   "voz": "Naik apa? Roket?"
+  },
+  {
+   "id": "h3",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.02,
+   "texto": "Nggak! Gandengan tangan!",
+   "voz": "Nggak! Gandengan tangan!"
+  },
+  {
+   "id": "a1",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.3,
+   "texto": "Dua ratus delapan puluh tujuh juta orang!",
+   "voz": "Dua ratus delapan puluh tujuh juta orang!"
+  },
+  {
+   "id": "a2",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.12,
+   "texto": "Satu orang, satu setengah meter. Gas!",
+   "voz": "Satu orang, satu setengah meter. Gas!"
+  },
+  {
+   "id": "b1",
+   "quien": "my",
+   "cara": "triste",
+   "antes": 1.5,
+   "texto": "Yah… orangku sudah habis!",
+   "voz": "Yah… orangku sudah habis!"
+  },
+  {
+   "id": "b2",
+   "quien": "jp",
+   "cara": "triste",
+   "antes": 0.45,
+   "texto": "Aku juga! Belum setengah jalan!",
+   "voz": "Aku juga! Belum setengah jalan!"
+  },
+  {
+   "id": "b3",
+   "quien": "ru",
+   "cara": "duda",
+   "antes": 0.12,
+   "texto": "Aku negara terluas! Kok kurang?",
+   "voz": "Aku negara terluas! Kok kurang?"
+  },
+  {
+   "id": "c1",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.05,
+   "texto": "Dadah! Kami lanjut terus!",
+   "voz": "Dadah! Kami lanjut terus!"
+  },
+  {
+   "id": "c2",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.15,
+   "texto": "Dikit lagi… dikit lagi…",
+   "voz": "Dikit lagi… dikit lagi…"
+  },
+  {
+   "id": "c3",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "Sampai di Bulan!",
+   "voz": "Sampai di Bulan!"
+  },
+  {
+   "id": "c4",
+   "quien": "moon",
+   "cara": "grito",
+   "antes": 0.35,
+   "texto": "Lho, kok rame banget?",
+   "voz": "Lho, kok rame banget?"
+  },
+  {
+   "id": "d1",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.12,
+   "texto": "Masih sisa empat puluh tujuh ribu kilometer!",
+   "voz": "Masih sisa empat puluh tujuh ribu kilometer!"
+  },
+  {
+   "id": "d2",
+   "quien": "my",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Cukup buat keliling Bumi!",
+   "voz": "Cukup buat keliling Bumi!"
+  },
+  {
+   "id": "e1",
+   "quien": "in",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kalau aku? Sampai mana?",
+   "voz": "Kalau aku? Sampai mana?"
+  }
+ ]
+}

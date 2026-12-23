@@ -1,0 +1,26 @@
+// Los Shorts 3+ usan el kit nuevo (SN.tsx). A mano: no usar kit.py registrar
+import {cabe, Corto} from './CabeMundo';
+import S1 from './s1.json';
+import D1 from './s1_dur.json';
+import P1 from './s1_pal.json';
+import G1 from './s1_geo.json';
+import C1 from './s1_cfg.json';
+import {Agujero2} from './Agujero2';
+import {Agujero10} from './Agujero10';
+import {Short3} from './S3';
+import {Short4} from './S4';
+import {Short6} from './S6';
+
+import {Short20} from './S20';
+import {Short21} from './S21';
+
+export const CORTOS: Record<number, Corto> = {
+  1: cabe('s1', C1, S1, D1, P1, G1),
+  2: Agujero2,
+  10: Agujero10,
+  3: Short3,
+  4: Short4,
+  6: Short6,
+  20: Short20,
+  21: Short21,
+};

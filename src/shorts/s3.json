@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "pl",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Awas! Eropa mendarat!",
+   "voz": "Awas! Eropa mendarat!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.35,
+   "texto": "Cuma satu? Kirim semuanya!",
+   "voz": "Cuma satu? Kirim semuanya!"
+  },
+  {
+   "id": "l3",
+   "quien": "fr",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Prancis duluan, dong!",
+   "voz": "Prancis duluan, dong!"
+  },
+  {
+   "id": "l4",
+   "quien": "gr",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Aku mau pantai Bali!",
+   "voz": "Aku mau pantai Bali!"
+  },
+  {
+   "id": "l5",
+   "quien": "es",
+   "cara": "enfado",
+   "antes": 0.2,
+   "texto": "Itu pantaiku! Minggir!",
+   "voz": "Itu pantaiku! Minggir!"
+  },
+  {
+   "id": "l6",
+   "quien": "de",
+   "cara": "enfado",
+   "antes": 0.3,
+   "texto": "Antre! Semua dipotong rapi!",
+   "voz": "Antre! Semua dipotong rapi!"
+  },
+  {
+   "id": "l7",
+   "quien": "es",
+   "cara": "miedo",
+   "antes": 0.02,
+   "texto": "Dipotong?! Aduh!",
+   "voz": "Dipotong?! Aduh!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 1.5,
+   "texto": "Sudah lima. Masih ada celah!",
+   "voz": "Sudah lima. Masih ada celah!"
+  },
+  {
+   "id": "l9",
+   "quien": "nl",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Celah kecil? Itu ukuranku!",
+   "voz": "Celah kecil? Itu ukuranku!"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.75,
+   "texto": "Enam negara! Pas banget!",
+   "voz": "Enam negara! Pas banget!"
+  },
+  {
+   "id": "l11",
+   "quien": "fr",
+   "cara": "duda",
+   "antes": 0.15,
+   "texto": "Terus, Rusia gimana?",
+   "voz": "Terus, Rusia gimana?"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Rusia? Hampir sembilan kali aku!",
+   "voz": "Rusia? Hampir sembilan kali aku!"
+  },
+  {
+   "id": "l13",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kalau aku? Masih kebagian?",
+   "voz": "Kalau aku? Masih kebagian?"
+  }
+ ]
+}

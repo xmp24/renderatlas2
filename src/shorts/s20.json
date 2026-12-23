@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Tiga, dua, satu! Papua duluan!",
+   "voz": "Tiga, dua, satu! Papua duluan!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.35,
+   "texto": "Lho? Jakarta masih jam sepuluh!",
+   "voz": "Lho? Jakarta masih jam sepuluh!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "Makanya, ayo kita kejar!",
+   "voz": "Makanya, ayo kita kejar!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.05,
+   "texto": "Terbang ke barat! Cepat!",
+   "voz": "Terbang ke barat! Cepat!"
+  },
+  {
+   "id": "l5",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.6,
+   "texto": "Bali! Tiga, dua, satu!",
+   "voz": "Bali! Tiga, dua, satu!"
+  },
+  {
+   "id": "l6",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Hah? Tahun baru lagi?!",
+   "voz": "Hah? Tahun baru lagi?!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.03,
+   "texto": "Belum selesai! Lanjut ke Jakarta!",
+   "voz": "Belum selesai! Lanjut ke Jakarta!"
+  },
+  {
+   "id": "l8",
+   "quien": "my",
+   "cara": "pasota",
+   "antes": 0.45,
+   "texto": "Tunggu… aku sudah ngantuk!",
+   "voz": "Tunggu… aku sudah ngantuk!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.1,
+   "texto": "Tiga, dua, satu! Yang ketiga!",
+   "voz": "Tiga, dua, satu! Yang ketiga!"
+  },
+  {
+   "id": "l10",
+   "quien": "my",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Kembang apinya nggak habis-habis!",
+   "voz": "Kembang apinya nggak habis-habis!"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Satu negara, tiga kali tahun baru!",
+   "voz": "Satu negara, tiga kali tahun baru!"
+  },
+  {
+   "id": "l12",
+   "quien": "fr",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Aku punya dua belas zona waktu, lho!",
+   "voz": "Aku punya dua belas zona waktu, lho!"
+  },
+  {
+   "id": "l13",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kamu masuk zona yang mana?",
+   "voz": "Kamu masuk zona yang mana?"
+  }
+ ]
+}

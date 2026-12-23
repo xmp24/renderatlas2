@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "mx",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Minggir! Meksiko mau masuk!",
+   "voz": "Minggir! Meksiko mau masuk!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.4,
+   "texto": "Eits! Kamu kelebihan tiga persen!",
+   "voz": "Eits! Kamu kelebihan tiga persen!"
+  },
+  {
+   "id": "l3",
+   "quien": "mx",
+   "cara": "triste",
+   "antes": 0.05,
+   "texto": "Cuma topiku, kok!",
+   "voz": "Cuma topiku, kok!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.05,
+   "texto": "Tetap nggak muat! Berikutnya!",
+   "voz": "Tetap nggak muat! Berikutnya!"
+  },
+  {
+   "id": "l5",
+   "quien": "cu",
+   "cara": "feliz",
+   "antes": 0.45,
+   "texto": "Kami saja! Kami kecil-kecil!",
+   "voz": "Kami saja! Kami kecil-kecil!"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.05,
+   "texto": "Kami? Memangnya ada berapa?",
+   "voz": "Kami? Memangnya ada berapa?"
+  },
+  {
+   "id": "l7",
+   "quien": "cu",
+   "cara": "grito",
+   "antes": 0.05,
+   "texto": "Sebelas! Serbuuu!",
+   "voz": "Sebelas! Serbuuu!"
+  },
+  {
+   "id": "l8",
+   "quien": "jm",
+   "cara": "pasota",
+   "antes": 0.7,
+   "texto": "Santai, kawan! Hujan negara!",
+   "voz": "Santai, kawan! Hujan negara!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 1.2,
+   "texto": "Sebelas negara! Sudah penuh, kan?",
+   "voz": "Sebelas negara! Sudah penuh, kan?"
+  },
+  {
+   "id": "l10",
+   "quien": "pa",
+   "cara": "risa",
+   "antes": 0.05,
+   "texto": "Belum! Baru tiga puluh tujuh persen!",
+   "voz": "Belum! Baru tiga puluh tujuh persen!"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.1,
+   "texto": "Hah?! Masih kosong banget!",
+   "voz": "Hah?! Masih kosong banget!"
+  },
+  {
+   "id": "l12",
+   "quien": "mx",
+   "cara": "duda",
+   "antes": 0.1,
+   "texto": "Kalau aku diet dulu, boleh?",
+   "voz": "Kalau aku diet dulu, boleh?"
+  },
+  {
+   "id": "l13",
+   "quien": "us",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Siapa lagi yang harus masuk?",
+   "voz": "Siapa lagi yang harus masuk?"
+  }
+ ]
+}

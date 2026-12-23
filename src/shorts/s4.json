@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "kr",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Aku kecil, tapi paling cepat!",
+   "voz": "Aku kecil, tapi paling cepat!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Korea masuk! Baru lima persen!",
+   "voz": "Korea masuk! Baru lima persen!"
+  },
+  {
+   "id": "l3",
+   "quien": "bd",
+   "cara": "feliz",
+   "antes": 0.05,
+   "texto": "Aku juga! Geser dikit, dong!",
+   "voz": "Aku juga! Geser dikit, dong!"
+  },
+  {
+   "id": "l4",
+   "quien": "np",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Awas, gunungku tajam banget!",
+   "voz": "Awas, gunungku tajam banget!"
+  },
+  {
+   "id": "l5",
+   "quien": "bd",
+   "cara": "enfado",
+   "antes": 0.25,
+   "texto": "Aduh! Kena Everest!",
+   "voz": "Aduh! Kena Everest!"
+  },
+  {
+   "id": "l6",
+   "quien": "jp",
+   "cara": "pasota",
+   "antes": 0.5,
+   "texto": "Pulau-pulauku boleh ikut, kan?",
+   "voz": "Pulau-pulauku boleh ikut, kan?"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.05,
+   "texto": "Boleh! Tempatnya masih banyak!",
+   "voz": "Boleh! Tempatnya masih banyak!"
+  },
+  {
+   "id": "l8",
+   "quien": "uz",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Permisi, aku bawa padang pasir.",
+   "voz": "Permisi, aku bawa padang pasir."
+  },
+  {
+   "id": "l9",
+   "quien": "mm",
+   "cara": "chulo",
+   "antes": 0.55,
+   "texto": "Nah… sekarang giliranku!",
+   "voz": "Nah… sekarang giliranku!"
+  },
+  {
+   "id": "l10",
+   "quien": "np",
+   "cara": "miedo",
+   "antes": 0.25,
+   "texto": "Hah? Sebesar itu?!",
+   "voz": "Hah? Sebesar itu?!"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.05,
+   "texto": "Tenang… potong… muat!",
+   "voz": "Tenang… potong… muat!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.8,
+   "texto": "Enam negara! Hampir seratus persen!",
+   "voz": "Enam negara! Hampir seratus persen!"
+  },
+  {
+   "id": "l13",
+   "quien": "in",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kalau aku? Muat nggak?",
+   "voz": "Kalau aku? Muat nggak?"
+  }
+ ]
+}

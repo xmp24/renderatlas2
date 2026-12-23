@@ -1,0 +1,109 @@
+{
+ "titulo": "KALAU GALI LUBANG DARI INDONESIA, TEMBUS KE MANA?",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Kalau gali lubang, tembus ke Brasil!",
+   "voz": "Kalau gali lubang, tembus ke Brasil!"
+  },
+  {
+   "id": "h2",
+   "quien": "my",
+   "cara": "risa",
+   "antes": 0,
+   "texto": "Brasil? Ngaco kamu!",
+   "voz": "Brasil? Ngaco kamu!"
+  },
+  {
+   "id": "a1",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Panas, panas, panaaas!",
+   "voz": "Panas, panas, panaaas!"
+  },
+  {
+   "id": "a2",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 1.0,
+   "texto": "Lho… kok bukan Brasil?",
+   "voz": "Lho… kok bukan Brasil?"
+  },
+  {
+   "id": "a3",
+   "quien": "co",
+   "cara": "chulo",
+   "antes": 0.1,
+   "texto": "Ini Kolombia! Tepat di bawah Jakarta!",
+   "voz": "Ini Kolombia! Tepat di bawah Jakarta!"
+  },
+  {
+   "id": "b1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Oke, sekarang dari Bali!",
+   "voz": "Oke, sekarang dari Bali!"
+  },
+  {
+   "id": "b2",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 1.9,
+   "texto": "Hah? Kok banyak sapi?",
+   "voz": "Hah? Kok banyak sapi?"
+  },
+  {
+   "id": "b3",
+   "quien": "ve",
+   "cara": "neutral",
+   "antes": 0.1,
+   "texto": "Venezuela! Tepat di bawah Bali.",
+   "voz": "Venezuela! Tepat di bawah Bali."
+  },
+  {
+   "id": "c1",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.4,
+   "texto": "Terakhir! Coba dari Papua!",
+   "voz": "Terakhir! Coba dari Papua!"
+  },
+  {
+   "id": "c2",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 1.75,
+   "texto": "Air semua! Tolooong!",
+   "voz": "Air semua! Tolooong!"
+  },
+  {
+   "id": "c3",
+   "quien": "br",
+   "cara": "pasota",
+   "antes": 0.15,
+   "texto": "Selamat datang di Samudra Atlantik!",
+   "voz": "Selamat datang di Samudra Atlantik!"
+  },
+  {
+   "id": "d1",
+   "quien": "co",
+   "cara": "neutral",
+   "antes": 0.25,
+   "texto": "Kebanyakan wilayah Indonesia tembus ke Amerika Selatan!",
+   "voz": "Kebanyakan wilayah Indonesia tembus ke Amerika Selatan!"
+  },
+  {
+   "id": "e1",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "Kalau kotamu? Tembus ke mana?",
+   "voz": "Kalau kotamu? Tembus ke mana?"
+  }
+ ]
+}

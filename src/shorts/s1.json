@@ -1,0 +1,133 @@
+{
+ "titulo": "BERAPA NEGARA ASIA TENGGARA MUAT DI INDONESIA?",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Aaa! Aku nggak bakal muat!",
+   "voz": "Aaa! Aku nggak bakal muat!"
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Eh… ternyata muat!",
+   "voz": "Eh… ternyata muat!"
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "Kamboja masuk! Siapa lagi?",
+   "voz": "Kamboja masuk! Siapa lagi?"
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Aku! Bawa semua pulauku!",
+   "voz": "Aku! Bawa semua pulauku!"
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Aduh! Pulauku kecebur laut!",
+   "voz": "Aduh! Pulauku kecebur laut!"
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Awas, gajah mau lewat!",
+   "voz": "Awas, gajah mau lewat!"
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Hei! Belalaimu kena aku!",
+   "voz": "Hei! Belalaimu kena aku!"
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Sudah! Semua jadi potongan kecil!",
+   "voz": "Sudah! Semua jadi potongan kecil!"
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Jadi apa?!",
+   "voz": "Jadi apa?!"
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Sudah empat! Celah itu buat siapa?",
+   "voz": "Sudah empat! Celah itu buat siapa?"
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Permisi, numpang lewat ya…",
+   "voz": "Permisi, numpang lewat ya…"
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Asyik, akhirnya aku punya laut!",
+   "voz": "Asyik, akhirnya aku punya laut!"
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Enam negara! Hampir penuh!",
+   "voz": "Enam negara! Hampir penuh!"
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "Terus, kalau Singapura?",
+   "voz": "Terus, kalau Singapura?"
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Muat dua ribu enam ratus lebih!",
+   "voz": "Muat dua ribu enam ratus lebih!"
+  },
+  {
+   "id": "e1",
+   "quien": "au",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "Kalau aku? Muat berapa negara?",
+   "voz": "Kalau aku? Muat berapa negara?"
+  }
+ ]
+}

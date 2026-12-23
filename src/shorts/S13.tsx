@@ -1,0 +1,38 @@
+// Las islas se mueven solas y encajan en un continente inventado de la misma superficie
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {back, C, camara, camino, cl, Confeti, enMapa, Etq, FPS, Golpe, hexEn, letra, Marco, mez, miles, O, orden, ORO, Pide, Placa, pos, proy, pulso, rnd, ROJO, suave, suave5, Suelo, Svg, tiempos, Titulo, vis, MARES_ID, Barco} from './kit';
+import {Pez} from './util6';
+import S from './s13.json'; import D from './s13_dur.json'; import P from './s13_pal.json'; import GEO from './s3_geo.json'; import HG from './s13_geo.json'; import FO from './formas.json';
+const T = tiempos('s13', S, D, P), {L, W} = T, a = (i: string) => L(i).t0, z = (i: string) => L(i).t1;
+const M = {id: 'id', C: GEO.C, rect: GEO.rect, E: GEO.E}, G = pos(M), DD = camino((GEO as any).es), g = (lo: number, la: number) => {const p = G(lo, la); return [p.X, p.Y];};
+const COL = ['#ff8a3c', '#e4233b', '#2fbf5f', '#a05cf0', '#5fd0ff', '#ffd84a'], VA = [W('l3', 1), W('l3', 3), W('l5', 0), W('l5', 2) + 0.1, W('l5', 2) - 0.2, W('l6', 0) + 0.15], DU = 0.75, VU = a('l12') + 0.1, LISTO = VA[5] + DU + 0.35;
+const NOM: [string, number, number, number][] = [['SUMATRA', 0, 101, -0.5], ['JAWA', 1, 110, -7.3], ['KALIMANTAN', 2, 114, 0], ['PAPUA', 5, 138, -4]];
+const HX = HG.h.map((h, i) => ({x: h[0], y: h[1], X: h[2], Y: h[3], k: h[4], r: rnd(i)}));
+const CEN = [1431, 1172], MX = camino((FO as any).mx);
+const cam = camara((t) => C(CEN[0] + 5 - t * 4, CEN[1] - 60, 1.4 + t * 0.03, 38, 2), [{a: a('l3') - 0.3, d: 0.8, f: (d) => C(CEN[0] - 130 + d * 22, CEN[1] - 50, 1.75, 40, -3)}, {a: a('l4') - 0.2, d: 0.7, f: (d) => C(CEN[0] - 75, CEN[1] - 30, 2.15 + d * 0.03, 42, 2)}, {a: a('l5') - 0.2, d: 0.8, f: (d) => C(CEN[0], CEN[1] - 50, 1.8, 40, -2)}, {a: a('l6') - 0.35, d: 0.8, f: (d) => C(CEN[0] + 90 - d * 40, CEN[1] - 50, 1.6 + d * 0.06, 40, 3)}, {a: a('l7') - 0.1, d: 0.8, f: (d) => C(CEN[0], CEN[1] - 50, 2.05 + d * 0.04, 38, 0)}, {a: a('l8') - 0.2, d: 0.9, f: (d) => C(CEN[0] + 5, CEN[1] + 130, 1.32 + d * 0.015, 32, 0)}, {a: a('l10') - 0.2, d: 0.8, f: (d) => C(CEN[0] - 10 + d * 5, CEN[1] - 20, 1.75 + d * 0.03, 40, -2)}, {a: a('l12') - 0.2, d: 0.9, f: (d) => C(CEN[0] + 5, CEN[1] - 40, 1.38 + d * 0.02, 38, 0)}, {a: a('l13') - 0.4, d: 0.7, f: (d) => C(CEN[0] + 40, CEN[1] - 110, 1.5, 40, 2)}], T.FIN);
+const Comp: React.FC = () => {
+  const t = useCurrentFrame() / FPS, c = cam(t), pr = proy(c), junto = suave((t - VA[0]) / 0.5) * (1 - suave((t - VU - 0.8) / 0.4)), bla = vis(t, LISTO, VU, 0.2, 0.2), mxv = vis(t, W('l8', 1) - 0.1, a('l10') + 0.1, 0.4, 0.35), MXP = [CEN[0] + 10, CEN[1] + 330];
+  const HP = HX.map((h, i) => {const t0 = VA[h.k] + h.r * 0.3, u = suave5((t - t0) / DU) * (1 - suave5((t - VU - h.r * 0.35) / 0.7)), an = t > 0.9 && t < VA[h.k] ? Math.sin(t * 13 + h.k * 1.7) * 3.2 * suave((t - 0.9) / 0.4) : 0; return {h, i, u, x: mez(h.x, h.X, u) + an, y: mez(h.y, h.Y, u) - Math.abs(an) * 0.8, v: Math.sin(Math.PI * u)};});
+  const barX = mez(g(112, -4.8)[0], CEN[0] - 40, 0.2), barY = g(112, -4.8)[1], atas = suave((t - a('l4') + 0.3) / 0.3) * (1 - suave((t - VU - 0.2) / 0.4)), my = t > a('l1') && t < a('l5') + 0.2 || t > VU + 0.4 ? [barX, barY] : [CEN[0] - 150, CEN[1] - 92];
+  const its = [enMapa(T, t, pr, c.z, 'id', bla > 0.5 ? CEN[0] + 20 : CEN[0] + 215, bla > 0.5 ? CEN[1] - 8 : CEN[1] - 95, bla > 0.5 ? 50 : 48, t > a('l11') - 0.1 && t < a('l12') ? 'miedo' : 'feliz', {agua: bla <= 0.5}),
+    {o: pr(my[0], my[1]).y, n: (() => {const q = pr(my[0], my[1], 14 * atas); return <Svg key="bt"><Barco t={atas > 0.5 && t < a('l5') ? t * 6 : t} x={q.x} y={q.y + 20} s={1.55} /></Svg>;})()}, {...enMapa(T, t, pr, c.z, 'my', my[0], my[1], 32, t > a('l2') - 0.1 && t < z('l7') ? 'miedo' : 'duda', {h: 14 + 14 * atas, sombra: false}), o: pr(my[0], my[1]).y + 1},
+    mxv > 0.02 && enMapa(T, t, pr, c.z, 'mx', MXP[0] + 15, MXP[1] + 10, 50 * mxv, 'duda'), t > a('l13') - 0.6 && enMapa(T, t, pr, c.z, 'ph', g(123, 11)[0], g(123, 11)[1], 68 * back((t - a('l13') + 0.6) / 0.4) * (1 - suave((t - T.FIN + 0.6) / 0.25)), 'feliz')];
+  return <Marco T={T} t={t} golpes={[[VA[0] + DU, 8], [VA[1] + DU, 8], [VA[2] + DU, 11], [VA[5] + DU, 18]]} destellos={[LISTO]} encima={<>
+    <Titulo T={T} t={t} hasta={a('l3')} tam={92}>SEMUA PULAU<br /><ROJO tam={116}>INDONESIA</ROJO><br /><ORO>JADI SATU!</ORO></Titulo>
+    <Golpe t={t} a={VA[2] + DU} x={pr(CEN[0], CEN[1]).x} y={pr(CEN[0], CEN[1]).y} txt="KLIK!" ty={1130} /><Golpe t={t} a={VA[5] + DU} x={pr(CEN[0] + 60, CEN[1]).x} y={pr(CEN[0], CEN[1]).y} txt="KLIK!" ty={1130} />
+    {bla > 0.02 && t < a('l8') + 0.4 && <div style={{position: 'absolute', left: 0, right: 0, top: 170, ...letra(112), transform: `rotate(-3deg) scale(${back((t - LISTO) / 0.3) * (1 - suave((t - a('l8') - 0.1) / 0.25))})`}}>PULAU RAKSASA!</div>}
+    {bla > 0.02 && <div style={{position: 'absolute', left: 0, right: 0, top: 1380, textAlign: 'center', fontFamily: 'Rubik', fontWeight: 900, fontSize: 36, color: '#fff', opacity: bla * 0.95, WebkitTextStroke: `8px ${O}`, paintOrder: 'stroke fill'}}>Bentuknya cuma khayalan, luasnya nyata</div>}
+    <Confeti t={t} a={LISTO} /><Pide T={T} t={t} a={a('l13') + 0.15} top={300}>Kasih nama pulaunya! 👇</Pide></>}>
+    <Suelo m={M} c={c} t={t} mares={MARES_ID} barcos={[[91, -6], [131, 5]]} ballenas={[[137, 9], [98, -13]]}>
+      {junto < 0.99 && <g opacity={1 - junto}><Placa d={DD} /></g>}{junto > 0.01 && <path d={DD} fill="#0f3d66" fillOpacity={0.28 * junto} stroke="#fff" strokeOpacity={0.55 * junto} strokeWidth={3} strokeDasharray="10 8" />}
+      {mxv > 0.01 && <g transform={`translate(${MXP[0]} ${MXP[1]}) scale(${mxv})`} opacity={mxv}><path d={MX} fill="#1a1208" opacity={0.35} transform="translate(12 18)" /><path d={MX} fill="#0c5c36" stroke={O} strokeWidth={11} transform="translate(4 9)" /><path d={MX} fill="#1f9a5a" stroke="#fff" strokeWidth={4} /></g>}
+      {bla > 0.02 && <g opacity={bla}>{HX.map((h, i) => <path key={i} d={hexEn(h.X + 9, h.Y + 17, HG.s * 1.12)} fill="#1a1208" opacity={0.3} />)}{HX.map((h, i) => <path key={i} d={hexEn(h.X + 3, h.Y + 8, HG.s * 1.1)} fill="#8f1414" />)}{HX.map((h, i) => <path key={i} d={hexEn(h.X, h.Y, HG.s * 1.45)} fill="#fff" />)}</g>}
+      {HP.map((q) => <g key={q.i}>{q.v > 0.02 && <path d={hexEn(q.x + 8 * q.v, q.y + 26 * q.v, HG.s)} fill="#1a1208" opacity={0.2} />}<path d={hexEn(q.x, q.y - 34 * q.v, HG.s * (1 + 0.25 * q.v))} fill={COL[q.h.k]} stroke={O} strokeOpacity={0.35} strokeWidth={1.6} /></g>)}</Suelo>
+    {orden(its)}
+    {bla > 0.3 && <Svg>{Array.from({length: 9}, (_, k) => {const t0 = a('l10') + 0.1 + k * 0.17, d = (t - t0) % 1.05, on = t > t0 && t < a('l12') + 0.3 && d >= 0; if (!on) return null; const q = [CEN[0] - 210 + rnd(k) * 430, CEN[1] + (k % 2 ? 105 : -92) + rnd(k + 4) * 20], p = pr(q[0] + d * 40, q[1], Math.sin((Math.PI * d) / 1.05) * 90); return <Pez key={k} x={p.x} y={p.y} e={0.95 * Math.min(1, d * 8) * Math.min(1, (1.05 - d) * 8)} rot={-60 + d * 120} flip c={['#ff9a3c', '#5fd0ff', '#ff6f9d'][k % 3]} />;})}</Svg>}
+    {NOM.map(([n, k, lo, la]) => {const q = g(lo, la), p = pr(q[0], q[1] + 20, 0); return <Etq key={n} x={cl(p.x, 170, 910)} y={p.y + 56} v={vis(t, VA[k] - 0.25, VA[k] + 0.55, 0.18, 0.2)} tam={58} fondo={COL[k]} col="#fff">{n}</Etq>;})}
+    {mxv > 0.05 && <><Etq x={540} y={pr(CEN[0], CEN[1] + 82).y + 34} v={mxv} tam={50}><span style={{color: '#d42a2a'}}>INDONESIA</span> {miles(1904569)} km²</Etq><Etq x={540} y={pr(MXP[0], MXP[1] + 170).y} v={mxv} tam={50}><span style={{color: '#0c7a42'}}>MEKSIKO</span> {miles(1964375)} km²</Etq></>}
+  </Marco>;
+};
+export const Short13 = {Comp, DUR: T.DUR};

@@ -73,6 +73,8 @@ const PUM = h1.t1 + 0.06; // Francia choca contra México
 const IDA = {uy: [-2, -1], pt: [a2.t1 - 0.1, a3.t0 + 0.45], cu: [a3.t1 - 0.6, W('a4', 3) + 0.25], ch: [b1.t0 - 0.5, b1.t0 + 0.2], be: [c2.t0 - 0.35, c2.t0 + 0.6], cr: [c3.t0 - 0.2, c3.t0 + 0.7]} as Record<Id, [number, number]>;
 EXT.forEach((id, k) => {IDA[id] = [c3.t0 + 0.12 + k * 0.12, c3.t0 + 0.92 + k * 0.12];});
 const ROMPE = b2.t1 - 0.02;
+const PTL = !!(GEO as any).lejos?.includes('pt'), VEPT = a2.t0 - 0.7; // 2º país con casa fuera del mapa: se ve flotando en el mar mientras habla
+
 const CORTA = {uy: ROMPE, pt: ROMPE + 0.16, ch: ROMPE + 0.32, cu: ROMPE + 0.48, be: c2.t1 - 0.02, cr: c3.t0 + 0.95} as Record<Id, number>;
 EXT.forEach((id, k) => {CORTA[id] = c3.t0 + 1.1 + k * 0.14;});
 const DT = 0.55, ESP: Record<Id, number> = {uy: 0.36, pt: 0.36, ch: 0.36, cu: 0.36, be: 0.22, cr: 0.14, x1: 0.14, x2: 0.12, x3: 0.12, x4: 0.12};
@@ -196,7 +198,7 @@ const RB = {...RBC, ...cfg.RB} as Record<string, (R: number) => React.ReactNode>
 
 // silueta con su bandera, como cartón grueso
 const Silueta: React.FC<{id: Id; t: number; pr: ReturnType<typeof prLejos>}> = ({id, t, pr}) => {
-  const z = PZ[id], op = suave((t - IDA[id][0]) / 0.2) * (1 - suave((t - CORTA[id]) / 0.12)); if (op <= 0) return null;
+  const z = PZ[id], op = suave((t - (id === 'pt' && PTL ? VEPT : IDA[id][0])) / 0.2) * (1 - suave((t - CORTA[id]) / 0.12)); if (op <= 0) return null;
   const tiembla = t > CORTA[id] - 0.45 ? Math.sin(t * 70) * 5 : 0;
   const P = z.r.map((r) => r.map((q) => punto(id, q[0], q[1], q[2], q[3], t)));
   const cam = (dh: number, f = 1, dx = 0) => P.map((r) => 'M' + r.map((p) => {const q = pr(p.X + dx * p.h, p.Y + dx * p.h, p.h * f + dh); return `${(q.x + tiembla).toFixed(1)},${q.y.toFixed(1)}`;}).join('L') + 'Z').join('');
@@ -305,7 +307,7 @@ const Comp: React.FC = () => {
     cu: t < IDA.cu[0] ? 'neutral' : t < IDA.cu[1] ? 'decidido' : t < b1.t0 ? 'feliz' : t < b2.t0 ? 'duda' : t < c1.t0 ? 'miedo' : 'neutral',
     ch: t < b1.t0 - 0.6 ? 'neutral' : t < b1.t1 ? 'enfado' : t < c1.t0 ? 'decidido' : 'feliz',
     be: t < c2.t0 - 0.2 ? 'neutral' : 'pasota', cr: t < c3.t0 - 0.3 ? 'neutral' : 'feliz'};
-  IDS.forEach((id) => {if ((id === 'cr' || id[0] === 'x') && tm < m1.t0) return; const g = dBola(id, t); if (g.u === 0 && GEO.lejos?.includes(id)) return; const vuela = (g.u > 0 && g.u < 1) || (id === 'uy' && tm < PUM); poner(id, g, mez(mez(cfg.TAM[id], 60, g.u), 40, g.v) * lejos * (cfg.bola ?? 1), caras[id], {z: 4, espera: g.u === 0, rot: vuela ? Math.sin(t * 8) * 9 : g.v > 0 && g.v < 1 ? g.v * 360 : undefined, salto: (id === 'ch' && t > b1.t0 && t < b1.t1) || (hab?.quien === id && g.u >= 1) ? 0.6 : 0,
+  IDS.forEach((id) => {if ((id === 'cr' || id[0] === 'x') && tm < m1.t0) return; const g = dBola(id, t); const ptv = id === 'pt' && PTL && tm > VEPT; if (g.u === 0 && GEO.lejos?.includes(id) && !ptv) return; const vuela = (g.u > 0 && g.u < 1) || (id === 'uy' && tm < PUM); poner(id, g, mez(mez(cfg.TAM[id], 60, g.u), 40, g.v) * lejos * (cfg.bola ?? 1), caras[id], {z: 4, espera: g.u === 0 && !ptv, rot: vuela ? Math.sin(t * 8) * 9 : g.v > 0 && g.v < 1 ? g.v * 360 : undefined, salto: (id === 'ch' && t > b1.t0 && t < b1.t1) || (hab?.quien === id && g.u >= 1) ? 0.6 : 0,
     extra: id === 'pt' && !cfg.secoPt && t > IDA.pt[1] && t < ROMPE + 0.3 ? (rr) => <g>{[-1, 0, 1].map((k) => {const f = (t * 1.5 + k * 0.3 + 1) % 1; return <circle key={k} cx={k * rr * 0.9 * (0.6 + f)} cy={rr * (0.9 - Math.sin(Math.PI * f) * 0.7)} r={rr * 0.11 * (1 - f * 0.5)} fill="#bfe6ff" stroke={O} strokeWidth={rr * 0.03} />;})}</g> : undefined});});
   items.sort((a, b) => a.o - b.o);
   const cartel = (id: Id, desde: number, hasta: number, dy: number, dx = 0) => {

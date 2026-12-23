@@ -1005,17 +1005,18 @@ const NOTES: [string, string, number, number, number, string][] = CFG.notes;
 const BigCardScene: React.FC<{s: any; f: number}> = ({s, f}) => {
   const k = f - s.start;
   const open = eOut(k / 30);
-  return <AbsoluteFill style={{overflow: 'hidden', background: 'linear-gradient(180deg,#bfe3ff,#e9f6ff)'}}>
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#2a2350'}}>
+    <Img src={staticFile(BGS.party)} style={{position: 'absolute', width: W, height: H, filter: 'blur(6px) brightness(1.12)', transform: `scale(${1.08 + k * 0.0002})`}} />
     <svg style={{position: 'absolute', inset: 0}} width={W} height={H}>
-      {Array.from({length: 14}, (_, i) => <circle key={i} cx={hash(i * 3) * W} cy={(hash(i * 5) * H - f * (1 + hash(i))) % H + (f * (1 + hash(i)) > hash(i * 5) * H ? H : 0)} r={30 + hash(i) * 40} fill={['#ffd166', '#ef476f', '#06d6a0', '#118ab2'][i % 4]} opacity={0.25} />)}
+      {Array.from({length: 14}, (_, i) => <circle key={i} cx={hash(i * 3) * W} cy={(hash(i * 5) * H - f * (1 + hash(i))) % H + (f * (1 + hash(i)) > hash(i * 5) * H ? H : 0)} r={30 + hash(i) * 40} fill={['#ffd166', '#ef476f', '#06d6a0', '#118ab2'][i % 4]} opacity={0.45} />)}
       <g transform={`translate(960,${lerp(1300, 640, open)}) rotate(${lerp(10, -1.5, open)})`}>
         <rect x={-860} y={-330} width={1720} height={690} rx={60} fill="#fffdf6" stroke={INK} strokeWidth={10} />
-        <path d="M-860,-200 H860" stroke="#e8dcc0" strokeWidth={4} /><text y={-232} textAnchor="middle" fontFamily="Lilita" fontSize={84} fill="#c1121f" stroke={INK} strokeWidth={4} paintOrder="stroke">{CFG.bigTitle}</text>
+        <text y={-222} textAnchor="middle" fontFamily="Lilita" fontSize={84} fill="#c1121f" stroke={INK} strokeWidth={4} paintOrder="stroke">{CFG.bigTitle}</text>
       </g>
     </svg>
     {[CFG.surprise, ...CROWD].map((c, i) => <div key={c} style={{position: 'absolute', left: 960 - ((CROWD.length + 1) * 135) / 2 + 45 + i * 135 - 22, top: lerp(1200, 205, eOut((k - 10 - i * 3) / 26)) + Math.sin(f * 0.1 + i) * 6 - 22, width: 88, height: 88}}><Ball c={c} r={40} e="laugh" t={f + i * 7} look={0} blinkSeed={i} rot={Math.sin(f * 0.08 + i) * 8} /></div>)}
     {NOTES.map(([c, txt, x, y, rot, col], i) => { const u = eOut((k - 30 - i * 7) / 14); const yy = y - 640 + lerp(1300, 640, open); return <div key={c} style={{position: 'absolute', left: x, top: yy, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${u})`, display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 40, color: col, whiteSpace: 'nowrap'}}><FlagDot c={c} s={36} />{txt}</div>; })}
-    {(() => { const ln = LINES.find((l) => l.start >= s.start && l.start < s.end && l.spk === HOST); const t0 = ln ? ln.start - s.start - 30 : 120; const u = back((k - t0) / 18); const yy = 690 - 640 + lerp(1300, 640, open); return <div style={{position: 'absolute', left: 960, top: yy, transform: `translate(-50%,-50%) rotate(-3deg) scale(${u * 1.0})`, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 30px', background: '#fff3b0', border: `5px solid ${INK}`, borderRadius: 20, fontFamily: 'Lilita', fontSize: 66, color: '#1d4e89'}}><FlagDot c={CFG.surprise} s={60} />{CFG.thanks}</div>; })()}
+    {(() => { const ln = LINES.find((l) => l.start >= s.start && l.start < s.end && l.spk === HOST); const t0 = ln ? ln.start - s.start - 30 : 120; const u = back((k - t0) / 18); const yy = 725 - 640 + lerp(1300, 640, open); return <div style={{position: 'absolute', left: 960, top: yy, transform: `translate(-50%,-50%) rotate(-3deg) scale(${u * 1.0})`, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 30px', background: '#fff3b0', border: `5px solid ${INK}`, borderRadius: 20, fontFamily: 'Lilita', fontSize: 66, color: '#1d4e89'}}><FlagDot c={CFG.surprise} s={60} />{CFG.thanks}</div>; })()}
   </AbsoluteFill>;
 };
 

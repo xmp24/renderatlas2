@@ -1,0 +1,4 @@
+import {renderStill, selectComposition, openBrowser} from '@remotion/renderer'; import fs from 'fs';
+const [serveUrl, I, N, list, scale] = process.argv.slice(2); fs.mkdirSync('stills', {recursive: true});
+const fr = list.split(',').map(Number).filter((_, i) => i % +N === +I); const b = await openBrowser('chrome'); const composition = await selectComposition({serveUrl, id: 'Self', puppeteerInstance: b});
+await Promise.all([0, 1, 2].map(async (w) => { for (let i = w; i < fr.length; i += 3) { try { await renderStill({composition, serveUrl, output: `stills/f${String(fr[i]).padStart(6, '0')}.jpg`, frame: fr[i], imageFormat: 'jpeg', jpegQuality: 82, puppeteerInstance: b, scale: +scale}); } catch (e) { console.log('::error::' + fr[i] + ' ' + String(e).slice(0, 300)); } } })); await b.close({silent: true});

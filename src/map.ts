@@ -17,9 +17,16 @@ export const back = (u: number) => { u = clamp(u); return 1 + 2.70158 * Math.pow
 export const win = (t: number, a: number, b: number, fi = 0.3, fo = 0.3) => clamp(Math.min((t - a) / fi, (b - t) / fo));
 export const hash = (s: string, k = 0) => { let h = 2166136261 ^ k; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return ((h >>> 0) % 100003) / 100003; };
 export type View = number[];
-export const camAt = (t: number): View => T.cam[Math.max(0, Math.min(T.cam.length - 1, Math.round(t * 60)))];
+export const camAt = (t: number): View => { if (t >= EV.end) return camK(t); return T.cam[Math.max(0, Math.min(T.cam.length - 1, Math.round(t * 60)))]; };
+const l0 = (i: number): number => T.lines[i].t0; export const CHEND = l0(21) - 0.35;
+// cámara por tramos tras la muestra: [inicio, vista A, vista B, segundos]
+const V = (lo: number, la: number, z: number, u = 1): number[] => { const p = proj(lo, la, u); return [p[0], p[1], z]; };
+let KF: [number, number[], number[], number][] | null = null;
+const kf = () => KF || (KF = [[EV.end, T.cam[T.cam.length - 1], [T.cam[T.cam.length - 1][0], T.cam[T.cam.length - 1][1], 1.12], 15], [l0(71) - 1, V(-97, 37.2, 1.42), V(-94, 37.2, 1.6), 16], [l0(128) - 1, V(-96.5, 37.2, 1.4), V(-95, 37.2, 1.52), 26], [l0(133) - 1, V(-95, 37.2, 1.52), V(-100, 37, 1.6), 28], [l0(157) - 1, V(-112, 0, 0.345, 0), V(-112, 0, 0.36, 0), 36], [l0(176) - 1, V(-111, 42, 0.86), V(-110, 41.5, 0.95), 32], [l0(191) - 1, V(-112, 0, 0.36, 0), V(-112, 0, 0.375, 0), 13]].map((k: any) => { if (k[1][2] < 0.4) { k[1] = [k[1][0], 260, k[1][2]]; k[2] = [k[2][0], 260, k[2][2]]; } return k; }) as any);
+const camK = (t: number): View => { let k = kf()[0]; for (const q of kf()) if (t >= q[0]) k = q; const u = clamp((t - k[0]) / k[3]); const e = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI); return [0, 1, 2].map((i) => k[1][i] + (k[2][i] - k[1][i]) * e); };
+export const flat = (t: number) => (t >= l0(157) - 1 && t < l0(176) - 1) || t >= l0(191) - 1;
 export const w2s = (v: View, p: number[]): [number, number] => [(p[0] - v[0]) * v[2] + 960, (p[1] - v[1]) * v[2] + 540];
-export const morphAt = (t: number) => (t < EV.morph0 ? 0 : sm((t - EV.morph0 - 0.1) / (EV.morph1 - EV.morph0 - 0.2)));
+export const morphAt = (t: number) => (t < EV.morph0 || flat(t) ? 0 : t > EV.end ? 1 : sm((t - EV.morph0 - 0.1) / (EV.morph1 - EV.morph0 - 0.2)));
 // ------------------------------------------------ reparto
 export type Actor = {code: string; name: string; flag: string; col: string; style: string; lp: number[]; lp1?: number[]; R: number};
 export const ACT: Record<string, Actor> = {
@@ -41,7 +48,7 @@ const BYNAME: Record<string, string> = {}; for (const k in ACT) BYNAME[ACT[k].na
 export const facePos = (k: string, u: number): number[] => { const a = ACT[k], p = proj(a.lp[0], a.lp[1], u); if (!a.lp1 || u === 0) return p; const q = proj(a.lp1[0], a.lp1[1], u); return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; };
 export const line = (t: number) => T.lines.find((l: any) => l.sp !== 'N' && t >= l.t0 - 0.05 && t <= l.t1 + 0.08);
 const talkAmt = (k: string, t: number) => { let a = 0; for (const l of T.lines) if (l.sp === k) a = Math.max(a, sm(Math.min((t - l.t0 + 0.28) / 0.3, (l.t1 + 0.4 - t) / 0.35))); return a; };
-const mouth = (t: number) => { const l = line(t); if (!l) return 0; const j = Math.floor((t - l.t0) * 60); return j < 0 || j >= l.m.length ? 0 : +l.m[j] / 9; };
+export const mouth = (t: number) => { const l = line(t); if (!l) return 0; const j = Math.floor((t - l.t0) * 60); return j < 0 || j >= l.m.length ? 0 : +l.m[j] / 9; };
 export const motion = (style: string, t: number, amp: number, seed: number) => {
   const s = (f: number, ph = 0) => Math.sin(2 * Math.PI * f * t + seed * 6.28 + ph); let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1;
   switch (style) {
@@ -71,7 +78,7 @@ const cache: Record<string, Set> = {};
 const setFor = (u: number): Set => { const key = u <= 0 ? '0' : u >= 1 ? '1' : 'x' + u; if (cache[key]) return cache[key]; const o = {w: WORLD.map((f) => mk(f, u)), wo: WORLD.map((f) => (f.name === 'Russia' || f.name === 'Fiji' ? mk(f, u, true) : mk(f, u))), s: ST.map((f) => mk(f, u)), l: mk(LAKES, u)} as any; o.all = new Path2D(); o.ss = new Path2D(); o.pl = new Path2D(); o.wo.forEach((p: Path2D, i: number) => { o.all.addPath(p); if (!WORLD[i].k) o.pl.addPath(p); }); o.s.forEach((p: Path2D) => { o.all.addPath(p); o.ss.addPath(p); }); for (const k in cache) if (k[0] === 'x') delete cache[k]; cache[key] = o; return o; };
 const BLUES = ['#3F74C2', '#4C82CF', '#5B90DA', '#3768B2', '#6A9CE2']; const LANDC = ['#E7DCC2', '#E2D5B8', '#EBE1CB', '#DDCFB0'];
 export const imgs: Record<string, HTMLImageElement> = {};
-export const ICONS = ['avocado', 'banana', 'tomato', 'hot-beverage', 'running-shoe', 't-shirt', 'pill', 'mobile-phone', 'laptop', 'automobile', 'magnet', 'high-voltage', 'bell-pepper', 'teddy-bear', 'television', 'oil-drum', 'floppy-disk', 'seedling', 'wrench', 'package'];
+export {ICONS} from './icons'; import {ICONS as _I} from './icons';
 // ------------------------------------------------ rutas comerciales
 type Route = {p: number[][]; kind: 'ship' | 'truck' | 'train' | 'plane'; n: number; v: number; ic: string[]; from: string; mapU?: number; toff: number; pts?: number[][]};
 const LA = [-118.6, 33.5], SEA = [-125, 48.2], NYC = [-73.6, 40.3], HOU = [-94.6, 29], SAV = [-80.6, 31.8], NOLA = [-89.3, 28.8], BAL = [-75, 36.8];
@@ -126,7 +133,7 @@ export const vehicle = (c: CanvasRenderingContext2D, kind: string, x: number, y:
   c.restore();
 };
 const bubbleIcon = (c: CanvasRenderingContext2D, ic: string, x: number, y: number, s: number, a = 1) => { const im = imgs[ic]; if (!im) return; c.save(); c.globalAlpha *= a; c.beginPath(); c.arc(x, y, 14 * s, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#132033'; c.stroke(); c.drawImage(im, x - 9.5 * s, y - 9.5 * s, 19 * s, 19 * s); c.restore(); };
-const drawFace = (c: CanvasRenderingContext2D, R0: number, o: {look: number[]; blink: number; m: number; brow: number; worry: number}) => {
+export const drawFace = (c: CanvasRenderingContext2D, R0: number, o: {look: number[]; blink: number; m: number; brow: number; worry: number}) => {
   const er = R0 * 0.34, ex = R0 * 0.41, ey = -R0 * 0.1; c.strokeStyle = '#1b1f2a'; const lw = Math.max(1.4, R0 * 0.075);
   for (const q of [-1, 1]) { const x = q * ex; c.lineWidth = lw; c.beginPath(); c.ellipse(x, ey, er, Math.max(er * 1.14 * (1 - 0.92 * o.blink), er * 0.08), 0, 0, 7); c.fillStyle = '#fff'; c.fill(); c.stroke();
     if (o.blink < 0.6) { const px = x + o.look[0] * er * 0.38, py = ey + o.look[1] * er * 0.38; c.beginPath(); c.arc(px, py, er * (0.52 - 0.14 * o.worry), 0, 7); c.fillStyle = '#1b1f2a'; c.fill(); c.beginPath(); c.arc(px - er * 0.18, py - er * 0.2, er * 0.17, 0, 7); c.fillStyle = '#fff'; c.fill(); }
@@ -185,7 +192,7 @@ export const drawMap = (c: CanvasRenderingContext2D, t: number) => {
       c.globalAlpha = 1; } }
   // capítulo Canadá
   const ch0 = sm((t - EV.morph1 + 0.5) / 0.6);
-  const po = sm((t - EV.potash + 0.9) / 0.6); const ch = ch0 * (1 - 0.62 * po); if (ch0 > 0 && t > EV.morph0) { c.globalAlpha = ch; const lv = 1 - sm((t - EV.drain) / 2.6); const k = Math.max(0.9, z * 0.95); c.lineCap = 'round';
+  const po = sm((t - EV.potash + 0.9) / 0.6); const ch = ch0 * (1 - 0.62 * po); if (ch0 > 0 && t > EV.morph0 && t < CHEND + 1) { c.globalAlpha = ch; const lv = 1 - sm((t - EV.drain) / 2.6); const k = Math.max(0.9, z * 0.95); c.lineCap = 'round';
     PIPES.forEach((p, i) => { const L = p.map(S); c.strokeStyle = '#132033'; c.lineWidth = 13 * k; poly(c, L); c.stroke(); c.strokeStyle = '#8E9AAB'; c.lineWidth = 9 * k; poly(c, L); c.stroke(); const from = 1 - lv; if (from < 1) { c.strokeStyle = '#2A1B12'; c.lineWidth = 7 * k; poly(c, L, from, 1); c.stroke(); c.strokeStyle = '#FF9B3D'; c.lineWidth = 3 * k; c.setLineDash([10 * k, 15 * k]); c.lineDashOffset = -t * 95; poly(c, L, from, 1); c.stroke(); c.setLineDash([]); } });
     const lt = sm((t - EV.texas) / 0.5);
     if (lt > 0) { LIGHT.forEach((p, i) => { const L = p.map(S); const e = sm((t - EV.texas - 0.25 - 0.2 * i) / 1.3); if (e <= 0) return; c.strokeStyle = 'rgba(19,32,51,0.85)'; c.lineWidth = 9 * k; poly(c, L, 0, e); c.stroke(); c.strokeStyle = '#FFE27A'; c.lineWidth = 5 * k; c.setLineDash([14 * k, 11 * k]); c.lineDashOffset = -t * 110; poly(c, L, 0, e); c.stroke(); c.setLineDash([]); const h = at(L, e); c.save(); c.translate(h.x, h.y); c.rotate(h.h); c.fillStyle = '#FFE27A'; c.strokeStyle = '#132033'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(13 * k, 0); c.lineTo(-7 * k, -9 * k); c.lineTo(-7 * k, 9 * k); c.closePath(); c.fill(); c.stroke(); c.restore(); });
@@ -200,8 +207,8 @@ export const drawMap = (c: CanvasRenderingContext2D, t: number) => {
   // caras
   const sp = line(t); const sPos = sp ? w2s(v, facePos(sp.sp, u)) : null; const mo = mouth(t);
   for (const k of Object.keys(ACT)) { const a = ACT[k]; const [x0, y0] = w2s(v, facePos(k, u)); const sc = 0.8 + 0.2 * clamp((z - 0.3) / 0.7); const ta = talkAmt(k, t); let R1 = a.R * sc * 1.0; R1 = Math.max(R1, 11); R1 += (Math.max(R1, 46) - R1) * ta; if (x0 < -90 || x0 > 2010 || y0 < -90 || y0 > 1170) continue; if (u > 0.5 && ['BRA', 'COL', 'CHL', 'DEU'].includes(k)) continue;
-    const seed = hash(k); const mv = motion(a.style, t, 0.4 + 0.6 * ta, seed); const per = 2.6 + 2.4 * seed, ph = (t + seed * 7) % per; const blink = ph < 0.13 ? Math.sin((ph / 0.13) * Math.PI) : 0;
+    const seed = hash(k); const mv = motion(a.style, t, 0.4 + 0.6 * ta, seed); const per = 2.6 + 2.4 * seed, ph = (t + seed * 7) % per; const blink = k === 'USA' && t > l0(194) ? 0.62 + 0.3 * Math.sin(t * 1.5) : ph < 0.13 ? Math.sin((ph / 0.13) * Math.PI) : 0;
     let look = [Math.sin(t * 0.7 + seed * 9) * 0.5, Math.sin(t * 0.5 + seed * 5) * 0.3]; if (sPos && sp.sp !== k) { const dx = sPos[0] - x0, dy = sPos[1] - y0, q = Math.hypot(dx, dy) || 1; look = [dx / q, dy / q]; }
-    const worry = k === 'USA' ? sm((t - EV.canadian) / 0.4) * (1 - 0.5 * ta) : sm((t - EV.off - 0.5) / 0.4) * (1 - 0.6 * sm((t - EV.morph0) / 1)) * (k === 'CAN' ? 0.6 : 1); const jolt = Math.exp(-6 * Math.max(0, t - EV.off - 0.35)) * (t > EV.off + 0.35 ? Math.sin((t - EV.off) * 40) * 7 : 0);
+    const worry = t > CHEND + 1 ? (k === 'USA' && t > l0(157) && t < l0(176) ? 0.7 : 0.1) : k === 'USA' ? sm((t - EV.canadian) / 0.4) * (1 - 0.5 * ta) : sm((t - EV.off - 0.5) / 0.4) * (1 - 0.6 * sm((t - EV.morph0) / 1)) * (k === 'CAN' ? 0.6 : 1); const jolt = Math.exp(-6 * Math.max(0, t - EV.off - 0.35)) * (t > EV.off + 0.35 ? Math.sin((t - EV.off) * 40) * 7 : 0);
     c.save(); c.translate(x0 + mv.dx * (0.4 + 0.6 * ta), y0 + mv.dy - 8 * ta + jolt); c.rotate(mv.rot); c.scale(mv.sx, mv.sy); if (ta > 0.01) { c.shadowColor = 'rgba(0,15,30,0.35)'; c.shadowBlur = 14 * ta; } drawFace(c, R1, {look, blink, m: sp && sp.sp === k ? mo : 0, brow: k === 'USA' ? 0.5 : 0, worry}); c.restore(); }
 };

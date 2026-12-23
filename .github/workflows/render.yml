@@ -78,6 +78,14 @@ jobs:
           VB: ${{ inputs.vb }}
         run: |
           set -e
+          if [ "${COMP%%:*}" = STILLS ]; then
+            node gh-stills.mjs build "$I" "$N" "${COMP#*:}" "$SCALE"
+            tar -cf seg.mp4 stills
+            openssl rand -hex 32 > k.txt
+            openssl pkeyutl -encrypt -pubin -inkey render_pub.pem -in k.txt -out k.enc
+            openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in seg.mp4 -out seg.bin
+            rm -rf k.txt seg.mp4 stills; mkdir -p out/seg-$I; mv seg.bin k.enc out/seg-$I/; exit 0
+          fi
           PER=$(( (TOTAL + N - 1) / N ))
           S=$(( I * PER )); E=$(( S + PER - 1 )); [ $E -ge $TOTAL ] && E=$(( TOTAL - 1 ))
           echo "tramo $S-$E"

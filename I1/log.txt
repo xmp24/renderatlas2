@@ -1,0 +1,10 @@
+EXPORT I 3903 4061 stride 12387
+page Failed to load resource: the server responded with a status of 404 (Not Found)
+FRAME I 3903 update 0.0s render 6.85s
+FRAME I 3923 update 0.0s render 2.68s
+FRAME I 3943 update 0.0s render 2.54s
+FRAME I 3963 update 0.0s render 2.51s
+FRAME I 3983 update 0.0s render 2.65s
+FRAME I 4003 update 0.0s render 2.54s
+FRAME I 4023 update 0.0s render 2.54s
+FRAME I 4043 update 0.0s render 2.56s

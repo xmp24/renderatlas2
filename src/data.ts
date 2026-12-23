@@ -13,7 +13,7 @@ const COL: Record<string, string> = {};
 const touch = (a: any, b: any) => a.bb[0] < b.bb[2] + 3 && b.bb[0] < a.bb[2] + 3 && a.bb[1] < b.bb[3] + 3 && b.bb[1] < a.bb[3] + 3;
 export const EP: Record<string, Reg[]> = {};
 for (const e of Object.keys(G.ep)) {
-  const L: Reg[] = G.ep[e].map(([k, i]: any) => ({k, ...G.pool[i], p: P2(G.pool[i].d), c: ''}));
+  const L: Reg[] = G.ep[e].map(([k, i, lp]: any) => ({k, ...G.pool[i], ...(lp ? {lp} : {}), p: P2(G.pool[i].d), c: ''}));
   const done: Reg[] = []; const use: Record<string, number> = {};
   for (const s of [...L].sort((a, b) => (COL[b.k] ? 1 : 0) - (COL[a.k] ? 1 : 0) || a.lp[0] - b.lp[0])) {
     if (s.ty === 'x') { s.c = '#A79E8B'; continue; }

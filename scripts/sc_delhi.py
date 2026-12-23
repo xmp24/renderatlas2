@@ -121,7 +121,6 @@ def build(shot):
     pm = MB(); fl = []
     for x, y, h in ((-19.2, 48, 13), (19.2, 118, 13), (-19.2, 176, 13)): pm.cyl(x, y, 0, .09, h, WHITE, 6); fl.append((x, y, h - .2, 3.6, 2.4, .5, tiranga()))
     pm.cyl(60, 500, 0, .5, 62, WHITE, 8); fl.append((60, 500, 61, 27, 18, .2, tiranga())); pm.obj('poles'); S['anim'] = [Flags('tiranga', fl, 48), Flock('b1', 46, rng, (30, 150, 34), 46, 7, size=1.3), Flock('b2', 40, rng, (-60, -200, 70), 60, 10, size=2.2)]
-    S['anim'].append(Smoke('chai', [(-15.6, 40.5, 1.6), (15.5, 66, 1.6)], 7, lin('#f2f2ee'), 3.2, .22, rng, (.2, .1), 3.2))
     if shot == 'D':
         S['cl'] = []; cm = [cloud(rng, 55).mesh(f'cloud{i}') for i in range(4)]
         for m_ in cm: m_.polygons.foreach_set('use_smooth', np.ones(len(m_.polygons), bool))

@@ -66,9 +66,9 @@ const LAKES: F = {name: 'lakes', rings: G.lakes, a: 0};
 const mk = (f: F, u: number, open = false) => { const p = new Path2D(); for (const r of f.rings) { let pen = false; for (let i = 0; i < r.length; i += 2) {
   const seam = open && i > 1 && Math.abs(((r[i] % 360) + 360) % 360 - 180) < 0.02 && Math.abs(((r[i - 2] % 360) + 360) % 360 - 180) < 0.02;
   const [x, y] = proj(r[i], r[i + 1], u); if (!pen || seam) p.moveTo(x, y); else p.lineTo(x, y); pen = true; } if (!open) p.closePath(); } return p; };
-type Set = {w: Path2D[]; wo: Path2D[]; s: Path2D[]; l: Path2D};
+type Set = {w: Path2D[]; wo: Path2D[]; s: Path2D[]; l: Path2D; all: Path2D; ss: Path2D; pl: Path2D};
 const cache: Record<string, Set> = {};
-const setFor = (u: number): Set => { const key = u <= 0 ? '0' : u >= 1 ? '1' : 'x' + u; if (cache[key]) return cache[key]; const o = {w: WORLD.map((f) => mk(f, u)), wo: WORLD.map((f) => (f.name === 'Russia' || f.name === 'Fiji' ? mk(f, u, true) : mk(f, u))), s: ST.map((f) => mk(f, u)), l: mk(LAKES, u)}; for (const k in cache) if (k[0] === 'x') delete cache[k]; cache[key] = o; return o; };
+const setFor = (u: number): Set => { const key = u <= 0 ? '0' : u >= 1 ? '1' : 'x' + u; if (cache[key]) return cache[key]; const o = {w: WORLD.map((f) => mk(f, u)), wo: WORLD.map((f) => (f.name === 'Russia' || f.name === 'Fiji' ? mk(f, u, true) : mk(f, u))), s: ST.map((f) => mk(f, u)), l: mk(LAKES, u)} as any; o.all = new Path2D(); o.ss = new Path2D(); o.pl = new Path2D(); o.wo.forEach((p: Path2D, i: number) => { o.all.addPath(p); if (!WORLD[i].k) o.pl.addPath(p); }); o.s.forEach((p: Path2D) => { o.all.addPath(p); o.ss.addPath(p); }); for (const k in cache) if (k[0] === 'x') delete cache[k]; cache[key] = o; return o; };
 const BLUES = ['#3F74C2', '#4C82CF', '#5B90DA', '#3768B2', '#6A9CE2']; const LANDC = ['#E7DCC2', '#E2D5B8', '#EBE1CB', '#DDCFB0'];
 export const imgs: Record<string, HTMLImageElement> = {};
 export const ICONS = ['avocado', 'banana', 'tomato', 'hot-beverage', 'running-shoe', 't-shirt', 'pill', 'mobile-phone', 'laptop', 'automobile', 'magnet', 'high-voltage', 'bell-pepper', 'teddy-bear', 'television', 'oil-drum', 'floppy-disk', 'seedling', 'wrench', 'package'];
@@ -109,19 +109,20 @@ export const at = (P: number[][], s: number) => { let L = 0; const D = [0]; for 
 const travel = (t: number, off: number) => { if (t < off) return t; const x = t - off; const brake = 0.9; let s = off + (x < brake ? x - (x * x) / (2 * brake) : brake / 2); if (x > 1.7) { const y = x - 1.7; s -= 0.75 * (y < 0.8 ? (y * y) / 1.6 : y - 0.4); } return s; };
 const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, q: number) => { c.beginPath(); (c as any).roundRect(x, y, w, h, q); };
 const BOX = ['#E4572E', '#F3A712', '#29A19C', '#5B8DEF', '#A05CC9', '#EDEDED'];
+const gmix = (h: string, u: number) => { if (u <= 0) return h; const n6 = parseInt(h.slice(1), 16), R6 = n6 >> 16, G6 = (n6 >> 8) & 255, B6 = n6 & 255, y = 0.3 * R6 + 0.55 * G6 + 0.12 * B6; const f = (q: number) => Math.round((q + (y * 0.85 - q) * u)); return `rgb(${f(R6)},${f(G6)},${f(B6)})`; };
 export const vehicle = (c: CanvasRenderingContext2D, kind: string, x: number, y: number, h: number, s: number, t: number, seed: number, grey = 0) => {
-  c.save(); c.translate(x, y); const fl = Math.cos(h) < 0 ? -1 : 1; c.lineWidth = 1.6; c.strokeStyle = '#132033'; c.lineJoin = 'round'; if (grey > 0) c.filter = `saturate(${1 - 0.75 * grey}) brightness(${1 - 0.15 * grey})`;
+  c.save(); c.translate(x, y); const fl = Math.cos(h) < 0 ? -1 : 1; c.lineWidth = 1.6; c.strokeStyle = '#132033'; c.lineJoin = 'round'; const K = (h6: string) => gmix(h6, grey * 0.72);
   if (kind === 'ship') { c.scale(s * fl, s); c.rotate(0.05 * Math.sin(t * 2.2 + seed * 9)); c.translate(0, Math.sin(t * 2.7 + seed * 7) * 0.8);
     c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.ellipse(-3, 8, 21, 3, 0, 0, 7); c.fill();
-    for (let i = 0; i < 4; i++) for (let j = 0; j < (i === 0 ? 2 : 3); j++) { c.fillStyle = BOX[Math.floor(hash('b' + i + j, Math.floor(seed * 999)) * 6)]; c.fillRect(-9 + i * 6, -3 - j * 4.4, 5.6, 4.2); c.strokeRect(-9 + i * 6, -3 - j * 4.4, 5.6, 4.2); }
-    c.fillStyle = '#F6F7F9'; c.fillRect(-16, -11, 6, 12); c.strokeRect(-16, -11, 6, 12); c.fillStyle = '#7EC8E8'; c.fillRect(-14.6, -9, 3.4, 2.4);
-    c.fillStyle = '#B73A3A'; c.beginPath(); c.moveTo(-19, 1); c.lineTo(21, 1); c.lineTo(16, 8); c.lineTo(-17, 8); c.closePath(); c.fill(); c.stroke();
-  } else if (kind === 'plane') { c.rotate(h); c.scale(s * 0.95, s * 0.95); c.fillStyle = 'rgba(0,20,40,0.2)'; c.beginPath(); c.ellipse(-3, 13, 16, 3, 0, 0, 7); c.fill(); c.fillStyle = '#F8FAFD';
-    c.beginPath(); c.moveTo(2, 0); c.lineTo(-7, -17); c.lineTo(-11, -17); c.lineTo(-6, 0); c.lineTo(-11, 17); c.lineTo(-7, 17); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-13, 0); c.lineTo(-18, -6); c.lineTo(-20, -6); c.lineTo(-18, 0); c.lineTo(-20, 6); c.lineTo(-18, 6); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-1, 0, 18, 3.6, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#5B8DEF'; c.fillRect(11, -1.6, 3, 3.2);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < (i === 0 ? 2 : 3); j++) { c.fillStyle = K(BOX[Math.floor(hash('b' + i + j, Math.floor(seed * 999)) * 6)]); c.fillRect(-9 + i * 6, -3 - j * 4.4, 5.6, 4.2); c.strokeRect(-9 + i * 6, -3 - j * 4.4, 5.6, 4.2); }
+    c.fillStyle = K('#F6F7F9'); c.fillRect(-16, -11, 6, 12); c.strokeRect(-16, -11, 6, 12); c.fillStyle = K('#7EC8E8'); c.fillRect(-14.6, -9, 3.4, 2.4);
+    c.fillStyle = K('#B73A3A'); c.beginPath(); c.moveTo(-19, 1); c.lineTo(21, 1); c.lineTo(16, 8); c.lineTo(-17, 8); c.closePath(); c.fill(); c.stroke();
+  } else if (kind === 'plane') { c.rotate(h); c.scale(s * 0.95, s * 0.95); c.fillStyle = 'rgba(0,20,40,0.2)'; c.beginPath(); c.ellipse(-3, 13, 16, 3, 0, 0, 7); c.fill(); c.fillStyle = K('#F8FAFD');
+    c.beginPath(); c.moveTo(2, 0); c.lineTo(-7, -17); c.lineTo(-11, -17); c.lineTo(-6, 0); c.lineTo(-11, 17); c.lineTo(-7, 17); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-13, 0); c.lineTo(-18, -6); c.lineTo(-20, -6); c.lineTo(-18, 0); c.lineTo(-20, 6); c.lineTo(-18, 6); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-1, 0, 18, 3.6, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = K('#5B8DEF'); c.fillRect(11, -1.6, 3, 3.2);
   } else { const w = kind === 'train' ? 3 : 1; c.scale(s * fl, s); c.translate(0, -Math.abs(Math.sin(t * 9 + seed * 5)) * 0.7);
-    for (let i = 0; i < w; i++) { c.fillStyle = kind === 'train' ? ['#6B4A34', '#D9893B', '#6B4A34'][i] : BOX[Math.floor(seed * 5)]; rr(c, -14 - i * 21, -8, 19, 12, 2); c.fill(); c.stroke(); }
-    c.fillStyle = kind === 'train' ? '#2F7D5B' : '#F4F6FA'; rr(c, 6, -5, 10, 9, 2.4); c.fill(); c.stroke(); c.fillStyle = '#7EC8E8'; c.fillRect(11, -3.4, 3.6, 3.4);
-    c.fillStyle = '#132033'; for (const q of kind === 'train' ? [-52, -40, -31, -19, -10, 2, 12] : [-10, -3, 11]) { c.beginPath(); c.arc(q, 5, 2.5, 0, 7); c.fill(); } }
+    for (let i = 0; i < w; i++) { c.fillStyle = K(kind === 'train' ? ['#6B4A34', '#D9893B', '#6B4A34'][i] : BOX[Math.floor(seed * 5)]); rr(c, -14 - i * 21, -8, 19, 12, 2); c.fill(); c.stroke(); }
+    c.fillStyle = K(kind === 'train' ? '#2F7D5B' : '#F4F6FA'); rr(c, 6, -5, 10, 9, 2.4); c.fill(); c.stroke(); c.fillStyle = K('#7EC8E8'); c.fillRect(11, -3.4, 3.6, 3.4);
+    c.fillStyle = K('#132033'); for (const q of kind === 'train' ? [-52, -40, -31, -19, -10, 2, 12] : [-10, -3, 11]) { c.beginPath(); c.arc(q, 5, 2.5, 0, 7); c.fill(); } }
   c.restore();
 };
 const bubbleIcon = (c: CanvasRenderingContext2D, ic: string, x: number, y: number, s: number, a = 1) => { const im = imgs[ic]; if (!im) return; c.save(); c.globalAlpha *= a; c.beginPath(); c.arc(x, y, 14 * s, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#132033'; c.stroke(); c.drawImage(im, x - 9.5 * s, y - 9.5 * s, 19 * s, 19 * s); c.restore(); };
@@ -153,15 +154,15 @@ export const drawMap = (c: CanvasRenderingContext2D, t: number) => {
   // olas
   c.lineWidth = 2; for (let i = 0; i < 46; i++) { const wx = ((hash('w' + i) * 2100 + t * 9 * (0.5 + hash('q' + i))) % 2100) - 90, wy = hash('y' + i) * 1080, a = 0.05 + 0.07 * Math.sin(t * 1.3 + i); if (a <= 0) continue; c.setTransform(1, 0, 0, 1, 0, 0); c.strokeStyle = `rgba(190,235,250,${a})`; c.beginPath(); c.moveTo(wx, wy); c.quadraticCurveTo(wx + 9, wy - 7, wx + 18, wy); c.quadraticCurveTo(wx + 27, wy - 7, wx + 36, wy); c.stroke(); }
   for (const k of tiles) {
-    world(k); c.strokeStyle = 'rgba(130,220,240,0.14)'; c.lineWidth = 15 / z; for (const p of P.wo) c.stroke(p); for (const p of P.s) c.stroke(p); c.strokeStyle = 'rgba(160,235,250,0.22)'; c.lineWidth = 6 / z; for (const p of P.wo) c.stroke(p); for (const p of P.s) c.stroke(p);
-    c.save(); c.translate(0, 4 / z); c.fillStyle = 'rgba(3,22,38,0.45)'; for (const p of P.w) c.fill(p); for (const p of P.s) c.fill(p); c.restore();
-    WORLD.forEach((f, i) => { c.fillStyle = f.k ? ACT[f.k].col : LANDC[Math.floor(hash(f.name) * 4)]; c.fill(P.w[i]); c.strokeStyle = f.k ? ACT[f.k].col : 'rgba(110,92,64,0.55)'; c.lineWidth = (f.k ? 1.2 : 1) / z; c.stroke(P.wo[i]); });
+    world(k); c.strokeStyle = 'rgba(130,220,240,0.14)'; c.lineWidth = 15 / z; c.stroke(P.all); c.strokeStyle = 'rgba(160,235,250,0.22)'; c.lineWidth = 6 / z; c.stroke(P.all);
+    c.save(); c.translate(0, 4 / z); c.fillStyle = 'rgba(3,22,38,0.45)'; c.fill(P.all); c.restore();
+    WORLD.forEach((f, i) => { c.fillStyle = f.k ? ACT[f.k].col : LANDC[Math.floor(hash(f.name) * 4)]; c.fill(P.w[i]); if (f.k) { c.strokeStyle = ACT[f.k].col; c.lineWidth = 1.2 / z; c.stroke(P.wo[i]); } }); c.strokeStyle = 'rgba(110,92,64,0.55)'; c.lineWidth = 1 / z; c.stroke(P.pl);
     ST.forEach((f, i) => { c.fillStyle = BLUES[Math.floor(hash(f.name, 3) * 5)]; c.fill(P.s[i]); });
-    c.strokeStyle = 'rgba(235,244,255,0.62)'; c.lineWidth = Math.min(1.5, 0.6 + z * 0.8) / z; for (const p of P.s) c.stroke(p);
+    c.strokeStyle = 'rgba(235,244,255,0.62)'; c.lineWidth = Math.min(1.5, 0.6 + z * 0.8) / z; c.stroke(P.ss);
     c.fillStyle = '#2387A8'; c.fill(P.l); c.strokeStyle = 'rgba(10,50,80,0.5)'; c.lineWidth = 1 / z; c.stroke(P.l);
   }
-  c.globalCompositeOperation = 'soft-light'; c.imageSmoothingQuality = 'high';
-  if (shades.m && u < 1) { const m = (SH as any).m; for (const k of [-1, 0, 1]) { world(k); c.globalAlpha = 0.62 * (1 - u); c.drawImage(shades.m, m[0], m[1], m[2], m[3]); } }
+  c.globalCompositeOperation = 'soft-light'; c.imageSmoothingQuality = 'medium';
+  if (shades.m && u < 1) { const m = (SH as any).m; for (const k of tiles) { world(k); c.globalAlpha = 0.62 * (1 - u); c.drawImage(shades.m, m[0], m[1], m[2], m[3]); } }
   if (shades.a && u > 0) { const m = (SH as any).a; world(); c.globalAlpha = 0.62 * u; c.drawImage(shades.a, m[0], m[1], m[2], m[3]); }
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   // contorno blanco de los países que hablan

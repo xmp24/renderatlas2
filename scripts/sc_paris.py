@@ -54,35 +54,8 @@ def table(rng):
     for a in (0, PI): M = T(0, 0, 0, a) @ T(.72, 0, 0); s = lin('#b5242a'); m.cyl(0, 0, .44, .22, .04, s, 10, M); [m.tube((x, y, 0), (x * .8, y * .8, .45), .015, bl, 4, M) for x in (-.18, .18) for y in (-.17, .17)]; m.add([(.2, -.2, .5), (.2, .2, .5), (.27, .17, .92), (.27, -.17, .92)], [(0, 1, 2, 3), (3, 2, 1, 0)], s, M)
     return m
 def plamp(): m = MB(); c = lin('#22352f'); m.loft([(0, .22, .22), (.5, .2, .2), (.7, .08, .08), (3.6, .05, .05), (3.7, .12, .12)], c, 8); m.loft([(3.7, .14, .14), (4.2, .24, .24)], lin('#ffd996', 0), 6); m.loft([(4.2, .28, .28), (4.5, .05, .05)], c, 6); return m
-def deer(rng):
-    m = MB(); c, w, d = lin('#a86f3f'), lin('#ead9bf'), lin('#5b3a22'); m.loft([(-.55, .10, .12), (-.45, .20, .24), (0, .19, .25), (.42, .21, .27), (.58, .10, .16)], c, 8, np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, .98], [0, 0, 0, 1]], float))
-    for x in (-.13, .13):
-        for y in (-.42, .42): m.tube((x, y, .85), (x, y - .03, .42), .05, c, 5); m.tube((x, y - .03, .42), (x, y, 0), .032, d, 5)
-    return m, c, w, d
-def deer_mesh(rng, graze, stag):
-    m, c, w, d = deer(rng); h = np.array((0, .98, .38) if graze else (0, .86, 1.62)); n = np.array((0, .50, 1.10)); m.tube(n, h, .085, c, 6); m.blob(*(h + (0, .04, 0)), .115, c, sq=.95); m.tube(h + (0, .05, 0), h + ((0, .16, -.2) if graze else (0, .27, -.06)), .055, c, 5); m.blob(*(h + ((0, .16, -.2) if graze else (0, .27, -.06))), .035, d, sub=0); m.blob(0, -.60, 1.05, .075, w, sub=0)
-    for s in (-1, 1):
-        m.add([h + (s * .05, 0, .07), h + (s * .20, -.05, .13), h + (s * .06, -.06, .11)], [(0, 1, 2)], c)
-        if stag: a = h + (s * .05, -.02, .10); b = a + (s * .20, -.12, .28); e = b + (s * .02, .10, .26); m.tube(a, b, .018, w, 4); m.tube(b, e, .015, w, 4); m.tube(b, b + (s * .14, -.10, .14), .012, w, 4); m.tube((a + b) / 2, (a + b) / 2 + (s * .02, .16, .10), .012, w, 4)
-    return m.mesh('deer')
-def overgrow(S, rng):   # WILD: five years later - grass in the street, saplings, ivy, no lights, deer at the cafe
-    g = MB(); gc = [lin(c) for c in ('#6f9b3e', '#83ad48', '#5c8a36', '#94b657')]
-    for i in range(5200):
-        x = rng.uniform(-13.5, 13.5); y = -30 + 210 * rng.random() ** 1.5; k = rng.uniform(.10, .34) * (1.5 if abs(abs(x) - 5) < .5 or abs(x) < .4 else 1); z = .16 if abs(x) > 5.2 else .01; a = rng.random() * 3.14
-        for q in range(3): b = a + q * 1.05; g.add([(x + .045 * math.cos(b), y + .045 * math.sin(b), z), (x - .045 * math.cos(b), y - .045 * math.sin(b), z), (x + .10 * math.sin(b), y + .10 * math.cos(b), z + k)], [(0, 1, 2)], gc[rng.integers(4)])
-    for i in range(420): x, y = rng.uniform(-13, 13), rng.uniform(-10, 330); g.loft([(.004, rng.uniform(.4, 1.7), rng.uniform(.3, 1.2), x, y), (.022, .05, .05, x, y)], gc[rng.integers(4)], 7) if abs(x) < 5 else None
-    g.obj('grass'); bs = [tree(rng, k, s).mesh(f'wl{i}') for i, (k, s) in enumerate((('bush', 1.), ('bush', .8), ('neem', .8), ('neem', 1.1)))]
-    for i in range(90): x = rng.uniform(-4.4, 4.4) if i % 3 else rng.choice([-13.4, 13.4]) + rng.uniform(-.3, .3); y = rng.uniform(24, 330); inst(bs[rng.integers(2) if y < 60 or rng.random() < .6 else 2 + rng.integers(2)], T(x, y, 0, rng.random() * 6, rng.uniform(.5, 1.2)))
-    iv = MB()
-    for s in (-1, 1):
-        for i in range(52):
-            y0 = rng.uniform(4, 210); h = rng.uniform(4, 17); w = rng.uniform(1.0, 2.6)
-            for q in range(int(h * 5)): z = h * rng.random() ** 1.3; yy = y0 + rng.normal() * w * (.35 + z / h * .5); iv.blob(s * 13.75, yy, z + .2, rng.uniform(.22, .5), gc[rng.integers(4)], rng, .9, .25, 0)
-    iv.obj('ivy'); me = [deer_mesh(rng, g_, st) for g_, st in ((1, 0), (0, 0), (0, 1), (1, 1))]; S['deer'] = []
-    for i, (x, y, r, k, sp) in enumerate(((-9.6, 6.4, 1.9, 1, 0), (-7.7, 9.2, .5, 0, 0), (-3.9, 8.0, -.9, 2, 0), (-2.2, 12.0, .7, 0, 0), (.8, 10.6, 2.4, 1, 0), (2.6, 17, 1.2, 3, 0), (-1.2, 21, -1.4, 1, .55), (1.2, 27, -1.57, 0, 0), (-3.2, 31, 1.9, 1, 0), (3.0, 35, -2, 2, 0), (0, 44, 1.2, 0, 0))): S['deer'].append((inst(me[k]), x, y, r, sp, i))
 def build(shot):
-    WILD = shot == 'W'; global LIT; LIT = lin('#2b4256', .3) if WILD else lin('#f5a94e', 0); shot = 'K' if WILD else shot
-    S = {}; rng = np.random.default_rng(55); hz = (.93, .64, .50, 1); hz = (.80, .87, .93, 1) if WILD else hz; main_material(hz, 2600 if shot == 'H' else 1500, 1.5, start=250 if shot == 'H' else 60); world(*(((.22, .48, .82, 1), hz, (.66, .78, 1, 1), 1.05) if WILD else ((.19, .28, .56, 1), (.98, .67, .46, 1), (.55, .60, .92, 1), .95))); sun(*((152, 40, 3.9, (1, .94, .82), 1.2) if WILD else (75 if shot == 'H' else 118, 13, 3.6, (1, .66, .40), 2)))
+    S = {}; rng = np.random.default_rng(55); hz = (.93, .64, .50, 1); main_material(hz, 2600 if shot == 'H' else 1500, 1.5, start=250 if shot == 'H' else 60); world((.19, .28, .56, 1), (.98, .67, .46, 1), (.55, .60, .92, 1), .95); sun(75 if shot == 'H' else 118, 13, 3.6, (1, .66, .40), 2)
     pigeon = [Flock('p1', 34, rng, (0, -40, 60) if shot == 'H' else (4, 34, 9), 60 if shot == 'H' else 13, 9 if shot == 'H' else 2.5, '#4d5661', 10, 2.4 if shot == 'H' else 1.0)]; S['anim'] = pigeon; et = eiffel()
     cm = [cloud(rng, 70).mesh(f'c{i}') for i in range(3)]; [c.polygons.foreach_set('use_smooth', np.ones(len(c.polygons), bool)) for c in cm]
     for i in range(40): a = rng.uniform(-1.3, 1.3); q = rng.uniform(1900, 3600); o = inst(cm[i % 3], T(q * math.sin(a), q * math.cos(a), q * rng.uniform(.1, .3) + 40, a, rng.uniform(1, 2.6))); o.visible_shadow = False
@@ -140,10 +113,8 @@ def build(shot):
                 inst(lb[rng.integers(4)], T(math.copysign(28.6 + 42 + (abs(i) - 1) * 92, i), j * 72, 0, rng.integers(2) * PI))
         [inst(lb[rng.integers(4)], T(0, 660 + k * 72, 0)) for k in range(8)]
         gl = MB(); gl.box(16, 470, 0, 170, 130, .14, GRASS); gl.box(16, 470, 0, 60, 132, .16, lin('#cdbf9f')); gl.obj('champ'); S['anim'].append(Flock('p2', 30, rng, (4, 90, 44), 34, 6, '#4d5661', 10, 1.4))
-    if WILD: setu('emit', 0); overgrow(S, rng); S['posW'] = Spl([(-.5, (-4.6, -8.5, 2.5)), (3, (-4.9, -5.2, 1.95)), (7, (-4.6, -1.4, 1.55)), (11.5, (-3.6, 2.0, 1.45))]); S['tgtW'] = Spl([(-.5, (-5.6, 20, 5.2)), (3, (-5.0, 20, 4.2)), (7, (-3.8, 21, 3.5)), (11.5, (-2.0, 22, 3.3))])
     return S
 def update(S, shot, t):
-    for o, x, y, r, sp, i in S.get('deer', []): o.matrix_world = mat4(T(x - sp * t * math.sin(r), y + sp * t * math.cos(r), (.16 if x < -5.2 else .01) + .012 * math.sin(t * 1.3 + i), r + .10 * math.sin(t * .6 + i * 2) + .06 * math.sin(t * 1.9 + i)))
     [a.update(t) for a in S['anim']]
     for i, (o, x, y, r, v) in enumerate(S.get('pg', [])): a = r + .5 * math.sin(t * .7 + i); q = .22 * math.sin(t * v + i); o.matrix_world = mat4(T(x + q * math.sin(-a), y + q * math.cos(a), .16 if x < -5.2 else .01, a) @ np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, .012 * abs(math.sin(t * 9 * v + i))], [0, 0, 0, 1]]))
     for i, (o, x, y, z, r, v) in enumerate(S.get('lf', [])): z2 = (z - v * .55 * (t - 41)) % 7; o.matrix_world = mat4(T(x + .5 * math.sin(t * v + r) + .5 * (t - 41), y + .3 * math.cos(t * v * .8 + r), z2 + .18, r + t * v)) @ Matrix.Rotation(.9 * math.sin(t * 2.3 * v + r), 4, 'X')

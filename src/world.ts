@@ -76,7 +76,7 @@ export const faceAt = (s: St, v: View, w: number, h: number, t: number, ft: numb
   return {x, y, R, r, q, talk, sp};
 };
 // how much of the last mountain is still dry (1 = tall island, 0 = just the summit)
-export const dryOf = (s: St, ft: number, t: number) => { const r = ft / s.ft; return Math.pow(clamp((1 - r) / 0.3), 0.45) * ss(r, 0.6, 0.71) * ss(t, T.smp, T.smp + 1) * clamp(s.ft / 6000, 0.22, 1); };
+export const dryOf = (s: St, ft: number, t: number) => { const r = ft / s.ft; return Math.pow(clamp((1 - r) / 0.3), 0.45) * ss(r, 0.6, 0.71) * ss(t, T.smp, T.smp + 1) * (['KS', 'OK', 'NE', 'ND'].includes(s.k) ? 0.12 : clamp(s.ft / 6000, 0.22, 1)); };
 export const island = (ctx: CanvasRenderingContext2D, x: number, y: number, R: number, k: number, col: string, a: number, t: number, sd: number, snow = true) => { const by = y + R * 1.12, H = R * (1.05 + 3.2 * k), W = R * (1.05 + 1.9 * k); ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(190,240,250,0.35)'; ctx.beginPath(); ctx.ellipse(x, by, W * (1.22 + 0.03 * Math.sin(t * 2 + sd * 9)), R * 0.42, 0, 0, 6.2832); ctx.fill(); ctx.strokeStyle = 'rgba(240,252,255,0.9)'; ctx.lineWidth = Math.max(1.5, R * 0.08); ctx.stroke();
   const P = [[-1, 0], [-0.76, 0.3], [-0.6, 0.38], [-0.38, 0.74], [-0.27, 0.72], [-0.07, 0.97], [0.03, 1], [0.2, 0.8], [0.33, 0.82], [0.56, 0.45], [0.72, 0.38], [1, 0]]; ctx.beginPath(); P.forEach(([a1, b1], i) => (i ? ctx.lineTo(x + a1 * W, by - b1 * H) : ctx.moveTo(x + a1 * W, by - b1 * H))); ctx.quadraticCurveTo(x, by + R * 0.45, x - W, by); ctx.closePath(); ctx.fillStyle = col; ctx.fill();

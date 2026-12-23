@@ -22,7 +22,7 @@ const Comp: React.FC = () => {
     <Titulo T={T} t={t} hasta={a('l3')} tam={92}>SEMUA PULAU<br /><ROJO tam={116}>INDONESIA</ROJO><br /><ORO>JADI SATU!</ORO></Titulo>
     <Golpe t={t} a={VA[2] + DU} x={pr(CEN[0], CEN[1]).x} y={pr(CEN[0], CEN[1]).y} txt="KLIK!" ty={1130} /><Golpe t={t} a={VA[5] + DU} x={pr(CEN[0] + 60, CEN[1]).x} y={pr(CEN[0], CEN[1]).y} txt="KLIK!" ty={1130} />
     {bla > 0.02 && t < a('l8') + 0.4 && <div style={{position: 'absolute', left: 0, right: 0, top: 170, ...letra(112), transform: `rotate(-3deg) scale(${back((t - LISTO) / 0.3) * (1 - suave((t - a('l8') - 0.1) / 0.25))})`}}>PULAU RAKSASA!</div>}
-    {bla > 0.02 && <div style={{position: 'absolute', left: 0, right: 0, top: 1380, textAlign: 'center', fontFamily: 'Rubik', fontWeight: 900, fontSize: 36, color: '#fff', opacity: bla * 0.95, WebkitTextStroke: `8px ${O}`, paintOrder: 'stroke fill'}}>Bentuknya cuma khayalan, luasnya nyata</div>}
+    {bla > 0.02 && mxv < 0.5 && <div style={{position: 'absolute', left: 0, right: 0, top: 1340, textAlign: 'center', fontFamily: 'Rubik', fontWeight: 900, fontSize: 36, color: '#fff', opacity: bla * 0.95 * (1 - 2 * mxv), WebkitTextStroke: `8px ${O}`, paintOrder: 'stroke fill'}}>Bentuknya cuma khayalan, luasnya nyata</div>}
     <Confeti t={t} a={LISTO} /><Pide T={T} t={t} a={a('l13') + 0.15} top={300}>Kasih nama pulaunya! 👇</Pide></>}>
     <Suelo m={M} c={c} t={t} mares={MARES_ID} barcos={[[91, -6], [131, 5]]} ballenas={[[137, 9], [98, -13]]}>
       {junto < 0.99 && <g opacity={1 - junto}><Placa d={DD} /></g>}{junto > 0.01 && <path d={DD} fill="#0f3d66" fillOpacity={0.28 * junto} stroke="#fff" strokeOpacity={0.55 * junto} strokeWidth={3} strokeDasharray="10 8" />}
@@ -32,7 +32,7 @@ const Comp: React.FC = () => {
     {orden(its)}
     {bla > 0.3 && <Svg>{Array.from({length: 9}, (_, k) => {const t0 = a('l10') + 0.1 + k * 0.17, d = (t - t0) % 1.05, on = t > t0 && t < a('l12') + 0.3 && d >= 0; if (!on) return null; const q = [CEN[0] - 210 + rnd(k) * 430, CEN[1] + (k % 2 ? 105 : -92) + rnd(k + 4) * 20], p = pr(q[0] + d * 40, q[1], Math.sin((Math.PI * d) / 1.05) * 90); return <Pez key={k} x={p.x} y={p.y} e={0.95 * Math.min(1, d * 8) * Math.min(1, (1.05 - d) * 8)} rot={-60 + d * 120} flip c={['#ff9a3c', '#5fd0ff', '#ff6f9d'][k % 3]} />;})}</Svg>}
     {NOM.map(([n, k, lo, la]) => {const q = g(lo, la), p = pr(q[0], q[1] + 20, 0); return <Etq key={n} x={cl(p.x, 170, 910)} y={p.y + 56} v={vis(t, VA[k] - 0.25, VA[k] + 0.55, 0.18, 0.2)} tam={58} fondo={COL[k]} col="#fff">{n}</Etq>;})}
-    {mxv > 0.05 && <><Etq x={540} y={pr(CEN[0], CEN[1] + 82).y + 34} v={mxv} tam={50}><span style={{color: '#d42a2a'}}>INDONESIA</span> {miles(1904569)} km²</Etq><Etq x={540} y={pr(MXP[0], MXP[1] + 170).y} v={mxv} tam={50}><span style={{color: '#0c7a42'}}>MEKSIKO</span> {miles(1964375)} km²</Etq></>}
+    {mxv > 0.05 && <><Etq x={540} y={pr(CEN[0], CEN[1] + 82).y + 34} v={mxv} tam={50}><span style={{color: '#d42a2a'}}>INDONESIA</span> {miles(1904569)} km²</Etq><Etq x={540} y={Math.min(1390, pr(MXP[0], MXP[1] + 170).y)} v={mxv} tam={50}><span style={{color: '#0c7a42'}}>MEKSIKO</span> {miles(1964375)} km²</Etq></>}
   </Marco>;
 };
 export const Short13 = {Comp, DUR: T.DUR};

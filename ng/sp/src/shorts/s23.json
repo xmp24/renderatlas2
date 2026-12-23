@@ -1,0 +1,150 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN SWEDEN?",
+ "_fuentes": "Wikipedia, List of countries and dependencies by area (total area)",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Where are the mountains?! Heeelp!",
+   "voz": "[screaming] Where are the mountains?! Heeelp!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Oh… no Everest, but I fit!",
+   "voz": "[relieved] Oh... no Everest, but I fit!",
+   "estab": 0.5
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "Nepal assembled! Next box, please!",
+   "voz": "[laughing] Nepal assembled! Next box, please!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me! I brought the music!",
+   "voz": "[excited] Me! I brought the music!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Ay! This water is freezing!",
+   "voz": "[panicking] Ay! This water is freezing!",
+   "estab": 0.5
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Careful, fragile chocolate coming down!",
+   "voz": "[shouting] Careful, fragile chocolate coming down!",
+   "estab": 0.5
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Ow! Watch my mountains!",
+   "voz": "[angry] Ow! Watch my mountains!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Stop! We're packing this flat!",
+   "voz": "[shouting] Stop! We're packing this flat!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Packing it what?!",
+   "voz": "[shocked] Packing it what?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Four assembled! Any space left?",
+   "voz": "[excited] Four assembled! Any space left?",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Excuse me, Baltic neighbour here.",
+   "voz": "[calm] Excuse me, Baltic neighbour here.",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Last tiny screw! That's me!",
+   "voz": "[cheerful] Last tiny screw! That's me!",
+   "estab": 0.5
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Six countries! No parts missing!",
+   "voz": "[proud] Six countries! No parts missing!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And the Seychelles?",
+   "voz": "[curious] And the Seychelles?",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Almost a thousand of those!",
+   "voz": "[excited] Almost a thousand of those!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "fi",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[cheerful] And me? How many fit?",
+   "estab": 0.5
+  }
+ ]
+}

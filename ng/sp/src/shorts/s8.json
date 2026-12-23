@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM THE UK, WHERE DO YOU LAND?",
+ "_fuentes": "Antípodas y distancias calculadas con Natural Earth 1:10m",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "gb",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "I'm digging straight to Australia! Cheerio!",
+   "voz": "[confident] I'm digging straight to Australia! Cheerio!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "fr",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "Australia? You'll miss, mon ami!",
+   "voz": "[laughing] Australia? You'll miss, mon ami!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "gb",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Blimey, it's hot down here!",
+   "voz": "[screaming] Blimey, it's hot down here!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "gb",
+   "cara": "miedo",
+   "antes": 1.0,
+   "texto": "Water?! There goes my tea!",
+   "voz": "[shocked] Water?! There goes my tea!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "You just missed the Antipodes Islands!",
+   "voz": "[laughing] You just missed the Antipodes Islands!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "gb",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Right! From Bermuda, then!",
+   "voz": "[determined] Right! From Bermuda, then!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "gb",
+   "cara": "duda",
+   "antes": 1.7,
+   "texto": "Sharks?! Where am I now?",
+   "voz": "[scared] Sharks?! Where am I now?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "au",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "Thirty-seven kilometers from Australia, mate!",
+   "voz": "[laughing] Thirty-seven kilometers from Australia, mate!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "gb",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Final try! From Scotland!",
+   "voz": "[determined] Final try! From Scotland!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "gb",
+   "cara": "grito",
+   "antes": 1.6,
+   "texto": "Freezing! And still only water!",
+   "voz": "[shivering] Freezing! And still only water!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "nz",
+   "cara": "risa",
+   "antes": 0.15,
+   "texto": "Nothing here but waves, mate.",
+   "voz": "[relaxed] Nothing here but waves, mate.",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "nz",
+   "cara": "feliz",
+   "antes": 0.25,
+   "texto": "Those islands are named for being opposite London!",
+   "voz": "[amazed] Those islands are named for being opposite London!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "gb",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

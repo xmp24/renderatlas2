@@ -1,0 +1,150 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN NEW ZEALAND?",
+ "_fuentes": "Wikipedia, List of countries and dependencies by area (total area)",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Aaah! Goodbye, Europe!",
+   "voz": "[screaming] Aaah! Goodbye, Europe!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Huh? New Zealand fits me whole!",
+   "voz": "[surprised] Huh? New Zealand fits me whole!",
+   "estab": 0.5
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "Lithuania's in! Sweet as! Next!",
+   "voz": "[laughing] Lithuania's in! Sweet as! Next!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Me! Watch my canal!",
+   "voz": "[excited] Me! Watch my canal!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Oops! My canal is leaking!",
+   "voz": "[panicking] Oops! My canal is leaking!",
+   "estab": 0.5
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Small country, big cannonball! Jump!",
+   "voz": "[shouting] Small country, big cannonball! Jump!",
+   "estab": 0.5
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Ouch! That's my best hill!",
+   "voz": "[angry] Ouch! That's my best hill!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Stop! Everyone into tiny pixels!",
+   "voz": "[shouting] Stop! Everyone into tiny pixels!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Tiny what?!",
+   "voz": "[shocked] Tiny what?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Four in! Room for neighbours?",
+   "voz": "[excited] Four in! Room for neighbours?",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Bula! Did somebody say neighbours?",
+   "voz": "[cheerful] Bula! Did somebody say neighbours?",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Samoa's here! Everybody, hold on!",
+   "voz": "[excited] Samoa's here! Everybody, hold on!",
+   "estab": 0.5
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Eight countries! Full as, bro!",
+   "voz": "[proud] Eight countries! Full as, bro!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And San Marino?",
+   "voz": "[curious] And San Marino?",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Over four thousand of those!",
+   "voz": "[excited] Over four thousand of those!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "au",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[cheerful] And me? How many fit?",
+   "estab": 0.5
+  }
+ ]
+}

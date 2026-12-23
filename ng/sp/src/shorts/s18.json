@@ -1,0 +1,123 @@
+{
+ "titulo": "IF YOU DIG FROM CANADA, WHERE DO YOU LAND?",
+ "_fuentes": "Antípodas y distancias calculadas con Natural Earth 1:10m",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "ca",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "If I dig a hole, I land in China, eh?",
+   "voz": "[confident] If I dig a hole, I land in China, eh?",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "us",
+   "cara": "risa",
+   "antes": 0.02,
+   "texto": "China? Wrong ocean, buddy!",
+   "voz": "[laughing] China? Wrong ocean, buddy!",
+   "estab": 0.5
+  },
+  {
+   "id": "a1",
+   "quien": "ca",
+   "cara": "grito",
+   "antes": 0.75,
+   "texto": "Hot! Where's all my snow?!",
+   "voz": "[screaming] Hot! Where's all my snow?!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "ca",
+   "cara": "miedo",
+   "antes": 1.0,
+   "texto": "The Indian Ocean?! Oh, sorry!",
+   "voz": "[shocked] The Indian Ocean?! Oh, sorry!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "au",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Australia's sixteen hundred kilometers away, mate!",
+   "voz": "[laughing] Australia's sixteen hundred kilometers away, mate!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ca",
+   "cara": "decidido",
+   "antes": 0.25,
+   "texto": "Okay! From Alberta, then!",
+   "voz": "[determined] Okay! From Alberta, then!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "ca",
+   "cara": "duda",
+   "antes": 1.7,
+   "texto": "Penguins?! Is this Antarctica?",
+   "voz": "[amazed] Penguins?! Is this Antarctica?",
+   "estab": 0.5
+  },
+  {
+   "id": "b3",
+   "quien": "fr",
+   "cara": "risa",
+   "antes": 0.12,
+   "texto": "Non! Kerguelen. This is France!",
+   "voz": "[proud] Non! Kerguelen. This is France!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "ca",
+   "cara": "chulo",
+   "antes": 0.2,
+   "texto": "Now from the high Arctic!",
+   "voz": "[determined] Now from the high Arctic!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "ca",
+   "cara": "feliz",
+   "antes": 1.6,
+   "texto": "Snow! Finally! I'm home!",
+   "voz": "[joyful] Snow! Finally! I'm home!",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "aq",
+   "cara": "risa",
+   "antes": 0.15,
+   "texto": "Nope! Now THIS is Antarctica!",
+   "voz": "[laughing] Nope! Now THIS is Antarctica!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "aq",
+   "cara": "feliz",
+   "antes": 0.25,
+   "texto": "Canada hits ocean, France, and Antarctica!",
+   "voz": "[amazed] Canada hits ocean, France, and Antarctica!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "ca",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "And you? Where would you land?",
+   "voz": "[curious] And you? Where would you land?",
+   "estab": 0.5
+  }
+ ]
+}

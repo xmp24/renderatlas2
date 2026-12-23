@@ -1,0 +1,12 @@
+name: ng117aux
+on: {push: {branches: [s117-mixin, s117-qa]}}
+permissions: {contents: write}
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install --break-system-packages -q numpy scipy soundfile pyloudnorm pillow
+      - run: bash run.sh
+        env: {TK: "${{ github.token }}"}

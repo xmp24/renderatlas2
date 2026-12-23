@@ -1,0 +1,150 @@
+{
+ "titulo": "HOW MANY COUNTRIES FIT IN UNITED KINGDOM?",
+ "_fuentes": "Wikipedia, List of countries and dependencies by area (total area)",
+ "msgs": [
+  {
+   "id": "h1",
+   "quien": "uy",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Help! I'm falling into Britain!",
+   "voz": "[screaming] Help! I'm falling into Britain!",
+   "estab": 0.5
+  },
+  {
+   "id": "h2",
+   "quien": "uy",
+   "cara": "nervioso",
+   "antes": 0.5,
+   "texto": "Oh, lovely. I fit perfectly.",
+   "voz": "[relieved] Oh, lovely. I fit perfectly.",
+   "estab": 0.5
+  },
+  {
+   "id": "m1",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.08,
+   "texto": "Sri Lanka's in! Kettle's on!",
+   "voz": "[laughing] Sri Lanka's in! Kettle's on!",
+   "estab": 0.5
+  },
+  {
+   "id": "a2",
+   "quien": "pt",
+   "cara": "feliz",
+   "antes": 0.03,
+   "texto": "Pura vida! My turn!",
+   "voz": "[excited] Pura vida! My turn!",
+   "estab": 0.5
+  },
+  {
+   "id": "a3",
+   "quien": "pt",
+   "cara": "miedo",
+   "antes": 0.4,
+   "texto": "Brrr! This sea is freezing!",
+   "voz": "[panicking] Brrr! This sea is freezing!",
+   "estab": 0.5
+  },
+  {
+   "id": "a4",
+   "quien": "cu",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Easy now, Jamaica's coming through!",
+   "voz": "[cheerful] Easy now, Jamaica's coming through!",
+   "estab": 0.5
+  },
+  {
+   "id": "a5",
+   "quien": "uy",
+   "cara": "enfado",
+   "antes": 0.12,
+   "texto": "Careful! You spilled my tea!",
+   "voz": "[angry] Careful! You spilled my tea!",
+   "estab": 0.5
+  },
+  {
+   "id": "b1",
+   "quien": "ch",
+   "cara": "enfado",
+   "antes": 0.03,
+   "texto": "Right! Everybody into tiny pieces!",
+   "voz": "[shouting] Right! Everybody into tiny pieces!",
+   "estab": 0.5
+  },
+  {
+   "id": "b2",
+   "quien": "cu",
+   "cara": "miedo",
+   "antes": 0,
+   "texto": "Tiny what?!",
+   "voz": "[shocked] Tiny what?!",
+   "estab": 0.5
+  },
+  {
+   "id": "c1",
+   "quien": "es",
+   "cara": "feliz",
+   "antes": 1.35,
+   "texto": "Four inside! Mind the gap!",
+   "voz": "[excited] Four inside! Mind the gap!",
+   "estab": 0.5
+  },
+  {
+   "id": "c2",
+   "quien": "be",
+   "cara": "pasota",
+   "antes": 0.03,
+   "texto": "Mind the gap? I'll fill it.",
+   "voz": "[calm] Mind the gap? I'll fill it.",
+   "estab": 0.5
+  },
+  {
+   "id": "c3",
+   "quien": "cr",
+   "cara": "feliz",
+   "antes": 0.1,
+   "texto": "Cyprus, hurry! We both fit!",
+   "voz": "[cheerful] Cyprus, hurry! We both fit!",
+   "estab": 0.5
+  },
+  {
+   "id": "c4",
+   "quien": "es",
+   "cara": "risa",
+   "antes": 0.5,
+   "texto": "Seven countries! Absolutely stuffed!",
+   "voz": "[proud] Seven countries! Absolutely stuffed!",
+   "estab": 0.5
+  },
+  {
+   "id": "d1",
+   "quien": "pt",
+   "cara": "duda",
+   "antes": 0.03,
+   "texto": "And Malta?",
+   "voz": "[curious] And Malta?",
+   "estab": 0.5
+  },
+  {
+   "id": "d2",
+   "quien": "es",
+   "cara": "chulo",
+   "antes": 0.03,
+   "texto": "Seven hundred seventy-five of those!",
+   "voz": "[excited] Seven hundred seventy-five of those!",
+   "estab": 0.5
+  },
+  {
+   "id": "e1",
+   "quien": "no",
+   "cara": "feliz",
+   "antes": 0.22,
+   "texto": "And me? How many fit?",
+   "voz": "[cheerful] And me? How many fit?",
+   "estab": 0.5
+  }
+ ]
+}

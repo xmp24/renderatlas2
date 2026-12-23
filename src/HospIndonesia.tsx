@@ -7,6 +7,8 @@ import TLJ from './HospTimeline.json';
 const fh = delayRender('hosp-fonts');
 Promise.all([
   new FontFace('Lilita', `url(${staticFile('lilita.woff2')})`).load(),
+  new FontFace('NoteJP', `url(${staticFile('notejp.woff2')})`).load(),
+  new FontFace('NoteEL', `url(${staticFile('noteel.woff2')})`).load(),
   new FontFace('Fredoka', `url(${staticFile('fredoka700.woff2')})`, {weight: '700'}).load(),
   new FontFace('Fredoka', `url(${staticFile('fredoka600.woff2')})`, {weight: '600'}).load(),
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(fh); }).catch(() => continueRender(fh));
@@ -1015,7 +1017,7 @@ const BigCardScene: React.FC<{s: any; f: number}> = ({s, f}) => {
       </g>
     </svg>
     {[CFG.surprise, ...CROWD].map((c, i) => <div key={c} style={{position: 'absolute', left: 960 - ((CROWD.length + 1) * 135) / 2 + 45 + i * 135 - 22, top: lerp(1200, 205, eOut((k - 10 - i * 3) / 26)) + Math.sin(f * 0.1 + i) * 6 - 22, width: 88, height: 88}}><Ball c={c} r={40} e="laugh" t={f + i * 7} look={0} blinkSeed={i} rot={Math.sin(f * 0.08 + i) * 8} /></div>)}
-    {NOTES.map(([c, txt, x, y, rot, col], i) => { const u = eOut((k - 30 - i * 7) / 14); const yy = y - 640 + lerp(1300, 640, open); return <div key={c} style={{position: 'absolute', left: x, top: yy, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${u})`, display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'Fredoka', fontWeight: 700, fontSize: 40, color: col, whiteSpace: 'nowrap'}}><FlagDot c={c} s={36} />{txt}</div>; })}
+    {NOTES.map(([c, txt, x, y, rot, col], i) => { const u = eOut((k - 30 - i * 7) / 14); const yy = y - 640 + lerp(1300, 640, open); return <div key={c} style={{position: 'absolute', left: x, top: yy, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${u})`, display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'Fredoka, NoteEL, NoteJP', fontWeight: 700, fontSize: 40, color: col, whiteSpace: 'nowrap'}}><FlagDot c={c} s={36} />{txt}</div>; })}
     {(() => { const ln = LINES.find((l) => l.start >= s.start && l.start < s.end && l.spk === HOST); const t0 = ln ? ln.start - s.start - 30 : 120; const u = back((k - t0) / 18); const yy = 725 - 640 + lerp(1300, 640, open); return <div style={{position: 'absolute', left: 960, top: yy, transform: `translate(-50%,-50%) rotate(-3deg) scale(${u * 1.0})`, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 30px', background: '#fff3b0', border: `5px solid ${INK}`, borderRadius: 20, fontFamily: 'Lilita', fontSize: 66, color: '#1d4e89'}}><FlagDot c={CFG.surprise} s={60} />{CFG.thanks}</div>; })()}
   </AbsoluteFill>;
 };

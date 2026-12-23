@@ -77,12 +77,14 @@ export const faceAt = (s: St, v: View, w: number, h: number, t: number, ft: numb
 };
 // how much of the last mountain is still dry (1 = tall island, 0 = just the summit)
 export const dryOf = (s: St, ft: number, t: number) => { const r = ft / s.ft; return Math.pow(clamp((1 - r) / 0.3), 0.45) * ss(r, 0.45, 0.62) * ss(t, T.smp, T.smp + 1); };
-const island = (ctx: CanvasRenderingContext2D, x: number, y: number, R: number, k: number, col: string, a: number, t: number, sd: number) => { const by = y + R * 1.12, H = R * (1.05 + 3.2 * k), W = R * (1.05 + 1.5 * k); ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round';
+export const island = (ctx: CanvasRenderingContext2D, x: number, y: number, R: number, k: number, col: string, a: number, t: number, sd: number) => { const by = y + R * 1.12, H = R * (1.05 + 3.2 * k), W = R * (1.05 + 1.5 * k); ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(190,240,250,0.35)'; ctx.beginPath(); ctx.ellipse(x, by, W * (1.22 + 0.03 * Math.sin(t * 2 + sd * 9)), R * 0.42, 0, 0, 6.2832); ctx.fill(); ctx.strokeStyle = 'rgba(240,252,255,0.9)'; ctx.lineWidth = Math.max(1.5, R * 0.08); ctx.stroke();
   const P = [[-1, 0], [-0.72, 0.3], [-0.5, 0.34], [-0.3, 0.7], [-0.17, 0.66], [0, 1], [0.16, 0.74], [0.3, 0.78], [0.52, 0.4], [0.7, 0.36], [1, 0]]; ctx.beginPath(); P.forEach(([a1, b1], i) => (i ? ctx.lineTo(x + a1 * W, by - b1 * H) : ctx.moveTo(x + a1 * W, by - b1 * H))); ctx.quadraticCurveTo(x, by + R * 0.45, x - W, by); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
   ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(20,28,40,0.2)'; ctx.beginPath(); ctx.moveTo(x, by - H); ctx.lineTo(x + W, by - H); ctx.lineTo(x + W, by + R); ctx.lineTo(x + W * 0.12, by + R); ctx.lineTo(x + W * 0.2, by - H * 0.5); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x - W, by - H * 1.1); ctx.lineTo(x - W * 0.4, by - H * 0.66); ctx.lineTo(x - W * 0.16, by - H * 0.74); ctx.lineTo(x, by - H * 0.63); ctx.lineTo(x + W * 0.14, by - H * 0.72); ctx.lineTo(x + W * 0.4, by - H * 0.66); ctx.lineTo(x + W, by - H * 1.1); ctx.closePath(); ctx.fill(); ctx.restore();
   ctx.strokeStyle = '#161c28'; ctx.lineWidth = Math.max(1.6, R * 0.09); ctx.beginPath(); P.forEach(([a1, b1], i) => (i ? ctx.lineTo(x + a1 * W, by - b1 * H) : ctx.moveTo(x + a1 * W, by - b1 * H))); ctx.stroke(); ctx.restore(); };
+export const FLAG = {noface: false};
 const drawFaces = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: number, v: View, t: number, ft: number, simple: Simp) => {
+  if (FLAG.noface) return;
   ctx.setTransform(1, 0, 0, 1, 0, 0); const sp = lineAt(t); let sx = 0, sy = 0, has = false; if (sp && BY[sp.st].w === wid) { const f = faceAt(BY[sp.st], v, w, h, t, ft, simple); sx = f.x; sy = f.y; has = true; }
   const list = ST.filter((s) => s.w === wid).sort((a, b) => (sp && sp.st === a.k ? 1 : sp && sp.st === b.k ? -1 : b.lr - a.lr));
   for (const s of list) {
@@ -100,7 +102,7 @@ const drawFaces = (ctx: CanvasRenderingContext2D, wid: string, w: number, h: num
     if (panic > 0.3 && !(o !== undefined && t >= o)) { for (const g of [-1, 1]) { const u = (t * 1.6 + (g > 0 ? 0.5 : 0)) % 1; ctx.fillStyle = `rgba(150,225,255,${1 - u})`; ctx.beginPath(); ctx.arc(x + g * R * (0.9 + u * 0.7), y - R * (0.7 + u * 0.5) + u * u * R, Math.max(2, R * 0.13), 0, 6.2832); ctx.fill(); } }
   }
 };
-const face = (ctx: CanvasRenderingContext2D, R: number, lk: number[], bl: number, mo: number, talk: boolean, worry: number, panic: number, dead: boolean) => {
+export const face = (ctx: CanvasRenderingContext2D, R: number, lk: number[], bl: number, mo: number, talk: boolean, worry: number, panic: number, dead: boolean) => {
   const er = R * (0.33 + 0.06 * panic), ex = R * 0.4, ey = -R * 0.12; ctx.strokeStyle = '#161c28'; ctx.lineCap = 'round';
   for (const g of [-1, 1]) { const cx = g * ex; ctx.lineWidth = Math.max(1.2, R * 0.08);
     if (dead) { ctx.lineWidth = Math.max(2, R * 0.13); ctx.beginPath(); ctx.moveTo(cx - er * 0.6, ey - er * 0.6); ctx.lineTo(cx + er * 0.6, ey + er * 0.6); ctx.moveTo(cx + er * 0.6, ey - er * 0.6); ctx.lineTo(cx - er * 0.6, ey + er * 0.6); ctx.stroke(); continue; }

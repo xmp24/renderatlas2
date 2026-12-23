@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "pg",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Hai, tetangga! Aku duluan!",
+   "voz": "Hai, tetangga! Aku duluan!"
+  },
+  {
+   "id": "l2",
+   "quien": "nz",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Aku juga! Bawa domba!",
+   "voz": "Aku juga! Bawa domba!"
+  },
+  {
+   "id": "l3",
+   "quien": "pg",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Dombanya banyak banget!",
+   "voz": "Dombanya banyak banget!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.1,
+   "texto": "Baru dua? Mana yang lain?",
+   "voz": "Baru dua? Mana yang lain?"
+  },
+  {
+   "id": "l5",
+   "quien": "fj",
+   "cara": "feliz",
+   "antes": 0.3,
+   "texto": "Bula! Fiji mendarat!",
+   "voz": "Bula! Fiji mendarat!"
+  },
+  {
+   "id": "l6",
+   "quien": "ws",
+   "cara": "grito",
+   "antes": 0.2,
+   "texto": "Samoa! Tonga! Lompat!",
+   "voz": "Samoa! Tonga! Lompat!"
+  },
+  {
+   "id": "l7",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Cepat banget! Sudah berapa?",
+   "voz": "Cepat banget! Sudah berapa?"
+  },
+  {
+   "id": "l8",
+   "quien": "nr",
+   "cara": "chulo",
+   "antes": 0.5,
+   "texto": "Tiga belas! Aku yang terkecil!",
+   "voz": "Tiga belas! Aku yang terkecil!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Cuma empat puluh satu persen?!",
+   "voz": "Cuma empat puluh satu persen?!"
+  },
+  {
+   "id": "l10",
+   "quien": "au",
+   "cara": "duda",
+   "antes": 0.3,
+   "texto": "Ehm, aku boleh masuk?",
+   "voz": "Ehm, aku boleh masuk?"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Kamu? Empat kali lipat aku!",
+   "voz": "Kamu? Empat kali lipat aku!"
+  },
+  {
+   "id": "l12",
+   "quien": "au",
+   "cara": "triste",
+   "antes": 0.4,
+   "texto": "Yah… aku di luar saja.",
+   "voz": "Yah… aku di luar saja."
+  },
+  {
+   "id": "l13",
+   "quien": "sg",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kalau aku? Hitung, dong!",
+   "voz": "Kalau aku? Hitung, dong!"
+  }
+ ]
+}

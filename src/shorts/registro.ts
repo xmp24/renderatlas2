@@ -13,6 +13,11 @@ import {Short6} from './S6';
 
 import {Short20} from './S20';
 import {Short21} from './S21';
+import {Short5} from './S5';
+import {Short7} from './S7';
+import {Short8} from './S8';
+import {Short9} from './S9';
+import {Short11} from './S11';
 
 export const CORTOS: Record<number, Corto> = {
   1: cabe('s1', C1, S1, D1, P1, G1),
@@ -23,4 +28,9 @@ export const CORTOS: Record<number, Corto> = {
   6: Short6,
   20: Short20,
   21: Short21,
+  5: Short5,
+  7: Short7,
+  8: Short8,
+  9: Short9,
+  11: Short11,
 };

@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "cl",
+   "cara": "grito",
+   "antes": 0,
+   "texto": "Aku terlalu panjang! Tolong!",
+   "voz": "Aku terlalu panjang! Tolong!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.45,
+   "texto": "Tiduran saja! Nah, muat!",
+   "voz": "Tiduran saja! Nah, muat!"
+  },
+  {
+   "id": "l3",
+   "quien": "uy",
+   "cara": "feliz",
+   "antes": 0.3,
+   "texto": "Uruguay masuk! Bawa bola!",
+   "voz": "Uruguay masuk! Bawa bola!"
+  },
+  {
+   "id": "l4",
+   "quien": "cl",
+   "cara": "enfado",
+   "antes": 0.3,
+   "texto": "Aduh! Kena kepalaku!",
+   "voz": "Aduh! Kena kepalaku!"
+  },
+  {
+   "id": "l5",
+   "quien": "py",
+   "cara": "feliz",
+   "antes": 0.35,
+   "texto": "Paraguay! Akhirnya lihat laut!",
+   "voz": "Paraguay! Akhirnya lihat laut!"
+  },
+  {
+   "id": "l6",
+   "quien": "ec",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Ekuador! Kita sama-sama di khatulistiwa!",
+   "voz": "Ekuador! Kita sama-sama di khatulistiwa!"
+  },
+  {
+   "id": "l7",
+   "quien": "gy",
+   "cara": "triste",
+   "antes": 0.3,
+   "texto": "Aku Guyana. Jangan lupakan aku!",
+   "voz": "Aku Guyana. Jangan lupakan aku!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.8,
+   "texto": "Lima negara! Hampir penuh!",
+   "voz": "Lima negara! Hampir penuh!"
+  },
+  {
+   "id": "l9",
+   "quien": "br",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Eh, aku belum masuk, lho!",
+   "voz": "Eh, aku belum masuk, lho!"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.05,
+   "texto": "Kamu? Coba sini!",
+   "voz": "Kamu? Coba sini!"
+  },
+  {
+   "id": "l11",
+   "quien": "br",
+   "cara": "risa",
+   "antes": 0.8,
+   "texto": "Kebalik! Kamu yang masuk aku!",
+   "voz": "Kebalik! Kamu yang masuk aku!"
+  },
+  {
+   "id": "l12",
+   "quien": "br",
+   "cara": "chulo",
+   "antes": 0.35,
+   "texto": "Empat kali! Masih sisa!",
+   "voz": "Empat kali! Masih sisa!"
+  },
+  {
+   "id": "l13",
+   "quien": "ar",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kalau aku? Muat nggak?",
+   "voz": "Kalau aku? Muat nggak?"
+  }
+ ]
+}

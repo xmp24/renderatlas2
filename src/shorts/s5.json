@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0,
+   "texto": "Tebak! Tiga, empat, atau enam?",
+   "voz": "Tebak! Tiga, empat, atau enam?"
+  },
+  {
+   "id": "l2",
+   "quien": "mg",
+   "cara": "grito",
+   "antes": 0.3,
+   "texto": "Aku pulau raksasa! Awas!",
+   "voz": "Aku pulau raksasa! Awas!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.4,
+   "texto": "Raksasa? Hampir sepertigaku saja!",
+   "voz": "Raksasa? Hampir sepertigaku saja!"
+  },
+  {
+   "id": "l4",
+   "quien": "ke",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Kenya datang! Bawa singa!",
+   "voz": "Kenya datang! Bawa singa!"
+  },
+  {
+   "id": "l5",
+   "quien": "mg",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Singanya jangan duduk di aku!",
+   "voz": "Singanya jangan duduk di aku!"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Baru dua, sudah enam puluh satu persen!",
+   "voz": "Baru dua, sudah enam puluh satu persen!"
+  },
+  {
+   "id": "l7",
+   "quien": "gh",
+   "cara": "feliz",
+   "antes": 0.15,
+   "texto": "Ghana masuk! Musik, dong!",
+   "voz": "Ghana masuk! Musik, dong!"
+  },
+  {
+   "id": "l8",
+   "quien": "sn",
+   "cara": "risa",
+   "antes": 0.3,
+   "texto": "Senegal ikut joget!",
+   "voz": "Senegal ikut joget!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "duda",
+   "antes": 0.3,
+   "texto": "Sudah empat! Ada lagi?",
+   "voz": "Sudah empat! Ada lagi?"
+  },
+  {
+   "id": "l10",
+   "quien": "tn",
+   "cara": "pasota",
+   "antes": 0.3,
+   "texto": "Tunisia, numpang di ujung.",
+   "voz": "Tunisia, numpang di ujung."
+  },
+  {
+   "id": "l11",
+   "quien": "mw",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Malawi! Paling kecil, paling akhir!",
+   "voz": "Malawi! Paling kecil, paling akhir!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.8,
+   "texto": "Enam negara! Siapa yang benar?",
+   "voz": "Enam negara! Siapa yang benar?"
+  },
+  {
+   "id": "l13",
+   "quien": "eg",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kalau aku, Mesir? Muat nggak?",
+   "voz": "Kalau aku, Mesir? Muat nggak?"
+  }
+ ]
+}

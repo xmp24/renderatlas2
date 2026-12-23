@@ -1,0 +1,108 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0,
+   "texto": "Tarik benang ini! Pelan-pelan!",
+   "voz": "Tarik benang ini! Pelan-pelan!"
+  },
+  {
+   "id": "l2",
+   "quien": "my",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Benang apa? Itu pantaimu!",
+   "voz": "Benang apa? Itu pantaimu!"
+  },
+  {
+   "id": "l3",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Semua pantai, jadi satu garis!",
+   "voz": "Semua pantai, jadi satu garis!"
+  },
+  {
+   "id": "l4",
+   "quien": "au",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Aku benua! Pasti lebih panjang!",
+   "voz": "Aku benua! Pasti lebih panjang!"
+  },
+  {
+   "id": "l5",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.1,
+   "texto": "Ayo balapan keliling Bumi!",
+   "voz": "Ayo balapan keliling Bumi!"
+  },
+  {
+   "id": "l6",
+   "quien": "au",
+   "cara": "miedo",
+   "antes": 1.0,
+   "texto": "Yah, habis! Belum satu putaran!",
+   "voz": "Yah, habis! Belum satu putaran!"
+  },
+  {
+   "id": "l7",
+   "quien": "jp",
+   "cara": "miedo",
+   "antes": 0.3,
+   "texto": "Aku lewat sedikit! Eh, putus!",
+   "voz": "Aku lewat sedikit! Eh, putus!"
+  },
+  {
+   "id": "l8",
+   "quien": "ph",
+   "cara": "triste",
+   "antes": 0.3,
+   "texto": "Hampir… hampir… habis juga!",
+   "voz": "Hampir… hampir… habis juga!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.1,
+   "texto": "Aku masih jalan terus!",
+   "voz": "Aku masih jalan terus!"
+  },
+  {
+   "id": "l10",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.4,
+   "texto": "Satu putaran penuh!",
+   "voz": "Satu putaran penuh!"
+  },
+  {
+   "id": "l11",
+   "quien": "my",
+   "cara": "miedo",
+   "antes": 0.2,
+   "texto": "Sisanya masih banyak!",
+   "voz": "Sisanya masih banyak!"
+  },
+  {
+   "id": "l12",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.4,
+   "texto": "Lima puluh empat ribu kilometer!",
+   "voz": "Lima puluh empat ribu kilometer!"
+  },
+  {
+   "id": "l13",
+   "quien": "ca",
+   "cara": "chulo",
+   "antes": 0.4,
+   "texto": "Siapa nomor satu dunia, hayo?",
+   "voz": "Siapa nomor satu dunia, hayo?"
+  }
+ ]
+}

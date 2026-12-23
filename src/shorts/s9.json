@@ -1,0 +1,100 @@
+{
+ "msgs": [
+  {
+   "id": "l1",
+   "quien": "ru",
+   "cara": "chulo",
+   "antes": 0,
+   "texto": "Aku negara terbesar di dunia!",
+   "voz": "Aku negara terbesar di dunia!"
+  },
+  {
+   "id": "l2",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.3,
+   "texto": "Tapi Jawa lebih ramai!",
+   "voz": "Tapi Jawa lebih ramai!"
+  },
+  {
+   "id": "l3",
+   "quien": "ru",
+   "cara": "duda",
+   "antes": 0.2,
+   "texto": "Pulau sekecil itu? Mustahil!",
+   "voz": "Pulau sekecil itu? Mustahil!"
+  },
+  {
+   "id": "l4",
+   "quien": "id",
+   "cara": "decidido",
+   "antes": 0.1,
+   "texto": "Oke, kita timbang orangnya!",
+   "voz": "Oke, kita timbang orangnya!"
+  },
+  {
+   "id": "l5",
+   "quien": "ru",
+   "cara": "chulo",
+   "antes": 0.4,
+   "texto": "Seratus empat puluh tiga juta!",
+   "voz": "Seratus empat puluh tiga juta!"
+  },
+  {
+   "id": "l6",
+   "quien": "id",
+   "cara": "grito",
+   "antes": 0.3,
+   "texto": "Jawa? Seratus lima puluh delapan juta!",
+   "voz": "Jawa? Seratus lima puluh delapan juta!"
+  },
+  {
+   "id": "l7",
+   "quien": "ru",
+   "cara": "miedo",
+   "antes": 0.7,
+   "texto": "Hah?! Timbangannya rusak!",
+   "voz": "Hah?! Timbangannya rusak!"
+  },
+  {
+   "id": "l8",
+   "quien": "id",
+   "cara": "feliz",
+   "antes": 0.2,
+   "texto": "Sekarang bandingkan tanahnya!",
+   "voz": "Sekarang bandingkan tanahnya!"
+  },
+  {
+   "id": "l9",
+   "quien": "id",
+   "cara": "chulo",
+   "antes": 0.3,
+   "texto": "Rusia sekitar seratus tiga puluh kali Jawa!",
+   "voz": "Rusia sekitar seratus tiga puluh kali Jawa!"
+  },
+  {
+   "id": "l10",
+   "quien": "ru",
+   "cara": "duda",
+   "antes": 0.4,
+   "texto": "Terus, kalian tidurnya gimana?",
+   "voz": "Terus, kalian tidurnya gimana?"
+  },
+  {
+   "id": "l11",
+   "quien": "id",
+   "cara": "risa",
+   "antes": 0.2,
+   "texto": "Mepet-mepet, Pak!",
+   "voz": "Mepet-mepet, Pak!"
+  },
+  {
+   "id": "l12",
+   "quien": "jp",
+   "cara": "feliz",
+   "antes": 0.4,
+   "texto": "Kotamu ramai atau sepi?",
+   "voz": "Kotamu ramai atau sepi?"
+  }
+ ]
+}

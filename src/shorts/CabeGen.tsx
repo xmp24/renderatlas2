@@ -202,7 +202,7 @@ const RB = {...RBC, ...cfg.RB} as Record<string, (R: number) => React.ReactNode>
 const Silueta: React.FC<{id: Id; t: number; pr: ReturnType<typeof prLejos>}> = ({id, t, pr}) => {
   const z = PZ[id], op = suave((t - (id === 'pt' && PTL ? VEPT : IDA[id][0])) / 0.2) * (1 - suave((t - CORTA[id]) / 0.12)); if (op <= 0) return null;
   const tiembla = t > CORTA[id] - 0.45 ? Math.sin(t * 70) * 5 : 0;
-  const P = z.r.map((r) => r.map((q) => punto(id, q[0], q[1], q[2], q[3], t)));
+  const P = z.r.map((r) => r.map((q) => punto(id, q[0] + (id === 'pt' && MARPT ? MARPT[0] - GEO.casa.pt[0] : 0), q[1] + (id === 'pt' && MARPT ? MARPT[1] - GEO.casa.pt[1] : 0), q[2], q[3], t)));
   const cam = (dh: number, f = 1, dx = 0) => P.map((r) => 'M' + r.map((p) => {const q = pr(p.X + dx * p.h, p.Y + dx * p.h, p.h * f + dh); return `${(q.x + tiembla).toFixed(1)},${q.y.toFixed(1)}`;}).join('L') + 'Z').join('');
   const [x0, y0, x1, y1] = z.caja, [eje, bs] = BANDAS[id], S = bs.reduce((a, b) => a + b[0], 0), c = CASA(id), f = LA ? 1 : Math.cos((40 * Math.PI) / 180) / Math.cos((CTR[id][1] * Math.PI) / 180);
   const esq = (lx: number, ly: number) => {const [gx, gy] = LA ? gira(lx, ly, GEO.conv[id]) : [lx * f, ly * f], p = punto(id, c.X + gx, c.Y + gy, lx, ly, t), q = pr(p.X, p.Y, p.h + 16); return `${(q.x + tiembla).toFixed(1)},${q.y.toFixed(1)}`;};
